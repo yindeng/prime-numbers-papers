@@ -2,11 +2,6 @@ MIT License
 
 Copyright (c) 2026 Yindeng Jiang
 
-This license applies to the code in this repository: everything under
-papers/*/code/ and papers/*/lib/, and the scripts at the top level. The papers
-(papers/*/paper.pdf and papers/*/source/) are licensed under the Creative
-Commons Attribution 4.0 International License; see LICENSE-papers.txt.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

@@ -81,7 +81,7 @@ Then follow the paper's README. A few computations need large memory or long run
 
 ## License
 
-The papers (`paper.pdf` and `source/`) are licensed under [CC BY 4.0](LICENSE-papers.txt). The code (`code/`, `lib/`, Makefiles) is licensed under the [MIT License](LICENSE).
+The papers (`paper.pdf` and `source/`) are licensed under [CC BY 4.0](LICENSE-papers.txt). The code (everything under `papers/*/code/` and `papers/*/lib/`, the Makefiles and the top-level files) is licensed under the [MIT License](LICENSE).
 
 ## Citation
 
