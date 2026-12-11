@@ -1,0 +1,13 @@
+l=11: e=-1 n<=22000000: zero share 0.0996 (1/l = 0.0909); zeros on Q^2-chains or multiplier families 78899/996147 (explained cells nonzero: 0); zero share off them 0.0925; N free of q^2 (5 <= q < 200): 0.0976
+l=17: e=-1 n<=22000000: zero share 0.0756 (1/l = 0.0588); zeros on Q^2-chains or multiplier families 73072/782218 (explained cells nonzero: 0); zero share off them 0.0690; N free of q^2 (5 <= q < 200): 0.0716
+l=19: e=-1 n<=22000000: zero share 0.0690 (1/l = 0.0526); zeros on Q^2-chains or multiplier families 63425/718816 (explained cells nonzero: 0); zero share off them 0.0633; N free of q^2 (5 <= q < 200): 0.0611
+l=29: e=-1 n<=22000000: zero share 0.0702 (1/l = 0.0345); zeros on Q^2-chains or multiplier families 313900/745489 (explained cells nonzero: 0); zero share off them 0.0419; N free of q^2 (5 <= q < 200): 0.0432
+   multiplier-zero family Q=5 (-N/Q)=-1: 169930/169930 zero
+   multiplier-zero family Q=7 (-N/Q)=+1: 92894/92894 zero
+   multiplier-zero family Q=19 (-N/Q)=-1: 13932/13932 zero
+l=31: e=-1 n<=22000000: zero share 0.0599 (1/l = 0.0323); zeros on Q^2-chains or multiplier families 239133/637570 (explained cells nonzero: 0); zero share off them 0.0383; N free of q^2 (5 <= q < 200): 0.0403
+   multiplier-zero family Q=5 (-N/Q)=+1: 170323/170323 zero
+   multiplier-zero family Q=13 (-N/Q)=-1: 29072/29072 zero
+l=37: e=-1 n<=22000000: zero share 0.0522 (1/l = 0.0270); zeros on Q^2-chains or multiplier families 161249/558816 (explained cells nonzero: 0); zero share off them 0.0377; N free of q^2 (5 <= q < 200): 0.0337
+   multiplier-zero family Q=7 (-N/Q)=-1: 93608/93608 zero
+   multiplier-zero family Q=13 (-N/Q)=-1: 29224/29224 zero

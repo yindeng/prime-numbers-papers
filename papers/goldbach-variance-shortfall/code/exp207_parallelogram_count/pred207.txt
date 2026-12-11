@@ -1,0 +1,60 @@
+Exp 207 — pre-registration (written after the exploration below, before any registered run).
+
+QUESTION. Goldbach's centred shortfall (exp 203: +0.0135 ± 0.0020 of the diagonal for lower prime p >= 0.3N, N = 1-2e6)
+is a weighted count of prime parallelograms x, x+g, x+o, x+g+o (x = p, g = d = q - p, o = e = N - p - q; far corner g+o =
+N - 2p). Is the shortfall in the primes (fewer parallelograms of these shapes than Hardy-Littlewood's 4-point prediction),
+or in exp 173's bookkeeping (which conditions on the actual near pair and uses HL's 2-point factor for the far pair,
+i.e. averages the 4-point density over the crossed link o)?
+
+WHAT IS COUNTED (para207.c; summed over EVERY even N in the band, by shape, exact).
+- Uncentred count RAW = sum over shapes and x of L(x)L(x+g)L(x+o)L(x+g+o) (L = Lambda on odd prime powers).
+- Centred count Q = sum L(x)L(x+g) del(x+o) del(x+g+o), del(v) = L(v) - mu_z(v), mu_z(v) = 2 prod_{3<=l<=z}
+  (l/(l-1)) 1[l does not divide v] (Lambda's local mean given v's residues mod l <= z). This is the off-diagonal of
+  (sum_p L(p) del(N-p))^2 grouped by shape. Per quadruple it is the same in the Goldbach and in the pair reading.
+- Models of Q: M173 = sum near-pair weight x E[del del] over the far position (HL 2-point, exp 173's bookkeeping);
+  M4N = sum near-pair weight x HL 4-point (with the matching 3-point centring terms) given the near pair, at the
+  actual crossed link o (k-resolved). D173 = 2(M173 - Q)/diag, D4 = 2(M4N - Q)/diag, B = D173 - D4 (deterministic
+  given the near primes). Positive D = shortfall, as in exps 197-203. diag = sum_N sum_p L(p)^2 mu_z(N-p) log(N-p).
+- (a) RAW / sum S4 (fully random), (b) RAW / sum near x S2 (exp 173's uncentred model), (c) near pairs / HL near.
+Regions: UP p >= 0.3N (registered target), LOW p < 0.3N, SHORT d <= 1e3, CELL p in [.3N,.4N) with d in (1e5,3e5],
+TOP p >= 0.4N, TOTAL. Errors: jackknife over 20 contiguous N blocks (all gaps in every block).
+
+CHANGE OF PLAN (justified in the note). Shapes cannot be sampled: each shape's sum carries a first-order prime-pair-count
+error at gap g that cancels only when all gaps are summed (a 10%-of-gaps exploration gave D errors of 0.07-0.2). So
+every gap is included and errors come from N blocks. And the deficit is ~1.5e-5 of the raw parallelogram count
+(exploration: deficit/RAW = 1.5e-5 in UP), while (a), (b), (c) scatter at 4e-4 - 9e-4: raw counts cannot see it,
+so the decision uses the centred count.
+
+EXPLORATION (N in [2.5e5, 5e5), all gaps, run207_exz*.log, grade207_exz*_out.txt; not reused below):
+  UP:   z = 7: D173 +0.0095 ± 0.0019, B +0.0115, D4 -0.0020 ± 0.0019
+        z = 13: D173 +0.0076 ± 0.0012, B +0.0085, D4 -0.0009 ± 0.0012
+        z = 31: D173 +0.0039 ± 0.0010, B +0.0042, D4 -0.0003 ± 0.0010
+        z = 100: D173 -0.0219 ± 0.0032, B +0.0011, D4 -0.0230 ± 0.0032 (the rough-number density mu_z is biased at
+        u = log N / log z < 3; z = 100 is unusable, as exp 192 found for z > 31)
+  LOW (z = 13): D173 +0.0054 ± 0.0030, D4 -0.0118 ± 0.0030; TOTAL: D173 +0.0129 ± 0.0032, D4 -0.0127 ± 0.0032.
+  SHORT (z = 13): D173 -0.0031 ± 0.0013, D4 -0.0035 ± 0.0013.
+
+REGISTERED RUNS (fresh band N in [1e6, 2e6), every even N, every gap; para207.c fast path):
+  R1 python3 run207.py reg13 1000000 2000000 13 0 1 0.05 2073 4 20     (primary, z = 13)
+  R2 python3 run207.py reg7  1000000 2000000 7  0 1 0.05 2074 4 20     (z = 7)
+  R3 python3 run207.py regS  1000000 2000000 13 1 1 0.02 2075 4 20     (swapped reading: near pair {p, N-q})
+  graded by python3 grade207.py reg13 run207_reg13.npz (etc.)
+
+PREDICTIONS.
+P1 (identity, check207.py, any time): RAW and Q from shapes equal the per-N direct sums to < 1e-12 relative per cell;
+   S2N equals exp 173's off-diagonal from primelab.shifted to < 1e-5 (its tables truncate C2); with the exact C2 the
+   per-N S2N and M173 agree with the shape sums to < 1e-9; the fast path equals the reference sieve to < 1e-12.
+P2 (the shortfall is present in this form): R1 D173(UP) > 0 at > 3 se. Expected +0.004 to +0.015.
+P3 (DECISION, R1, region UP):
+   "primes"       if D4(UP) > +3 se (fewer parallelograms than the k-resolved HL 4-point prediction);
+   "bookkeeping"  if |D4(UP)| <= 2 se and D173(UP) > 3 se (the counts follow HL's 4-point law; exp 173's averaging
+                  over the crossed link makes the shortfall);
+   "overshoot"    if D4(UP) < -3 se (the k-resolved correction is larger than the shortfall);
+   "mixed"        otherwise.
+   Expected: "bookkeeping".
+P4 (robustness in z): R2 gives the same decision as R1.
+P5 (raw counts): in UP, (a), (b), (c) each within 3 se of 1 (R1), and the deficit fraction 2|M173 - Q| / (2 RAW)
+   [= D173 diag / (2 RAW)] is below a tenth of the se of (a).
+P6 (outside UP the k-resolved law overshoots): R1 D4(LOW) < 0 at > 2 se.
+P7 (swapped reading, descriptive, not explored): R3 D4(UP) within 3 se of 0.
+Sizing: exploration se of D173(UP) is 0.0012 on N = 2.5-5e5; exp 203's +0.0135 (UP, N = 1-2e6) would be > 10 se.

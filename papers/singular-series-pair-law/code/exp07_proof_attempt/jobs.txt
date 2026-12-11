@@ -1,0 +1,24 @@
+ssumf s 1073741824 0 2 6 > out/s_1073741824_0_2_6.txt.tmp && mv out/s_1073741824_0_2_6.txt.tmp out/s_1073741824_0_2_6.txt
+ssumf f 1073741824 0 0 2 6 > out/f_1073741824_0_2_6_h0.txt.tmp && mv out/f_1073741824_0_2_6_h0.txt.tmp out/f_1073741824_0_2_6_h0.txt
+ssumf f 1073741824 2 0 2 6 > out/f_1073741824_0_2_6_h2.txt.tmp && mv out/f_1073741824_0_2_6_h2.txt.tmp out/f_1073741824_0_2_6_h2.txt
+ssumf f 1073741824 4 0 2 6 > out/f_1073741824_0_2_6_h4.txt.tmp && mv out/f_1073741824_0_2_6_h4.txt.tmp out/f_1073741824_0_2_6_h4.txt
+ssumf f 1073741824 6 0 2 6 > out/f_1073741824_0_2_6_h6.txt.tmp && mv out/f_1073741824_0_2_6_h6.txt.tmp out/f_1073741824_0_2_6_h6.txt
+ssumf s 1073741824 0 10 > out/s_1073741824_0_10.txt.tmp && mv out/s_1073741824_0_10.txt.tmp out/s_1073741824_0_10.txt
+ssumf f 1073741824 0 0 10 > out/f_1073741824_0_10_h0.txt.tmp && mv out/f_1073741824_0_10_h0.txt.tmp out/f_1073741824_0_10_h0.txt
+ssumf f 1073741824 10 0 10 > out/f_1073741824_0_10_h10.txt.tmp && mv out/f_1073741824_0_10_h10.txt.tmp out/f_1073741824_0_10_h10.txt
+ssumf s 1073741824 0 30 > out/s_1073741824_0_30.txt.tmp && mv out/s_1073741824_0_30.txt.tmp out/s_1073741824_0_30.txt
+ssumf f 1073741824 0 0 30 > out/f_1073741824_0_30_h0.txt.tmp && mv out/f_1073741824_0_30_h0.txt.tmp out/f_1073741824_0_30_h0.txt
+ssumf f 1073741824 30 0 30 > out/f_1073741824_0_30_h30.txt.tmp && mv out/f_1073741824_0_30_h30.txt.tmp out/f_1073741824_0_30_h30.txt
+ssumf s 1073741824 0 6 12 > out/s_1073741824_0_6_12.txt.tmp && mv out/s_1073741824_0_6_12.txt.tmp out/s_1073741824_0_6_12.txt
+ssumf f 1073741824 0 0 6 12 > out/f_1073741824_0_6_12_h0.txt.tmp && mv out/f_1073741824_0_6_12_h0.txt.tmp out/f_1073741824_0_6_12_h0.txt
+ssumf f 1073741824 6 0 6 12 > out/f_1073741824_0_6_12_h6.txt.tmp && mv out/f_1073741824_0_6_12_h6.txt.tmp out/f_1073741824_0_6_12_h6.txt
+ssumf f 1073741824 12 0 6 12 > out/f_1073741824_0_6_12_h12.txt.tmp && mv out/f_1073741824_0_6_12_h12.txt.tmp out/f_1073741824_0_6_12_h12.txt
+ssumf s 1073741824 0 2 6 8 > out/s_1073741824_0_2_6_8.txt.tmp && mv out/s_1073741824_0_2_6_8.txt.tmp out/s_1073741824_0_2_6_8.txt
+ssumf f 1073741824 0 0 2 6 8 > out/f_1073741824_0_2_6_8_h0.txt.tmp && mv out/f_1073741824_0_2_6_8_h0.txt.tmp out/f_1073741824_0_2_6_8_h0.txt
+ssumf f 1073741824 2 0 2 6 8 > out/f_1073741824_0_2_6_8_h2.txt.tmp && mv out/f_1073741824_0_2_6_8_h2.txt.tmp out/f_1073741824_0_2_6_8_h2.txt
+ssumf f 1073741824 4 0 2 6 8 > out/f_1073741824_0_2_6_8_h4.txt.tmp && mv out/f_1073741824_0_2_6_8_h4.txt.tmp out/f_1073741824_0_2_6_8_h4.txt
+ssumf f 1073741824 6 0 2 6 8 > out/f_1073741824_0_2_6_8_h6.txt.tmp && mv out/f_1073741824_0_2_6_8_h6.txt.tmp out/f_1073741824_0_2_6_8_h6.txt
+ssumf f 1073741824 8 0 2 6 8 > out/f_1073741824_0_2_6_8_h8.txt.tmp && mv out/f_1073741824_0_2_6_8_h8.txt.tmp out/f_1073741824_0_2_6_8_h8.txt
+ssumf s 1073741824 0 4 > out/s_1073741824_0_4.txt.tmp && mv out/s_1073741824_0_4.txt.tmp out/s_1073741824_0_4.txt
+ssumf f 1073741824 0 0 4 > out/f_1073741824_0_4_h0.txt.tmp && mv out/f_1073741824_0_4_h0.txt.tmp out/f_1073741824_0_4_h0.txt
+ssumf f 1073741824 4 0 4 > out/f_1073741824_0_4_h4.txt.tmp && mv out/f_1073741824_0_4_h4.txt.tmp out/f_1073741824_0_4_h4.txt

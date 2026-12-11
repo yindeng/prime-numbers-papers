@@ -1,0 +1,4 @@
+P1 37a zeros at K = 0: 0 PASS
+P2 mean log2 x 37a [4.947, 5.823, 6.391] 66a [5.341, 5.689, 6.276] PASS
+P3 37a K=2 (p, spread) (0.5206, 0.049) 66a K=3 (0.3895, 0.364) FAIL
+P4 37a zero share [0.0, 0.0971, 0.2163] PASS

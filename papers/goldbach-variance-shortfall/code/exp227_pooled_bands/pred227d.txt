@@ -1,0 +1,13 @@
+Exp 227, fourth registration, written after corr227_out.txt (nine N) and before the run below.
+
+Claim under test: the lag-level term lag_N = far - 4 T_1 correlates with the far window's centred count error E_far
+(nine N: r = -0.93, slope -0.028 per unit E_far/sqrt(N/2)), and the near term with E_near (r = -0.93, slope -0.024).
+Under HL's own rules the cross term between the smooth (zero-wave) part of delta and its arithmetic part has mean zero,
+so HL predicts no first-order dependence: the nine-point relation is either chance or a correlation outside HL.
+
+Run: corr227.py at 32 fresh N, log-spaced from 1.2e6 to 2.5e7 (none of the nine used before), ~10 min.
+
+P12: over the 32 fresh N, |corr(lag, E_far)| >= 0.6 (chance level for 32 points is about 0.35 at 2 sigma). Expected under
+     "real": pass; under "chance": fail. No expectation stated.
+P13: over the 32 fresh N, |corr(near, E_near)| >= 0.6. Same reading.
+Descriptive: the slopes on the fresh points against -0.028 and -0.024; corr(E_far, E_near).

@@ -1,0 +1,5 @@
+cells 30; max |z| 2.58
+P1 |z| <= 2.5 in 29/30 (need 27) PASS
+P2 sum z^2 = 29.5 PASS
+P3 sum z_delaunay^2 = 1542.0; ratio 52.2 PASS
+P4 mu by K {'37a': [(0, 1.78), (2, 0.934), (4, 0.584)], '66a': [(1, 1.88), (3, 0.961), (5, 0.536)]} PASS

@@ -1,0 +1,17 @@
+# primelab commit f87026726e509c1af7aa648edd95398dac7cbd40
+dev = reduction - formula (num / N^2), bands [N, 2N)
+  N=3e+07 z=  7: TOTAL red +2.94762 formula +2.94964 dev -0.00202 | UP red +1.08700 formula +1.08781 dev -0.00080
+  N=3e+07 z= 13: TOTAL red +2.57198 formula +2.57259 dev -0.00061 | UP red +0.93516 formula +0.93540 dev -0.00025
+  N=3e+07 z= 31: TOTAL red +1.91900 formula +1.91687 dev +0.00214 | UP red +0.67390 formula +0.67206 dev +0.00184
+  N=3e+07 z= 61: TOTAL red +1.40549 formula +1.37599 dev +0.02950 | UP red +0.47418 formula +0.45540 dev +0.01878
+  N=3e+07 z=101: TOTAL red +1.05931 formula +0.96556 dev +0.09375 | UP red +0.34482 formula +0.29112 dev +0.05370
+  N=1e+08 z=  7: TOTAL red +3.24982 formula +3.25201 dev -0.00219 | UP red +1.20793 formula +1.20876 dev -0.00082
+  N=1e+08 z= 13: TOTAL red +2.87951 formula +2.88017 dev -0.00067 | UP red +1.05819 formula +1.05844 dev -0.00025
+  N=1e+08 z= 31: TOTAL red +2.22862 formula +2.22790 dev +0.00072 | UP red +0.79713 formula +0.79647 dev +0.00066
+  N=1e+08 z= 61: TOTAL red +1.70361 formula +1.68804 dev +0.01557 | UP red +0.59039 formula +0.58022 dev +0.01017
+  N=1e+08 z=101: TOTAL red +1.33500 formula +1.27799 dev +0.05700 | UP red +0.44947 formula +0.41609 dev +0.03338
+P1 (|dev(1e8)| <= 0.010 TOTAL, 0.005 UP, z = 7, 13, 31): pass
+P2 (dev does not grow 3e7 -> 1e8: True; z = 61, 101 within 0.03 / 0.015: False): FAIL
+P3 (e-part slope vs alpha = 0.25993): z=7 0.25983, z=13 0.25990, z=31 0.25875, z=61 0.24835, z=101 0.22940 -> pass
+P4 (z = 61, 1-2e6, reduction / exact - 1 in [0, 0.008]): TOTAL exact +0.009795 reduction +0.009807 (+0.13%), UP exact +0.002884 reduction +0.002889 (+0.18%) -> pass
+P5 (B(1e8)/B(1e7) TOTAL: <1 at z = 7, 13; >1 at 31, 61, 101): z=7 0.9222, z=13 0.9527, z=31 1.0313, z=61 1.1303, z=101 1.2276 -> pass

@@ -1,0 +1,28 @@
+Exp 269 predictions, written after the divisibility-only design
+(design269.c; design269_out.txt) and BEFORE any primality test.
+
+Sequences a_n = floor(n^c), 2 <= n <= N = 1e9 (blocks of 1e7).
+c in {3/2, 4/3} (rational) and the controls c = sqrt(2), pi/2 (irrational).
+
+Predictions compared:
+ HL    (primes) sum 1/ln a_n ; (pairs a_n, a_n+2) sum 2 C2 /(ln a_n ln(a_n+2)).
+ mloc  (rational c only; m = round(n^(1/b)) for c = a/b) uses the known
+       residue of a_n mod m:
+       primes: sum prod_{p|m} 1[p does not divide a_n] / (1 - 1/p) / ln a_n
+       pairs : sum 2C2 prod_{p|m} 1[p does not divide a_n(a_n+2)] / (1 - nu_p/p)
+               / (ln a_n ln(a_n+2)), with nu_2 = 1 and nu_p = 2 for odd p.
+       Both have the same average as HL if a_n mod m were random.
+Statistic: z = (N_obs - pred)/sqrt(phi * pred), phi from the 100 block residuals.
+
+Design numbers (divisibility only): c = 3/2 has excess m | a_n in 1.07% of
+n <= 1e8 (chance 0.02%), giving a predicted HL deficit D = 1.09% at 1e8 that
+shrinks like N^(-1/4). c = 4/3 gives D = 0.145% at 1e8, shrinking like N^(-1/3).
+
+P1 (c = 3/2 primes): N_obs/HL = 1 - D with D in [0.45%, 0.80%] at N = 1e9
+    (extrapolated 0.61%), z_HL < -10.
+P2 (c = 4/3 primes): N_obs/HL - 1 in [-0.12%, -0.03%] (extrapolated -0.067%),
+    z_HL < -2.
+P3 (controls sqrt 2, pi/2): |z_HL| < 3 for primes and for pairs.
+P4 (mloc right): for c = 3/2 and 4/3, |z_mloc| < 3 for primes.
+P5 (pairs, c = 3/2): z_HL < -5 and |z_mloc| < 3.
+Primality: deterministic Miller-Rabin for 64-bit (bases 2,3,5,7,11,13,17,19,23,29,31,37).

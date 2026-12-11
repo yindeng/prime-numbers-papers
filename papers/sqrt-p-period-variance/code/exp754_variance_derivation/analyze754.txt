@@ -1,0 +1,38 @@
+
+=== decomp_1e7.txt  (n=30739, even-l 15417, odd-l 15322) ===
+  [exact, per prime] even l: SL - SR = -0.693147181  (= -ln2 = -0.693147181); max|SL-SR+ln2| = 9.4e-09
+  [doubling, even l] pooled Var(Z)/s2 = 1.0392
+        = 4 Var(Z_L)/s2 1.0328 + Var(offset)/s2 0.0001 + 4 Cov/s2 0.0062  (sum 1.0392)
+        -> 4x holds to +0.62% pooled; the excess is the l-mix of the ln2/sqrt(l) offset
+  Var(Z_L)/sig2 and multiplier Var(Z)/Var(Z_L), by cycle count c:
+      c  parity      n  Var(Z_L)/s2  rho(L,R)  r=VR/VL   mult  Var(Z)/s2
+      1      N+  11835        0.137    +1.000    1.001  4.002      0.548
+      2      N-   9935        0.130    +0.996    1.034  4.060      0.529
+      3      N+   1899        0.509    +1.000    1.002  4.003      2.037
+      4      N-   1942        0.258    +0.993    1.019  4.023      1.039
+      5      N+    589        0.692    +1.000    1.003  4.006      2.770
+      6      N-   1535        0.394    +0.995    1.035  4.059      1.600
+      7      N+    288        0.794    +1.000    1.007  4.014      3.186
+  c>=3 N+ (even l) : Var(Z)/s2 = 2.448  = Var(Z_L)/s2 0.609 x mult 4.017 (rho +1.000)
+  c>=3 N- (odd l)  : Var(Z)/s2 = 1.631  = Var(Z_L)/s2 0.394 x mult 4.136 (rho +0.967)
+  c<=2            : Var(Z)/s2 = 0.540  (Var(Z_L)/s2 0.136)
+  => the three levels are three values of Var(Z_L); the multiplier is ~4 throughout (even 4.02, odd 4.14).
+
+=== decomp_1e8.txt  (n=27029, even-l 13509, odd-l 13520) ===
+  [exact, per prime] even l: SL - SR = -0.693147181  (= -ln2 = -0.693147181); max|SL-SR+ln2| = 9.4e-09
+  [doubling, even l] pooled Var(Z)/s2 = 1.0264
+        = 4 Var(Z_L)/s2 1.0229 + Var(offset)/s2 0.0001 + 4 Cov/s2 0.0035  (sum 1.0264)
+        -> 4x holds to +0.35% pooled; the excess is the l-mix of the ln2/sqrt(l) offset
+  Var(Z_L)/sig2 and multiplier Var(Z)/Var(Z_L), by cycle count c:
+      c  parity      n  Var(Z_L)/s2  rho(L,R)  r=VR/VL   mult  Var(Z)/s2
+      1      N+  10322        0.138    +1.000    1.000  4.000      0.551
+      2      N-   8625        0.129    +0.998    1.012  4.021      0.519
+      3      N+   1633        0.468    +1.000    1.000  4.000      1.873
+      4      N-   1705        0.244    +0.997    1.001  3.995      0.976
+      5      N+    531        0.644    +1.000    1.001  4.001      2.577
+      6      N-   1392        0.444    +0.998    1.007  4.011      1.780
+      7      N+    250        0.780    +1.000    1.000  4.000      3.120
+  c>=3 N+ (even l) : Var(Z)/s2 = 2.438  = Var(Z_L)/s2 0.608 x mult 4.012 (rho +1.000)
+  c>=3 N- (odd l)  : Var(Z)/s2 = 1.731  = Var(Z_L)/s2 0.421 x mult 4.111 (rho +0.973)
+  c<=2            : Var(Z)/s2 = 0.536  (Var(Z_L)/s2 0.135)
+  => the three levels are three values of Var(Z_L); the multiplier is ~4 throughout (even 4.01, odd 4.11).

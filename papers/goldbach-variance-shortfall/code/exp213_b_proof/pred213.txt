@@ -1,0 +1,17 @@
+Exp 213 pre-registration. Written after locating the offset (offset213.py) and before the registered run.
+
+Question. Firm up exp 211's derivation: (i) the reduction to two one-dimensional profiles, (ii) the Mellin continuation,
+(iii) the -0.002 constant offset at z = 7.
+Finding before registration (offset213.py, theory213.py): (iii) is a boundary term exp 211 missed. The diagonal-profile sum
+runs over t >= 1 while its weight Omega(t) = N^2 o(t/N) does not vanish at t = 0, so the mean part of each term leaves
++ o(0)/2 * sign * 16 * mean_X; in total Delta b_Phi = -2 W0 Sig2s(z) (Sig2L(z) - 1) (TOTAL: -0.75 ...; UP: -0.30 ...):
+-0.00196 / -0.00078 at z = 7 and -0.00060 / -0.00024 at z = 13, matching the observed offsets of exp 211 (seen; post hoc).
+Registered run (new depths; the reduction at z = 11 and 19 was never computed):
+  R1 python3 red213.py reg 11,19 1e8     (~20 min, ~10 GB)
+  then python3 grade213.py
+Predictions (num/N^2 at N = 1e8, band [N, 2N); 'corrected' = theory213.py with the boundary term, 'old' = without):
+P1: z = 11: |reduction - corrected| <= 0.0004 (TOTAL), <= 0.00015 (UP); and |reduction - old| >= 0.0007 (TOTAL)
+    (the boundary term there is -0.0011). Expected: pass.
+P2: z = 19: |reduction - corrected| <= 0.0006 (TOTAL), <= 0.0003 (UP) (boundary term -0.00024, so the old formula is not
+    excluded at this depth; the O(N^-1/2) corrections grow with z: +0.0008 at z = 31). Expected: pass.
+The proof-sketch part ((i), (ii)) is a write-up, graded PROOF DRAFT at most, not tested here beyond these numbers.

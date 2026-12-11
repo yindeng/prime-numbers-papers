@@ -1,0 +1,8 @@
+l=41 c=(16, 11) (frozen) Omega_f 11.06972266 Omega_g 97.38975537 fresh N 129 non-squares 0 failures 0 expected by chance 118.1 double zeros 2 with a!=0 0
+l=43 c=(16, 17) (frozen) Omega_f 75.21226301 Omega_g 4.31667597 fresh N 125 non-squares 0 failures 0 expected by chance 114.4 double zeros 2 with a!=0 0
+l=61 c=(27, 1) (fit failures 0, tied classes [(27, 1)]) Omega_f 32.18597759 Omega_g 15.97471686 fresh N 99 non-squares 0 failures 0 expected by chance 93.1 double zeros 1 with a!=0 0
+l=73 c=(21, 5) (fit failures 0, tied classes [(21, 5)]) Omega_f 9.15091893 Omega_g 64.86108757 fresh N 84 non-squares 0 failures 0 expected by chance 80.0 double zeros 2 with a!=0 0
+P1 PASS
+P2 PASS
+P3 PASS
+P4 PASS

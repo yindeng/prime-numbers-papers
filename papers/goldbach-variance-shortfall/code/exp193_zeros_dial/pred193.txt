@@ -1,0 +1,29 @@
+Exp 193 pre-registration. Written after exploration (n in [6.0e5, 6.015e5] only), before the registered run.
+
+Question: exp 192 found no Goldbach deficit in fake primes with the primes' small-prime structure, even with the actual primes as
+fixed slots (Dc = 0 at z <= 19, +0.002 at z = 31). Does the zeta zeros' long-range structure supply it? Dial: the varying slots'
+mean density follows the primes seen through zeros up to height ~T.
+Construction (zdens193.py): R_T(m) = -sum_rho m^(rho-1) exp((rho^2-1)/(2T^2)) = the primes' relative density smoothed by a Gaussian
+of width 1/T in log m (explicit formula; check193_out.txt: zero sum vs smoothed primes agree to <= 9e-5 at T = 30..600, 3000
+mpmath zeros). mu_T = clip(c_z 1{rough}(1 + R_T)/(1 + Q_T), 0, log m), Q_T the same smoothing of the sieve fakes (divides out the
+sieve's own smoothed fluctuation: no double count), var = mu_T (log m - mu_T) (fakes kept with prob mu_T/log m, weight log m).
+T = 0 is exactly exp 192's z = 13 fakes; T = 1e6 is the actual Lambda (corr 0.999998), and there Dc equals the real primes'
+measured shortfall against the same truncated model (exploration: -3.0236 vs -3.0254).
+Fixed slots: the actual primes. Model: exp 173's formula with Euler products over l <= z = 13 (primelab.fakeprimes).
+Truncation caveat: at resolution sigma = m/T the density carries prime structure mod l only for harmonics a/l < ~1/(2 pi sigma),
+i.e. ~1/(2 pi sigma) of the l > 2 pi sigma local factors the z = 13 model lacks; real primes against models cut at 31, 151, 401,
+all give -0.18, +0.18, +0.15, +0.035 (exploration), so the contamination is ~1e-4 at T <= 3000 (sigma >= 40) and up to ~3e-3 at
+T = 1e4 (sigma 12-30); at T = 1e5 it dominates (exploration Dc = -0.58). Registered T <= 1e4.
+Exploration (1500 n at 6e5): Dc = -0.0005 (T = 0), +0.0062 (100), +0.0067 (1000), +0.0113 (1e4); real primes vs the full formula
+on the same n: +0.035.
+Configurations (n = 240003 + k, k < 60000; exp 190's labels): T in {0, 100, 1000, 3000, 10000} x {sum 0 2 (Goldbach split), sum 6 2
+(offset classes, flip)}. Real reference: exp 190's committed blocks, first 200 (same n): d = +0.0219 +- 0.0018.
+Predictions:
+P1 (control): T = 0, both configurations: Dc, within, between within 2 se (or 0.001) of 0.
+P2: T = 100, 1000, 3000 (Goldbach split): Dc > 3 se in each (the smooth zeros give part of the shortfall, Goldbach's sign).
+P3 (decision): Dz = mean Dc over T = 1000, 3000: "zeros explain it" if Dz >= 0.75 d and |d - Dz| <= 2 se; "partial" if Dz > 3 se,
+   Dz < 0.75 d and d - Dz > 3 se; "no" if Dz <= 2 se; else "undecided". Expected: "partial", Dz ~ 0.15-0.35 d.
+P4: smooth zeros do not produce exp 190's flip: at T = 1000 and 3000, step-6 between-class Dc minus Goldbach between-class Dc within
+   3 se of 0 (real primes: about -0.021).
+P5: Dc(T = 1e4) - Dc(T = 1000) >= -2 se (finer zeros do not remove it).
+Grading: grade193.py reg (writes grade193_reg_out.txt and run193_reg_blocks.npz).

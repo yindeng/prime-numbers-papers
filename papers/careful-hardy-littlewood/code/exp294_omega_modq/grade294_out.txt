@@ -1,0 +1,86 @@
+# primelab commit 7b9aa38d002c2d6f8529c770d9321515ae5e9e76
+[1e11] P1 covariance law: max |Cov-K-D/L| = 0.00320 (tol 5/L^2 = 0.00779); rms (resid*L^2) = 0.97 -> PASS
+   h=  1 Cov=-1.28043 pred=-1.27820 bareK=-1.37506 resid*L^2=-1.43
+   h=  2 Cov=+0.14008 pred=+0.13972 bareK=+0.12494 resid*L^2=+0.23
+   h=  3 Cov=-0.66996 pred=-0.66935 bareK=-0.70840 resid*L^2=-0.39
+   h=  4 Cov=+0.84925 pred=+0.84868 bareK=+0.87493 resid*L^2=+0.37
+   h=  6 Cov=+0.75056 pred=+0.74856 bareK=+0.79160 resid*L^2=+1.28
+   h= 12 Cov=+1.45974 pred=+1.45752 bareK=+1.54160 resid*L^2=+1.42
+   h= 22 Cov=+0.22904 pred=+0.22816 bareK=+0.23403 resid*L^2=+0.57
+   h= 24 Cov=+1.81375 pred=+1.81200 bareK=+1.91660 resid*L^2=+1.12
+   h= 30 Cov=+1.01343 pred=+1.01044 bareK=+1.09160 resid*L^2=+1.92
+   h= 60 Cov=+1.72260 pred=+1.71940 bareK=+1.84160 resid*L^2=+2.05
+   h=105 Cov=-0.24514 pred=-0.24626 bareK=-0.21792 resid*L^2=+0.72
+   h=165 Cov=-0.31813 pred=-0.31903 bareK=-0.29931 resid*L^2=+0.58
+   h=199 Cov=-1.27741 pred=-1.27524 bareK=-1.36999 resid*L^2=-1.39
+   q3 h= 1 M_meas=-1.9719e-04-4.8e-05j M_pred=-2.1698e-04 sigma=3.9e-05 dev/sig=  1.3 rel=0.239 ok
+   q3 h= 2 M_meas=-1.0616e-04-1.6e-05j M_pred=-1.1128e-04 sigma=3.5e-05 dev/sig=  0.5 rel=0.154 ok
+   q3 h= 3 M_meas=-6.6554e-04-3.5e-05j M_pred=-6.8195e-04 sigma=4.0e-05 dev/sig=  1.0 rel=0.057 ok
+   q3 h= 4 M_meas=-3.9744e-06+6.7e-06j M_pred=-5.3237e-05 sigma=3.5e-05 dev/sig=  1.4 rel=0.934 ok
+   q3 h= 6 M_meas=+4.0537e-04-2.3e-05j M_pred=+4.2841e-04 sigma=2.9e-05 dev/sig=  1.1 rel=0.077 ok
+   q3 h=12 M_meas=+1.0121e-03+1.1e-05j M_pred=+1.0303e-03 sigma=2.7e-05 dev/sig=  0.8 rel=0.021 ok
+   q3 h=30 M_meas=+1.1198e-03-1.8e-05j M_pred=+1.1379e-03 sigma=3.1e-05 dev/sig=  0.8 rel=0.022 ok
+   q4 h= 1 M_meas=-4.4077e-03-2.1e-05j M_pred=-4.4117e-03 sigma=3.1e-05 dev/sig=  0.7 rel=0.005 ok
+   q4 h= 2 M_meas=-7.7942e-04-2.8e-05j M_pred=-7.9784e-04 sigma=3.2e-05 dev/sig=  1.1 rel=0.042 ok
+   q4 h= 3 M_meas=-7.6392e-03-2.3e-05j M_pred=-7.6483e-03 sigma=3.7e-05 dev/sig=  0.7 rel=0.003 ok
+   q4 h= 4 M_meas=+1.1437e-03-1.0e-05j M_pred=+1.1098e-03 sigma=3.5e-05 dev/sig=  1.0 rel=0.032 ok
+   q4 h= 6 M_meas=+5.5238e-03-1.2e-05j M_pred=+5.4963e-03 sigma=2.5e-05 dev/sig=  1.2 rel=0.005 ok
+   q4 h=12 M_meas=+1.2423e-02+5.6e-06j M_pred=+1.2438e-02 sigma=3.1e-05 dev/sig=  0.5 rel=0.001 ok
+   q4 h=30 M_meas=+1.1383e-02-2.5e-05j M_pred=+1.1416e-02 sigma=3.0e-05 dev/sig=  1.4 rel=0.004 ok
+   q6 h= 1 M_meas=-4.3980e-02-6.0e-06j M_pred=-4.3869e-02 sigma=1.7e-05 dev/sig=  6.7 rel=0.003 ok
+   q6 h= 2 M_meas=-7.4967e-05-1.0e-05j M_pred=-1.3589e-04 sigma=2.0e-05 dev/sig=  3.0 rel=0.455 ok
+   q6 h= 3 M_meas=-4.3249e-02+8.2e-06j M_pred=-4.3061e-02 sigma=1.8e-05 dev/sig= 10.6 rel=0.004 ok
+   q6 h= 4 M_meas=+2.2433e-02-3.2e-06j M_pred=+2.2388e-02 sigma=1.4e-05 dev/sig=  3.2 rel=0.002 ok
+   q6 h= 6 M_meas=+3.7216e-02+5.4e-06j M_pred=+3.7055e-02 sigma=1.4e-05 dev/sig= 11.8 rel=0.004 ok
+   q6 h=12 M_meas=+7.8422e-02-1.5e-05j M_pred=+7.8353e-02 sigma=1.7e-05 dev/sig=  4.1 rel=0.001 ok
+   q6 h=30 M_meas=+6.1560e-02+2.6e-07j M_pred=+6.1354e-02 sigma=1.5e-05 dev/sig= 13.9 rel=0.003 ok
+[1e11] P2 memory at roots of unity: 21/21 cells within tolerance -> (graded over both windows)
+[1e11] P3 hierarchy at h=1: |M| q6 4.398e-02 > q4 4.408e-03 > q3 2.029e-04 (q3 at 5.2 sigma); ratio/theory q6/q4 1.003, q4/q3 1.068 -> PASS
+   one-point q3: m_meas=0.00665-0.01106j m_SD=0.00664-0.01112j sigma=2.4e-05 rel=0.0043
+   one-point q4: m_meas=-0.00059-0.05645j m_SD=-0.00064-0.05643j sigma=1.5e-05 rel=0.0010
+   one-point q6: m_meas=-0.18360-0.10526j m_SD=-0.18358-0.10525j sigma=9.8e-06 rel=0.0001
+[1e11] P5 one-point Selberg-Delange -> PASS
+[1e11] P4 parity: mean lambda -5.12e-06 (sigma 2.3e-05, -0.2 sigma; no-Gamma model 8.1e-04 is 36 sigma away); M_q2 over 65 lags: max|z| 3.35, rms 1.12 -> PASS
+[1e13] P1 covariance law: max |Cov-K-D/L| = 0.00229 (tol 5/L^2 = 0.00558); rms (resid*L^2) = 0.97 -> PASS
+   h=  1 Cov=-1.29468 pred=-1.29309 bareK=-1.37506 resid*L^2=-1.43
+   h=  2 Cov=+0.13772 pred=+0.13745 bareK=+0.12494 resid*L^2=+0.24
+   h=  3 Cov=-0.67580 pred=-0.67535 bareK=-0.70840 resid*L^2=-0.40
+   h=  4 Cov=+0.85315 pred=+0.85271 bareK=+0.87493 resid*L^2=+0.39
+   h=  6 Cov=+0.75660 pred=+0.75518 bareK=+0.79160 resid*L^2=+1.27
+   h= 12 Cov=+1.47202 pred=+1.47044 bareK=+1.54160 resid*L^2=+1.41
+   h= 22 Cov=+0.22970 pred=+0.22906 bareK=+0.23403 resid*L^2=+0.57
+   h= 24 Cov=+1.82934 pred=+1.82808 bareK=+1.91660 resid*L^2=+1.13
+   h= 30 Cov=+1.02506 pred=+1.02292 bareK=+1.09160 resid*L^2=+1.92
+   h= 60 Cov=+1.74048 pred=+1.73818 bareK=+1.84160 resid*L^2=+2.06
+   h=105 Cov=-0.24111 pred=-0.24190 bareK=-0.21792 resid*L^2=+0.71
+   h=165 Cov=-0.31537 pred=-0.31600 bareK=-0.29931 resid*L^2=+0.57
+   h=199 Cov=-1.29136 pred=-1.28981 bareK=-1.36999 resid*L^2=-1.39
+   q3 h= 1 M_meas=-1.0172e-04-1.8e-05j M_pred=-1.3404e-04 sigma=3.1e-05 dev/sig=  1.2 rel=0.274 ok
+   q3 h= 2 M_meas=-3.5237e-05+1.2e-05j M_pred=-6.7099e-05 sigma=1.8e-05 dev/sig=  1.9 rel=0.510 ok
+   q3 h= 3 M_meas=-4.2708e-04-1.3e-05j M_pred=-4.1844e-04 sigma=2.7e-05 dev/sig=  0.6 rel=0.037 ok
+   q3 h= 4 M_meas=-2.9250e-05+4.2e-06j M_pred=-3.0928e-05 sigma=3.4e-05 dev/sig=  0.1 rel=0.147 ok
+   q3 h= 6 M_meas=+3.2073e-04-7.2e-06j M_pred=+2.6679e-04 sigma=3.1e-05 dev/sig=  1.7 rel=0.204 ok
+   q3 h=12 M_meas=+5.9913e-04+1.3e-06j M_pred=+6.3371e-04 sigma=2.9e-05 dev/sig=  1.2 rel=0.055 ok
+   q3 h=30 M_meas=+6.4711e-04+1.7e-05j M_pred=+7.0211e-04 sigma=2.7e-05 dev/sig=  2.1 rel=0.082 ok
+   q4 h= 1 M_meas=-3.2567e-03+6.1e-06j M_pred=-3.2509e-03 sigma=3.0e-05 dev/sig=  0.3 rel=0.003 ok
+   q4 h= 2 M_meas=-5.6018e-04+1.3e-05j M_pred=-5.8030e-04 sigma=1.8e-05 dev/sig=  1.3 rel=0.041 ok
+   q4 h= 3 M_meas=-5.6314e-03-4.8e-06j M_pred=-5.6398e-03 sigma=3.1e-05 dev/sig=  0.3 rel=0.002 ok
+   q4 h= 4 M_meas=+8.1147e-04-2.1e-06j M_pred=+8.1780e-04 sigma=2.8e-05 dev/sig=  0.2 rel=0.008 ok
+   q4 h= 6 M_meas=+4.1160e-03-9.9e-06j M_pred=+4.0859e-03 sigma=2.7e-05 dev/sig=  1.2 rel=0.008 ok
+   q4 h=12 M_meas=+9.1745e-03+1.4e-05j M_pred=+9.1791e-03 sigma=2.9e-05 dev/sig=  0.5 rel=0.002 ok
+   q4 h=30 M_meas=+8.4257e-03+1.0e-05j M_pred=+8.4765e-03 sigma=3.6e-05 dev/sig=  1.4 rel=0.006 ok
+   q6 h= 1 M_meas=-3.7907e-02+2.7e-06j M_pred=-3.7800e-02 sigma=1.8e-05 dev/sig=  5.8 rel=0.003 ok
+   q6 h= 2 M_meas=-1.3869e-04+4.9e-06j M_pred=-1.5645e-04 sigma=2.0e-05 dev/sig=  0.9 rel=0.118 ok
+   q6 h= 3 M_meas=-3.7331e-02+1.0e-05j M_pred=-3.7212e-02 sigma=2.0e-05 dev/sig=  6.0 rel=0.003 ok
+   q6 h= 4 M_meas=+1.9163e-02+1.5e-05j M_pred=+1.9143e-02 sigma=2.3e-05 dev/sig=  1.0 rel=0.001 ok
+   q6 h= 6 M_meas=+3.2167e-02-1.3e-05j M_pred=+3.2080e-02 sigma=2.6e-05 dev/sig=  3.3 rel=0.003 ok
+   q6 h=12 M_meas=+6.7672e-02+4.7e-06j M_pred=+6.7629e-02 sigma=1.8e-05 dev/sig=  2.3 rel=0.001 ok
+   q6 h=30 M_meas=+5.3403e-02-2.4e-06j M_pred=+5.3282e-02 sigma=1.8e-05 dev/sig=  6.9 rel=0.002 ok
+[1e13] P2 memory at roots of unity: 21/21 cells within tolerance -> (graded over both windows)
+[1e13] P3 hierarchy at h=1: |M| q6 3.791e-02 > q4 3.257e-03 > q3 1.032e-04 (q3 at 3.3 sigma); ratio/theory q6/q4 1.001, q4/q3 1.301 -> FAIL
+   one-point q3: m_meas=0.00657-0.00773j m_SD=0.00657-0.00774j sigma=2.2e-05 rel=0.0011
+   one-point q4: m_meas=0.00775-0.04782j m_SD=0.00773-0.04782j sigma=1.9e-05 rel=0.0004
+   one-point q6: m_meas=-0.15485-0.12036j m_SD=-0.15484-0.12035j sigma=1.0e-05 rel=0.0001
+[1e13] P5 one-point Selberg-Delange -> PASS
+[1e13] P4 parity: mean lambda +1.19e-05 (sigma 3.3e-05, +0.4 sigma; no-Gamma model 5.8e-04 is 17 sigma away); M_q2 over 65 lags: max|z| 2.88, rms 1.24 -> PASS
+SUMMARY P1 PASS; P2 42/42 within tolerance (<= 2 misses allowed) -> PASS; P3 FAIL; P4 PASS; P5 PASS

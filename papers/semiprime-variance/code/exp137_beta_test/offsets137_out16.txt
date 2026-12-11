@@ -1,0 +1,4 @@
+# primelab commit 1771c4d8f55335a47ca4cc0addc664619d52de67
+1e16 Y=251 N=200000000 z=0.5: offset s=0: 0.21767; mean over 251 offsets 0.21789 (spread of single offsets: sd 0.00043, min 0.21700, max 0.21895)
+1e16 Y=251 N=200000000 z=1j: offset s=0: 0.94574; mean over 251 offsets 0.94586 (spread of single offsets: sd 0.00039, min 0.94493, max 0.94668)
+1e16 Y=251 N=200000000 z=(0.5+0.5j): offset s=0: 0.40090; mean over 251 offsets 0.40095 (spread of single offsets: sd 0.00039, min 0.40013, max 0.40223)

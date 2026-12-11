@@ -1,0 +1,416 @@
+% Draft 8 (December 10, 2026). Every statement below is numerical or heuristic.
+% Code and data: code/ in this paper's folder (see README.md).
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{observation}{Observation}
+\newtheorem*{corollary}{Consequence}
+\newcommand{\spt}{\mathrm{spt}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\title{Partition congruences forced by the $\ell$-class field of $\mathbb{Q}(\sqrt{1-24n})$\\[2pt]
+\large A numerical account (draft 8)}
+\author{Yindeng Jiang}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a prime $\ell\ge5$ and $N=24n-1$ squarefree, let $K=\mathbb{Q}(\sqrt{-N})$ and call $n$ \emph{forced} at $\ell$ if
+$\ell\mid h(K)$ and the classes of the primes above $2$ and $3$ (both split in $K$) do not generate $\Cl(K)/\Cl(K)^\ell$;
+equivalently, some unramified cyclic degree-$\ell$ extension of $K$ has $2$ and $3$ split completely. We report
+computations to $n=2.2\cdot10^7$ supporting the following statements, with no exception in $68{,}327$ tested forced
+cases: if $n$ is forced and $5\le\ell\le23$, then $\spt(n)\equiv0\pmod\ell$ when $\left(\frac{1-24n}{\ell}\right)=+1$,
+and $6\,\spt(n)+(24n-1)\,p(n)\equiv0\pmod\ell$ when $\left(\frac{1-24n}{\ell}\right)=-1$. For $\ell=5,7,13$ the second
+statement, together with the congruence $12\,\spt(n)+(24n-1)\,p(n)\equiv0$, which holds in the whole non-square class,
+gives $p(n)\equiv0\pmod\ell$. This accounts for the excess of zeros of $p(n)$ modulo $5,7,13$ that is left after
+Atkin's multiplicative congruences. Both statements fail for $\ell=29,31,\dots,47$. In the non-square class we also
+find the Hecke structure behind these numbers: modulo $\ell$, $12\,\spt(n)+(24n-1)\,p(n)$ spans exactly the Hecke module
+of the weight-$2$ newforms of level $6\ell$ whose Atkin--Lehner signs at $2$, $3$ and $\ell$ are all $-1$ (twisted by
+$\chi_{12}$), for every prime $19\le\ell\le139$ tested. That space is $0$ for $\ell=5,7,13$, which gives the identity
+above, and is a single elliptic curve exactly for $\ell=11,17,19,29,31,37$. $\spt(n)$ alone adds an Eisenstein line and
+level-$6$ forms of weight $\ell+3$; in the square class it is only those two pieces. The same method applies to
+Ramanujan's third-order mock theta function $f(q)$: modulo $\ell$, in the class $\bigl(\frac{1-24n}{\ell}\bigr)=-1$, its
+coefficients span the Hecke module of weight-$2$ newforms of level $3\ell$ with signs $(w_3,w_\ell)=(-,+)$ and level
+$6\ell$ with signs $(+,-,+)$ ($\ell=11$--$113$), their squares are central values of quadratic twists of the
+corresponding curves (checked for $\ell=11$ and $19$), and the pattern of zeros of $f(q)$ mod $11$ is accounted for by the arithmetic of the twisted curve:
+the excess at $N$ with several prime factors follows its $2$-isogeny Selmer bound, and the shortage at rank $0$ follows its
+Tamagawa factors, which leave a smaller Sha part to carry a factor $11$. This last effect is general: in rank-$0$
+quadratic twists of $37a$ and $66a$, the central value is a lattice step $T$ fixed by the Tamagawa numbers (the Tamagawa
+product for $37a$, half of it for $66a$) times a square, and a single smooth distribution rounded onto that lattice
+predicts how vanishing, size and divisibility of Sha depend on $T$. No proof is offered. We sketch a concrete proof route for the $p(n)$ rule at $\ell=5,7,13$ through the
+Bruinier--Ono CM trace on $X_0(6)$, identify its one gap (a mod-$13$ reduction in weight $12$, where $\Delta$ lives), and
+report that a test designed to expose that gap finds the rule exact at $\ell=13$ on fresh data.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/partition-congruences-class-field/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{Setting and notation}
+Throughout, $\ell\ge5$ is prime, $n\ge1$, $N=24n-1$ (so $N\equiv23\pmod{24}$), and $e=e_\ell(n)=\left(\frac{1-24n}{\ell}\right)
+\in\{\pm1\}$ (we never use $\ell\mid N$). We restrict to squarefree $N$. Then $-N$ is a fundamental discriminant and
+$-N\equiv1\pmod{24}$, so $2$ and $3$ split in $K=\mathbb{Q}(\sqrt{-N})$. Let $\mathfrak p_2,\mathfrak p_3$ be primes
+above them, $S$ the $\ell$-Sylow subgroup of $\Cl(K)$, $r=\dim_{\mathbb F_\ell}S/S^\ell$ its $\ell$-rank and $s$ the rank
+of the image of $\langle[\mathfrak p_2],[\mathfrak p_3]\rangle$ in $S/S^\ell$. We call $n$ \emph{forced at $\ell$} if
+$s<r$. When $\ell\,\|\,h(K)$ this says that both $[\mathfrak p_2]$ and $[\mathfrak p_3]$ are $\ell$-th powers. By class
+field theory it says that some unramified $\mathbb{Z}/\ell$-extension of $K$ has $2$ and $3$ split completely.
+
+The functions are the partition function $p(n)$ and Andrews' smallest-parts function $\spt(n)$. All values mod $\ell$
+were computed from the pentagonal recurrence and $\spt(n)=n\,p(n)-\tfrac12N_2(n)$ ($N_2$ the second rank moment). Class
+numbers were computed by counting reduced forms. $r$ and $s$ were computed by composition of forms, from the $\ell$-parts
+of the prime forms of norm $<400$; this always generated $S$. Details and code: exps.\ 699--704, 712, 713.
+
+\section{The observations}
+
+\begin{conjecture}[square class]\label{c:sq}
+Let $5\le\ell\le23$. If $n$ is forced at $\ell$ and $e_\ell(n)=+1$, then $\spt(n)\equiv0\pmod\ell$.
+\end{conjecture}
+
+\begin{conjecture}[non-square class]\label{c:nsq}
+Let $5\le\ell\le23$. If $n$ is forced at $\ell$ and $e_\ell(n)=-1$, then
+\[ 6\,\spt(n)+(24n-1)\,p(n)\equiv0\pmod\ell. \]
+\end{conjecture}
+
+\begin{observation}[the identity in the non-square class]\label{o:B}
+For $\ell=5,7,13$ and every $n$ with $e_\ell(n)=-1$, $12\,\spt(n)+(24n-1)\,p(n)\equiv0\pmod\ell$ (checked for all
+$n\le1.6\cdot10^7$). For $\ell=11,17,19,\dots,37$ it holds between $1.0$ and $2.0$ times as often as chance, never always
+(Section~\ref{s:hecke} explains both facts).
+\end{observation}
+We expect this identity to be known, or a quick consequence of the Ahlgren--Andersen trace formula; we did not find it
+stated.
+
+\begin{corollary}
+For $\ell\in\{5,7,13\}$, forced $n$ with $e_\ell(n)=-1$ have $p(n)\equiv\spt(n)\equiv0\pmod\ell$: subtracting the two
+congruences gives $6\,\spt(n)\equiv0$, so $\spt(n)\equiv0$, and then $(24n-1)p(n)\equiv0$ with $\ell\nmid24n-1$. This is the
+rule for $p(n)$ found first (exp.\ 701). For $\ell=11,17,19,23$ only Conjecture~\ref{c:nsq} holds, and $p(n)$ is not
+forced to vanish.
+\end{corollary}
+
+\paragraph{Outside the forced set.} In every cell that is not forced (by $\ell\nmid h$, by $\ell\,\|\,h$ or $\ell^2\mid h$,
+and by $e$), the residues of $p(n)$ and $\spt(n)$ are uniform to the accuracy measured: in the large cells ($\ell=5,7,13$, about $10^5$ to $8\cdot10^5$ cases each)
+$\ell$ times the zero share is within $0.01$ of $1$ (standard errors $0.002$--$0.02$), and the small cells for larger $\ell$ (some under $10^3$ cases)
+agree with $1$ within their much larger standard errors (exp.\ 712, \texttt{out712.txt}). So the forcing conditions are sufficient and are the
+only source of excess zeros among squarefree $N$. For non-squarefree $N=tm^2$, Atkin's multiplicative congruences
+reduce $p(n)$ to $p((t+1)/24)$ times explicit multipliers (exp.\ 684), and the zero excess of $p(n)$ modulo $5,7,13$ in
+the non-square class is the union of the two forced sets (exp.\ 702).
+
+\section{Evidence}
+
+\begin{table}[h]\centering
+\begin{tabular}{@{}lrrl@{}}\toprule
+statement & $\ell$ & forced cases (all satisfied) & range of $n$, registration\\\midrule
+$p\equiv0$ ($e=-1$) & 5, 7, 13 & 5{,}040, 1{,}836, 247 & $(6,8]\cdot10^6$, pre-registered (exp.\ 701)\\
+ & 5, 7, 13 & 13{,}500, 4{,}673, 582 & $(1.2,1.6]\cdot10^7$, pre-registered (exp.\ 712)\\
+Conj.~\ref{c:sq} & 5--23 & 13{,}508, 4{,}584, 1{,}058, 608, 230, 135, 79 & $(8,12]\cdot10^6$, pre-registered (exp.\ 704)\\
+ & 17, 19, 23 & 228, 148, 91 & $(1.2,1.6]\cdot10^7$, pre-registered (exp.\ 712)\\
+Conj.~\ref{c:nsq} & 17, 19, 23 & 794, 500, 279 & $\le1.6\cdot10^7$, found post hoc (exp.\ 712)\\
+ & 17, 19, 23 & 363, 266, 132 & $(1.6,2.2]\cdot10^7$, pre-registered (exp.\ 713)\\
+ & 11 & 5{,}407 & $\le2.2\cdot10^7$, pre-registered (exp.\ 713)\\\bottomrule
+\end{tabular}
+\caption{Forced cases tested. Counts are for the stated cell. The $\ell=5,7,13$ rows of Conjecture~\ref{c:nsq} are implied
+by the $p\equiv0$ rows and Observation~\ref{o:B}. Forced cases include every $\ell$-rank seen (1, 2, 3).}
+\end{table}
+
+\paragraph{Where it stops.} For $\ell=29,31,37,41,43,47$ neither conjecture holds. In the square class, $\spt(n)\equiv0$
+holds in $3/103$ and $1/79$ forced cases for $\ell=29,31$, and in $2$ of the $102$ for $\ell=37$--$47$ (chance about $1/\ell$). In the non-square
+class, Conjecture~\ref{c:nsq}'s congruence holds in $1/56$ and $1/40$ fresh forced cases for $\ell=29,31$. The
+$p\equiv0$ statement fails for every other tested $\ell$ ($11$ and $17$--$47$): $37/450$ zeros for $\ell=11$ and $91$ zeros against $93.2$ expected by
+chance for $\ell=17$--$47$ (exps.\ 701, 712).
+The primes $5\le\ell\le23$ are exactly those with $\dim S_{\ell-1}(\mathrm{SL}_2(\mathbb Z))\le1$; we cannot separate
+this description from ``$\ell\le23$'' with primes alone. The primes $5,7,13$ are those with $\ell-1\mid12$.
+
+\paragraph{How often.} Under Cohen--Lenstra, with the classes of $\mathfrak p_2,\mathfrak p_3$ modelled as independent
+uniform elements (as in Klagsbrun's and Wood's models for split primes), the limiting share of forced $n$ is
+$F_\ell=0.0100,\ 0.0034,\ 0.0005$ for $\ell=5,7,13$. The measured share approaches this slowly: for $\ell\,\|\,h$ the share
+of forced cases is $0.035, 0.017, 0.004$ at $n\approx7\cdot10^6$ against the limit $1/\ell^2$ (exp.\ 702).
+
+\section{Hecke structure of the non-square class}\label{s:hecke}
+Write $a(n)=12\,\spt(n)+(24n-1)\,p(n)$, put $a(n)=0$ when $e_\ell(n)=+1$, and index by $N=24n-1$. For a prime
+$Q\ge5$, $Q\ne\ell$, let
+\[(T_Qa)(N)=a(Q^2N)+\Bigl(\frac{12}{Q}\Bigr)\Bigl(\frac{-N}{Q}\Bigr)a(N)+Q\,a(N/Q^2),\]
+the last term only when $Q^2\mid N$; this is the weight-$3/2$ Hecke operator with character $\chi_{12}$
+(Garvan--Jennings-Shaffer). Let $\mathcal N_\ell$ be the space of weight-$2$ newforms on $\Gamma_0(6\ell)$ with
+Atkin--Lehner eigenvalues $w_2=w_3=w_\ell=-1$, $d_\ell=\dim\mathcal N_\ell$ (read from LMFDB).
+
+\begin{observation}[exps.\ 714--716]\label{o:hecke}
+Modulo $\ell$, the span of $\{a,\;T_Qa\}$ has dimension $d_\ell$, and $T_Q$ acts on it with the characteristic
+polynomial of $\chi_{12}(Q)\,a_Q$ on $\mathcal N_\ell$, reduced mod $\ell$ ($Q=5,7,11,13$ where the stored traces
+suffice). Checked for the $27$ primes $19\le\ell\le139$; for the $13$ primes $79\le\ell\le139$ ($d_\ell=3$--$6$, $29$
+polynomials) the test was pre-registered (exp.\ 716). There was no failing row in any of the measured matrices.
+\end{observation}
+
+\begin{itemize}
+\item $d_\ell=0$ for $\ell=5,7,13$ (LMFDB: levels $30,42,78$ each have one newform, with other signs; looked up
+while writing this draft). So $a\equiv0$ on the
+non-square class, which is Observation~\ref{o:B}.
+\item $d_\ell=1$ exactly for $\ell=11,17,19,29,31,37$ among $\ell\le139$. Then $a$ is a single eigenform:
+$T_Qa\equiv\chi_{12}(Q)a_Q(E_\ell)\,a$ with $E_\ell$ an elliptic curve of conductor $6\ell$ with split multiplicative
+reduction at $2,3,\ell$, for example $E_{19}:y^2+xy=x^3-8x$. This held for every prime $Q\le1000$ (exps.\ 714, 715).
+When the multiplier $\lambda_Q-\chi_{12}(Q)(\frac{-N}{Q})$ vanishes and $Q^2\nmid N$, whole families $a(Q^2N)\equiv0$ follow (when $Q^2\mid N$ the third term
+$Q\,a(N/Q^2)$ remains); this
+explains most of the zero excess of $a$ for $\ell=29,31,37$ (exp.\ 714).
+\item Otherwise $d_\ell\ge2$ and $a$ is a mixture. $T_Q$ acts as a scalar only where the characteristic polynomial is
+a power of one linear factor ($\ell=23$, $Q=17$; $\ell=61,73$, $Q=5$), which is where exps.\ 714--715 saw isolated exact
+relations. Since $d_\ell$ grows roughly like $\ell/24$, the list of single-eigenform primes is very likely complete.
+\end{itemize}
+
+\begin{observation}[exp.\ 717]\label{o:spt}
+Modulo $\ell$ on the non-square class, the Hecke module of $\spt(n)$ alone is $\mathcal N_\ell$, plus one Eisenstein
+line with eigenvalue $\chi_{12}(Q)(1+Q)$, plus the level-$6$ newforms $f$ of weight $\ell+3$ with
+$w_p=-(\frac{p}{\ell})$ for $p=2,3$, entering with eigenvalues $\chi_{12}(Q)a_Q(f)/Q$. Ranks and the characteristic
+polynomials of $T_5,T_7$ match for $\ell=19$--$47$ (exploration) and $53$--$113$ (pre-registered, 15 primes).
+\end{observation}
+
+The sign rule makes $a_p(f)/p\equiv+1$ at $p=2,3$, the same condition $a_2=a_3=+1$ that defines $\mathcal N_\ell$. In the
+combination $a$ the last two pieces cancel, so they are carried by $(24n-1)p(n)$, whose generating function is $-E_2/\eta$
+up to normalisation, with $E_2\equiv E_{\ell+1}\pmod\ell$. In the square class $e=+1$ neither $a$ nor $p$ spans a small
+Hecke module (rank equal to the number of vectors tried, $\ell=11$--$29$, an unregistered exploration), which fits the
+mock part living there.
+
+How this connects to the class-field rule is open. Wang shows that $\eta$ times the non-square part of the generating
+function of $a$ is congruent to a level-$1$ form of weight $\ell+1$. A Shimura lift with Serre's weight lowering would
+send it to weight $2$ and level $6\ell$, with the $\chi_{12}$ multiplier fixing the signs at $2$ and $3$. Waldspurger's
+theorem would then tie the coefficients to central values of twists of $\mathcal N_\ell$ by $\left(\frac{-N}{\cdot}\right)$.
+Forced $n$ might be exactly those for which these central values vanish mod $\ell$ for class-field reasons, but we have
+not tested this.
+
+\subsection*{Individual values: central $L$-values (exps.\ 718, 719)}
+For the six primes with $d_\ell=1$, Waldspurger's theorem in Kohnen--Zagier's form suggests that $a(N)^2$ is
+proportional to $L(E_\ell\otimes\chi_{-N},1)\sqrt N$. The twists in the class $e=-1$ have root number $+1$. We computed
+these values by the smoothed series from $a_p$ up to $10^6$, for squarefree $N$ up to about $10^4$--$2\cdot10^4$.
+
+\begin{observation}[exp.\ 718]\label{o:wald}
+For $\ell=11,17,19,29,31,37$, every value $L(E_\ell\otimes\chi_{-N},1)\sqrt N/\Omega_\ell$ is the square $b(N)^2$ of an
+integer, where $\Omega_\ell$ is the smallest positive value. Moreover $a(N)\equiv\pm c_\ell\,b(N)\pmod\ell$ with
+$c_\ell=2,1,3,14,6,2$. In particular $a(N)\equiv0$ whenever the central value vanishes. There were no exceptions in
+$1{,}452$ pre-registered cases, $176$ of them with $L=0$.
+\end{observation}
+
+\begin{observation}[exp.\ 719]\label{o:two}
+For $\ell=41,43,61,73$, $\mathcal N_\ell$ is spanned by two rational curves $f,g$, and
+$a(N)\equiv\pm c_f\,b_f(N)\pm c_g\,b_g(N)\pmod\ell$ for fixed $c_f,c_g$. There were no failures in $437$ fresh $N$,
+where about $406$ would be expected by chance. The relative signs look random.
+\end{observation}
+
+So, modulo $\ell$ and in the class $e=-1$, the spt combination is a fixed combination of the Kohnen--Zagier forms
+attached to the curves (more generally, the eigenforms) in $\mathcal N_\ell$. The vanishing of $a(N)$ is then governed
+by central values. In the class $e=+1$ the twists have root number $-1$, which is consistent with that part of the
+holomorphic projection being zero.
+
+\subsection*{The square class (exp.\ 720)}
+\begin{observation}[exp.\ 720]\label{o:sq}
+In the class $e_\ell(n)=+1$, the Hecke module of $\spt(n)$ modulo $\ell$ is the Eisenstein line (eigenvalue
+$\chi_{12}(Q)(1+Q)$) plus the level-$6$ weight-$(\ell+3)$ piece of Observation~\ref{o:spt}, with no part of
+$\mathcal N_\ell$. Its rank is $1$ exactly for $\ell=11,17,19,23$, the primes with forced square-class zeros
+(Conjecture~\ref{c:sq}), and $2$--$5$ for $29\le\ell\le113$ (pre-registered for $79$--$113$, $9$ of $9$; $24$ of $24$
+characteristic polynomials).
+\end{observation}
+So for $\ell\le23$, $\spt$ in the square class is a single Eisenstein eigenform mod $\ell$, and the forced zeros of
+Conjecture~\ref{c:sq} should be a statement about its values; this has not been derived.
+
+\section{Ramanujan's mock theta function $f(q)$}\label{s:mock}
+Let $f(q)=\sum_{n\ge0}q^{n^2}/(-q;q)_n^2=\sum\alpha(n)q^n$ and $N=24n-1$. Exp.\ 705 found that $\alpha(n)$ mod $\ell$ does
+\emph{not} follow the class-field rule, and that its zeros are more frequent when $N$ has more prime factors, with an
+excess that shrinks as $n$ grows. Use the weight-$1/2$ operator
+\[(T_Q\alpha)(N)=\alpha(Q^2N)+\Bigl(\frac{12}{Q}\Bigr)\Bigl(\frac{N}{Q}\Bigr)Q^{-1}\alpha(N)+Q^{-1}\alpha(N/Q^2)\pmod\ell .\]
+
+\begin{observation}[exp.\ 721]\label{o:mock}
+Modulo $\ell$, on the class $\bigl(\frac{-N}{\ell}\bigr)=-1$, the span of $\alpha$ under these operators has dimension
+$D(\ell)=\dim\mathcal M_\ell$, where $\mathcal M_\ell$ is spanned by the weight-$2$ newforms of level $3\ell$ with
+$(w_3,w_\ell)=(-,+)$ and of level $6\ell$ with $(w_2,w_3,w_\ell)=(+,-,+)$, and $T_Q$ has the eigenvalues
+$\chi_{-3}(Q)a_Q/Q$. Ranks agree for all $17$ primes $11\le\ell\le73$ (exploration) and for $9$ fresh primes
+$79\le\ell\le113$ (pre-registered; $39$ of $39$ traces). The square class is full rank.
+\end{observation}
+
+$D(11)=1$ (the curve $66a$, LMFDB $66.2.a.a$, $y^2+xy+y=x^3-6x+4$) and $D(19)=2$ (LMFDB $57.2.a.b$ and $57.2.a.c$).
+
+\begin{observation}[exps.\ 722, 723]\label{o:mockwald}
+For squarefree $N$ in this class, $L(E\otimes\chi_{-N},1)\sqrt N/\Omega_E=b_E(N)^2$ with $b_E(N)\in\mathbb Z_{\ge0}$,
+where $\Omega_E$ is the smallest positive value of $L(E\otimes\chi_{-N},1)\sqrt N$ on the exploration range:
+$\Omega_{66a}=9.381121064144$ (attained at $N=23$), $\Omega_{57.2.a.b}=18.534450853453$ and $\Omega_{57.2.a.c}=3.008091922074$
+(exps.\ 722, 723), and
+\[N\alpha(n)^2\equiv b_{66a}(N)^2\pmod{11},\qquad N\alpha(n)^2\equiv\bigl(13\,b_{57.2.a.b}(N)\pm12\,b_{57.2.a.c}(N)\bigr)^2\pmod{19},\]
+with no exception in $309$ and $302$ fresh $N$ (pre-registered), with the sign depending on $N$.
+\end{observation}
+
+So, apart from the factor $N$ and the twist $\chi_{-3}(Q)/Q$, the mock theta function behaves modulo $\ell$ exactly like
+the spt combination of Section~\ref{s:hecke}, although its shadow is a unary theta series rather than a cusp form. The
+Bruinier--Ono relation between coefficients of harmonic Maass forms and twisted $L$-values needs a newform shadow, so it
+does not apply as it stands.
+
+\begin{observation}[exp.\ 724]\label{o:selmer}
+Let $s(N)$ be the $2$-isogeny Selmer bound for the rank of $66a\otimes\chi_{-N}$. On $n\in(2\cdot10^6,2\cdot10^7]$
+($40{,}000$ samples), the share of $\alpha(n)\equiv0\pmod{11}$, times $11$, is $0.93\pm0.02$ where $s(N)=0$ and
+$1.20\pm0.03$ where $s(N)\ge2$, and the same order holds at each fixed number of prime factors. Prime $N$ always have $s=0$.
+\end{observation}
+
+Thus exp.\ 705's excess of zeros comes, in large part, from twists that have room for rank~$2$. Then the central value can
+vanish, and by Observation~\ref{o:mockwald} it takes $\alpha$ with it. The dependence on the number of prime factors that
+remains inside each value of $s$ is not explained by $s$ alone; the next observations account for most of it.
+
+\begin{observation}[exp.\ 725]\label{o:genus}
+Exp.\ 705 also found that for a small prime $q\parallel N$ the zero rate depends on the genus value $G=\pm1$ at $q$, with a
+sign that varies with $q$. Let $\Delta(q)$ be the change in the share of $s(N)\ge2$ between $G=+1$ and $G=-1$, computed
+from the Selmer bound alone. On fresh $n\in(2\cdot10^7,4\cdot10^7]$ and $27$ primes $q\le113$, $\Delta(q)$ and the
+zero-rate difference correlate at $r=0.92$; all $17$ primes with $|\Delta|\ge0.2$ have the predicted sign and all $10$
+with $|\Delta|<0.05$ show no effect (pre-registered).
+\end{observation}
+
+At $s=0$ the twist has rank $0$, and by Observation~\ref{o:mockwald} a zero of $\alpha$ mod $11$ means $11\mid b(N)$. For
+$q\mid N$ the twist $y^2=x(x^2+13Dx-32D^2)$ ($D=-N$; for $D=1$ this is a model of $66a$) has type $\mathrm I_0^*$ at
+$q$, with Tamagawa number $c_q=4$ if $\bigl(\frac{33}{q}\bigr)=1$ and $2$ otherwise. Write $\prod_{q\mid N}c_q=2^k$,
+$k=\omega(N)+\#\{q\mid N:(\tfrac{33}{q})=1\}$ ($k$ is odd in this class).
+
+\begin{observation}[exps.\ 726, 727]\label{o:tama}
+(a) For all $3{,}137$ squarefree $N\in[19{,}391,199{,}967]$ in this class, $b(N)=2^{(k-1)/2}m$ with $m\in\mathbb Z$;
+$m$ is odd whenever $s(N)=0$ ($2{,}001$ of $2{,}001$); $b(N)=0$ only when $s(N)\ge2$; and the congruence of
+Observation~\ref{o:mockwald} holds for every $N$ (pre-registered). When $b(N)\ne0$ the twist has rank $0$ and, under BSD, $m^2$ is the Sha part of the BSD quotient:
+at $s=0$ it is odd, while at $s=2$ $m$ is even in $808$ of $871$ cases (a $2$-part of Sha).
+(b) At $s=0$, $11\mid m$ for $6.7\%$, $1.3\%$ and $0\%$ of $N$ with $k=1,3,5$, since $m$ shrinks with $k$ (mean
+$\log_2m=2.10,1.29,0.60$ on these $974$, $942$, $85$ cases; post hoc). (c) Correspondingly, on $n\in(2\cdot10^7,4\cdot10^7]$ ($80{,}000$ samples) the zero rate of
+$\alpha$ mod $11$ at $s=0$, times $11$, falls with $k$: $0.98$, $0.97$, $0.86$, $0.68$ for $k=1,3,5,7$, and it does not
+depend on $\omega(N)$ at fixed $k$ (post hoc; the registered trend in $t=k-\omega(N)$ passed).
+\end{observation}
+
+So the zeros of $f(q)$ mod $11$ have a complete heuristic account: rank $\ge2$ twists (where $s\ge2$ allows them) give an
+excess, and at rank $0$ the Tamagawa factors at $q\mid N$ leave a small Sha that is rarely divisible by $11$. Both effects
+fade as $N$ grows and Sha grows, toward the Delaunay rate of about $1/11$.
+
+\section{Tamagawa classes in quadratic twist families}\label{s:tama}
+The mechanism of Observation~\ref{o:tama} does not need the mock theta function. For an elliptic curve $E$ and squarefree
+$N$ in a fixed class, write $x(N)=L(E\otimes\chi_{-N},1)\sqrt N/\Omega_E$ and let $T(N)$ be the lattice step forced by the
+Tamagawa numbers at $q\mid N$: for $37a$ (no rational $2$-torsion; $c_q=1+\#\{\text{roots of }4x^3-4x+1\bmod q\}$),
+$x=T m^2$ with $T=\prod c_q=2^K$; for $66a$, $x=2^{K-1}m^2$ by Observation~\ref{o:tama}(a), so there the lattice step is
+$T=2^{K-1}$, half the Tamagawa product $2^K$. Below, $T$ always means this effective lattice step; ``$T=4$'' is $K=2$ for
+$37a$ and $K=3$ for $66a$. Under BSD, $m^2$ is the Sha part.
+The data are $37a$ with $N\equiv3\pmod 4$, $\bigl(\frac{-N}{37}\bigr)=+1$, and $66a$ in the class of Section~\ref{s:mock}, $N\le6\cdot10^5$,
+in four disjoint height ranges.
+
+\begin{observation}[exps.\ 728, 729]\label{o:twistT}
+(a) In rank-$0$ twists, $P(\ell\mid\text{Sha})$ falls with the Tamagawa product (equivalently with $T$) for both curves and all $\ell=3,5,7,11,13$ ($10$ of $10$
+pre-registered pairs). (b) At fixed $K$, $x$ does not depend on $\omega(N)$ ($37a$). (c) For $37a$ there is no vanishing
+at $K=0$; vanishing grows roughly like $\sqrt T$ and the typical size of $x$ roughly like $T^{0.4}$.
+\end{observation}
+
+\begin{observation}[exp.\ 730]\label{o:sizeonly}
+Model the odd part of $\sqrt{\text{Sha}}$ in each Tamagawa class as a random odd integer with weight $1/m$ times a
+log-normal envelope fitted to the mean and spread of $\log m$ only. On $8{,}933$ fresh twists the model predicts
+$P(\ell\mid m)$, $\ell=3$--$13$, in $29$ of $30$ (class, $\ell$) cells within $2.5\sigma$; constant Delaunay rates miss by up
+to $16\sigma$ (pre-registered). The Tamagawa class acts on Sha's divisibility only through Sha's size.
+\end{observation}
+
+\begin{observation}[exps.\ 731, 732]\label{o:round}
+Let one random variable $L$, the same for every Tamagawa class, be rounded onto the lattice: $x=T\cdot\mathrm{round}(\sqrt{L/T})^2$.
+Fitted only at $T=4$ (log-normal $L$), this predicts the $T=16$ class on $11{,}597$ fresh twists: vanishing $0.200$ and
+$0.210$ against $0.158$ and $0.167$ observed, mean $\log_2x$ within $0.11$ (pre-registered, passed). The log-normal
+over-predicts vanishing in all six data sets. With the random-matrix distribution $L=a\det(I-U)$, $U\in SO(2N)$, whose
+density grows like $L^{-1/2}$ near $0$, fresh $37a$ $T=16$ vanishing is predicted within $0.001$; for $66a$ the
+registered fit failed (a noisy one-parameter choice of $N$). Pooled over four ranges, vanishing grows by
+$1.93\pm0.11$ ($37a$) and $2.20\pm0.18$ ($66a$) from $T=4$ to $T=16$, against $\sqrt{16/4}=2$ (random matrices) and about
+$2.3$ (log-normal) (post hoc).
+\end{observation}
+
+So the Tamagawa factors act mostly through rounding: a coarse lattice sends more small values to $0$ and leaves larger
+survivors, which carry the observed growth of $x$ with $T$ and, through Observation~\ref{o:sizeonly}, the fall of
+$P(\ell\mid\text{Sha})$. This is the discretisation of Conrey--Rubinstein--Snaith--Watkins and the $\sqrt g$ vanishing
+factor of Delaunay--Watkins, applied across Tamagawa classes within one family; we did not find it stated by class
+(Not found, no dedicated search). Two things are left over: the raw size still grows slightly with $T$ (about $T^{0.13}$
+for the log-normal fit), and $T=1$ never vanishes for $37a$, which no smooth model can know; presumably the $2$-Selmer
+group is then trivial (not checked here).
+
+\subsection*{A third curve and class-number gates (exps.\ 736--741)}
+For $11a$ ($N\equiv3\pmod4$, $\bigl(\frac{-N}{11}\bigr)=-1$; $c_q\in\{1,2,4\}$ with the factors $2$ in pairs, so $T\in\{1,4,16\}$)
+the same picture holds on $13{,}930$ fresh twists: $x=Tm^2$ exactly, no vanishing at $T=1$, more vanishing and larger
+values at larger $T$, and the random-matrix low tail closer than the log-normal one (pre-registered). Its vanishing ratio
+from $T=4$ to $T=16$, pooled over $2.8\cdot10^4$ twists, is $1.67\pm0.09$, against $1.93\pm0.11$ for $37a$ ($1.8\sigma$).
+
+$11a$ has a rational point of order $5$, and that adds an arithmetic constraint that no size model contains.
+
+\begin{observation}[exps.\ 737, 738, 741]\label{o:gate}
+Let $E$ be semistable with a rational point of order an odd prime $\ell$, good ordinary at $\ell$, and let $N\equiv3\pmod4$
+be squarefree, $N>3$, prime to $\ell$ and to the conductor, with root number $+1$. Call the twist \emph{gated} if
+$E\otimes\chi_{-N}$ has nonsplit multiplicative reduction at every bad prime of $E$, i.e.\ $\chi_{-N}(B)=-a_B$ for all
+$B$.
+(a) In the gated class, $x(N)\equiv c\,h(-N)^2\pmod\ell$ for one constant $c\ne0$.
+(b) Otherwise, $\ell\mid x(N)$.
+Tested on five curves: $11a$ ($\ell=5$, $c=-1$, $23{,}220$ fresh twists), $14a$ ($\ell=3$, $c=-1$), $26b$ ($\ell=7$, $c=2$),
+and blind on $y^2-2xy+y=x^3$ (conductor $35$, $\ell=3$, $c=1$, $8{,}328$ twists) and $y^2-xy-2y=x^3-2x^2$ (conductor
+$38$, $\ell=5$, $c=-1$, $12{,}008$ twists). No exceptions in about $5\cdot10^4$ twists (pre-registered). For $N=3$ the
+congruence holds with $h$ replaced by $h(-3)/(w/2)=1/3$ where $N=3$ is admissible (it is excluded when $\ell=3$).
+\end{observation}
+
+This is Vatsal's congruence (\emph{Canonical periods and congruence formulae}, Duke Math.\ J.\ 98 (1999), Theorem~3.3).
+For odd $\chi_D$ it gives the algebraic part of $L(E\otimes\chi_D,1)$ mod $\ell$ as a constant times
+$\prod_{B\text{ nonsplit}}(1-\chi_D(B)/B)\prod_{B\text{ split}}(1-\chi_D(B))\cdot L(0,\chi_D)^2$. Since $a_B\equiv1$ or $B$
+mod $\ell$ at a bad prime, a nonsplit $B$ has $B\equiv-1\pmod\ell$, so each factor is $0$ or $2$ mod $\ell$ and the
+product is a unit exactly in the gated class. (We read the paper through a text extraction in which the exponent on
+$L(0,\chi_D)$ is not legible; the square follows from the functional equation in the paper's own middle step, and it is
+what the data show.) Exp.~738 first described the gated class by the twist's Tamagawa numbers at the bad primes. That
+wording agrees for $14a$ and $26b$ but depends on the model: on the conductor-$35$ curve the ungated twists are split at
+two primes of type $I_1$, with Tamagawa number $1$ there, and still $3\mid x$ in all $4{,}172$ of them.
+
+For the Tamagawa line, the gate restricts where vanishing can occur, and the class group controls how often. In the gated
+class the vanishing share rises with the $\ell$-rank $r$ of $\Cl(\mathbb Q(\sqrt{-N}))$: for $14a$ it is $0$, $0.23$,
+$0.46$ at $r=0,1,2$ (exp.~739, pre-registered). In the ungated classes it rises too, by a factor of $1.5$ ($14a$) to $1.9$
+($26b$) from $r=0$ to $r=1$. For $11a$ (exp.~740, $18{,}578$ fresh twists), vanishing needs both $T>1$ and $r\ge1$: none of
+$15{,}651$ twists with either condition failing vanishes. With both, the share is $0.29$ at $T=4$, $0.61$ at $T=16$ ($r=1$)
+and $14$ of $15$ at $r=2$, and it depends on the $5$-rank only, not on whether $5$ or $25$ divides $h$. The natural reading
+is through the $\ell$-isogeny Selmer group, whose size is bounded by the $\ell$-rank and local conditions. Selmer groups
+were not computed.
+
+\section{Why such statements are plausible: a candidate proof route}
+\paragraph{The trace.} Bruinier and Ono write $(24n-1)\,p(n)=\mathrm{Tr}(P;-N)$, a sum of values of a weak Maass form $P$
+over the $h(-N)$ CM points of discriminant $-N=1-24n$ on $X_0(6)$; Ahlgren and Andersen give a similar trace for
+$12\,\spt(n)+(24n-1)\,p(n)$. A CM point of level $6$ is an ideal class of $K$ together with a cyclic $6$-isogeny, that is,
+a choice of the split primes $\mathfrak p_2\mid2$ and $\mathfrak p_3\mid3$. This is why exactly the classes above $2$ and
+$3$ appear in the rule: they are the primes of the level $6=2\cdot3$ coming from $\Delta=1-24n$.
+
+\paragraph{Why $\ell=5,7,13$.} For these primes $\ell-1\mid12$, and the relevant weight-$(\ell-1)$ spaces of level one are
+Eisenstein for $\ell=5,7$ ($S_4=S_6=0$; Bringmann--Craig--Ono, arXiv:2506.06101, use this to single out $5$ and $7$).
+Heuristically, modulo $\ell$ the trace then factors through ring-class characters $\psi$ of $\Cl(K)/\Cl(K)^\ell$, and it
+is forced to vanish when some nontrivial $\psi$ annihilates both $[\mathfrak p_2]$ and $[\mathfrak p_3]$, that is, when the
+classes above $2$ and $3$ fail to generate $\Cl(K)/\Cl(K)^\ell$. This is a sufficient condition only: $p(n)\equiv0$ also
+occurs at the chance rate $1/\ell$ where the rule does not force it (for example $4{,}076$ of $52{,}245$ unforced cases at
+$\ell=13$ in exp.~757), so the route aims at the forcing direction, not at a characterisation of the zeros. The condition is the forced condition $s<r$ of Section~1 (for $\ell$-rank
+$1$ it says both classes lie in $\Cl(K)^\ell$; at higher rank $s<r$ is weaker than $s=0$).
+
+\paragraph{The gap at $13$.} Ono (arXiv:2508.09608) realises $p(n)$ mod $\ell$ as a supersingular (Brandt-module) trace,
+but his $\ell$-integral reduction is verified for $\ell=5,7,11$ only, and excludes the primes $2$ and $3$. At $\ell=13$ the
+weight is $12$, which carries the cusp form $\Delta$. A complete proof therefore needs (i) a mod-$\ell$ reduction of the
+Maass-form values valid at $\ell=13$, and (ii) an explicit Shimura-reciprocity (Gross) computation of the mod-$\ell$ CM
+values that pins the trace to $\psi([\mathfrak p_2])$ and $\psi([\mathfrak p_3])$. This route is model-derived from the
+papers' statements and has not been checked against their proofs line by line.
+
+\paragraph{The sharp test (exp.~757).} If the $\Delta$ contribution reached the mod-$13$ trace, the rule should fail at
+$\ell=13$, and only there, on new data. On fresh $n\in(8\cdot10^6,9.5\cdot10^6]$ ($1{,}367{,}847$ squarefree $N$), in the non-square
+class $e_\ell(n)=-1$ (the only class tested, and the one where the $p(n)$ statement applies), every forced case has
+$p(n)\equiv0$: $208$ of $208$ at $\ell=13$, with controls $4{,}987$ of $4{,}987$ at $\ell=5$ and $1{,}669$ of $1{,}669$
+at $\ell=7$. The unforced classes stay uniform ($13\times$ zero share $0.999\pm0.005$ for $13\nmid h$, $1.014\pm0.015$ for
+unforced $13\mid h$). With exp.~701 this makes $455$ forced cases at $13$ without exception. So $13$ behaves exactly like the
+Eisenstein primes: the gap is in the proof, and the data suggest it can be closed (for instance if $\Delta$ vanishes mod
+$13$ on these CM orbits or cancels in the trace).
+
+For $\spt$ (Conjecture~\ref{c:sq}) and for $\ell\le23$ the same picture, ``a trace constant on cosets of an index-$\ell$
+subgroup containing $[\mathfrak p_2],[\mathfrak p_3]$'', is only a heuristic: we have not derived the coefficient $6$, the
+bound $\ell\le23$, or the role of the weight-$2$ newforms of Section~\ref{s:hecke}.
+
+\section{Status and open questions}
+All statements are numerical (conjectural); the computations were pre-registered as indicated,
+and the evidence is exact (no exceptions), but the ranges are modest ($n\le2.2\cdot10^7$, $N<5.3\cdot10^8$). Open:
+(i) proofs from the trace formulas; (ii) the role of the coefficient $6$, and whether Conjectures~\ref{c:sq} and
+\ref{c:nsq} are one statement; (iii) why the cut is at $23$; (iv) the elevated frequency of the identity of
+Observation~\ref{o:B} for $\ell\ge17$, now partly explained by the eigen-relation and the zero families of
+Section~\ref{s:hecke}; (v) proofs of Observations~\ref{o:hecke}, \ref{o:spt}, \ref{o:wald} and \ref{o:two}, the constants $c_\ell$, an independent computation of
+$d_\ell$, and the link between $\mathcal N_\ell$ and the forced set. A thorough literature search (Dec 10, 2026, superseding the two short passes of exps.\ 701 and 702) found neither the
+class-field rule nor these congruences (Not found); Atkin (1968) covers the square-factor part. The closest prior art is
+Rolen (arXiv:2610.27145), who proves that the canonical Ramanujan congruence primes for $\spt$ are exactly $5,7,13$ using
+CM class polynomials on $X_0(6)$ and choices of primes above $2$ and $3$; his obstruction is a size bound ($2h(-n)<\ell$),
+not a criterion on $\Cl(K)/\Cl(K)^\ell$, and it concerns $\spt$, not $p(n)$. (vi) For $f(q)$: why its reduction is a
+cusp form of level $3\ell$/$6\ell$ with these signs, the constants in Observation~\ref{o:mockwald}, a model of the
+$s\ge2$ stratum (the share of actual rank $2$, and why $\Delta(q)$ halves as $n$ doubles), the residual $T$-dependence of the raw size in Section~\ref{s:tama}, the weaker residual link to $h(-N)$ in $14a$'s ungated class (vanishing $0.156$ at $3\mid h$ against $0.105$), and the analogue for $\ell=19$ (where $57.2.a.c$ has a rational $2$-torsion point); for $f(q)$ the literature check was short
+(Andersen et al.\ 2013, Bruinier--Str\"omberg arXiv:1101.3190; a second pass on Dec 6 read Andersen--Friedlander--Fuller--Goodson
+arXiv:1304.3136, Olivetto arXiv:1402.6509, Bringmann--Guerzhoy--Kane on mock forms as $p$-adic forms, and Wang
+arXiv:2606.19008, none of which relates $f(q)$ mod $\ell$ to eigenforms or elliptic curves): Not found. For Section~\ref{s:hecke} only three papers
+were read (Wang arXiv:2512.10658, Garvan--Jennings-Shaffer arXiv:1306.1521, Singh arXiv:2611.04387): Not found.
+
+\end{document}

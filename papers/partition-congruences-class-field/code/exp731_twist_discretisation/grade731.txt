@@ -1,0 +1,10 @@
+37a T= 1 n= 3074 zero obs 0.0000 model 0.0306 diff +0.0306 (se 0.0000)  mean log2 x obs 5.402 model 5.558 diff +0.156
+37a T= 4 n= 6261 zero obs 0.0872 model 0.0872 diff +0.0000 (se 0.0036)  mean log2 x obs 6.001 model 6.001 diff +0.000
+37a T=16 n=  527 zero obs 0.1575 model 0.1998 diff +0.0423 (se 0.0159)  mean log2 x obs 6.682 model 6.759 diff +0.077
+66a T= 1 n=  481 zero obs 0.0000 model 0.0327 diff +0.0327 (se 0.0000)  mean log2 x obs 5.010 model 5.422 diff +0.412
+66a T= 4 n= 1009 zero obs 0.0922 model 0.0922 diff +0.0000 (se 0.0091)  mean log2 x obs 5.880 model 5.880 diff +0.000
+66a T=16 n=  245 zero obs 0.1673 model 0.2097 diff +0.0424 (se 0.0238)  mean log2 x obs 6.547 model 6.661 diff +0.114
+P1 PASS
+P2 PASS
+P3 PASS
+P4 PASS

@@ -1,0 +1,6 @@
+pal 501 mean +6.919 var/l 1.6945
+rnd 501 mean +7.122 var/l 0.8666
+pal 1001 mean +6.592 var/l 1.7264
+rnd 1001 mean +7.227 var/l 0.8633
+pal 2001 mean +6.930 var/l 1.7279
+rnd 2001 mean +7.006 var/l 0.8801

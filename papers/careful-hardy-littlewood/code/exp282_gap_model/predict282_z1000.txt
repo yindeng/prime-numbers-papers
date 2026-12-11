@@ -1,0 +1,12 @@
+# z = 1000
+total: M1=159808201.6  predicted=161505564.3  (predicted/M1-1=+1.062%)  sd_stat=12057.6  sd_model=7333.2
+g=6: M1=31680712.8  predicted=31662565.0  (predicted/M1-1=-0.057%)  sd_stat=5373.0  sd_model=1941.1
+g=12: M1=24904675.6  predicted=25296839.8  (predicted/M1-1=+1.575%)  sd_stat=4798.9  sd_model=2009.7
+g=18: M1=19944936.8  predicted=20104038.4  (predicted/M1-1=+0.798%)  sd_stat=4279.7  sd_model=3037.3
+g=24: M1=15227363.2  predicted=15487327.5  (predicted/M1-1=+1.707%)  sd_stat=3754.7  sd_model=2435.4
+g=30: M1=22915803.4  predicted=23307056.7  (predicted/M1-1=+1.707%)  sd_stat=4491.2  sd_model=3533.9
+g=36: M1=8859365.5  predicted=8657627.3  (predicted/M1-1=-2.277%)  sd_stat=2812.8  sd_model=1899.3
+g=42: M1=9883667.2  predicted=10161584.4  (predicted/M1-1=+2.812%)  sd_stat=3001.7  sd_model=1897.3
+g=48: M1=5151564.2  predicted=5187453.8  (predicted/M1-1=+0.697%)  sd_stat=2174.2  sd_model=2058.4
+g=54: M1=3951155.5  predicted=4089052.7  (predicted/M1-1=+3.490%)  sd_stat=1927.7  sd_model=1463.2
+g=60: M1=5882791.4  predicted=5991572.8  (predicted/M1-1=+1.849%)  sd_stat=2277.1  sd_model=1443.3

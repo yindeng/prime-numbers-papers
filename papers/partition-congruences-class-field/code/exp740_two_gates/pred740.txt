@@ -1,0 +1,18 @@
+Exp 740 pre-registration. Written after exploring exp 737's committed data (11a twists, N in (250,000,
+500,000], 23,220 twists, 5-ranks computed with exp 739's lrank, now lib classrank) and before this run.
+
+Objects: 11a twists as in exps 736-737 (tw736.py unchanged), x = T m^2 with T = 2^K in {1, 4, 16, 64}; r = 5-rank of
+Cl(Q(sqrt(-N))) (lib classrank.lrank, h from exp 737's h737.c). Vanishing = x = 0. Fresh: N in (500,000, 700,000].
+
+Exploration (exp 737 data), vanishing share by (T, r):
+  r = 0: 0 at T = 1, 4, 16 (5,922 / 11,013 / 1,050 twists)
+  r = 1: 0 (1,768) at T = 1; 0.326 (3,159) at T = 4; 0.629 (280) at T = 16
+  r = 2: 0 (5) at T = 1; 15/16 at T = 4; 5/5 at T = 16
+(Conditional vanishing given 5 | h fell slightly from exp 736's range to exp 737's: 0.385 -> 0.329 at T = 4.)
+
+P1. No fresh twist with T = 1 or with r = 0 vanishes.
+P2. At r = 1, the vanishing share at T = 16 exceeds that at T = 4 by more than 2 standard errors.
+P3. At r = 1, the vanishing share lies in [0.24, 0.36] at T = 4 and in [0.48, 0.72] at T = 16.
+P4. Pooling T = 4 and 16 at r = 2, the vanishing share is at least 0.6 (graded only if there are at least 10 such
+    twists; otherwise n/a).
+Pass/fail per P as stated. Anything else is post hoc.

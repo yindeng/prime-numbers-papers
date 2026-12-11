@@ -1,0 +1,12 @@
+POST k=3 a=9 r_k=1.318581 slope estimate=1.325751 rel diff=+0.00544 | registered S4 endpoint |S(40k)|^(1/40k)=1.299443 rel diff=-0.0145 within 1%: False
+POST k=3 a=7 r_k=1.353210 slope estimate=1.353199 rel diff=-0.00001 | registered S4 endpoint |S(40k)|^(1/40k)=1.354335 rel diff=+0.0008 within 1%: True
+POST k=4 a=17 r_k=1.267168 slope estimate=1.266239 rel diff=-0.00073 | registered S4 endpoint |S(40k)|^(1/40k)=1.244889 rel diff=-0.0176 within 1%: False
+POST k=4 a=15 r_k=1.251971 slope estimate=1.251082 rel diff=-0.00071 | registered S4 endpoint |S(40k)|^(1/40k)=1.248543 rel diff=-0.0027 within 1%: True
+POST k=5 a=33 r_k=1.206899 slope estimate=1.209423 rel diff=+0.00209 | registered S4 endpoint |S(40k)|^(1/40k)=1.187203 rel diff=-0.0163 within 1%: False
+POST k=5 a=31 r_k=1.214862 slope estimate=1.215157 rel diff=+0.00024 | registered S4 endpoint |S(40k)|^(1/40k)=1.215667 rel diff=+0.0007 within 1%: True
+POST k=6 a=65 r_k=1.179694 slope estimate=1.177379 rel diff=-0.00196 | registered S4 endpoint |S(40k)|^(1/40k)=1.164635 rel diff=-0.0128 within 1%: False
+POST k=6 a=63 r_k=1.175014 slope estimate=1.177946 rel diff=+0.00250 | registered S4 endpoint |S(40k)|^(1/40k)=1.171945 rel diff=-0.0026 within 1%: True
+POST k=7 a=129 r_k=1.151443 slope estimate=1.147842 rel diff=-0.00313 | registered S4 endpoint |S(40k)|^(1/40k)=1.133837 rel diff=-0.0153 within 1%: False
+POST k=7 a=127 r_k=1.154423 slope estimate=1.153704 rel diff=-0.00062 | registered S4 endpoint |S(40k)|^(1/40k)=1.154979 rel diff=+0.0005 within 1%: True
+POST k=8 a=257 r_k=1.135386 slope estimate=1.135517 rel diff=+0.00012 | registered S4 endpoint |S(40k)|^(1/40k)=1.124144 rel diff=-0.0099 within 1%: True
+POST k=8 a=255 r_k=1.133373 slope estimate=1.129568 rel diff=-0.00336 | registered S4 endpoint |S(40k)|^(1/40k)=1.128544 rel diff=-0.0043 within 1%: True

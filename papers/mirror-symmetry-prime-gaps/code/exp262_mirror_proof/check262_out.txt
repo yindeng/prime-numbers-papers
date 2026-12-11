@@ -1,0 +1,11 @@
+(A) finite-level lemma, m = lcm(q, 30030)
+  mirror      : 280/280 equal
+  translation : 280/280 equal
+  other shift : 379/560 equal
+
+(B) HL prediction (all orders, inclusion–exclusion) of consecutive pairs with gap g below 1e12, q = 5
+    cell (1,2) vs its mirror (3,4) vs the translate (2,3); all have gaps g = 1 mod 5
+  g =  6:  (1,2) 1.170627e+09   (3,4) 1.170627e+09   (2,3) 1.094211e+09   mirror ratio 1.000000000000   translate ratio 0.9347
+  g = 16:  (1,2) 4.186808e+08   (3,4) 4.186808e+08   (2,3) 3.651692e+08   mirror ratio 1.000000000000   translate ratio 0.8722
+    q = 9: cell (1,4) vs translates (4,7), (7,1) and mirror (5,8), gaps g = 3 mod 9
+  g = 12:  (1,4) 4.589497e+08   (4,7) 4.589497e+08   (7,1) 4.589497e+08   (5,8) 4.589497e+08

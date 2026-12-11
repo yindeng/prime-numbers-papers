@@ -1,0 +1,22 @@
+Exp 497 pre-registration (after the derivation sketch in the experiment record and the development census at 1e9-1e15,
+devcensus497_out.txt / devfit497_out.txt; before any window at 1e16 or above).
+
+Derivation (HEURISTIC): sum_{p_n <= x} g_n^2 = sum_{m <= x} (2 d(m) + 1), d(m) = distance to the next prime >= m;
+E d = sum_{h>=1} P(no prime in [m, m+h)); Hardy-Littlewood to second order (factorial cumulants) with the pair sum
+sum_{d<h} (h-d)(S(d)-1) = -h ln h / 2 + b h, b = (2 - gamma - ln 2pi)/2 (numerically -0.2047 at h <= 10^4), gives
+lambda^2 Var g = 1 - lambda ln(1/lambda) + c_V lambda with c_V -> -ln(2 pi) = -1.8379, and
+sum g^2 = 2x ln x - x ln ln x - (2 + ln 2 pi) x + o(x), i.e. C -> -3.8379 (exp 36 measured -3.93 at x <= 10^12).
+Exp 36's cluster model (its table, ln x = 20.7-100) extrapolates to c_V = -1.840 with c + a lnL/L + b/L.
+
+Development census (C sieve gapwin497.c, 20 blocks, jackknife): c_V = -1.985, -1.974, -1.974, -1.968, -1.961,
+-1.957, -1.952 at 10^9 ... 10^15 (se 0.001-0.004), rising. Fit F (asymptote fixed at -ln 2pi, a lnL/L + b/L):
+chi2 8.0 on 5 dof; predictions -1.9487 (10^16), -1.9449 (10^17), -1.9415 (10^18). No-drift fit: chi2 225 on 6.
+
+Fresh windows: [10^k, 10^k + 4*10^10), k = 16, 17, 18.
+
+M1 (primary): each measured c_V is within max(2.5 se, 0.004) of fit F's prediction.
+M2: c_V(10^18) - c_V(10^15) > 1.5 x the combined se (the drift continues).
+M3: fit F refitted on all 10 windows has chi2/dof <= 2.
+M4: the no-drift value -1.9656 lies below every fresh measurement by more than 2 se.
+
+Grading: grade497.py reads devcensus497_out.txt and census497_*_out.txt.

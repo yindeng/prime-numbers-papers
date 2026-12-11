@@ -1,0 +1,12 @@
+# primelab commit 539feb8b25568259c342276b30b0abcf8b63e9cb
+pairs 3e6: V_pred = 0.2797  (S2 = 1.150480772357)
+goldbach 3e6: V_pred = 0.5388  (S2 = 1.150480772357)
+split 3e6 {'g_low': 84486025.3056315, 'g_high': 100999492.22428386, 'p_low': 89428909.60392253, 'p_high': 117660661.36318359}
+pairs 3e7: V_pred = 0.3069  (S2 = 1.150480772357)
+goldbach 3e7: V_pred = 0.5990  (S2 = 1.150480772357)
+pairs 1e8: V_pred = 0.3207  (S2 = 1.150480772357)
+goldbach 1e8: V_pred = 0.6281  (S2 = 1.150480772357)
+
+real	4m18.876s
+user	2m26.936s
+sys	1m49.858s

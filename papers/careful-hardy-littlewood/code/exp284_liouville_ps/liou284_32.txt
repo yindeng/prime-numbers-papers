@@ -1,0 +1,5 @@
+# seq=0 (floor(n^{3/2}))
+N=1000000 S=-1266 S/sqrtN=-1.2660 S/N^0.75=-0.040034  window: n=84337 S=-401 S/sqrt(n)=-1.381  rest: S=-865 S/sqrt(n)=-0.904  guard=0
+N=10000000 S=916 S/sqrtN=+0.2897 S/N^0.75=+0.005151  window: n=474284 S=-752 S/sqrt(n)=-1.092  rest: S=1668 S/sqrt(n)=+0.540  guard=0
+N=100000000 S=-2622 S/sqrtN=-0.2622 S/N^0.75=-0.002622  window: n=2666694 S=-1180 S/sqrt(n)=-0.723  rest: S=-1442 S/sqrt(n)=-0.146  guard=0
+N=1000000000 S=39402 S/sqrtN=+1.2460 S/N^0.75=+0.007007  window: n=14995664 S=1144 S/sqrt(n)=+0.295  rest: S=38258 S/sqrt(n)=+1.219  guard=0

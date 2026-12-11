@@ -1,0 +1,54 @@
+Exp 229 — pre-registration (committed before any window-count data run; predicted values follow in
+pred229_values.txt, also committed before the data runs).
+
+QUESTION. Window variance of N_k = #{n in window : Omega(n) = k} (k = 2: semiprimes), V_k = Var/(Y * mean),
+predicted with no constant fitted to almost-prime data, by extracting the z^k coefficient of exp 133's finite-x
+one-swap dial amplitude (H15; exps 133, 137).
+
+THEORY (registered rule). 1_{Omega(n)=k} = [z^k] z^Omega(n). The one-swap amplitude at a/q,
+A_q(z) = sum over valuations of prod_p w_p(k_p) m_z(x/d) (1 + (z-1) beta_q / log(x/d))   (oneswap.c with beta = 1),
+is analytic in |z| < 2, so the indicator's amplitude is B_q(k) = [z^k] A_q(z), computed by a 24-point DFT on |z| = 1
+(Selberg–Delange lambdas from primelab.sdelange at each point). Then
+   V_k = 1 - mhat_k (1 + S_k / m_k^2),   S_k = sum_{2 <= q} |B_q(k)|^2 W_Y(q),
+with m_k = [z^k] m_z(x) (extracted density), mhat_k the measured density (as exp 133's main rule); also reported
+with mhat_k = m_k (pure model). S_k = S(10Y) + [S(10Y) - S(5Y)]. Code: ext229.c, lam229.py, run229.py.
+Sanity: for k = 1 this is the Hardy–Littlewood prime law including the binomial term -m (V_1 = 1 - m - S_1/m).
+
+DATA (after registration). cnt229.c (verified against sympy to 1e6).
+ Set A: contiguous windows of length Y = round(x0^theta) in [x0, x0 + N), heights and N in planA.txt
+   (1e9: N = 2e8; 1e11, 1e13, 1e15: N = 1e9), theta = 0.2, 0.3, 0.4 (all heights), 0.5 (1e9, 1e11).
+   V from primelab.winvar.detrended_V (quadratic trend, block error), D = measured mean.
+ Set B: exp 27's set-up re-measured: [X, 2X), X = 2^34, aligned blocks H = 2^i, i = 10..19 (theta = i/34),
+   cubic detrend in x, V = sum resid^2 / (M - 4) / (H * overall mean), error from 20 contiguous groups.
+   Prediction: Simpson average over L = log X, log 1.5X, log 2X of V_k weighted by m_k (pure model densities).
+
+TOLERANCE per cell: |V_meas - V_pred| <= 3 sigma + 0.005 (0.005 = exp 133/137's systematic level).
+
+P0 (method, not data): a 16-point DFT on |z| = 0.9 reproduces every S_k and m_k of the 24-point run on set A at
+   theta = 0.2, 0.3 to relative 1e-4.
+P1 (main): k = 2, set A, theta <= 0.4 (12 cells): pass in >= 10 of 12.
+P1b: k = 2, set A, theta = 0.5 (2 cells): both pass.
+P2: k = 2, set B at i = 10, 13, 16, 19 (exp 27's tabulated theta = 0.294, 0.382, 0.471, 0.559): the dial
+   prediction is closer to the re-measured V_2 than exp 27's channel model (0.610, 0.584, 0.556, 0.503) at all four,
+   and passes the tolerance at >= 3 of 4.
+P3: k = 1 (primes): set A theta <= 0.4, >= 10 of 12 pass. Set B i = 10: V_1 is within tolerance of the data, and
+   exp 27's 0.04 offset (data 0.652 vs its HL column 0.693) is the binomial term -m_1 ~ -1/log x missing from that column.
+P4 (k = 2, 3, 4 coincidence): k = 3 and k = 4 on set A theta <= 0.4: >= 20 of 24 pass. On set B the predicted
+   differences V_2 - V_3 and V_3 - V_4 (values in pred229_values.txt) agree with the measured differences within
+   3 sigma + 0.005 at >= 8 of 10 i for each difference.
+P5 (exploratory, no pass/fail): set B at i = 22 (theta = 0.647), single L = log 1.5X; exp 27 found data above its
+   model for theta >~ 0.75; the one-swap sum omits the two-swap term (exps 202-205), so data above the prediction
+   at large theta would point there.
+
+AMENDMENT (before any data run; same commit as pred229_values.txt). The 24-point DFT code ext229.c was too slow for
+Q ~ 1e7 (hours per cell). ext229t.c computes the same registered quantity, [z^k] A_q(z), by truncated Taylor series
+(valuation patterns of total degree > 4 contribute nothing to z^1..z^4); it agrees with ext229 to ~1e-6 relative at
+L = log 1.1e9, Y = 63 and 501 (p0_229_out.txt has the DFT values; ext229t gives S_2(10Y) = 0.035863066 / 0.043165348
+against 0.035863037 / 0.043165291). Differences from ext229: no relative-weight pruning (ext229 dropped patterns below
+1e-10 of the largest); the lambdas' Taylor coefficients come from a DFT of the 24-point dial file.
+P0 as registered (16-point |z| = 0.9 vs 24-point |z| = 1): S_k agree to <= 7e-5 and m_2..m_4 to <= 2.4e-5 relative;
+m_1 differs by 1.6e-4, just outside 1e-4 (P0 FAILS narrowly). Cause: aliasing in the 16-point check itself
+(the z^17 coefficient enters with weight 0.9^16 = 0.19; radius of convergence 2); the Taylor code has no aliasing.
+Effect on any V: < 2e-5.
+P5 now uses the cells i = 20..25 at the single L = log 1.5X, values in pred229_P5.txt (no pass/fail).
+Data for P5: set B windows also at H = 2^20..2^25 (same counting run).

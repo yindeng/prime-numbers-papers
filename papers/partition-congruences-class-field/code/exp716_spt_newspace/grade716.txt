@@ -1,0 +1,15 @@
+l=79 d=3 r=3 P1 ok Q5 ok Q7 ok
+l=83 d=4 r=4 P1 ok Q5 ok
+l=89 d=4 r=4 P1 ok Q5 ok
+l=97 d=3 r=3 P1 ok Q5 ok Q7 ok Q11 ok Q13 ok
+l=101 d=3 r=3 P1 ok Q5 ok Q7 ok Q11 ok Q13 ok
+l=103 d=3 r=3 P1 ok Q5 ok Q7 ok Q11 ok Q13 ok
+l=107 d=5 r=5 P1 ok 
+l=109 d=4 r=4 P1 ok Q5 ok
+l=113 d=5 r=5 P1 ok Q5 ok Q7 ok Q11 ok Q13 ok
+l=127 d=4 r=4 P1 ok Q5 ok Q7 ok Q11 ok Q13 ok
+l=131 d=5 r=5 P1 ok Q5 ok
+l=137 d=6 r=6 P1 ok Q5 ok
+l=139 d=5 r=5 P1 ok Q5 ok Q7 ok
+P1 PASS (13 primes graded)
+P2 PASS (29 polynomials graded)

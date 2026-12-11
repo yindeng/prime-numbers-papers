@@ -1,0 +1,38 @@
+Experiment 255 — pre-registration (Nov 11, 2026).
+Mirror symmetry of consecutive primes: gap lengths by residue class.
+
+Data: consecutive primes p < p' with 17 <= p < x (pair counted when p < x), gap g = p' - p.
+For modulus q and reduced classes a, b: N(a,b), mean length l(a,b), F(a) = mean gap after
+primes = a, B(a) = mean gap before primes = a. Instrument: mirror255.c; analysis: ana255.py.
+SE of F(a) - B(-a) is conditional on the cell counts (gaps independent within each (a,b) cell);
+SE of l(a,b) - l(-b,-a) from the two cell variances; count z = (N1-N2)/sqrt(N1+N2).
+
+Moduli Q = {3,4,5,7,8,9,11,12,15,24} (10 and 30 duplicate 5 and 15 for odd primes; reported, not counted).
+Registered heights: x = 1e10, 3e10, 1e11, 3e11, 1e12.
+EXPLORATORY (already seen, not tests): all of Q at x <= 1e9 (chat Nov 11 and the 1e9 dry run).
+At 1e9: max |z| of P1 = 1.9, F-classdiffs 0.8-3.2, count part of the leftover < 0.4 SE.
+
+Prior art (literature agent, Nov 11): the count mirror N(a,b) ~ N(-b,-a) is LOS Conjecture 1.5
+(and Ash et al.'s "antidiagonal symmetry"). Gap-length mirror and the violation identity: not found.
+
+P1 (gap-mean mirror, the main claim). For every q in Q, every class a with a != -a, every height:
+    |F(a) - B(-a)| <= 4 SE.  Also |F(a) - B(-a)| <= 0.01 at x >= 1e11.
+P1c (control: the mirror is not trivial). For q in {3,5,7,9,11,12,15,24}: max_a |F(a) - F(-a)| >= 0.5
+    at every height, and the naive pairing F(a) = B(a) fails with |z| >= 20 for every a with
+    |F(a) - F(-a)| >= 0.5. For q in {4,8} (no odd prime factor): max_a |F(a) - F(-a)| <= 0.05.
+P2 (pair-level mirror).
+  (a) lengths: |l(a,b) - l(-b,-a)| <= 4.5 SE for every mirror pair, every q, every height; and
+      sum of z^2 <= 2 x (number of pairs) for every (q, x).
+  (b) counts: |N(a,b) - N(-b,-a)| / mean <= 2e-3 for every pair with mean >= 1e7.
+  (c) control: swap (a,b) vs (b,a) differs by >= 10% (relative) for some pair, for every
+      q in {5,7,9,11,12,15,24}, at every height.
+P3 (the Chebyshev part).
+  (a) exact identity, checked to the integer: sum_b [N(a,b) - N(-b,-a)] = pi_F(a) - pi_F(-a)
+      (pi_F = number of pairs starting in the class).
+  (b) Splitting F(a) - B(-a) exactly into a count part (mirror-pooled pair lengths, real counts;
+      this is where the Chebyshev race enters) and a length part: the count part is <= 0.5 SE
+      for q in {3,4} at every height. I.e. my in-chat suggestion that the leftover IS Chebyshev's
+      bias weighted by gap length is predicted to be FALSE: Chebyshev's race is too small to see
+      in gap means at these heights; the leftover is fluctuation in the lengths.
+
+Failure handling: any registered inequality that fails is reported as failed, with its numbers.

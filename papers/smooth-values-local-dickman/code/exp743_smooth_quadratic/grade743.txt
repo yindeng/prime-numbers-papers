@@ -1,0 +1,21 @@
+poly 1: n count 100000001, Murphy alpha 1.04934
+  a 0.3: count 56, obs 5.600000e-07, model 5.497922e-07, z +0.14; Murphy 1.481141e-06 (obs/M 0.378); plain rho 2.5225e-06 (obs/rho 0.222)
+  a 0.4: count 15525, obs 1.552500e-04, model 1.550187e-04, z +0.19; Murphy 2.495245e-04 (obs/M 0.622); plain rho 3.5472e-04 (obs/rho 0.438)
+  a 0.5: count 290661, obs 2.906610e-03, model 2.906293e-03, z +0.06; Murphy 3.818657e-03 (obs/M 0.761); plain rho 4.9109e-03 (obs/rho 0.592)
+  a 0.6: count 1647030, obs 1.647030e-02, model 1.647091e-02, z -0.05; Murphy 1.958195e-02 (obs/M 0.841); plain rho 2.3652e-02 (obs/rho 0.696)
+  a 0.7: count 4994537, obs 4.994537e-02, model 4.995298e-02, z -0.34; Murphy 5.635304e-02 (obs/M 0.886); plain rho 6.5386e-02 (obs/rho 0.764)
+  a 0.8: count 10638394, obs 1.063839e-01, model 1.064006e-01, z -0.51; Murphy 1.160047e-01 (obs/M 0.917); plain rho 1.3032e-01 (obs/rho 0.816)
+  a 0.9: count 18016711, obs 1.801671e-01, model 1.801872e-01, z -0.47; Murphy 1.928530e-01 (obs/M 0.934); plain rho 2.1224e-01 (obs/rho 0.849)
+  a 1.0: count 26738630, obs 2.673863e-01, model 2.674119e-01, z -0.49; Murphy 2.825263e-01 (obs/M 0.946); plain rho 3.0685e-01 (obs/rho 0.871)
+poly 3: n count 100000001, Murphy alpha 1.25431
+  a 0.3: count 61, obs 6.100000e-07, model 5.543189e-07, z +0.75; Murphy 1.376418e-06 (obs/M 0.443); plain rho 2.5225e-06 (obs/rho 0.242)
+  a 0.4: count 15323, obs 1.532300e-04, model 1.521081e-04, z +0.91; Murphy 2.377114e-04 (obs/M 0.645); plain rho 3.5472e-04 (obs/rho 0.432)
+  a 0.5: count 286463, obs 2.864630e-03, model 2.860860e-03, z +0.70; Murphy 3.688480e-03 (obs/M 0.777); plain rho 4.9109e-03 (obs/rho 0.583)
+  a 0.6: count 1624162, obs 1.624162e-02, model 1.622578e-02, z +1.24; Murphy 1.907800e-02 (obs/M 0.851); plain rho 2.3652e-02 (obs/rho 0.687)
+  a 0.7: count 4926627, obs 4.926627e-02, model 4.927224e-02, z -0.27; Murphy 5.520777e-02 (obs/M 0.892); plain rho 6.5386e-02 (obs/rho 0.753)
+  a 0.8: count 10520621, obs 1.052062e-01, model 1.052162e-01, z -0.31; Murphy 1.141512e-01 (obs/M 0.922); plain rho 1.3032e-01 (obs/rho 0.807)
+  a 0.9: count 17853359, obs 1.785336e-01, model 1.785140e-01, z +0.46; Murphy 1.903234e-01 (obs/M 0.938); plain rho 2.1224e-01 (obs/rho 0.841)
+  a 1.0: count 26480622, obs 2.648062e-01, model 2.648407e-01, z -0.67; Murphy 2.793345e-01 (obs/M 0.948); plain rho 3.0685e-01 (obs/rho 0.863)
+P1: poly 1, max |z| 0.51 (<= 3) -> PASS
+P2: poly 3, max |z| 1.24 (<= 3) -> PASS
+P3: model closer than Murphy alpha in 16/16 cells -> PASS

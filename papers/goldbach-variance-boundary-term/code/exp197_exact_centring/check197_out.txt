@@ -1,0 +1,5 @@
+# primelab commit 167dcb057616624deb26a3dea184d08d4fb8bca4
+G n 100000..103000: model_173 1.145313e+06  half even (model_c + shift^2) 1.141320e+06  rel diff -0.0007 diag | meas_173 1.004701e+06 half even (H - K S)^2 1.004696e+06 | centred D_c +0.0204  (61 s)
+P n 100000..103000: model_173 1.419315e+06  half even (model_c + shift^2) 1.415512e+06  rel diff -0.0007 diag | meas_173 1.443989e+06 half even (H - K S)^2 1.443984e+06 | centred D_c -0.0069  (117 s)
+G n 400000..401000: model_173 6.710363e+06  half even (model_c + shift^2) 6.699039e+06  rel diff -0.0004 diag | meas_173 5.861671e+06 half even (H - K S)^2 5.861665e+06 | centred D_c +0.0296  (115 s)
+P n 400000..401000: model_173 7.937771e+06  half even (model_c + shift^2) 7.926841e+06  rel diff -0.0004 diag | meas_173 6.989492e+06 half even (H - K S)^2 6.989486e+06 | centred D_c +0.0321  (223 s)

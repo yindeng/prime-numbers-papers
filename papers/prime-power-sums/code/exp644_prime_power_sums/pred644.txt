@@ -1,0 +1,17 @@
+Exp 644 pre-registration (written before the registered run).
+Registered run: ./pk644 100000000000 (pk644.c), x <= 1e11; graded by model644.py with the first 3000
+zeta zeros (zeros644.txt, mpmath zetazero, T = 3533.3) on the decimated table, window x in [1e9, 1e11].
+Calibration (done, x <= 1e9): calib644_summary.txt, calib644_model.txt (window [1e6, 1e9]:
+rms 0.027 for k = 1, 2, 3; sign agreement 581/582, 540/540, 509/510).
+
+E_k(x) = (sum_{p<=x} p^k - li(x^{k+1})) log x / x^{k+1/2}, k = 1, 2, 3.
+Model (explicit formula, model644.py docstring): E_k^pred = -[li(x^{k+1/2})/2 + li(x^{k+1/3})/3] L/x^{k+1/2}
+  - 2 Re sum_{gamma <= T} x^{i gamma}/s (1 + 1/(sL) + 2/(sL)^2), s = 1/2 + k + i gamma.
+Expected truncation noise sd ~ sqrt(log(T/2pi)/(pi T)) = 0.024.
+
+P1 For each k: rms(E_k - E_k^pred) <= 0.04 and |mean(E_k - E_k^pred)| <= 0.02 over table points in [1e9, 1e11].
+P2 For each k: sign(E_k) = sign(E_k^pred) on >= 98% of table points with |E_k^pred| > 0.05.
+P3 For each k: share of table points with E_k > 0 within 0.03 of the share with E_k^pred > 0.
+Exploratory (no registered test; finite range): Rubinstein-Sarnak-type limiting densities under RH + LI,
+  delta_1 = 0.060, delta_2 = 0.177, delta_3 = 0.253 (Monte Carlo, 2e5 samples, se 0.001), compared with the
+  observed log-measure share of {E_k > 0} per decade from 10 to 1e11; first sign changes.

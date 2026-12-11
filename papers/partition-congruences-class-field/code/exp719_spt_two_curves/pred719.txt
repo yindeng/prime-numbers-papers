@@ -1,0 +1,23 @@
+Exp 719 pre-registration.
+
+For l = 41, 43, 61, 73, exp 716's newspace of level 6l with Atkin-Lehner signs (-,-,-) is spanned by two rational
+newforms, i.e. two elliptic curves (LMFDB):
+  41: f = 246.f [1,0,0,-29,-51], g = 246.g [1,0,0,-175,-27847]
+  43: f = 258.f [1,0,0,159,1737], g = 258.g [1,0,0,-2,0]
+  61: f = 366.f [1,0,0,-5,33],   g = 366.g [1,0,0,-205,-1147]
+  73: f = 438.f [1,0,0,-13,-19], g = 438.g [1,0,0,-938,-9564]
+For squarefree N = 23 mod 24, l not dividing N, ((-N)/l) = -1: r_f(N), r_g(N) = L(E x chi_{-N}, 1) sqrt(N) (lib twistl,
+a_p <= 10^6 from lib ecap), Omega_f, Omega_g = the smallest positive values with N <= 3000, b_f = sqrt(r_f/Omega_f),
+b_g = sqrt(r_g/Omega_g); a(N) = 12 spt(n) + (24n - 1) p(n) mod l (sptmod bins of exps 714/715).
+Fresh range: N > 3000 up to where a_n <= 10^6 suffice.
+
+Exploration (before this file, scratch): l = 41, 43, N <= 3000: b_f, b_g integers, and with (c_f, c_g) = (16, 11) for
+41 and (16, 17) for 43, a(N) is one of +-c_f b_f +- c_g b_g mod l for all 57 and 56 N (best of all l^2 pairs).
+l = 61, 73 not looked at.
+
+P1: every fresh r_f/Omega_f and r_g/Omega_g is an integer square (tolerance 1e-5), all four l.
+P2: l = 41, 43 with the frozen pairs: a(N) in {+-c_f b_f +- c_g b_g} mod l for every fresh N (0 failures).
+P3: l = 61, 73: fitting (c_f, c_g) on N <= 3000 gives 0 failures for a single pair up to the signs of c_f and c_g, and
+    that pair has 0 failures on fresh N.
+P4: fresh N with b_f = b_g = 0 have a(N) = 0 mod l.
+Chance level (reported): a random residue lands in the candidate set with probability |set|/l <= 4/l per N.

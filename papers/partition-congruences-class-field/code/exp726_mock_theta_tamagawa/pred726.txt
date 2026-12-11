@@ -1,0 +1,22 @@
+Exp 726 pre-registration. Written after the exploration in explore726.txt (n in [10^5, 2*10^6],
+20,000 samples) and before any split by t of alpha(n) mod 11 with n > 2*10^6 was computed.
+
+Objects: alpha(n) mod 11 (lib mockf); N = 24n - 1 squarefree, 11 does not divide N, (-N | 11) = -1.
+s = lib selmer66.sbound(-N) (2-isogeny Selmer bound of the twist of 66a by -N, exp 724).
+t = #{q | N : (33/q) = 1}; the twist has Tamagawa number c_q = 4 at those q and 2 at the other q | N.
+Z(cell) = 11 * zero share of alpha in the cell; se = 11*sqrt(z(1-z)/count).
+Run: python3 t726.py a11.bin 20000001 40000000 80000 726   (fresh for this split; 80,000 samples).
+
+Idea: at s = 0 the twist has rank 0 and alpha = 0 mod 11 means 11 | b(N), b^2 ~ |Sha| * prod c_q. Larger t puts
+more of b into the Tamagawa part, leaving a smaller Sha part, so fewer zeros. As N grows, Sha grows and Z should rise
+toward the Delaunay value (about 1.01).
+
+Exploration (s = 0): (omega, t) = (1,0) 0.935, (2,1) 0.771, (3,0) 0.880, (3,2) 0.523, (4,1) 0.729;
+pooled t = 0, 1, 2: 0.927, 0.767, 0.502. s = 2, omega = 3: t = 0 1.212, t = 2 1.449.
+
+P0. t = omega + 1 mod 2 for every sample (code check; (33/N) is fixed in this class).
+P1. s = 0, omega = 3: Z(t = 0) - Z(t = 2) > 2 * its standard error.
+P2. s = 0, pooled over omega: Z(t = 0) > Z(t = 1) > Z(t = 2).
+P3. s = 2, omega = 3: Z(t = 2) > Z(t = 0) (sign only; no mechanism proposed).
+P4. Growth: for at least 4 of the 5 s = 0 cells (1,0), (2,1), (3,0), (3,2), (4,1), fresh Z > exploration Z.
+Pass/fail per P as stated.

@@ -1,0 +1,18 @@
+Exp 279 pre-registration. Written before grid279.py and before any count of floor(n^{6/5}).
+Already seen before this file (not graded): the series sp278/dualsp gives C_2 = 0, C_3 != 0 for b = 5; C_7 = 0, C_2 != 0
+for b = 6; C_3 = 0, C_2 != 0 for b = 8; C_2 = 0, C_5 != 0 for b = 9; and the b = 5 constants below.
+
+Claim (corrected zero rule). For c = 1 + 1/b, k = b + 1, the stationary-phase constant C_p is 0 iff p | k and
+gcd(k, p - 1) = 1 (x -> x^k permutes Z/p). Proof route: for p not dividing h the p-part of the reduced denominator has
+exponent e = k(v_p(k) - 1) + 1, the reduction S(p^e) = p^{k-1} S(p^{e-k}) brings it to e = 1, and
+sum_{x mod p} e(a x^k / p) = 0 iff x -> x^k is a bijection mod p; for p | h, c_h = 0. So every term vanishes.
+
+P1 (grid, grid279.py): for every b <= 30 and prime p <= 31 with p | b+1, and h <= 6 with p not dividing h, the p-part of
+   mu_h is 0 (|.| < 1e-9) for all h iff gcd(b+1, p-1) = 1, and nonzero for every h otherwise. Zero mismatches.
+P2 (counts, floor(n^{6/5}), N = 1e5 ... 1e10). Registered constants (dualsp b = 5, H = 128, 512, extrapolated
+   C(512) + (C(512) - C(128))): C_2 = 0, C_3 = -0.057, C_5 = +0.049, C_7 = +0.048, C_11 = +0.039, C_13 = +0.034.
+   P2a (zero): |D_2|/sqrt(N) <= 3 at every checkpoint >= 1e6.
+   P2b (sign of the exception, low power): D_3 < 0 at N = 1e10.
+   P2c (low power): S = sum over p in {5, 7, 11, 13} of D_p/N^{3/5} at N = 1e10 is within 0.15 of 0.170 and positive.
+Power warning, stated in advance: at 1e10 the signal C_p N^{3/5} is only 0.3-0.6 sqrt(N), and exp 278 saw wobble of
+0.3-1.7 sqrt(N), so P2b and P2c can fail even if the constants are right. P1 and the proof are the main content.

@@ -1,0 +1,12 @@
+# hconst308 P=1000000000 primes=50847534
+H set=sqrt2_0.1 theta=0.1 density=0.100009 H=0.86793204
+H set=sqrt2_0.2 theta=0.2 density=0.199971 H=1.28319352
+H set=sqrt2_0.3 theta=0.3 density=0.299935 H=0.95302434
+H set=sqrt2_0.4 theta=0.4 density=0.399947 H=1.12281611
+H set=sqrt2_0.5 theta=0.5 density=0.499964 H=1.56315230
+H set=sqrt2_0.6 theta=0.6 density=0.599947 H=1.79796188
+H set=sqrt2_0.7 theta=0.7 density=0.699951 H=2.69906333
+H set=sqrt2_0.8 theta=0.8 density=0.799976 H=3.93071265
+H set=sqrt2_0.9 theta=0.9 density=0.900029 H=1.17896375
+H set=sqrt3_0.5 theta=0.5 density=0.500118 H=0.53304597
+H set=mod4_3 theta=0.5 density=0.500005 H=1.57080047

@@ -1,0 +1,34 @@
+Exp 210 pre-registration. Written after exploration, before the registered runs.
+
+Question. Exp 209 found exp 207's 4-point correction B flat in height (N = 1-2e6 -> 1-2e7) in p >= 0.3N at z = 13, but
+falling at z = 7, and asked whether the drift vanishes as the centring depth z grows. Exploration says
+no: it reverses.
+Method: primelab.bsample (exp 209's code, moved to lib/ unchanged) via run210.py: at each height ONE random gap sample
+(40 random groups), B computed at each z on that same sample, so differences between z are jackknifed over shared groups.
+Errors: two-sample jackknife (delete-one-group over each height's groups in turn, the two in quadrature), grade210_p.py.
+Exploration (grade210_ex_out.txt, grade210_p_exlo_exhi_out.txt; 2% of gaps at 1-2e6, 0.2% at 1-2e7, z = 7, 11, 13, 19, 31):
+  B falls steeply with z at both heights (TOTAL at 1-2e6: 0.0317, 0.0286, 0.0257, 0.0210, 0.0161).
+  Height ratio R(z) = B(1-2e7) / B(1-2e6), TOTAL: 0.935, 0.961, 0.991, 1.048, 1.134 (+- 0.022-0.026); UP 0.965 ... 1.228;
+  LOW 0.919 ... 1.090. So B falls with N at small z, is flat near z = 13, and grows at z = 31: z = 13 is a crossing.
+  The z-dependent part B(z) - B(31) shrinks between the heights by 0.73, 0.74, 0.75, 0.77 (z = 7 ... 19; TOTAL), not one
+  common factor (ratio(19) - ratio(7) = +0.040 +- 0.004). Post hoc guesses: 0.73 is close to (log 1.5e6 / log 1.5e7)^2 =
+  0.741, and R(31) = 1.134 +- 0.026 to log 1.5e7 / log 1.5e6 = 1.162.
+Registered runs (fresh seeds):
+  R1 python3 run210.py r1 1000000 2000000 0.2 2103 4 7,11,13,19,31     (1-2e6, 20% of gaps)
+  R2 python3 run210.py r2 4000000 8000000 0.05 2104 4 7,13,31          (4-8e6, 5%; descriptive only)
+  R3 python3 run210.py r3 10000000 20000000 0.01 2105 4 7,11,13,19,31  (1-2e7, 1%)
+  then python3 grade210.py reg r1 r3 7,11,13,19,31 ; python3 grade210.py mid r1 r2 7,13,31 ; python3 grade210_p.py
+Definitions (TOTAL = all p < N/2 in exp 207's regions): R(z) = B_R3(z) / B_R1(z); ratio(z) = [B_R3(z) - B_R3(31)] /
+[B_R1(z) - B_R1(31)]; se from the two-sample jackknife.
+Predictions (all on TOTAL; UP and LOW reported):
+P1 (decision): "crossing" if R(7) < 1 - 3 se and R(31) > 1 + 3 se; "flat" if both within 3 se of 1; else "other".
+   Expected: "crossing".
+P2: R(7) < R(11) < R(13) < R(19) < R(31) (point values). Expected: pass.
+P3: ratio(z) < 1 - 3 se for each z in 7, 11, 13, 19, and ratio(19) - ratio(7) > 3 se. Expected: pass.
+P4 (guess): ratio(7) within 2 se of (log 1.5e6 / log 1.5e7)^2 = 0.7407. A guess from one exploration value; about even odds.
+P5 (guess): R(31) within 2 se of log 1.5e7 / log 1.5e6 = 1.1619. Same status as P4.
+P6 (descriptive): R2's values between R1's and R3's; the shape of the N-dependence of B(7), B(13), B(31) and of the
+   z-dependent part over the three heights; UP and LOW.
+Limits stated in advance: B only. Exp 207 found the measured centred shortfall D173 tracking B in z (D4 = D173 - B near 0 at
+z = 7, 13, 31 at 2.5-5e5 and 1-2e6), so B's height dependence at large z is a prediction for D173 there, not a measurement.
+The z-centring is not exp 197's exact centring (exp 206's flat shortfall). z >= 100 is unusable at these heights (exp 207).

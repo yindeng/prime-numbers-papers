@@ -1,0 +1,21 @@
+C2' eq:gcdavg: worst LHS / sum_{d|q0} phi(d)/d = 1.0000
+C2 l=1: 300 configs (296 with all K_i>=2); worst ratios LHS/RHS: onestep=0.7099, rec=0.6658, unroll=1.0000, step4=0.9739, Bl=0.4802, final*=0.5243, final=0.3935
+      onestep worst at (a,[q0..ql],N,A,B)=(69, [23, 1], 32.26, -10, 21)
+      step4 worst at (a,[q0..ql],N,A,B)=(248, [1, 73], 2829.0, -1, 2827)
+      Bl worst at (a,[q0..ql],N,A,B)=(248, [1, 73], 2829.0, -1, 2827)
+      final* worst at (a,[q0..ql],N,A,B)=(13, [1, 13], 435.728, -20, 415)
+C2 l=2: 150 configs (147 with all K_i>=2); worst ratios LHS/RHS: onestep=0.6563, rec=0.5798, unroll=1.0000, step4=0.8687, Bl=0.1615, final*=0.2871, final=0.2623
+      onestep worst at (a,[q0..ql],N,A,B)=(24, [1, 1, 3], 26.637, 2, 28)
+      step4 worst at (a,[q0..ql],N,A,B)=(164, [1, 23, 41], 487.088, 922, 1409)
+      Bl worst at (a,[q0..ql],N,A,B)=(164, [1, 23, 41], 487.088, 922, 1409)
+      final* worst at (a,[q0..ql],N,A,B)=(0, [1, 59, 53], 656.51, -2985, -2329)
+C2 l=3: 60 configs (52 with all K_i>=2); worst ratios LHS/RHS: onestep=0.7500, rec=0.6590, unroll=1.0000, final*=0.1608, final=0.1533, step4=0.5684, Bl=0.0234
+      onestep worst at (a,[q0..ql],N,A,B)=(78, [13, 1, 1, 1], 2.0, -16, -14)
+      step4 worst at (a,[q0..ql],N,A,B)=(1, [1, 47, 57, 37], 328.0, -187372, -187045)
+      Bl worst at (a,[q0..ql],N,A,B)=(1, [1, 47, 57, 37], 328.0, -187372, -187045)
+      final* worst at (a,[q0..ql],N,A,B)=(78, [13, 1, 1, 1], 2.0, -16, -14)
+C2 l=4: 24 configs (24 with all K_i>=2); worst ratios LHS/RHS: onestep=0.5881, rec=0.5464, unroll=1.0000, step4=0.3981, Bl=0.0022, final*=0.1084, final=0.1071
+      onestep worst at (a,[q0..ql],N,A,B)=(0, [1, 3, 1, 1, 1], 9.049, 5, 14)
+      step4 worst at (a,[q0..ql],N,A,B)=(0, [1, 3, 1, 1, 1], 9.049, 5, 14)
+      Bl worst at (a,[q0..ql],N,A,B)=(0, [1, 3, 1, 1, 1], 9.049, 5, 14)
+      final* worst at (a,[q0..ql],N,A,B)=(0, [1, 3, 1, 1, 1], 9.049, 5, 14)

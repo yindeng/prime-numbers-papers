@@ -1,0 +1,5 @@
+# primelab commit cb3c57608cea4ade9b8e22248a5d9d54fca9549e
+# rel713: n in (0, 22000000], e = -1, l | h; relation A: 6 spt + (24n-1) p = 0, B: 12 spt + (24n-1) p = 0 (mod l)
+l=11 forced count    5407  A    5407 (1.0000)  B     516 (0.0954)  p=0 516  chance 0.0909
+l=11 free   count  903822  A   82254 (0.0910)  B   88267 (0.0977)  p=0 81717  chance 0.0909
+l=11 fail   count 0

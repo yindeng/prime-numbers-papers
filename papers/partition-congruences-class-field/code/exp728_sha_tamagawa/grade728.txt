@@ -1,0 +1,26 @@
+37a: 6711 N (52015..119995), zeros 499, dev>=1e-3 0, integrality failures 0 []
+  counts by K: {0: 2200, 2: 3792, 4: 220}
+  l=3: share l | m_odd at K=0,2,4: 0.3418 0.2695 0.2227
+      vs exploration 0.3349
+  l=5: share l | m_odd at K=0,2,4: 0.1873 0.1018 0.0682
+      vs exploration 0.1723
+  l=7: share l | m_odd at K=0,2,4: 0.1368 0.0593 0.0273
+      vs exploration 0.0985
+  l=11: share l | m_odd at K=0,2,4: 0.0645 0.0222 0.0045
+  l=13: share l | m_odd at K=0,2,4: 0.0414 0.0124 0.0045
+  mean log2 m_odd: [2.334, 1.08, 0.649]
+66a: 1737 N (200135..299951), zeros 137, dev>=1e-3 0, integrality failures 0 []
+  counts by K: {1: 514, 3: 908, 5: 175, 7: 3}
+  l=3: share l | m_odd at K=1,3,5: 0.3872 0.3249 0.2971
+      vs exploration 0.4097
+  l=5: share l | m_odd at K=1,3,5: 0.1907 0.1178 0.0343
+      vs exploration 0.1715
+  l=7: share l | m_odd at K=1,3,5: 0.1401 0.0628 0.0057
+      vs exploration 0.1273
+  l=11: share l | m_odd at K=1,3,5: 0.0739 0.0165 0.0000
+  l=13: share l | m_odd at K=1,3,5: 0.0623 0.0066 0.0000
+  mean log2 m_odd: [2.42, 1.119, 0.567]
+P1 integrality PASS
+P2 10/10 PASS
+P3 2/2 PASS
+P4 5/6 PASS

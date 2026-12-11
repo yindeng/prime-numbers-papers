@@ -1,0 +1,1 @@
+n <= 3000: 2746 squarefree N checked, 0 mismatches

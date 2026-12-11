@@ -1,0 +1,26 @@
+Exp 717 pre-registration.
+
+Object: s(n) = spt(n) mod l on the class e = ((1 - 24n)/l) = -1 (0 elsewhere), with exp 714's operator T_Q
+(lib spthecke). Measured by spt717.py: the rank r of {s, T_Q s : Q prime, 5 <= Q <= 43, Q != l} on the common n-range,
+and the characteristic polynomials of T_5, T_7 on a greedy basis, checked on every row.
+
+Prediction rule (spt717.py `predicted`, fixed now): the module is the sum of
+  (i) the weight-2 newspace of level 6l with w2 = w3 = wl = -1, eigenvalues chi12(Q) a_Q (exp 716; LMFDB, d_l forms),
+  (ii) one Eisenstein line with eigenvalue chi12(Q)(1 + Q),
+  (iii) the level-6 newforms f of weight l + 3 with w_p = -(p/l) for p = 2, 3 (LMFDB), eigenvalues chi12(Q) a_Q(f)/Q mod l
+       (g_l forms),
+so r = d_l + 1 + g_l, and the characteristic polynomial of T_Q is the product of the three parts mod l.
+
+Exploration before this file (scratch run of the same code, not committed as a result): l = 19, 23, 29, 31, 37, 41, 43,
+47: ranks 2, 3, 3, 3, 3, 4, 4, 5 = prediction, T_5 and T_7 polynomials equal the prediction, 0 failing rows.
+(g = 0 for l <= 23 and 1 for 29-47.)
+
+Fresh primes: l = 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139. Their spt/p bins
+exist (exps 715-716), and exps 715-716 examined the combination 12 spt + (24n - 1) p for them; spt alone and its extra
+components have not been looked at. Level-6 LMFDB data are in lmfdb6/ up to weight 114 (l <= 109); pages for higher
+weights are still downloading and are used as fetched. An l without level-6 data for weight l + 3 is ungraded.
+
+P1: for every graded fresh l with predicted rank below the number of vectors: r = d_l + 1 + g_l.
+P2: for every graded fresh l and Q in 5, 7 where the predicted polynomial is available (traces suffice): the measured
+characteristic polynomial equals it mod l, with 0 failing rows.
+Pass: each of P1, P2 passes only if every graded case passes.

@@ -1,0 +1,25 @@
+Exp 757 pre-registration (committed before the blind run).
+
+Question. The candidate proof of exp 701's class-field forced-zero rule for p(n) mod l
+(l = 5, 7, 13) is clean for l = 5, 7 (weight l-1 is purely Eisenstein, S4 = S6 = 0) but l = 13
+is special: weight 12 carries Delta, a genuine cusp form, and Ono's mod-l reduction
+(arXiv:2508.09608) is verified only for l = 5, 7, 11 -- not 13. If Delta contributes
+to the mod-13 CM trace, the rule should fail at 13 (and only at 13) at larger scale.
+
+Rule (exp 701). For squarefree N = 24n-1 with ((1-24n)/l) = -1 (non-square class) and l | h(-N),
+let (r, s) = split_rank(N, h, l): r = l-rank of Cl(Q(sqrt(-N))), s = rank of the image of the
+classes above 2 and 3. The rule FORCES p(n) = 0 mod l iff s < r; otherwise p(n) mod l is uniform.
+
+Data. Instrument: exp 701's frozen pc701.c (p(n) mod 5,7,11,13 by the pentagonal recurrence;
+h(-N) by reduced-form counting). Fresh range n in (8,000,000, 14,000,000]  (exp 701 stopped at
+8,000,000). Class split: lib primelab.binforms.split_rank. Blind: grade757.py is run only after
+this file is committed.
+
+Predictions.
+P1 (KEY). l = 13: among the forced cases (s < r), the number with p(n) != 0 mod 13 is ZERO.
+   (A nonzero count here, with P2 passing, would be the Delta-at-13 discovery.)
+P2 (CONTROLS). l = 5 and l = 7: among their forced cases (s < r), zero exceptions each.
+P3 (UNIFORMITY). l = 13, non-square class, 13 does NOT divide h (rule says uniform):
+   13 * (zero share) is within 3 SE of 1.
+P4 (SCALE). The l = 13 forced-case count is >= 500 (so P1 is a real strengthening over
+   exp 701's 247 forced cases).

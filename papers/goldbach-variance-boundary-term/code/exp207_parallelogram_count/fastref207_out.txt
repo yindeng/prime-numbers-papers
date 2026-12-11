@@ -1,0 +1,31 @@
+# primelab commit 8a768964566d4e5eaeb3d07ec8012d714ea3ffa6
+z=7 mode=0 g=2: max |fast - ref| / max = 1.1e-15; local densities max abs diff 3.7e-14
+z=7 mode=0 g=1000: max |fast - ref| / max = 1.2e-15; local densities max abs diff 5.6e-14
+z=7 mode=0 g=2310: max |fast - ref| / max = 1.4e-15; local densities max abs diff 5.3e+01
+z=7 mode=0 g=30030: max |fast - ref| / max = 1.1e-15; local densities max abs diff 2.0e-13
+z=7 mode=0 g=200000: max |fast - ref| / max = 1.4e-15; local densities max abs diff 5.8e-14
+z=7 mode=0 g=510510: max |fast - ref| / max = 1.6e-15; local densities max abs diff 2.1e-13
+z=7 mode=0 g=800000: max |fast - ref| / max = 1.1e-15; local densities max abs diff 6.5e-14
+z=7 mode=1 g=4: max |fast - ref| / max = 0.0e+00; local densities max abs diff 0.0e+00
+z=7 mode=1 g=30030: max |fast - ref| / max = 1.2e-16; local densities max abs diff 2.0e-13
+z=7 mode=1 g=400000: max |fast - ref| / max = 5.7e-16; local densities max abs diff 4.7e-14
+z=7 mode=1 g=1500000: max |fast - ref| / max = 5.9e-16; local densities max abs diff 1.0e-13
+z=7 mode=1 g=1999998: max |fast - ref| / max = 0.0e+00; local densities max abs diff 1.7e-13
+z=7: worst 1.6e-15
+z=13 mode=0 g=2: max |fast - ref| / max = 9.5e-16; local densities max abs diff 4.2e-14
+z=13 mode=0 g=1000: max |fast - ref| / max = 1.2e-15; local densities max abs diff 3.8e-14
+z=13 mode=0 g=2310: max |fast - ref| / max = 1.4e-15; local densities max abs diff 5.3e+01
+z=13 mode=0 g=30030: max |fast - ref| / max = 1.1e-15; local densities max abs diff 1.7e-13
+z=13 mode=0 g=200000: max |fast - ref| / max = 1.7e-15; local densities max abs diff 5.7e-14
+z=13 mode=0 g=510510: max |fast - ref| / max = 1.6e-15; local densities max abs diff 2.3e-13
+z=13 mode=0 g=800000: max |fast - ref| / max = 1.0e-16; local densities max abs diff 3.6e-14
+z=13 mode=1 g=4: max |fast - ref| / max = 0.0e+00; local densities max abs diff 0.0e+00
+z=13 mode=1 g=30030: max |fast - ref| / max = 6.8e-17; local densities max abs diff 1.7e-13
+z=13 mode=1 g=400000: max |fast - ref| / max = 8.6e-16; local densities max abs diff 4.2e-14
+z=13 mode=1 g=1500000: max |fast - ref| / max = 8.6e-17; local densities max abs diff 1.0e-13
+z=13 mode=1 g=1999998: max |fast - ref| / max = 0.0e+00; local densities max abs diff 2.0e-13
+z=13: worst 1.7e-15
+blocks [100, 200) x 4 (W = 25): max |sum of blocks - one block| / max = 1.5e-16
+blocks [100, 200) x 3 (W = 33): max |sum of blocks - one block| / max = 1.5e-16
+blocks [1000, 1250) x 5 (W = 50): max |sum of blocks - one block| / max = 2.8e-16
+blocks [1000, 1250) x 2 (W = 125): max |sum of blocks - one block| / max = 2.8e-16

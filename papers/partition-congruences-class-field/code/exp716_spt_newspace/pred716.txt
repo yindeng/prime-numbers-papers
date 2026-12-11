@@ -1,0 +1,29 @@
+Exp 716 pre-registration. Written before any spt/p data for l >= 79 exist.
+
+Objects.
+- a(n) = 12 spt(n) + (24n - 1) p(n) mod l, restricted to e = ((1 - 24n)/l) = -1 (other n set to 0); N = 24n - 1.
+- T_Q as in exp 714: (T_Q v)(N) = v(Q^2 N) + (12/Q)(-N/Q) v(N) + Q v(N/Q^2).
+- r_l = rank mod l of {a, T_Q a : Q = 5, 7, 11, 13, 17, 19, 23, Q != l} on the common n-range (module716.py).
+- For Q in 5, 7, 11, 13: the measured characteristic polynomial of T_Q on the module spanned by a greedy basis, and the
+  number of rows where T_Q B = B M_Q fails (module716.py).
+- d_l = dimension of S_2^new(Gamma_0(6l)) (trivial character) with Atkin-Lehner signs w_2 = w_3 = w_l = -1, and the
+  characteristic polynomial mod l of chi12(Q) a_Q on that space, from LMFDB newform traces (newspace716.py,
+  lmfdb/n<6l>.json; 'n/a' when Q^d exceeds the 1000 stored traces).
+
+Exploration (before this file; explore716_module.txt, explore716_lmfdb.txt): for l = 19, 23, 29, 31, 37, 41, 43, 47,
+53, 59, 61, 67, 71, 73, r_l = d_l in all 14 cases (1,2,1,1,1,2,2,3,2,3,2,3,4,2), and all 46 available characteristic
+polynomials (Q = 5, 7, 11, 13) agree mod l with zero failing rows.
+
+Fresh primes: l = 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139 (spt/p mod l to n = 2.2e7 by lib sptmod,
+not computed before this commit). LMFDB data for l = 79 are already in lmfdb/; the others are being downloaded
+(rate-limited) and are used as fetched, with no change to newspace716.py. An l whose LMFDB file cannot be obtained is
+reported as ungraded.
+
+P1 (rank = dimension). For every fresh l with LMFDB data and d_l <= 6: r_l = d_l. If d_l >= 7, P1 requires r_l to equal
+the number of vectors (7 or 8, saturation) and that l is excluded from P2.
+P2 (characteristic polynomials). For every fresh l with r_l = d_l <= 6 and every Q in 5, 7, 11, 13 where the LMFDB
+polynomial is available: the measured characteristic polynomial equals it mod l, with 0 failing rows.
+Consequence stated in advance (not graded separately): the fresh l with d_l = 1 are exactly those where exp 714's
+single-eigenvalue relation holds, with lambda_Q = chi12(Q) a_Q of that newform.
+
+Pass: P1 and P2 each pass only if every graded l passes.

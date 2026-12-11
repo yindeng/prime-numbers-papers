@@ -1,0 +1,274 @@
+\documentclass[11pt]{amsart}
+\usepackage{xurl}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Lam}{\Lambda}
+\renewcommand{\SS}{\mathfrak S}
+\newcommand{\E}{\mathcal E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Var}{\operatorname{Var}}
+\title{The constants in the prime pair error conjecture}
+\author{Yindeng Jiang}
+\date{October 2026. Draft.}
+\begin{document}
+\begin{abstract}
+Let $\psi_2(X,h)=\sum_{n\le X-h}\Lam(n)\Lam(n+h)$ and $E(X,h)=\psi_2(X,h)-\SS(h)(X-h)$ be the error in the Hardy--Littlewood conjecture for prime pairs. Chou, Haag, Huryn and Ledoan conjectured that $\mathcal E(X)=\sum_{0<|h|<X}E(X,h)^2\sim c_3X^2\log^2X$ for an unspecified $c_3>0$, and showed that any such bound forces Vaughan's constant $c_6$ in $\int_0^1|\sum_{n\le X}\Lam(n)e(n\alpha)|\,d\alpha\sim c_6(X\log X)^{1/2}$ to satisfy $c_6\le1/\sqrt2$, with equality if $\mathcal E(X)=o(X^2\log^2X)$. We give evidence, numerical and heuristic, for the finer statement that for each even $h$ the error behaves, as $h$ varies, like a Gaussian with variance $\tfrac12\SS(h)X\log^2X$, independent across shifts, whence $c_3=\tfrac12$; and for $c_6=\sqrt{\pi/8}<1/\sqrt2$. The variance is computed exactly on the singular-series side (Poisson term minus a shift sum of four-point singular series evaluated by an asymptotic law with explicit constants) and shown, modulo a uniform form of that law, to be equivalent to the cancellation on average of the connected four-point Hardy--Littlewood errors. On the Fourier side the same $\tfrac12$ arises as $\tfrac14+\tfrac14$: a Gaussian fourth moment of the prime exponential sum on the generic frequencies, carrying exactly half of its $L^2$ mass, and the Montgomery--Hooley variance of primes in progressions to moduli up to $\sqrt X$. Computations cover all even $h\le10^5$ up to $X=4\cdot10^9$ and all $h<X$ up to $X=2^{26}$.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/prime-pair-error-constants/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+\maketitle
+
+\section{Introduction}
+
+Let $\Lam$ be the von Mangoldt function and, for an even integer $h$ with $0<h<X$,
+\begin{equation}\label{eq:def}
+\psi_2(X,h)=\sum_{n\le X-h}\Lam(n)\Lam(n+h),\qquad E(X,h)=\psi_2(X,h)-\SS(h)(X-h),
+\end{equation}
+where $\SS(h)=2C_2\prod_{p\mid h,\,p>2}\frac{p-1}{p-2}$, $C_2=\prod_{p>2}(1-(p-1)^{-2})$, is the Hardy--Littlewood singular series. The conjecture $E(X,h)=o(X)$ for every $h$ is the prime pair conjecture; the believed truth is $E(X,h)\ll X^{1/2+\varepsilon}$ uniformly in $h$, an expectation that goes back to Brent's computations and is adopted as a working hypothesis by Montgomery and Soundararajan \cite{MS02,MS04}. Nothing of this strength is known: the mean square $\sum_{h\le X}E(X,h)^2$ is bounded by $X^3(\log X)^{-A}$ (Lavrik, Montgomery, Mikawa, Perelli--Pintz), and under the Generalized Riemann Hypothesis by $X^{5/2+\varepsilon}$.
+
+Chou, Haag, Huryn and Ledoan \cite{CHHL} recently isolated the mean square as the right object and conjectured, on numerical evidence to $X=10^5$, that
+\begin{equation}\label{eq:chhl}
+\E(X):=\sum_{0<|h|<X}E(X,h)^2\ \sim\ c_3\,X^2\log^2X
+\end{equation}
+for some constant $c_3>0$, which they did not determine. They proved unconditionally $\E(X)=\Omega(X^2(\log\log\log X)^2)$ and tied the lower bound $\E(X)\gg X^2\log^2X$ to the $L^1$ norm of the prime exponential sum $S(\alpha)=\sum_{n\le X}\Lam(n)e(n\alpha)$: if $(\int_0^1|S|)^2\le(\tfrac12-\delta)X\log X$ for some fixed $\delta>0$ then $\E(X)\gg\delta^2X^2\log^2X$, while their Theorem 5 gives $(\int_0^1|S|)^2\le\tfrac12X\log X+O(X\log\log X)$. In Vaughan's conjecture \cite{V88} $\int_0^1|S|\sim c_6(X\log X)^{1/2}$ this leaves $0<c_6\le1/\sqrt2$.
+
+The purpose of this paper is to propose values for both constants and to explain where they come from.
+
+\begin{conjecture}[Per-shift variance]\label{conj:var}
+Fix $\varepsilon>0$. As $X\to\infty$, for even $h$ in any class of fixed divisibility by the primes $\le y$ (any fixed $y$) and $h\le X^{1-\varepsilon}$, the values $E(X,h)$ are distributed over $h$ as independent Gaussians of mean $o(\sqrt X\log X)$ and variance
+\begin{equation}\label{eq:var}
+\Var_h E(X,h)\ \sim\ \tfrac12\,\SS(h)\,X\log^2X .
+\end{equation}
+More precisely, with $Y=X-h$ and $c_h$, $K_h$ the explicit constants of \S\ref{sec:ss},
+\begin{equation}\label{eq:var2}
+\Var_h E(X,h)=\SS(h)\,Y\log^2Y\Big(\tfrac12-\frac{2+c_h}{\log Y}+O\Big(\frac1{\log^2Y}\Big)\Big)
+\end{equation}
+uniformly for $0<h<X$ if $3\nmid h$, and for $h=o(X)$ if $3\mid h$ (\S\ref{sec:num}), the $O(1/\log^2Y)$ accounting for the diagonal, the cusp terms and a lower-order correction for windows comparable to their height (\S\ref{sec:num}).
+\end{conjecture}
+
+\begin{conjecture}[The constants]\label{conj:c}
+$c_3=\tfrac12$ in \eqref{eq:chhl}, i.e.\ $\sum_{0<h<X}E(X,h)^2\sim\tfrac14X^2\log^2X$; and $c_6=\sqrt{\pi/8}=0.6267\ldots$ in Vaughan's conjecture.
+\end{conjecture}
+
+Conjecture \ref{conj:c} follows from Conjecture \ref{conj:var} by summing over $h$ (the mean of $\SS(h)$ over all $h$ is $1$) and, for $c_6$, from the Gaussian picture of \S\ref{sec:fourier}. Since $\sqrt{\pi/8}<1/\sqrt2$, the two halves of Conjecture \ref{conj:c} are consistent with each other through Corollary 1 of \cite{CHHL}, and the deficit $\tfrac12-\tfrac\pi8=0.107$ is what a proof of the lower bound along their route would have to establish.
+
+The evidence is of three kinds.
+
+\emph{Numerical.} Exact pair counts for every even $h\le10^5$ at $X$ up to $4\cdot10^9$, and for every $h<X$ at $X$ up to $2^{26}$ (\S\ref{sec:num}). Across shifts in a divisibility class the errors are Gaussian to the resolution of $14{,}000$ samples, uncorrelated between shifts, and their variance is proportional to $\SS(h)$ and equal to $0.23$--$0.29$ times $\SS(h)X\log^2X$ as $\log X$ runs from $16$ to $22$, rising as \eqref{eq:var2} predicts. The two-sided $\E(X)/(X^2\log^2X)$ is $0.191,0.209,0.229,0.249,0.266$ at $X=2^{18},2^{20},\dots,2^{26}$, continuing the trend of \cite{CHHL} ($0.169$ at $10^5$) towards $\tfrac12$. The $L^1$ norm satisfies $(\int|S|)^2/(X\log X)=0.3945,\dots,0.4006$ over the same range, against $\pi/8=0.3927$.
+
+\emph{Singular series.} The variance is an exact combination of a diagonal (Poisson) term, two triple-correlation cusps, and a Fej\'er-weighted sum over the second shift $d$ of $\SS(0,h,d,d+h)-\SS(h)^2$. That sum has an asymptotic expansion $-\SS(h)Y(\tfrac12\log^2Y+c_h\log Y+K_h)$ with constants depending only on the primes dividing $h$ (\S\ref{sec:ss}); the $\tfrac12$ of \eqref{eq:var} is $1-\tfrac12$, Poisson minus the shift sum. We state precisely which uniformity the expansion needs and prove (Theorem \ref{thm:equiv}) that, granted it, \eqref{eq:var} is \emph{equivalent} to the cancellation on average of the connected four-point Hardy--Littlewood errors --- the analogue, one level up, of the Goldston--Montgomery equivalence between the variance of primes in short intervals and the pair correlation of zeros.
+
+\emph{Fourier.} By Parseval, $\E(X)$ is the $L^2$ distance between $|S(\alpha)|^2$ and its Ramanujan-sum model (\S\ref{sec:fourier}). Ninety percent of that distance lives at frequencies with denominator above $X^{0.4}$, where $S$ behaves as a complex Gaussian whose variance is exactly the half of $\sum\Lam(n)^2=X\log X$ not resolved by the Farey arcs of order $\sqrt X$ (because $\sum_{q\le\sqrt X}\mu^2(q)/\varphi(q)=\tfrac12\log X+O(1)$). The Gaussian fourth moment gives $(\tfrac12X\log X)^2$; the resolved half contributes, through the Montgomery--Hooley variance of primes in progressions to moduli $q\le\sqrt X$, another $(\tfrac12X\log X)^2$; both halves use the zeros of $L$-functions, if at all, only through their density. The sum is $\tfrac12X^2\log^2X$ for both signs of $h$, i.e.\ $c_3=\tfrac12$, and the Rayleigh mean of the same Gaussian gives $c_6^2=\tfrac\pi4\cdot\tfrac12$. The finite-$X$ version of this count reproduces $\E(X)$ to $6$--$8\%$ with no fitted parameter.
+
+None of this is a proof. What is proved is the exact identity of \S\ref{sec:identity}, the evaluation of the singular-series side modulo a stated hypothesis, and the equivalence of Theorem \ref{thm:equiv}; what is measured is in \S\ref{sec:num}; the rest is the mechanism.
+
+\section{The exact identity}\label{sec:identity}
+
+Fix $X$ and an even $h$, $0<h<X$, and put $Y=X-h$. For $|d|<Y$ let
+\[
+T_h(d)=\sum_{\substack{1\le n,\ n+d\le Y}}\Lam(n)\Lam(n+h)\Lam(n+d)\Lam(n+d+h).
+\]
+Then $T_h(0)=\sum_{n\le Y}\Lam(n)^2\Lam(n+h)^2$, $T_h(h)=T_h(-h)=\sum\Lam(n)\Lam(n+h)^2\Lam(n+2h)$, and for $d\notin\Delta:=\{0,\pm h\}$ the sum is a four-point correlation. Expanding the square,
+\begin{equation}\label{eq:rsq}
+\psi_2(X,h)^2=\sum_{|d|<Y}T_h(d).
+\end{equation}
+Let $P_h(d)$ be the Hardy--Littlewood main terms: $P_h(d)=\SS(0,h,d,d+h)(Y-|d|)$ for $d\notin\Delta$, $P_h(0)=\SS(h)I_2$, $P_h(\pm h)=\SS_3(0,h,2h)I_1$, with $I_2=\int_2^Y\log t\log(t+h)\,dt$, $I_1=\int_2^{Y-h}\log(t+h)\,dt$ (the pairs $n,n+h$ of terms of $\psi_2$ need $n\le Y-h$), and $\SS_3$ the triple singular series ($\SS_3(0,h,2h)=0$ unless $3\mid h$). Put $E_4(h,d)=T_h(d)-P_h(d)$ and
+\begin{equation}\label{eq:Vss}
+V_{SS}(X,h)=\sum_{\substack{d\notin\Delta\\|d|<Y}}(Y-|d|)\big[\SS(0,h,d,d+h)-\SS(h)^2\big]+\SS(h)I_2-\SS(h)^2Y+2\SS_3(0,h,2h)I_1-2\SS(h)^2(Y-h).
+\end{equation}
+
+\begin{proposition}\label{prop:identity}
+For every $X$ and $h$,
+\begin{equation}\label{eq:star}
+E(X,h)^2+2\SS(h)Y\,E(X,h)=V_{SS}(X,h)+\sum_{|d|<Y}E_4(h,d).
+\end{equation}
+\end{proposition}
+\begin{proof}
+$E^2+2\SS YE=\psi_2^2-\SS^2Y^2$; insert \eqref{eq:rsq}, $T_h=P_h+E_4$, and $\sum_{|d|<Y}(Y-|d|)=Y^2$.
+\end{proof}
+
+Define the \emph{excess four-point error}
+\begin{equation}\label{eq:excess}
+\widehat E_4(X,h):=\sum_{|d|<Y}E_4(h,d)-2\SS(h)Y\,E(X,h),
+\end{equation}
+so that \eqref{eq:star} reads $E(X,h)^2=V_{SS}(X,h)+\widehat E_4(X,h)$, and for any weights $w\ge0$ on a set of shifts
+\begin{equation}\label{eq:starstar}
+\sum_hw(h)E(X,h)^2=\sum_hw(h)V_{SS}(X,h)+\sum_hw(h)\widehat E_4(X,h).
+\end{equation}
+Identity \eqref{eq:rsq} summed over $h$ is the starting point of Mikawa's and Montgomery's treatments of prime pairs in progressions; here it is used for one $h$ at a time.
+
+\section{The singular-series side}\label{sec:ss}
+
+The first sum in \eqref{eq:Vss} is a Fej\'er-weighted shift sum of singular series with a fixed pattern $D=\{0,h\}$ and a free second shift $d$. In a companion manuscript \cite{J9}, not yet refereed, the author gives a proof that for $D=\{0,d_0\}$ with $d_0$ even, $\Delta_0=\{0,\pm d_0\}$, and $H\to\infty$,
+\begin{equation}\label{eq:law}
+\sum_{|d|<H}\Big(1-\frac{|d|}H\Big)\big[\SS(D\cup(D+d))\mathbf 1_{d\notin\Delta_0}-\SS(D)^2\big]=-\SS(D)\Big(\tfrac12\log^2H+c_D\log H+K_D\Big)+O_{d_0}\Big(\frac{(\log\log H)^5}{\log H}\Big),
+\end{equation}
+with explicit constants. The three shifts in $\Delta_0$, where the two copies of $D$ overlap, are kept in the sum with the value $-\SS(D)^2$; the constants below are stated in this normalisation. (For a single point, $k=1$, the same convention turns Montgomery and Soundararajan's constant $2-\gamma-\log2\pi$ for the sum over $0<|d|<H$ into $-(\gamma+\log2\pi-1)$.) Writing $e_d=\sum_{p\mid d}\frac{\log p}{p-1}$ (the prime $2$ included), $\Pi_d=\prod_{p\nmid d,\,p\ge5}(1-(p-2)^{-2})$, $\lambda_d=\sum_{p\nmid d,\,p\ge5}\frac{\log p}{(p-1)(p-3)}$,
+\begin{align}
+c_D&=2\gamma+\log2\pi-1+e_d+\mathbf 1_{3\mid d}\cdot2\SS(D)\Pi_d,\label{eq:cD}\\
+K_D&=K^*+\tfrac12e_d^2+(\log2\pi+2\gamma-1)e_d-\sum_{p\mid d}\frac{(p-4)\log^2p}{2(p-1)^2}+2\SS(D)\Pi_d\cdot\begin{cases}\log3,&3\nmid d,\\ \gamma+\log2\pi-1+\lambda_d,&3\mid d,\end{cases}\label{eq:KD}
+\end{align}
+with $K^*=-1.5422\ldots$ an absolute constant. For twin primes $c_D=2\gamma+\log4\pi-1=2.6855$, $K_D=2.9377$; for $d=6,10,30$: $c_D=7.5644,3.0878,10.1315$ and $K_D=10.2000,5.2073,14.1268$. The term $2\SS(D)\Pi_d=\SS(\{0,d,2d\})/\SS(D)$ is the triple cusp; it is why shifts divisible by $3$ behave differently throughout.
+
+The proof of \eqref{eq:law} treats $d_0$ as fixed. The deep steps --- Weil's bound for Kloosterman sums and $q$-van der Corput differencing --- contain no $d_0$ at all: $d_0$ enters only the numerators of the exponential phases, always as a unit, never a modulus. An audit of the remaining dependence (details in \cite{J35}) shows that after three elementary repairs the expansion holds with remainder $O((\log\log H)^6/\log H)$ uniformly for $d_0\le(\log H)^A$, and for $d_0\le H^{1-\varepsilon}$ under the single additional condition $\omega(d_0)\le(\log\log H)^2$, which comes from the tail of a convolution weight and is satisfied by all but a proportion $\exp(-c(\log\log H)^2)$ of the shifts and by every class of bounded $\omega$. We formulate what is used:
+
+\begin{hypothesis}[Uniform shift law]\label{hyp:A}
+For $h$ in a class $\mathcal C$ of fixed divisibility by the primes $\le y$, with $\omega(h)\le(\log\log X)^2$ and $h\le X^{1-\varepsilon}$, the first sum in \eqref{eq:Vss} together with the overlap terms, that is
+\[
+\sum_{\substack{d\notin\Delta\\|d|<Y}}(Y-|d|)\big[\SS(0,h,d,d+h)-\SS(h)^2\big]-\SS(h)^2(3Y-2h),
+\]
+equals $-\SS(h)Y(\tfrac12\log^2Y+c_h\log Y+K_h)+o(Y)$ uniformly, with $c_h$, $K_h$ given by \eqref{eq:cD}--\eqref{eq:KD} for $d=h$.
+\end{hypothesis}
+
+\begin{proposition}\label{prop:Vss}
+Under Hypothesis \ref{hyp:A}, uniformly for such $h$,
+\begin{equation}\label{eq:Vssas}
+V_{SS}(X,h)=\SS(h)I_2-\SS(h)Y\Big(\tfrac12\log^2Y+c_h\log Y+K_h\Big)+2\SS_3(0,h,2h)I_1+o(Y),
+\end{equation}
+and in particular, for $h\le X^{1-\varepsilon}$,
+\[
+V_{SS}(X,h)=\SS(h)Y\log^2Y\Big(\tfrac12-\frac{2+c_h}{\log Y}+\frac{2-K_h}{\log^2Y}\Big)+2\SS_3(0,h,2h)\,Y(\log Y-1)+o(Y).
+\]
+\end{proposition}
+\begin{proof}
+Insert Hypothesis \ref{hyp:A} into \eqref{eq:Vss}: the terms $-\SS(h)^2Y-2\SS(h)^2(Y-h)$ of \eqref{eq:Vss} are the overlap terms of the hypothesis. Then use $I_2=Y(\log^2Y-2\log Y+2)+O(h\log Y)$ and $I_1=Y(\log Y-1)-h\log h+O(h)$.
+\end{proof}
+
+The leading term is $\tfrac12\SS(h)Y\log^2Y$: the diagonal $\SS(h)I_2\sim\SS(h)Y\log^2Y$ --- the variance of a Poisson model with the right pair density --- minus half of it from the shift sum. The three pieces of \eqref{eq:Vss} have been checked separately against the primes: the shift sum in \cite{J9} ($|$sum $-$ expansion$|<0.005$ at $H\le4.6\cdot10^7$ for $d_0=2$), and $T_h(0)/P_h(0)$, $T_h(h)/P_h(h)$ to within $0.1\%$ of $1$ at $X=10^8$ for $h=2,6,10,12,30,42,60,90$. Computed exactly (as a finite sum of four-point singular series) for $1500$ shifts at $X=2^{22}$, $V_{SS}$ agrees with \eqref{eq:Vssas} without the $o(Y)$ term to the precision of the singular-series constants. A relative error $\varepsilon$ in them moves the Fej\'er sum by $\varepsilon\,\SS(h)Y^2$; the differences of $0.3\,\SS(h)Y$ ($3\nmid h$) and $0.5\,\SS(h)Y$ ($3\mid h$) that we first found, with Euler products truncated at $2\cdot10^5$, are accounted for by their relative error of $3\cdot10^{-8}$. Every exact computation below uses constants correct to $10^{-10}$.
+
+\section{A conditional equivalence}\label{sec:equiv}
+
+\begin{theorem}\label{thm:equiv}
+Assume Hypothesis \ref{hyp:A}. For any weights $w\ge0$ on $\mathcal C\cap[1,X^{1-\varepsilon}]$,
+\[
+\sum_hw(h)E(X,h)^2=\Big(\tfrac12+o(1)\Big)\sum_hw(h)\SS(h)Y\log^2Y
+\quad\Longleftrightarrow\quad
+\sum_hw(h)\widehat E_4(X,h)=o\Big(\sum_hw(h)\SS(h)Y\log^2Y\Big).
+\]
+\end{theorem}
+\begin{proof}
+Identity \eqref{eq:starstar} and Proposition \ref{prop:Vss}.
+\end{proof}
+
+Two remarks explain why the hypothesis on the right cannot be replaced by a more familiar one.
+
+\begin{remark}[The na\"ive hypothesis is false]
+One might hope to assume only that the shift-averaged four-point errors cancel, $\sum_{|d|<Y}E_4(h,d)=o(Y\log^2Y)$. By \eqref{eq:star} that would give $E(X,h)=V_{SS}/(2\SS(h)Y)+o(\log^2Y)=O(\log^2X)$, a deterministic error of logarithmic size, contradicted by the data and by the expected $\sqrt X$-oscillation of $E$. The shift-averaged four-point error is \emph{not} small: it equals $2\SS(h)Y\,E(X,h)+O(Y\log^2Y)$, the two-point error propagated, and this is visible directly (a uniform relative deficit of the four-point counts of size $2E(X,h)/\SS(h)X$ across all windows of $d$). Subtracting that part is what defines $\widehat E_4$.
+\end{remark}
+
+\begin{remark}[No pointwise four-point hypothesis suffices]
+Any bound on $E_4(h,d)$ pointwise in $d$, even $E_4\ll X^{1/2+\varepsilon}$, controls $\sum_dE_4$ only to $X^{3/2+\varepsilon}$, while the precision needed is $X\log^2X$; and any bound on $\sum_dE_4(h,d)$ alone is of the kind just excluded. So the hypothesis has to concern $\widehat E_4$, and by \eqref{eq:star} a bound on $\widehat E_4$ is a bound on $E^2-V_{SS}$. Theorem \ref{thm:equiv} is an equivalence, not a reduction to an independent conjecture. This is precisely the status of the Goldston--Montgomery and Montgomery--Soundararajan results one level down \cite{GM,MS04}: the variance of $\psi$ in short intervals is equivalent to the cancellation of the shift-averaged two-point errors $\sum_{k\le h}(h-k)E(X,k)$, and both to the pair correlation of zeros. There, as here, the content is the hypothesis. Numerically the one-level-down statement holds to high precision: for $H=10^3$ and $x\le3\cdot10^9$ the variance of smoothed prime counts in intervals of length $H$ matches the prediction from the density of the zeta zeros alone to within $10^{-3}$ relative.
+\end{remark}
+
+What the hypothesis says is that the two pairs $(n,n+h)$ and $(n+d,n+d+h)$ fluctuate as independent copies of one global pair density, apart from the correlations already in $V_{SS}$: the independence heuristic behind Hardy--Littlewood, one level up. It is measurable, since $\widehat E_4$ is the difference between the observed variance and \eqref{eq:Vssas}; see Table \ref{tab:model}.
+
+\section{The Fourier side}\label{sec:fourier}
+
+Let $S(\alpha)=\sum_{n\le X}\Lam(n)e(n\alpha)$ and, for $|h|<X$, $R(h)=\sum_{n,n+h\in[1,X]}\Lam(n)\Lam(n+h)$, so $\sum_hR(h)e(-h\alpha)=|S(\alpha)|^2$. Hardy's Ramanujan expansion $\SS(h)=\sum_q\mu^2(q)c_q(h)/\varphi(q)^2$ gives, for the model
+\[
+M_X(\alpha)=\sum_{q\le X}\sum_{(a,q)=1}\frac{\mu^2(q)}{\varphi(q)^2}\,|T(\alpha-a/q)|^2,\qquad T(\beta)=\sum_{n\le X}e(n\beta),
+\]
+the identity $\int_0^1M_X(\alpha)e(h\alpha)\,d\alpha=\SS_X(h)(X-|h|)$ with $\SS_X=\SS+O_h(1/X)$, and the mass $\int M_X=X\sum_{q\le X}\mu^2(q)/\varphi(q)=X\log X+O(X)=\sum\Lam^2+O(X)$. Hence by Parseval
+\begin{equation}\label{eq:parseval}
+\E(X)=\sum_{0<|h|<X}E(X,h)^2=\int_0^1\big(|S(\alpha)|^2-M_X(\alpha)\big)^2d\alpha+O(X^2).
+\end{equation}
+The variance over shifts is the $L^2$ distance of $|S|^2$ from its major-arc model.
+
+\subsection*{Where the mass is} Dissecting $[0,1)$ into Farey arcs of order $Q$ and attributing the mass of $(|S|^2-M_X)^2$ to the denominator of the arc, at $X=2^{26}$ with $Q=\sqrt X$: denominators $q\le X^{0.1}$ carry $1.9\%$, $q\le X^{0.3}$ carry $16\%$, $q\le X^{0.4}$ carry $40\%$. The density near small-denominator rationals is $10$--$40$ times the average but the measure there is negligible. $\E(X)$ is a statement about generic frequencies.
+
+\subsection*{The generic frequencies} On arcs with denominators in the top octave of the order-$\sqrt X$ dissection the ratio $\kappa=(\int|S|^4)(\text{measure})/(\int|S|^2)^2$ is $2.02$ ($X=2^{22}$) and $1.98$ ($2^{25}$): $S$ is a complex Gaussian there. The part of $\int|S|^2$ left after subtracting the resolved bumps $X\mu^2(q)/\varphi(q)$ at $a/q$, $q\le\sqrt X$, has a flat density across the dissection ($4.89,4.91,4.95,4.99\,X$ per unit measure in four consecutive octaves at $2^{22}$) and total
+\begin{equation}\label{eq:F}
+F=\sum_{n\le X}\Lam(n)^2-X\sum_{q\le\sqrt X}\frac{\mu^2(q)}{\varphi(q)}=X(\log X-1)-X\Big(\tfrac12\log X+\gamma+\sum_p\frac{\log p}{p(p-1)}\Big)+o(X),
+\end{equation}
+by the classical $\sum_{q\le Q}\mu^2(q)/\varphi(q)=\log Q+\gamma+\sum_p\log p/(p(p-1))+o(1)$. The square-root barrier of the dissection is literally a $\tfrac12$: half of the $L^2$ mass of $S$ is unresolved. For a complex Gaussian with local mean $m$, $\Var(|S|^2)=m^2$, so the generic frequencies contribute $F^2\sim\tfrac14X^2\log^2X$ to \eqref{eq:parseval}.
+
+\subsection*{The resolved frequencies} On the arc at $a/q$, $q\le\sqrt X$, write $S=D+F_q$ with $D=\mu(q)T(\beta)/\varphi(q)$ and $F_q(\beta)=\sum_be(ab/q)\sum_{n\equiv b\,(q)}\big(\Lam(n)-\mathbf 1_{(b,q)=1}/\varphi(q)\big)e(n\beta)$. The cross term of $(|S|^2-M_X)^2$ integrates to $2\int|D|^2|F_q|^2\approx2(X/\varphi(q)^2)|F_q(0)|^2$ since $|T|^2$ has mass $X$ concentrated where $F_q$ is essentially constant, and $\sum_{(a,q)=1}|F_q(0)|^2\approx\varphi(q)\sum_{(b,q)=1}(\psi(X;q,b)-X/\varphi(q))^2\approx\varphi(q)X(\log q+1-c_{MH})$ by Montgomery--Hooley (per modulus: Hooley's conjecture), $c_{MH}=\gamma+\log2\pi+\sum_p\log p/(p(p-1))=3.170$. Summing,
+\[
+2X^2\sum_{q\le\sqrt X}\frac{\mu^2(q)}{\varphi(q)}\big(\log q+1-c_{MH}\big)\sim2X^2\cdot\tfrac12\log^2\!\sqrt X=\tfrac14X^2\log^2X .
+\]
+Zeros enter here and only here: the per-modulus variance of primes in progressions is equivalent to the pair correlation of zeros of Dirichlet $L$-functions (Y{\i}ld{\i}r{\i}m; Bui--Keating--Smith). For $q\le\sqrt X$ this is the range $X=q^\alpha$, $\alpha\ge2$, of the $q$-analogue of Montgomery's form factor, conjectured by Chandee, Lee, Liu and Radziwi{\l}{\l} \cite{CLLR} to be $1$; they prove it under GRH for $1<\alpha<2$ over dyadic bands of conductors. In that range the variance is the diagonal term alone, so what the zeros contribute is their counting function, not their arrangement: the same leading constant is obtained from Poisson-distributed zeros of the same density. For $q=1$ we checked this directly. Over $x\in[10^8,3\cdot10^9]$ the mean square of smoothed prime counts in intervals of length $10^3$ equals the density-only diagonal to $0.05\%\pm0.08\%$, and the same computation with the first $2\cdot10^6$ zeros rearranged at random gives the same mean and spread. The conductor profile is linear in $u=\log q/\log X$ up to $u=\tfrac12$.
+
+\subsection*{The count} Both halves are $\tfrac14X^2\log^2X$; $\E(X)\sim\tfrac12X^2\log^2X$ over both signs of $h$, i.e.\ $c_3=\tfrac12$. With the finite-$X$ values of $F$ and of the Montgomery--Hooley sum (per-modulus variances clipped at $0$ for $q<e^{c_{MH}-1}\approx9$) the prediction is $57.9X^2$ against the measured $\E(2^{22})=53.3X^2$, and $91.5X^2$ against $\E(2^{26})=86.4X^2$: $8\%$ and $6\%$, closing with $X$, with nothing fitted. And the Rayleigh mean of the Gaussian gives $\int_0^1|S|\sim\tfrac{\sqrt\pi}2\sqrt{\tfrac12X\log X}$, i.e.\ $c_6^2=\pi/8$, the major arcs contributing $O(\log^2X)$ to $\int|S|$.
+
+The $\tfrac12$ of \eqref{eq:var} is thus $2\times(\tfrac12)^2$ on the Fourier side and $1-\tfrac12$ on the singular-series side. The two are different decompositions of one quantity, and their agreement on the leading constant is, beyond the data, the main reason to believe Conjecture \ref{conj:c}. The undischarged step on the Fourier side is the Gaussianity of $S$ at generic $\alpha$ with flat local variance --- a fourth-moment statement about $S$ on the minor arcs, which is $\E(X)$ in another form; on the singular-series side it is the hypothesis of Theorem \ref{thm:equiv}.
+
+\section{Numerical results}\label{sec:num}
+
+\subsection*{Methods} Primes are sieved into a bitset of odd integers; for each even $h$ the pair count is a population count of the bitset against its shift. For $X=4\cdot10^9$ and all $h\le10^5$ (13 min on two cores) the counts are stored per block of $2^{23}$ integers, so every prefix $X'\le X$ is available, with $\Lam$-weights $\log p\log(p+h)$ assigned per block as the mean over the pairs in the block (exact in the first block), checked against direct sums to $10^{-4}$ of a standard deviation. In this run prime powers are excluded, which shifts the mean of $E$ by $\approx2\SS_{\mathrm{quad}}(h)\sqrt X$, and the mean is removed within each class; these are the data of the distribution statistics below. Table~\ref{tab:model} instead uses $\psi_2$ with full $\Lam$-weights to $X=4\cdot10^9$ (prime powers included exactly; weights exact for $n<2^{23}$ and evaluated at the midpoints of sub-blocks of $2^{15}$ integers above, with error below $3\cdot10^{-4}$ standard deviations) and the second moment $\langle E^2\rangle$ with no mean removed, which is the quantity $V_{SS}$ models. Including prime powers lowers the residual by $1.4\,\SS(h)X$ on average; the class mean contributes at most $1.3\,\SS(h)X$, and $0.1$ at the two largest $X$. For $X=2^{k}$, $k\le26$, $\psi_2(X,h)$ for all $h<X$ is the autocorrelation of $\Lam$ (prime powers included) by one FFT of length $2X$, verified against direct sums to $10^{-8}$. Shifts are grouped by their odd prime factors $\le50$; within a class $\SS(h)$ varies by $<1\%$ and the constants $c_h,K_h$ by $O(\sum_{p\mid h,p>50}\log p/p)$, whose mean over the class is $0.019$, negligible against the effects reported. All models below use the exact per-shift $c_h,K_h,\SS_3(0,h,2h)$.
+
+\subsection*{Distribution across shifts} At $X=4\cdot10^9$, for the $13{,}787$ shifts $h\le10^5$ with no odd prime factor $\le50$: standardized $E$ has skewness $+0.03$, excess kurtosis $+0.06$, Kolmogorov--Smirnov $p=0.84$, $1\%$ and $99\%$ quantiles $-2.32$ and $+2.33$, largest $|z|=4.6$ where $4.0$ is expected. For the $6{,}943$ shifts divisible by $3$ and by no other odd prime $\le50$: KS $p=0.47$; for the $3{,}485$ divisible by $5$ only: $p=0.97$. The autocorrelation of $E/\sqrt{\SS}$ along $h$ within a class is below $0.03$ at lags $1$ to $100$. Figure-free summary: the errors are Gaussian and independent across shifts at this resolution.
+
+\subsection*{Variance against the model} Table \ref{tab:model} gives $\phi=\Var_hE/\langle\SS(h)\rangle X\log^2X$ for the class without small odd prime factors, the model \eqref{eq:Vssas} with exact constants, and the difference, which by \eqref{eq:starstar} is the class average of $\widehat E_4$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$X$ & $\log X$ & $\phi$ (data) & $\pm$ & $\phi$ (model) & $\langle\widehat E_4\rangle/\SS X$ & less corr.\\
+\midrule
+$8.4\cdot10^6$ & 15.94 & 0.2295 & 0.0028 & 0.2029 & $+6.8$ & $-2.0$\\
+$3.4\cdot10^7$ & 17.33 & 0.2521 & 0.0030 & 0.2258 & $+7.9$ & $-0.9$\\
+$1.3\cdot10^8$ & 18.71 & 0.2658 & 0.0032 & 0.2460 & $+6.9$ & $-1.9$\\
+$5.1\cdot10^8$ & 20.05 & 0.2776 & 0.0033 & 0.2631 & $+5.9$ & $-2.9$\\
+$2.0\cdot10^9$ & 21.42 & 0.2836 & 0.0034 & 0.2783 & $+2.4$ & $-6.4$\\
+$4.0\cdot10^9$ & 22.11 & 0.2837 & 0.0035 & 0.2853 & $-0.8$ & $-9.6$\\
+\bottomrule
+\end{tabular}
+\caption{Shifts $h\le10^5$ with no odd prime factor $\le50$ ($n=13{,}787$); $\Lam$-weights including prime powers; $\phi=\langle E^2\rangle/\langle\SS(h)\rangle X\log^2X$; model \eqref{eq:Vssas} with exact per-shift constants and the exact diagonal integral $\int_2^X\log t\log(t+h)\,dt$. The Poisson (Cram\'er) value of $\phi$ is $1+O(1/\log X)$; the conjectured limit is $\tfrac12$. The last two columns are the residual in units of $\SS(h)X$, and the residual less the correction $4\langle\SS(h)\rangle(\gamma+\log2\pi)-4.0=8.8$ discussed below.}\label{tab:model}
+\end{table}
+
+The model rises by $0.084$ across the range because of the $-(2+c_h)/\log Y$ term, and orders the four classes correctly ($\phi=0.287,0.272,0.287,0.264$ at $4\cdot10^9$ for the classes without small odd factors, with $3$, with $5$, with $15$; primes only, class mean removed). The residual is positive, $+6$ to $+8$ in units of $\SS(h)X$ up to $X=5\cdot10^8$, and falls to $+2.4$ and $-0.8$ at $2$ and $4\cdot10^9$. For the classes with $3\mid h$ it is larger, roughly $+17$ to $+32$. The size tracks $\SS(h)$ and not the triple series: at $X=2^{22}$ the residual of four classes (no small odd factor; $5\mid h$, $3\nmid h$; $3\mid h$; $15\mid h$, with $\langle\SS\rangle=1.33,1.77,2.65,3.54$) is $+6.9,+12.3,+21.2,+29.1$, on the line $10.1\,\SS(h)-6.1$ ($\chi^2=0.3$ on $2$ degrees of freedom), and the class $5\mid h$, for which $\SS_3(0,h,2h)=0$, lies on it. Computing $V_{SS}$ exactly instead of by \eqref{eq:Vssas}, for $1500$ shifts of each class at $X=2^{22}$, gives residuals $+7.2\pm1.7$ and $+21.8\pm1.7$, consistent with these. Most of the residual belongs to counts that start at $n=1$. Replacing $[1,Y]$ by $(X,X+Y]$ in the definition of $\psi_2$, with the same shifts and the model computed for that range, the residual averaged over $X=2^{21},2^{22}$ is $+1.2\pm2.1$ for the class without small odd factors (against $+7.6\pm1.4$ from the origin), and over $X=2^{21},2^{22},2^{23}$ it is $+9.2\pm2.3$ for $3\mid h$ (against $+19.8\pm1.6$); the paired differences are $+6.4\pm2.2$ and $+10.6\pm2.3$. The origin effect is a correlation across nearby scales. Splitting $\psi_2$ by dyadic ranges of $n$ at $X=2^{22}$ and comparing the covariances of the pieces with the four-point model, the excess for $3\mid h$ is $+7.7\pm1.3$ within a dyadic range, $+12.3\pm1.5$ between ranges one to three octaves apart, and $+1.3\pm0.4$ beyond; for the main class it is $+1.8\pm1.5$, $+4.5\pm1.6$ and $+0.6\pm0.5$. A count over $[1,X]$ collects the cross-octave part and one over $(X,2X]$ does not, and moving the start of the range from $1$ to $2^{16}$, $2^{19}$, $2^{22}$ lowers the $3\mid h$ residual through $+19.8$, $+16.3$, $+9.7$ accordingly. Both parts are present at $X=2^{21}$, $2^{22}$ and $2^{23}$. They are what the four-point model should be expected to miss. For a window whose length is comparable to its height, the Hardy--Littlewood model of $\psi$ itself fails: \cite{MS04} is stated for $H\le x^{1-\varepsilon}$, and the $k=1$ singular-series model variance $V_1^{HL}(W)=\sum_{n\in W}(\log n-1)+\sum_{0<|d|<Y}(Y-|d|)(\SS(d)-1)$ is $-2.415\,Y$ for $W=[1,Y]$ (its asymptotic value $-(\gamma+\log2\pi)Y$ to four digits for every $Y$ from $2^{16}$ to $2^{26}$) and $-1.03\,Y$ for $W=(Y,2Y]$, against a true value near $0$. At large $d$ the four-point series is $\SS(h)^2[1+2(\SS(d)-1)+(\SS(d+h)-1)+(\SS(d-h)-1)]+\dots$, so the model contains this $k=1$ sum four times with weight $\SS(h)^2$. Adding $-4\SS(h)^2V_1^{HL}(W)$ to the model accounts, with no fitted slope, for the dependence of the residual on the class and on the window in all $29$ cases we measured at $X=2^{21}$--$2^{23}$ (six classes; counts from $1$, offset windows and two intermediate starts; nine of them predicted before they were computed). It also gives its division between and within dyadic ranges ($4.0$ and $5.4$ per unit $\SS$, against measured $4.8\pm1.0$ and $5.4\pm1.0$). What remains at these heights is a constant $-4.0\pm0.5$ in units of $\SS(h)Y$ that we have not explained, so for counts from $1$ the corrected model exceeds \eqref{eq:Vssas} by about $\SS(h)Y(4(\gamma+\log2\pi)\SS(h)-4.0)$, a term of lower order than the main term that does not affect $c_3$. At larger heights this description fails. With the correction ($+8.8$ for this class) the first four rows of Table~\ref{tab:model} fall short by $1$ to $3$ units and the rows at $2\cdot10^9$ and $4\cdot10^9$ by $6.4$ and $9.6$. This is not sampling noise in the shifts: the $13{,}898$ shifts of the same class in $(10^5,2\cdot10^5]$ give $+7.3,+7.9,+4.8,+7.3,+6.2,+2.0$ at the same $X$, and the two residual curves are correlated ($r=0.49$ over $476$ values of $X$). In disjoint windows $(X_0,2X_0]$, where the corrected prediction is $+1.5$ at every height, the two sets together give $+2.2\pm0.8$ at $X_0=8.4\cdot10^6$, $+5.7$ and $+6.1$ ($\pm1.0$) at $X_0=1.7$ and $3.4\cdot10^7$, and $+0.1\pm0.6$ on average from $1.3\cdot10^8$ to $2\cdot10^9$. The part of the residual left by the correction is therefore not a constant: it depends on the height by several units of $\SS(h)Y$, coherently across independent sets of shifts. We have not identified it. It is of relative order $1/\log^2X$ and does not bear on the constant $\tfrac12$. Over the full range $0<h<X$ at $X=2^{26}$, for the same class, with $Y=X-h$ in \eqref{eq:Vssas} and $\phi=\langle E^2\rangle/\langle\SS(h)Y\rangle\log^2X$, the data rise from $\phi=0.260$ ($h<10^{-3}X$) to $0.337$ ($0.9X\le h<0.99X$) and the model from $0.236$ to $0.295$. The residual is $+7.2$ to $+8.7$ in units of $\SS(h)Y$ for $h<0.7X$ and $+12.6$ to $+14.1$ above; at $X=2^{22}$ it is $+6.0$ to $+8.7$ over the whole range (bins of at least $1000$ shifts). With the correction $-4\SS(h)^2V_1^{HL}([1,Y])$ it is $-4.1$ to $-5.6$ for $h<0.7X$, close to the constant found above, and $-0.2$ to $+1.3$ for $h\ge0.7X$. The class $5\mid h$ behaves in the same way. For $3\mid h$ the comparison holds only while $h$ is small against $X$ (residual $+22$ to $+24$ for $h<0.06X$, $+29$ at $h\approx0.1X$, $+56$ to $+92$ beyond), presumably because the constants $c_h,K_h$ count the triple cusp at $d=\pm h$ in full, while in the sum over $|d|<Y$ it carries the weight $1-h/Y$ and is absent for $h\ge Y$.
+
+\subsection*{The mean square and the $L^1$ norm} Table \ref{tab:EL} gives $\E(X)/(X^2\log^2X)$ over both signs (the normalization of \cite{CHHL}, whose last value is $0.169$ at $X=10^5$), and $(\int_0^1|S|)^2/(X\log X)$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$X$ & $\log X$ & $\E(X)/X^2\log^2X$ & $(\int|S|)^2/X\log X$ & $\tfrac12-(\int|S|)^2/X\log X$\\
+\midrule
+$2^{18}$ & 12.48 & 0.191 & 0.3945 & 0.1055\\
+$2^{20}$ & 13.86 & 0.209 & 0.3970 & 0.1030\\
+$2^{22}$ & 15.25 & 0.229 & 0.3983 & 0.1017\\
+$2^{24}$ & 16.64 & 0.249 & 0.3996 & 0.1004\\
+$2^{26}$ & 18.02 & 0.266 & 0.4006 & 0.0994\\
+\midrule
+conjectured limit & & $\tfrac12$ & $\pi/8=0.3927$ & $0.1073$\\
+\bottomrule
+\end{tabular}
+\caption{Mean square over all shifts and the $L^1$ norm of $S$.}\label{tab:EL}
+\end{table}
+
+The mean square rises by about $0.019$ per step of the table, as the $-(2+c_h)/\log X$ term of \eqref{eq:var2} dictates, and is $0.27$ at $2^{26}$ against the limit $0.5$: a slow approach, as for primes in short intervals. The $L^1$ ratio sits $0.5$--$2\%$ above $\pi/8$ and drifts upward by $0.0011$ per unit of $\log X$; the major arcs contribute to $\int|S|$ at relative order $(\log X)^{-1/2}$ and the resolved mass is below $\tfrac12X\log X$ by $2.3X$, corrections of both signs and of order $1/\log X$, so the data neither confirm nor exclude the limit $\pi/8$; they do show a stable deficit of $0.10$ against the ceiling $\tfrac12$ of \cite{CHHL}.
+
+\section{Relation to earlier work and what a proof would need}
+
+Montgomery and Soundararajan \cite{MS02} write $\psi_2(X,k)=\SS(k)X+E(X,k)$, note Brent's evidence for $E\ll X^{1/2+\varepsilon}$, and expect enough cancellation in $\sum_{k\le h}(h-k)E(X,k)$ for the variance of primes in short intervals to be $hX\log(X/h)+BhX$; they conjecture nothing about the distribution of $E$ over $k$. The function-field analogue is instructive: Keating and Roditty-Gershon \cite{KRG} show that over $\mathbb F_q[T]$ the shift-averaged two-point error has a definite nonzero mean, so square-root cancellation fails pointwise in the shift; we do not read the positive residual of Table \ref{tab:model} as an integer analogue of this, since most of it is accounted for by the failure of the singular-series model for windows comparable to their height (\S\ref{sec:num}); what is left, a height-dependent term of a few units of $\SS(h)X$, is unresolved. Goldston, Ziegler Hunts and Ngotiaoco \cite{GZN} find a $-\tfrac14N^2\log^2N$ in $\sum_{k\le N}(N-k)^2\SS(k)^2$ on the singular-series side; it is the same triple pole that produces the $\tfrac12\log^2H$ of \eqref{eq:law}.
+
+A proof of Conjecture \ref{conj:c} along the lines of \cite{CHHL} needs $(\int|S|)^2\le(\tfrac12-\delta)X\log X$ for some $\delta>0$, and the truth, if \S\ref{sec:fourier} is right, is $\delta=0.107$. Their Theorem 5 is obtained from the major arcs of order $\sqrt X$ carrying half the $L^2$ mass; improving it by a constant requires a Cauchy--Schwarz deficit for $|S|$ on the minor arcs, i.e.\ a lower bound for the variance of $|S|^2$ there, which is \eqref{eq:parseval} again. Along the lines of \S\ref{sec:ss}, a proof needs the hypothesis of Theorem \ref{thm:equiv}. Unconditional second-moment information about primes in progressions exists only for moduli $q\ge X(\log X)^{-A}$ (Montgomery--Hooley), while the arc decomposition of \S\ref{sec:fourier} needs $q\le\sqrt X$; the Siegel--Walfisz gap between the two is where $\E(X)$ lives. Conditionally, GRH together with Hooley's conjecture averaged over $q\le X^{1/2}/\log^4X$ gives $\E(X)\gg X^2\log^2X$ by the argument of \S\ref{sec:fourier} made rigorous (with a loss in the constant from the width of the arcs on which $F_q$ is constant); we do not pursue this here.
+
+\section*{Data and code}
+The main programs (experiments 29--31: the per-block pair-count sieve, the block analysis and model comparison, the full-range model and the Fourier-side moments) are in \url{code/} of this paper's folder of the repository. Some auxiliary programs, the per-block pair counts for $h\le10^5$ at $X=4\cdot10^9$, and the FFT data at $X=2^{22}$ are available from the author.
+
+\begin{thebibliography}{9}
+\bibitem{CLLR} V.~Chandee, Y.~Lee, S.-C.~Liu, M.~Radziwi{\l}{\l}, \emph{Simple zeros of primitive Dirichlet $L$-functions and the asymptotic large sieve}, Q. J. Math. 65 (2014); arXiv:1211.6725.
+\bibitem{CHHL} L.~Chou, S.~Haag, J.~Huryn, A.~Ledoan, \emph{The error term in counting prime pairs}, J. Number Theory 278 (2026), 422--450; arXiv:2308.14888.
+\bibitem{GM} D.~A.~Goldston, H.~L.~Montgomery, \emph{Pair correlation of zeros and primes in short intervals}, in: Analytic Number Theory and Diophantine Problems, Birkh\"auser 1987, 183--203.
+\bibitem{GZN} D.~A.~Goldston, J.~Ziegler Hunts, T.~Ngotiaoco, \emph{The tail of the singular series for the prime pair and Goldbach problems}, Funct. Approx. Comment. Math. 56 (2017); arXiv:1409.2151.
+\bibitem{J9} Y.~Jiang, \emph{Correlations of singular series for a fixed prime pair: the remainder after the cusp models tends to zero}, manuscript (2026); \url{papers/singular-series-pair-law/} in \url{https://github.com/yindeng/prime-numbers-papers}.
+\bibitem{J35} Y.~Jiang, \emph{Uniformity in the shift of the pair law}, unpublished notes (2026), available from the author.
+\bibitem{KRG} J.~P.~Keating, E.~Roditty-Gershon, \emph{Arithmetic correlations over large finite fields}, Int. Math. Res. Not. 2016; arXiv:1505.01970.
+\bibitem{V88} R.~C.~Vaughan, \emph{The $L^1$ mean of exponential sums over primes}, Bull. London Math. Soc. 20 (1988), 121--123.
+\bibitem{MS02} H.~L.~Montgomery, K.~Soundararajan, \emph{Beyond pair correlation}, in: Paul Erd\H os and his Mathematics I, Bolyai Soc. Math. Stud. 11 (2002), 507--514; arXiv:math/0003234.
+\bibitem{MS04} H.~L.~Montgomery, K.~Soundararajan, \emph{Primes in short intervals}, Comm. Math. Phys. 252 (2004), 589--617.
+\end{thebibliography}
+\end{document}

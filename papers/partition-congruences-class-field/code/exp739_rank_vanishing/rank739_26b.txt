@@ -1,0 +1,9 @@
+# # primelab commit c4ae34b4e912848999fa448ef072ab2b67b294cf
+# out739_26b.txt l 7
+# chi2 rank twists vanishing share
+1 0 5564 277 0.0498
+1 1 1017 98 0.0964
+1 2 2 0 0.0000
+-1 0 5575 0 0.0000
+-1 1 1011 292 0.2888
+-1 2 2 0 0.0000

@@ -1,0 +1,22 @@
+Exp 130 — do integer window variances approach the z-measure limit?  Pre-registration, 28 Oct 2026, the experiment record.
+Committed before any measurement.
+
+MEASURED: V(theta, x) = Var over windows W of length Y of sum_{n in W} z^Omega(n), divided by Y * mean |z|^(2 Omega),
+variance about a quadratic trend in the window index (as exp 125), block errors.  Y = round(x^theta).
+  z in {0.5, i, 0.5+0.5i} (dials z^Omega(n) and conj; for real z the weight is real)
+  theta in {0.2, 0.3, 0.4}
+  x0 in {1e9, 1e11, 1e13, 1e15, 1e17}, region [x0, x0 + N), N = min(2000 Y_max, 2e9) with Y_max the theta = 0.4 window
+  (so >= 2000 windows except theta = 0.4 at 1e15 (2000) and 1e17 (~317)).
+
+TARGETS (theory; primelab.zmeasure, proved identity of exp 129):
+  V*(theta):          z = 0.5: 0.18338, 0.11624, 0.07231;   z = i: 0.92707, 0.83793, 0.71777;   z = 0.5+0.5i: 0.33524, 0.21815, 0.13601
+  plain 1 - C theta^k: z = 0.5: 0.1485, 0.0577, -0.0126;    z = i: 0.9265, 0.8346, 0.7059;      z = 0.5+0.5i: 0.2856, 0.1251, -0.0103
+  (theta = 0.2, 0.3, 0.4).
+
+ANALYSIS: weighted least-squares fit V(x) = V_inf + a/L, L = log(x0 + N/2), over the five heights; sigma(V_inf) from the fit.
+
+PREDICTIONS
+P1 For each of the 9 (z, theta): |V_inf - V*(theta)| <= max(3 sigma(V_inf), 0.03).
+P2 For each of the 9 (z, theta): |V(1e17) - V*| < |V(1e9) - V*|  (the data move toward V*).
+P3 For z = 0.5 and z = 0.5+0.5i at theta = 0.3 and 0.4 (where the plain curve and V* differ by >= 0.05):
+   V_inf is closer to V* than to the plain curve.

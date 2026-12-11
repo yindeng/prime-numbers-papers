@@ -1,0 +1,23 @@
+Exp 126 — does the singular-series route reproduce the z-measure?  Pre-registration, 28 Oct 2026, the experiment record.
+Committed before either curve below is computed.
+
+Disclosure: in the chat of Oct 27 (exp 125 design) I computed the lag sums S(Y) for z^Omega at z = 0.5, 0.5+0.5i, i,
+-0.5 to Y = 1e6 and compared them with a guessed constant (1/Gamma(1+kappa) times a ratio of Selberg–Delange constants);
+the ratio drifted (0.61 -> 0.69 for z = 0.5) and did not settle. Nothing about F_z has been computed.
+
+OBJECTS (real z, kappa = (z-1)^2)
+  HL curve:  V_HL(theta) = lim_{x->oo} [1 - rho(x) + rho(x) S(x^theta)],  S(Y) = 2 sum_{0<j<Y} (1 - j/Y)(Sing(j) - 1),
+             rho(x) = (mean f)^2 / mean f^2 at height x (Selberg–Delange constants), for f = d_z and f = z^Omega.
+  RMT curve: F_z(1 - theta), F_z(s) = lim_n P(lambda_1 <= s n) under the z-measure M_{z,z} on partitions of n
+             (Gorodetsky–Rodgers Thm 1.8; their delta = our theta).
+
+PREDICTIONS
+Q1 (shape of the HL limit): V_HL(theta) = 1 - C_z theta^kappa with C_z = 1 within 0.02, for d_z and z^Omega alike,
+   at z in {0.5, 0.75, 1.25, 2}.  (So V_HL(0) = 1 and V_HL(1) = 0, like F_z.)
+Q2 (agreement below the square-root barrier): |V_HL(theta) - F_z(1 - theta)| <= 0.02 for all theta in (0, 1/2],
+   at z in {0.5, 0.75, 1.25, 2}.
+Q3 (breakdown above it): for every one of those z there is a theta in (1/2, 1) with |V_HL(theta) - F_z(1-theta)| > 0.02.
+   (For d_2: F_2 vanishes on [0, 1/2], so F_2(1 - theta) = 0 for theta >= 1/2 while 1 - theta > 0.)
+
+Each prediction is graded per z; extrapolations (n -> oo for F_z, Y -> oo for S) are reported with their spread,
+and a prediction counts as passed only if it holds across that spread.

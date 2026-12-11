@@ -1,0 +1,5 @@
+# primelab commit 4dc94bdd6d94ccf993ef21f0cedeb64721c0e1cf
+N in [10000000, 11000000), S=5/block, 3000 zeros; terms in 3507 s, diag 1.20423e+15
+  TOTAL: exact far +0.0045, near -0.0048; steady closed form -0.0122 (e = 0.376); far - steady +0.0168
+  exp 225 P1: far in [-0.0254, +0.0010] -> FAIL
+  UP   : exact far -0.0019, near -0.0025; steady closed form -0.0015 (e = 0.107); far - steady -0.0004

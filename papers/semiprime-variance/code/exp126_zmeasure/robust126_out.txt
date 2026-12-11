@@ -1,0 +1,10 @@
+post-hoc robustness (not pre-registered): z = 0.3, 1.5, 3
+z=0.3: max |V*-F| for theta<=1/2: 5.7e-03;  first theta>1/2 with |V*-F|>1e-3: 0.8200000000000001
+z=1.5: max |V*-F| for theta<=1/2: 5.7e-02;  first theta>1/2 with |V*-F|>1e-3: 0.6
+z=3: max |V*-F| for theta<=1/2: 1.2e-03;  first theta>1/2 with |V*-F|>1e-3: 0.56
+   d_3 theta=0.1: F=0.97492  V*=0.97476
+   d_3 theta=0.2: F=0.77262  V*=0.77291
+   d_3 theta=0.3: F=0.40280  V*=0.40302
+   d_3 theta=0.4: F=0.10004  V*=0.10003
+   d_3 theta=0.6: F=0.00001  V*=-0.02581
+   d_3 theta=0.7: F=0.00000  V*=-0.24389

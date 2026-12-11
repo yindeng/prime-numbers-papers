@@ -1,0 +1,1 @@
+max |Lambda(m) - lambda(m) sum_q|m lambda(q) h(q)| over m <= 100000: 1.60e-14; h >= 0: True

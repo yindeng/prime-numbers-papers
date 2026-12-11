@@ -1,0 +1,4 @@
+ssumf f 1073741824 0 0 2 > out/f_1073741824_0_2_h0.txt.tmp && mv out/f_1073741824_0_2_h0.txt.tmp out/f_1073741824_0_2_h0.txt
+ssumf f 1073741824 2 0 2 > out/f_1073741824_0_2_h2.txt.tmp && mv out/f_1073741824_0_2_h2.txt.tmp out/f_1073741824_0_2_h2.txt
+ssumf f 1073741824 0 0 6 > out/f_1073741824_0_6_h0.txt.tmp && mv out/f_1073741824_0_6_h0.txt.tmp out/f_1073741824_0_6_h0.txt
+ssumf f 1073741824 6 0 6 > out/f_1073741824_0_6_h6.txt.tmp && mv out/f_1073741824_0_6_h6.txt.tmp out/f_1073741824_0_6_h6.txt

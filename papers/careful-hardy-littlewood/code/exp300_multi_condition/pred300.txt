@@ -1,0 +1,9 @@
+Exp 300 pre-registration.  Written after a brute-force validation of multi300 at N = 3000; nothing else
+computed.  Run: ./multi300 1000000000.  Counts capped at 8.  Graded cells: those with at least 1e5 members.
+z = (cell sum of the parity) / sqrt(cell count).
+
+P1  lambda(n+2) given (Omega(n), Omega(n+1)) (A cells): max |z| <= 4.5; rms over graded cells in [0.8, 1.2].
+P2  lambda(n+1) given (Omega(n), Omega(n+2)) (B cells, the middle point): max |z| <= 4.5; rms in [0.8, 1.2].
+P3  lambda(n+3) given (Omega(n), Omega(n+1), Omega(n+2)) (C cells): max |z| <= 4.5; rms in [0.8, 1.2].
+P4  control: the mean of the count Omega(n+2) differs across the graded A cells by more than 1.0 (max - min), so the
+    conditioning carries information about n+2's factorisation even though it carries none about its parity.

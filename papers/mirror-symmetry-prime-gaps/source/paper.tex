@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}\newtheorem{lemma}[proposition]{Lemma}\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[proposition]{Remark}
+\title{Reflection and translation symmetries of consecutive primes in residue classes:\\ gap distributions and triples up to $10^{13}$\\
+\large Draft 1 (not refereed; conditional and numerical)}
+\author{Yindeng Jiang}
+\date{November 12, 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+Lemke Oliver and Soundararajan (LOS) conjectured that the number of consecutive primes $p<p'$ with $p\equiv a$, $p'\equiv b\pmod q$ equals,
+up to $O(x^{1/2+\epsilon})$, the number with $p\equiv-b$, $p'\equiv-a$, and, for prime-power moduli, that it is unchanged by
+certain shifts of the classes. Their derivation from the Hardy--Littlewood (HL) conjecture works gap by gap. We write the argument
+out as a conditional proposition about the whole gap-length distribution. We note its form for composite $q$: shifts by multiples
+of $\mathrm{rad}(q)$, so that for $q=2^i3^j$ the HL statistics depend on $b-a$ only. We also note its form for runs of three
+consecutive primes, where the reflection swaps the two gaps. We then test these consequences on all consecutive primes below
+$10^{12}$ ($3.76\cdot10^{10}$ pairs), with pre-registered tests:
+\begin{itemize}
+\item mirror-related gap histograms agree (pooled $\chi^2/\mathrm{dof}$ between $0.72$ and $1.13$ over ten moduli and three heights);
+\item so do shift-related ones ($0.83$--$1.01$, $q=4,8,9,12,24$), and the crossed gap moments of consecutive triples (max $|z|=4.03$ over about $3500$ comparisons per height);
+\item cells that HL says differ are separated by $\chi^2/\mathrm{dof}\approx10^4$--$10^5$.
+\end{itemize}
+We also record an elementary identity: summed over $b$, the count violations of the mirror equal the race $\pi(a)-\pi(-a)$, so
+Chebyshev's bias is the only source of count asymmetry at that level. Finally, we give a cautionary example. A $2.9\sigma$ post hoc
+tilt between $1\to1$ and $3\to3$ gaps mod $4$ below $10^{12}$ disappeared ($z=-1.0$) on fresh primes in $(10^{12},10^{13}]$, as both
+symmetries require.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/mirror-symmetry-prime-gaps/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{Setting}
+For $q\ge1$, $a$ with $(a,q)=1$ and $g\ge1$, let
+\[
+N_g(x;a)=\#\{p\le x:\ p\equiv a\ (q),\ p+g\ \text{prime},\ p+j\ \text{composite for }0<j<g\}.
+\]
+A consecutive pair $(p,p+g)$ with $p\equiv a$ lies in the cell $(a,b)$ with $b\equiv a+g\pmod q$. For a finite $H\subset\mathbb Z_{\ge0}$, let
+$\pi_H(x;q,a)=\#\{n\le x:\ n\equiv a\ (q),\ n+h\text{ prime }\forall h\in H\}$. Write
+\[
+\mathfrak S_q(H;a)=\frac1q\prod_\ell\Big(1-\frac1\ell\Big)^{-|H|}\beta_\ell,\qquad
+\beta_\ell=\begin{cases}1-\nu_\ell(H)/\ell,&\ell\nmid q,\\ \mathbf 1[\,a+h\not\equiv0\ (\ell)\ \forall h\in H\,],&\ell\mid q,\end{cases}
+\]
+with $\nu_\ell(H)$ the number of residues of $H$ mod $\ell$.
+
+\textbf{Hypothesis HL-AP$(K)$.} $\pi_H(x;q,a)=\mathfrak S_q(H;a)\,\mathrm{Li}_{|H|}(x)+O(x(\log x)^{-K})$, where
+$\mathrm{Li}_k(x)=\int_2^x dt/\log^k t$.
+
+\section{The symmetries (after LOS, \S2)}
+\begin{lemma}\label{lem}
+For $H\subseteq[0,g]$:
+\begin{enumerate}
+\item $\mathfrak S_q(H;a)=\mathfrak S_q(g-H;-a-g)$;
+\item $\mathfrak S_q(H;a)=\mathfrak S_q(H;a+c)$ whenever $\mathrm{rad}(q)\mid c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+\item $h\mapsto g-h$ is a bijection mod every $\ell$. For $\ell\mid q$, $(-a-g)+(g-h)=-(a+h)$.
+\item Only $a\bmod\ell$ for $\ell\mid q$ enters.
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}\label{prop}
+Fix $q,g,K$ and assume HL-AP$(K)$ for all $H\subseteq[0,g]$. Then
+\[
+N_g(x;a)-N_g(x;-a-g)\ll x(\log x)^{-K}\quad\text{and}\quad
+N_g(x;a)-N_g(x;a+c)\ll x(\log x)^{-K}\quad(\mathrm{rad}(q)\mid c).
+\]
+\end{proposition}
+\begin{proof}
+By inclusion--exclusion over the interior,
+$N_g=\sum_{T\subseteq[1,g-1]}(-1)^{|T|}\pi_{\{0,g\}\cup T}$. The map $T\mapsto g-T$ preserves $|T|$, and
+$g-(\{0,g\}\cup T)=\{0,g\}\cup(g-T)$. Apply Lemma~\ref{lem} term by term.
+\end{proof}
+
+\begin{remark}
+This is the argument LOS give after their (2.9) for a fixed gap $h$, there as a heuristic toward their Conjectures~1.5--1.6.
+LOS state the count version, with error $O(x^{1/2+\epsilon})$, for $r$-tuples, and the shift version for prime powers.
+We found no source that states the distributional form, the $\mathrm{rad}(q)$ form for composite $q$, or the swap of gaps for triples;
+all three are immediate from the argument. The paper of Ash, Beltis, Gross and Sinnott (2011), which LOS report notes such symmetries
+for pairs, was not available to us.
+\end{remark}
+
+\begin{corollary}
+Under the same hypothesis, at every order in $1/\log x$ and for gap statistics truncated at any fixed $G$:
+\begin{enumerate}
+\item the gap distribution of the cell $(a,b)$ equals that of $(-b,-a)$ and that of $(a+c,b+c)$ with $\mathrm{rad}(q)\mid c$;
+\item for $q=2^i3^j$ it depends on $b-a$ only;
+\item for consecutive triples in classes $(a,b,c)$ with gaps $(g_1,g_2)$, the reflection gives $(-c,-b,-a)$ with gaps $(g_2,g_1)$;
+\item for $q=1$, a sequence of consecutive gaps and its reverse are equally frequent.
+\end{enumerate}
+\end{corollary}
+For each prime $\ell\ge5$ dividing $q$, the cells with $b-a\equiv0\pmod\ell$ fall into $(\ell-1)/2\ge2$ classes. Between those classes,
+HL's prediction differs at relative order $1/\log x$; this is the LOS bias. For example, the full HL inclusion--exclusion at $x=10^{12}$
+gives ratios $0.935$ ($g=6$) and $0.872$ ($g=16$) between the cells $(2,3)$ and $(1,2)$ mod $5$.
+
+\begin{remark}[The count identity]
+Exactly, $\sum_b[N(a,b)-N(-b,-a)]=\pi_F(a)-\pi_B(-a)$, where $\pi_F(a)$ counts pairs starting in class $a$ and $\pi_B(-a)$ counts pairs
+ending in class $-a$. Up to a boundary term of $\pm1$, this is the race $\pi(x;q,a)-\pi(x;q,-a)$. So the summed count violations of the
+mirror are Chebyshev's bias, of size $\sqrt x$, far below every $x(\log x)^{-K}$. For $q=3,4$ there is a single violating pair, and the
+identity pins it down completely.
+\end{remark}
+
+\section{Numerical tests}
+All tests were registered before the counting runs; the registration files (\texttt{pred*.txt}) are in the code folders.
+
+\textbf{Means (exp.~255, $17\le p<10^{12}$).} The mean gap after primes $\equiv a$ equals the mean gap before primes $\equiv -a$ to
+within $3.05$ standard errors, about $3\cdot10^{-5}$ relative, for ten moduli. The forward means differ by class by up to $3$.
+
+\textbf{Distributions and triples (exp.~263, $17\le p<10^{12}$).} The tests are $\chi^2$ homogeneity of gap histograms, conditional on cell
+totals, pooled per modulus:
+\begin{itemize}
+\item mirror pairs: $\chi^2/\mathrm{dof}\in[0.72,1.13]$, smallest $p=0.087$ (thirty moduli and height combinations);
+\item full group of mirror and shifts ($q=4,8,9,12,24$): $[0.83,1.01]$, smallest $p=0.44$;
+\item control (same $b-a$, different HL class; $q=5,7,11,15$): $1.1\cdot10^4$ to $1.5\cdot10^5$ at $10^{12}$, growing in proportion to the counts.
+\end{itemize}
+For triples, the crossed comparisons (mean $g_1$ against the mirror's mean $g_2$, and vice versa), the means of $g_1g_2$ and the counts give
+$\max|z|\le3.98$; the shifts give $\max|z|\le4.03$.
+
+\textbf{A post hoc tilt that was not real (exp.~256).} Below $10^{12}$, $\ell(1,1)-\ell(3,3)=+0.00105\pm0.00037$ mod $4$. This was the
+largest of about ten post hoc looks. A registered retest on $(10^{12},10^{13}]$ ($3.1\cdot10^{11}$ pairs) gave $-0.00014\pm0.00014$. Mod $4$
+the two cells are related by both the mirror and the shift, so HL requires equality twice over.
+
+\section{Limits}
+\begin{itemize}
+\item Everything is conditional on HL with error $O(x(\log x)^{-K})$ for all $K$. Means over all gaps need uniformity in $g$.
+\item The numerics stop at $10^{12}$ (distributions) and $10^{13}$ (the mod-$4$ means).
+\item Standard errors treat gaps as independent within a cell. Exp.~255's pooled $\chi^2$ supports this at about $1$ per degree of freedom.
+\end{itemize}
+
+\end{document}

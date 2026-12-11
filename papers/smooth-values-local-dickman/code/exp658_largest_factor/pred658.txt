@@ -1,0 +1,19 @@
+Exp 658 pre-registration: the largest prime factor P+ of n^2+1.
+
+For a >= 1, P+ > n^a iff the cofactor m = (n^2+1)/P+ is < (n^2+1)/n^a. Models (ana658.py):
+ U  uniform roots: P(P+ > n^a) = ln(ln(n^2+1)/(a ln n)).
+ BH cofactor sum: P(P+ > n^a) = sum_{m < (n^2+1)/n^a} w(m)/ln((n^2+1)/m), w(m) = rho(m) C_m/m (Bateman-Horn for
+    (n^2+1)/m prime; C_m = 1.3728134628 prod_{q|m} c_q, c_2 = 2, c_q = (1-1/q)/(1-2/q)); sum_{m<=M} w(m) = ln M + K,
+    K = 1.626871 (kconst658.py), so BH = U + K/ln(n^2+1) for large cofactor ranges.
+Code: lpf658.c (sieve by roots of -1 mod p for all p <= NHI; checked against sympy for n <= 3000).
+
+Calibration (looked at; n in [1e7, 2e7], calib658.txt, calib658_ana.txt): G = #(P+ > n) 0.742802 vs BH 0.742888
+(z -0.62), U 0.693147 (z +340); 10 a-bins on [1, 2]: chi^2 BH 2.9, U 6.5e5 (U fits bins in [1, 1.7) to |z| < 1.7);
+cofactor counts m <= 2000: total z -0.18, chi^2 173.6 on 359 (sub-Poisson).
+
+Test (not looked at): n in [1e8, 2e8], model grid NG = 20000 (run658.sh).
+P1 G vs BH: |z| < 3.
+P2 10 a-bins (width 0.1 on [1, 2]) vs BH: chi^2 < 25.2 (p 0.005, 10 dof).
+P3 the 7 bins in [1.0, 1.7) vs U: chi^2 < 20.3 (p 0.005, 7 dof).
+P4 cofactor counts m <= 2000: total vs BH |z| < 3, and chi^2 per admissible m < 1.3.
+Everything else (a < 1, Dickman comparisons) is post hoc.

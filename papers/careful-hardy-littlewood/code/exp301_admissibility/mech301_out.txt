@@ -1,0 +1,10 @@
+sqrt2: d=2: share lambda(f(dn)) = lambda(d) lambda(f(n)) = 0.7499  (exact f(dn) = d f(n): 0.5000; among the rest 0.4998)
+sqrt2: d=3: share lambda(f(dn)) = lambda(d) lambda(f(n)) = 0.6668  (exact f(dn) = d f(n): 0.3333; among the rest 0.5002)
+sqrt2: d=4: share lambda(f(dn)) = lambda(d) lambda(f(n)) = 0.6257  (exact f(dn) = d f(n): 0.2500; among the rest 0.5009)
+sqrt2: d=5: share lambda(f(dn)) = lambda(d) lambda(f(n)) = 0.6001  (exact f(dn) = d f(n): 0.2000; among the rest 0.5001)
+pi: d=2: share lambda(f(dn)) = lambda(d) lambda(f(n)) = 0.7500  (exact f(dn) = d f(n): 0.5000; among the rest 0.5001)
+pi: d=3: share lambda(f(dn)) = lambda(d) lambda(f(n)) = 0.6664  (exact f(dn) = d f(n): 0.3333; among the rest 0.4996)
+pi: d=4: share lambda(f(dn)) = lambda(d) lambda(f(n)) = 0.6250  (exact f(dn) = d f(n): 0.2500; among the rest 0.5000)
+pi: d=5: share lambda(f(dn)) = lambda(d) lambda(f(n)) = 0.5999  (exact f(dn) = d f(n): 0.2000; among the rest 0.4998)
+XOR1 control: d=2: share = 0.4999
+XOR1 control: d=3: share = 0.4999

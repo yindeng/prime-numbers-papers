@@ -1,0 +1,36 @@
+# curve 37a file ../exp728_sha_tamagawa/out728_37a.txt
+# fit at T = 4: N 5 log2 a 6.045
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 2200 0.0000 4.668 0.0521 5.085
+4 4237 0.1050 5.457 0.1038 5.457
+16 274 0.1971 6.226 0.1998 6.044
+# curve 66a file ../exp728_sha_tamagawa/out728_66a.txt
+# fit at T = 4: N 4 log2 a 6.071
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 514 0.0000 4.840 0.0465 5.254
+4 1000 0.0920 5.590 0.0926 5.590
+16 219 0.2009 6.150 0.1804 6.130
+# curve 37a file ../exp729_twist_tamagawa_class/out729_37a.txt
+# fit at T = 4: N 8 log2 a 6.817
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 2499 0.0000 4.947 0.0484 5.460
+4 5005 0.0971 5.823 0.0962 5.823
+16 393 0.2163 6.391 0.1849 6.394
+# curve 66a file ../exp729_twist_tamagawa_class/out729_66a.txt
+# fit at T = 4: N 4 log2 a 6.196
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 496 0.0000 5.341 0.0446 5.363
+4 992 0.0857 5.689 0.0886 5.689
+16 251 0.1873 6.276 0.1735 6.215
+# curve 37a file ../exp731_twist_discretisation/out731_37a.txt
+# fit at T = 4: N 7 log2 a 6.952
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 3074 0.0000 5.402 0.0442 5.673
+4 6261 0.0872 6.001 0.0864 6.001
+16 527 0.1575 6.682 0.1682 6.535
+# curve 66a file ../exp731_twist_discretisation/out731_66a.txt
+# fit at T = 4: N 7 log2 a 6.796
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 481 0.0000 5.010 0.0466 5.538
+4 1009 0.0922 5.880 0.0913 5.880
+16 245 0.1673 6.547 0.1767 6.430

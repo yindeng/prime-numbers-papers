@@ -1,0 +1,14 @@
+# primelab commit 1771c4d8f55335a47ca4cc0addc664619d52de67
+1e10 Y=32 N=200000000 z=0.5: offset s=0: 0.21067; mean over 32 offsets 0.21284 (spread of single offsets: sd 0.00143, min 0.21044, max 0.21535)
+1e10 Y=32 N=200000000 z=1j: offset s=0: 0.94230; mean over 32 offsets 0.94195 (spread of single offsets: sd 0.00161, min 0.93925, max 0.94467)
+1e10 Y=32 N=200000000 z=(0.5+0.5j): offset s=0: 0.39392; mean over 32 offsets 0.39938 (spread of single offsets: sd 0.00330, min 0.39392, max 0.40688)
+# primelab commit 1771c4d8f55335a47ca4cc0addc664619d52de67
+1e12 Y=63 N=200000000 z=0.5: offset s=0: 0.21344; mean over 63 offsets 0.21570 (spread of single offsets: sd 0.00476, min 0.21109, max 0.23511)
+1e12 Y=63 N=200000000 z=1j: offset s=0: 0.94137; mean over 63 offsets 0.94363 (spread of single offsets: sd 0.00235, min 0.93970, max 0.94982)
+1e12 Y=63 N=200000000 z=(0.5+0.5j): offset s=0: 0.39568; mean over 63 offsets 0.40146 (spread of single offsets: sd 0.00629, min 0.39510, max 0.42758)
+# primelab commit 1771c4d8f55335a47ca4cc0addc664619d52de67
+1e14 Y=126 N=200000000 z=0.5: offset s=0: 0.21550; mean over 126 offsets 0.21542 (spread of single offsets: sd 0.00068, min 0.21437, max 0.21745)
+1e14 Y=126 N=200000000 z=1j: offset s=0: 0.94477; mean over 126 offsets 0.94561 (spread of single offsets: sd 0.00102, min 0.94372, max 0.94826)
+1e14 Y=126 N=200000000 z=(0.5+0.5j): offset s=0: 0.39983; mean over 126 offsets 0.39959 (spread of single offsets: sd 0.00163, min 0.39701, max 0.40553)
+
+[exited with code 0]

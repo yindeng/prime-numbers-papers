@@ -1,0 +1,8 @@
+curve 35 (l = 3): 8328 twists, max dev 3.8e-10, classes {'g': 4156, 'u': 4172}
+P1: class u, l | x: 4172/4172; exceptions [] -> PASS
+P2: class g, x / u(N)^2 mod 3: {1: 2542, 'zero': 1614} -> PASS
+  vanishing x = 0: class u 495/4172, class g 295/4156
+curve 38 (l = 5): 12008 twists, max dev 1.6e-09, classes {'g': 6005, 'u': 6003}
+P3: class u, l | x: 6003/6003; exceptions [] -> PASS
+P4: class g, x / u(N)^2 mod 5: {4: 4642, 'zero': 1363} -> PASS
+  vanishing x = 0: class u 385/6003, class g 346/6005

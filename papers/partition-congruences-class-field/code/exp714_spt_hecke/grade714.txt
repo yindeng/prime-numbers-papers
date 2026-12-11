@@ -1,0 +1,5 @@
+P1 l=17,19,29,31,37 e=-1 frozen lambda: l=17 0 failures in 223768, l=19 0 failures in 227197, l=29 0 failures in 239573, l=31 0 failures in 240126, l=37 0 failures in 241423: PASS
+P2 l=23 e=-1: Q17 failures 0/9931; other Q best shares Q5 0.056, Q7 0.060, Q11 0.066, Q13 0.070, Q19 0.079: PASS
+P3 l=41,43,47 e=-1 max best share over Q: l=41 0.119, l=43 0.109, l=47 0.040: PASS
+P4 e=+1 max best share over Q: l=17 0.064, l=19 0.058, l=23 0.049, l=29 0.040, l=31 0.037, l=37 0.032, l=41 0.028, l=43 0.027, l=47 0.026: PASS
+P5 l=11 e=-1 all n<=2.2e7: Q5 lam 4 400000/400000, Q7 lam 2 204083/204083, Q13 lam 4 59173/59173, Q17 lam 2 34603/34603, Q19 lam 0 27701/27701, Q23 lam 5 18904/18904: PASS

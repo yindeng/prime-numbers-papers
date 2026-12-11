@@ -1,0 +1,1 @@
+spt(n) mod 5, 7, 11, 13 for n <= 60 (direct count) and p(n) for n <= 2000 (sympy): 0 mismatches

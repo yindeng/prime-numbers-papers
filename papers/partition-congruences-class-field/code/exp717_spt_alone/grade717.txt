@@ -1,0 +1,21 @@
+l=53 rank 5 vs 5 ok Q5 ok Q7 ok
+l=59 rank 6 vs 6 ok Q5 ok Q7 ok
+l=61 rank 5 vs 5 ok Q5 ok Q7 ok
+l=67 rank 6 vs 6 ok Q5 ok Q7 ok
+l=71 rank 7 vs 7 ok Q5 ok Q7 ok
+l=73 rank 6 vs 6 ok Q5 ok Q7 ok
+l=79 rank 7 vs 7 ok Q5 ok Q7 ok
+l=83 rank 8 vs 8 ok Q5 ok
+l=89 rank 8 vs 8 ok Q5 ok
+l=97 rank 8 vs 8 ok Q5 ok
+l=101 rank 8 vs 8 ok Q5 ok
+l=103 rank 8 vs 8 ok Q5 ok
+l=107 rank 10 vs 10 ok
+l=109 rank 9 vs 9 ok Q5 ok
+l=113 rank 10 vs 10 ok Q5 ok
+l=127 ungraded (no level-6 data or not run)
+l=131 ungraded (no level-6 data or not run)
+l=137 ungraded (no level-6 data or not run)
+l=139 ungraded (no level-6 data or not run)
+P1 PASS (15 graded)
+P2 PASS (21 graded)

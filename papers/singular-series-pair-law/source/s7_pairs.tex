@@ -1,0 +1,96 @@
+% s7_pairs.tex -- back to prime pairs (from main6.tex).
+\providecommand{\mdS}{\mathfrak{S}}
+\providecommand{\mdDel}{\Delta_{D}}
+\providecommand{\mdM}{M^{D}}
+\providecommand{\mdEv}{\mathrm{Ev}}
+\providecommand{\mdOd}{\mathrm{Od}}
+
+\section{Prime pairs: the result}\label{pp:sec}
+
+Let $d\ge2$ be even, $D=\{0,d\}$, $\delta=d/2$, and let $s_D$, $\mdM_x$, $F_D$, $R_D$ and $Q_D$ be as in
+Appendix~\ref{md:sec} (see \eqref{md:sM}, \eqref{md:F}, \eqref{md:R} and Corollary~\ref{md:cor:F}).
+
+\begin{corollary}\label{mn:cor}
+For all real $H\ge2$, $R_D(H)=2R(H/2)+\theta\cdot12/H$ with $|\theta|\le1$, where $R$ is the reduced remainder
+\eqref{mn:Rdef} for $\delta=d/2$.  Consequently $R_D(H)\ll_d(\ln\ln H)^5/\ln H$ for $H\ge16$, and
+\[
+  F_D(H)=Q_D(\ln H)+O_d\Bigl(\frac{(\ln\ln H)^{5}}{\ln H}\Bigr),\qquad
+  -\mdS(D)\,Q_D(L)=\tfrac12L^2+c_DL+K_D,
+\]
+the first for $H\ge16$, with $c_D$, $K_D$ given in Proposition~\ref{md:prop:poly}.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{md:cor:red}, $s_D$ and every $\mdM_x$ vanish at odd arguments, and for $h=2h'$,
+$s_D(h)=2s_\infty(h')$, $\mdM_x(h)=2M_{x/2,\infty}(h')$; moreover $w_H(2h')=w_{H/2}(h')$.  Write
+$\mdEv=\sum_{h\text{ even}}w_H(h)$ and $\mdOd=\sum_{h\text{ odd}}w_H(h)$.  Since $2s-1=2(s-1)+1$,
+\begin{align*}
+  \sum_{\substack{|h|<H\\ h\notin\mdDel}}w_H(h)(s_D(h)-1)&=2\sum_{\substack{|h'|<H/2\\ h'\notin\Delta}}w_{H/2}(h')(s_\infty(h')-1)
+     +\mdEv-\sum_{x\in\mdDel}w_H(x)-\mdOd,\\
+  \sum_{\substack{|h|<H\\ h\ne x}}w_H(h)(\mdM_x(h)-1)&=2\sum_{\substack{|h'|<H/2\\ h'\ne x/2}}w_{H/2}(h')(M_{x/2,\infty}(h')-1)
+     +\mdEv-w_H(x)-\mdOd .
+\end{align*}
+Subtracting the second line, summed over the three $x\in\mdDel$, from the first gives the exact identity
+\[
+  R_D(H)=2R(H/2)-2(\mdEv-\mdOd),\qquad
+  \mdEv-\mdOd=\sum_{h\text{ even}}\bigl[w_H(h)-\tfrac12w_H(h-1)-\tfrac12w_H(h+1)\bigr].
+\]
+The bracket vanishes when $w_H$ is linear on $[h-1,h+1]$, i.e.\ unless this interval contains one of the
+points $0,\pm H$, and it is at most $1/H$ in absolute value always; each of the three points lies in at most
+two such intervals, so $|\mdEv-\mdOd|\le6/H$.  The bound for $R_D$ now follows from Theorem~\ref{mn:thm}, and
+the formula for $F_D$ from Corollary~\ref{md:cor:F} and Proposition~\ref{md:prop:poly}.
+\end{proof}
+
+\begin{remark}[Prime pairs; heuristic, not a result of this paper]\label{pp:rem:var}
+Let $N_H(x)$ be the number of $n\in(x,x+H]$ with $n$ and $n+d$ both prime.  Its mean over $x\le X$ is about
+$\mathfrak S(D)H/\ln^2X$.  Suppose that for every $h$ with $0<|h|<H$ the number of $n\le X$ for which
+$n,n+d,n+h,n+h+d$ are all prime were $\mathfrak S(D\cup(D+h))X/\ln^4X$, with errors small enough to survive
+summation over the $2H$ shifts.  Expanding the variance of $N_H(x)$ over $x\le X$ as a sum over pairs of
+positions then suggests
+\[
+  \frac{\operatorname{Var}N_H}{\operatorname{mean}N_H}\approx1+\frac{\mathfrak S(D)\,F_D(H)}{\ln^2X}
+  =1-\frac{\frac12\ln^2H+c_D\ln H+K_D+o(1)}{\ln^2X},
+\]
+the equality by Corollary~\ref{mn:cor}; for $H=X^\theta$ the right side tends to $1-\theta^2/2$.  This is a
+heuristic.  We do not formulate the hypothesis precisely, and several points need care before it could be a
+theorem: the uniformity in $h$ and the size of the error terms \textup{(}for $\theta>\frac12$ more is needed than
+the usual form of the Hardy--Littlewood conjecture\textup{)}; the overlap terms $h=\pm d$, whose patterns
+$\{0,d,2d\}$ and $\{-d,0,d\}$ have three points and contribute at relative order $1/\ln X$, the same order as
+the term $c_D\ln H/\ln^2X$; and the variation of $\ln n$ over $n\le X$.  Nothing in this paper depends on this
+remark.
+\end{remark}
+
+\begin{remark}[Uniformity in $d$: an expected extension, not proved here]\label{pp:rem:unif}
+Theorem~\ref{mn:thm} and Corollary~\ref{mn:cor} are stated and proved for fixed $\delta$, and $\ll$ carries
+constants depending on $\delta$.  This remark records what we expect for $\delta$ growing with $H$.  It is not a
+theorem: the accounting below has not been redone line by line for this version, and no other statement of the
+paper depends on it.  This version makes
+four changes that remove spurious dependence on $\delta$: the factor $(2+\delta)$ in Lemma~\ref{ez:lem:bars}\textup{(iii)}
+replaced by $3$; the hypothesis $Q_1\ge2\pi|j|\delta$ removed from Lemma~\ref{mi:lem:g}\textup{(iii)}; the boxes of
+Section~\ref{mw:sec} counted for each $d_1\mid\delta$; and the dependence on $\delta$ of \eqref{mw:qbig} made explicit.  An audit
+of the dependence on $\delta$ \textup{(}unpublished notes of the author\textup{)} was made on the 52-page version, which has the same argument;
+case \textup{(c)} of Proposition~\ref{mw:prop:box}, which this version reorganises, is not covered by it.  With these changes, in
+Sections~\ref{rs:sec}--\ref{mw:sec}: the $\delta$-dependent constants are at most $\delta^{o(1)}$ \textup{(}Lemma~\ref{mn:lem:k}\textup{)} or
+$\ll\ln\ln3\delta$, except for polynomial factors, at most $\delta$, that multiply a negative power of $H$ \textup{(}for instance $\delta H^{-2/3}$
+and $\delta^{1/2}H^{-1/3}$ in the bounds for $\Sigma_+$ and $\Sigma_0$ in the proof of Proposition~\ref{m3:prop}, and the term $\delta\rsLm\rsZz\rsLo^8/H$
+of \eqref{ez:Errbound}\textup{)}; the leading term $(\ln\rsLo)^5/\rsLo$ of the final bound carries only the factor
+$\sum_{d_1\mid\delta}|a(d_1)|\ll\ln\ln3\delta$; and every requirement that $H$ be large in terms of $\delta$ is implied by
+$\delta\le H^{1/11}$ and $H\ge c$.  The binding one is the use of \eqref{mw:qbig} in case \textup{(c)} of
+Proposition~\ref{mw:prop:box}, which needs $\delta\le H^{1/10}\rsLo^{-90}$ \textup{(}condition \textup{(H6)} of
+Section~\ref{mw:sec:H0}\textup{)}.  In Appendix~\ref{md:sec} the constants of $\ll_d$ come, as
+written, from bounds polynomial in $d$ \textup{(}for instance $\prod_{p\mid d}p\le d$ in Lemma~\ref{md:lem:Z}\textup{(i)}, and, in the proof
+of Theorem~\ref{md:thm:model}, at most $3d$ exceptional terms of size $\ll d^2\ln^2H/H$ each, so $\ll d^3\ln^2H/H$ in all\textup{)}; their
+true size is $d^{o(1)}$, except for the off-centre term of that proof, which is about $d\ln d/H$ when $3\mid d$ (the
+models at $x=\pm d$ then have a linear $Q_x$); as written they all multiply $H^{-1/8}$ or $1/H$, which is enough here.  If this accounting is complete, one
+expects
+\[
+  -\mathfrak S(D)\,F_D(H)=\tfrac12\ln^2H+c_D\ln H+K_D+O\Bigl(\frac{(\ln\ln H)^{6}}{\ln H}\Bigr)
+\]
+uniformly for $d\le(\ln H)^{A}$, for every fixed $A$ \textup{(}the implied constant depending on $A$\textup{)}.  We do not
+claim this.  Proving it requires tracing every implied constant of Sections~\ref{rs:sec}--\ref{mw:sec} and of
+Appendix~\ref{md:sec}, in particular those of Lemma~\ref{mn:lem:k} and of the box analysis; Section~\ref{mw:sec:H0}
+lists the ones checked so far.  For larger $d$, up to $H^{1-\varepsilon}$, the audit finds one genuine obstruction: the tail
+$\sum_{m>M_0}|\mnk(m)|$ of Lemma~\ref{mn:lem:k} is small only when $\delta$ has few prime factors, roughly
+$\omega(d)\le(\ln\ln H)^2$; with that condition, and after rescaling the exponents in case \textup{(c)} of
+Proposition~\ref{mw:prop:box}, the argument should extend, but that extension is not carried out here.
+\end{remark}

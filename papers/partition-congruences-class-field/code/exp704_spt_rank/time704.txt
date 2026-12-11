@@ -1,0 +1,4 @@
+pc701 8000000 12000000 dump (exp 701 code, unchanged): 79m50s wall, 4 cores (shared with the lib test suite for part of the run)
+sptmod 12000000, 9 primes: 1059 s (4 cores, shared with pc701)
+cls704 fresh range: 453 s, 4 workers (rerun for a clean provenance line: about 8 min)
+cls704 calibration (6e6, 8e6]: 10 min, 3 workers

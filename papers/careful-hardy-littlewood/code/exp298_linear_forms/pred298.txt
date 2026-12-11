@@ -1,0 +1,13 @@
+Exp 298 pre-registration.  Written after: brute-force validation of lin298 at N = 2e4 (four forms), and a
+timing run that printed the full result for (d, h) = (1e8, 1) at N = 1e8: C = 8387 (z = +0.84), C_1 = -615 (z = -0.26).
+Nothing else beyond 2e4 has been computed.
+
+Run: ./lin298 100000000 <50 pairs>, d in {2,3,4,5,6,7,8,9,10,12,15,20,30,50,100,200,500,1000,3000,1e4,3e4,1e5,1e6,
+1e7,1e8} x h in {1,2}.  z = C / sqrt(N-1); z_a = C_a / sqrt(N_a) (a = 1..6), at N = 1e8.
+Parity principle for linear forms: lambda(dn+h) is a fair coin, independent of lambda(n) and of Omega(n), uniformly in d.
+
+P1 (unconditioned)  all 50 |z| <= 4; rms of z over the 50 in [0.7, 1.3].
+P2 (uniformity in d)  rms of z over the 16 pairs with d >= 1000 divided by the rms over the 26 pairs with d <= 30 lies in
+   [0.6, 1.6]; and regressing z^2 on log d over all 50 gives |t| < 3 for the slope.
+P3 (conditioned on Omega(n) = a, a = 1..6; 300 values)  max |z_a| <= 4.5; rms in [0.75, 1.25].
+P4 (n prime: lambda(dp+h))  the 50 values z_1: rms in [0.7, 1.3] and mean in [-0.45, +0.45] (no common bias across forms).

@@ -1,0 +1,3 @@
+# transient checkpoints of run227.py (removed when a count finishes)
+*_ckpt.npz
+*.lock

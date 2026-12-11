@@ -1,0 +1,41 @@
+# primelab commit 4d0159cafb448070631bdb27cccff1b0559292e9
+
+P1  real grid: max and median |R/S - 1| over 25 (z,w) x 4 h; null S=1 off >5%
+    1e8: max 6.28e-02  median 1.08e-02  null off>5%: 83/100
+   1e10: max 5.09e-02  median 8.93e-03  null off>5%: 83/100
+   1e12: max 4.25e-02  median 7.55e-03  null off>5%: 83/100
+
+P2  unit circle: max |R/S - 1| over 16 points x 4 h
+    1e8: max 2.43e-01  median 8.97e-02
+   1e10: max 1.95e-01  median 7.52e-02
+   1e12: max 1.61e-01  median 6.61e-02
+
+P3  w = -1: RMS over sub-windows of P/sqrt(sum|z|^2Omega), full-window ratio
+    1e8 h=1  z=0.5,1,1.5,i,-1: 0.92/0.9  1.00/0.7  0.96/1.6  0.99/0.8  1.04/0.6
+    1e8 h=2  z=0.5,1,1.5,i,-1: 0.98/0.3  1.00/0.7  1.13/0.3  1.01/0.4  1.06/0.9
+    1e8 h=6  z=0.5,1,1.5,i,-1: 1.10/0.5  1.00/0.7  1.09/0.1  0.91/0.1  1.14/0.1
+    1e8 h=30 z=0.5,1,1.5,i,-1: 1.02/1.0  1.00/0.7  0.94/0.8  1.05/0.4  0.87/1.1
+   1e10 h=1  z=0.5,1,1.5,i,-1: 1.00/0.2  1.05/0.5  1.06/0.4  1.04/0.4  1.03/0.8
+   1e10 h=2  z=0.5,1,1.5,i,-1: 0.98/0.4  1.05/0.5  1.05/0.2  1.02/1.0  0.92/1.2
+   1e10 h=6  z=0.5,1,1.5,i,-1: 1.20/0.1  1.05/0.5  0.99/1.8  1.01/0.7  0.97/0.1
+   1e10 h=30 z=0.5,1,1.5,i,-1: 0.98/0.8  1.05/0.5  1.00/1.6  1.08/0.4  1.11/0.3
+   1e12 h=1  z=0.5,1,1.5,i,-1: 1.00/3.0  0.89/0.9  0.94/0.2  0.98/0.8  1.10/1.6
+   1e12 h=2  z=0.5,1,1.5,i,-1: 0.94/0.3  0.89/0.9  1.05/0.4  0.94/0.7  0.90/1.4
+   1e12 h=6  z=0.5,1,1.5,i,-1: 0.83/0.1  0.89/0.9  1.14/0.3  1.02/0.4  0.90/0.8
+   1e12 h=30 z=0.5,1,1.5,i,-1: 0.94/0.8  0.89/0.9  0.95/2.0  1.05/0.9  0.98/1.8
+
+P4  joint table a,b in 1..4 (cells with pred >= 1000): worst |N-pred| / max(4 sqrt(pred), 0.01 pred)
+  h=1    1e8: worst 4.42 at (2, 2) (N=1200230, pred=1149417);  prime pairs N=0 HL-pred=-0
+  h=1   1e10: worst 3.62 at (2, 2) (N=850708, pred=820983);  prime pairs N=0 HL-pred=-0
+  h=1   1e12: worst 2.90 at (2, 2) (N=621250, pred=603756);  prime pairs N=0 HL-pred=-0
+  h=2    1e8: worst 2.11 at (4, 4) (N=4125191, pred=4039908);  prime pairs N=373059 HL-pred=373330
+  h=2   1e10: worst 1.17 at (4, 4) (N=4159649, pred=4111526);  prime pairs N=248981 HL-pred=248912
+  h=2   1e12: worst 0.62 at (4, 4) (N=4152392, pred=4126920);  prime pairs N=172900 HL-pred=172856
+  h=6    1e8: worst 2.40 at (3, 2) (N=4281142, pred=4386591);  prime pairs N=746466 HL-pred=746659
+  h=6   1e10: worst 1.91 at (2, 3) (N=3787608, pred=3861283);  prime pairs N=497625 HL-pred=497824
+  h=6   1e12: worst 1.56 at (3, 2) (N=3316859, pred=3369526);  prime pairs N=345172 HL-pred=345713
+  h=30   1e8: worst 4.25 at (3, 1) (N=1550913, pred=1619741);  prime pairs N=995142 HL-pred=995545
+  h=30  1e10: worst 3.15 at (3, 1) (N=1345414, pred=1389228);  prime pairs N=664050 HL-pred=663766
+  h=30  1e12: worst 2.49 at (1, 3) (N=1147068, pred=1176357);  prime pairs N=461181 HL-pred=460950
+
+verdicts: {'P1a': np.False_, 'P1c': np.True_, 'P1b': np.True_, 'P2': np.False_, 'P3a': np.True_, 'P3b': np.True_, 'P4': np.False_}

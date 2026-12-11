@@ -1,0 +1,41 @@
+Exp 750 pre-registration -- sums of p^k for -1<k<0: the dominant-term transition at k=-1/2,
+and a wider literature check of exp 644's lead-share densities. Builds on exp 644, 687.
+Committed before the test run to 1e9 (calibration was to 1e7, out750_calib.txt).
+
+OBJECT. pi_k(x) = sum_{p<=x} p^k, compared to li(x^{k+1}). E_k(x) = (pi_k - li(x^{k+1})) log x / x^{k+1/2}
+(exp 644's normalization). k in {-0.25,-0.40,-0.60,-0.75,-0.90}; k=-1/2 singular (excluded).
+
+CALIBRATION (<=1e7, out750_calib.txt, seen): the raw offset pi_k - li(x^{k+1}) at x=1e4..1e7:
+  k=-0.90: +2.887 +2.885 +2.884 +2.854   (near-constant)
+  k=-0.75: +1.678 +1.668 +1.663 +1.330
+  k=-0.60: +0.751 +0.705 +0.670 -3.036   (swings negative -- transitional)
+  k=-0.40: -0.904 -1.266 -1.726 -93.7     (grows negative like x^{1/2+k})
+  k=-0.25: -3.396 -5.123 -8.355 -1031     (grows negative, faster)
+Reading: for k in (-1/2,0) the error grows like x^{1/2+k}, dominated by the negative bias -1/(2k+1),
+so pi_k < li(x^{k+1}); for k in (-1,-1/2) the error tends to a positive constant C_k (the limiting
+offset of pi_k vs li(x^{k+1})), so pi_k > li(x^{k+1}) eventually. Near k=-1/2 the fluctuation x^{1/2+k}
+decays slowly (exponent near 0-) and still overturns the small C_k -> a rich crossing band.
+This is why exp 644's E_k framework (fluctuation-dominated, built for k>0) does NOT extend to k<-1/2:
+there a constant offset dominates and E_k (divided by x^{k+1/2}) blows up.
+
+PREDICTIONS (blind, tested on the fresh run to 1e9):
+  P1 (constant offset for k<-1/2): at x=1e9 the raw offset pi_k - li(x^{k+1}) for k=-0.90 and -0.75 is
+     within 0.5 of its x=1e6 value (|offset(1e9) - offset(1e6)| <= 0.5), i.e. it is settling to a
+     constant C_k, NOT growing like a power of x.
+  P2 (growth for k>-1/2): at x=1e9 the |raw offset| for k=-0.25 and -0.40 is at least 10x its x=1e6
+     value (it grows like x^{1/2+k}); and E_{-0.25}, E_{-0.40} stay one-signed (negative) over
+     [1e7,1e9] (share of {pi_k>li} <= 0.02 per decade).
+  P3 (shares at 1e9): positive log-measure per decade over [1e7,1e9]: k=-0.25,-0.40 <= 0.05;
+     k=-0.75,-0.90 >= 2.0 (out of ln 10 = 2.3026, i.e. >=87% positive); k=-0.60 strictly between
+     (transitional, 0.3 .. 2.0) with the most crossings of the five.
+
+LITERATURE (agent, Dec 8; separate from the run):
+  - The exp 644 lead-share densities for pi_k vs li(x^{k+1}) (k=1,2,3: 0.0606, 0.1773, 0.2537) and a
+    Rubinstein-Sarnak/LI density for that race: NOT FOUND in sources read (wider check than exp 644).
+  - The -1/(2k+1) prime-square coefficient IS known: Washington-Gerard, "Sums of powers of primes II"
+    (arXiv:2209.12845), as a secondary term -- but they compare pi_k with pi(x^{k+1}), not li(x^{k+1}),
+    and give no density. Closest R-S density work on prime sums: arXiv:2611.32537 (centre of mass of
+    the primes), arXiv:2507.13504 (weighted prime counts, weights 1/log p/1/p/1/n, not p^k).
+  - Grade: Not found in sources read (read arXiv:2611.32537 in full before any stronger claim).
+
+COMPUTE: segmented sieve + float128 p^k to 1e9, a few minutes on 4 cores.

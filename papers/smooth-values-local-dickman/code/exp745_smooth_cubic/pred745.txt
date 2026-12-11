@@ -1,0 +1,31 @@
+Exp 745 pre-registration. Written after exploring n in [1e6, 1.2e6) (scratch run of pc745.c) and before
+run745.sh is run.
+
+Model: lib wdickman, polys 4 (f = n^3 + 2) and 5 (f = n^3 - 3n + 1), lib commit c5a78892 (cubic options new;
+polys 0-3 byte-identical). f(n) is a random integer of its size whose valuations follow f's exact local law: at
+unramified p with r_p roots mod p, P(v_p = e) = r_p (1 - 1/p) p^-e; at the ramified primes (2 for n^3+2, 3 for both)
+v_p = 1 with probability 1/p. r_p in {0, 1, 3} (n^3+2: 1 if p = 2 mod 3, else 3 or 0 as 2 is a cube or not;
+n^3-3n+1: 3 if p = +-1 mod 9, else 0). A = prod_p P(v_p = 0)/(1 - 1/p) from the Dedekind residue of the cubic field
+(const745.py; reproduces lib's quadratic constants to 10 digits): 1.2985395576 and 2.9783198573. Grid 0.001, primes
+<= 1e4 convolved exactly, 20 subranges. No fit.
+
+Exploration, n in [1e6, 1.2e6) (200,000 values each), observed vs model count, z (Poisson):
+  a     n^3+2          z       n^3-3n+1       z
+  0.5   2 vs 1.1      +0.88    0 vs 0.7      -0.85
+  0.6   31 vs 28.7    +0.43    23 vs 22.2    +0.17
+  0.7   269 vs 244.1  +1.59    205 vs 205.4  -0.03
+  0.8   1103 vs 1085.5 +0.53   976 vs 948.4  +0.90
+  0.9   3228 vs 3167.4 +1.08   2844 vs 2858.7 -0.27
+  1.0   7043 vs 6991.2 +0.62   6349 vs 6421.5 -0.91
+
+Fresh range: n in [2e7, 4e7) (20,000,000 values per polynomial), pc745.c (checked against sympy factorint on
+n in [1e5, 1.02e5), 0 mismatches). Model predictions P(P+(f(n)) <= n^a) (model745.txt, computed before the sieve runs):
+  n^3+2:     a 0.5 7.3083878e-06 | 0.6 1.7842895e-04 | 0.7 1.4421078e-03 | 0.8 6.1021677e-03 | 0.9 1.7348844e-02 | 1.0 3.7617327e-02
+  n^3-3n+1:  a 0.5 5.5512403e-06 | 0.6 1.5088287e-04 | 0.7 1.2686733e-03 | 0.8 5.5241166e-03 | 0.9 1.6003757e-02 | 1.0 3.5162018e-02
+
+Predictions (graded by grade745.py, z binomial):
+  P1: n^3+2, all six cells a = 0.5 ... 1.0 within |z| <= 3.
+  P2: n^3-3n+1, all six cells within |z| <= 3.
+  P3: the model is closer to the observed share than Murphy's alpha-shifted rho((ln f + alpha)/(a ln n)) in at least
+      10 of the 12 cells (alpha = sum_p ln p (1/(p-1) - E v_p), primes <= 1e7).
+Plain rho(ln f/(a ln n)) is reported, not graded.

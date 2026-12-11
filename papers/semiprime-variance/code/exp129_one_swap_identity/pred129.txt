@@ -1,0 +1,23 @@
+Exp 129 — the one-swap/one-Thoma identity; complex dials.  Pre-registration, 28 Oct 2026, the experiment record
+.
+
+Disclosure: while writing this file I derived by hand (chat, Oct 28) that the theta-series coefficients of 1 - V*(theta)
+(exp 126's size-complete one-swap curve, generalised to (z, z')) and of Olshanski's one-point integral
+int_0^theta rho_1(1-y) dy (math/9804086 Thm 5.10, expanded by Dirichlet integrals) agree term by term:
+both become, after multiplying the theta^(c+N) coefficient by Gamma(z)Gamma(z')Gamma(c+N+1)/Gamma(t),
+  sum_{j+k+m=N} (1-z)_j (-z)_j/j! * (1-z')_k (-z')_k/k! * (t)_m (2-z-z'+j+k)_m/m!,   t = zz', c = (1-z)(1-z').
+No computation for this experiment has been run.
+
+GENERALISED OBJECTS
+  V*_{z,z'}(theta) = 1 - [Gamma(z)Gamma(z')]^-1 sum_{n,m} b_n C(z+z'-2-n, m)(-1)^(m+n) Gamma(t+m)/Gamma(t+m+n+2-z-z') theta^(c+n+m),
+     b_n = sum_{j+k=n} C(z-1,j) C(z'-1,k) (-z)_j (-z')_k.
+  Complex dials: z' = conj(z) (weights z^Omega(n), conj(z)^Omega(n+j); M_{z, conj z} has positive weights).
+
+PREDICTIONS
+P1 (machine check of the hand derivation): with sympy, for symbolic z, z', the two coefficient expressions agree identically
+   (difference simplifies to 0) for N = 0..8.
+P2 (complex dials, exact law): |V*_{z,zbar}(theta) - (1 - int_0^theta rho_1)| < 1e-10 for theta in {0.1,...,0.5} at
+   z in {0.5+0.5i, i, 0.75+0.25i, 1+0.5i}.
+P3 (complex dials, independent check): exact enumeration of M_{z,zbar} on partitions of n <= 100, extrapolated in 1/n,
+   agrees with V*_{z,zbar}(theta) within (extrapolation spread + 1e-3) for theta in {0.1,...,0.5}, at the same four z.
+P4 (beyond the barrier): for each of those z there is a theta in (1/2, 1) with |V* - F^{enum}| > 1e-3.

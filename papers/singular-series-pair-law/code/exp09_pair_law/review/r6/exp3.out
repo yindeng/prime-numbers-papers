@@ -1,0 +1,33 @@
+Lemma K with gcd(a, q_i) > 1 for i >= 1
+  q=600011*15 N=4000000  (a,q)=1                 max|S|=    1590.5  (#terms 2133331)  RHS(K*)=  872893.8  ratio=0.0018  nontrivial
+  q=600011*15 N=4000000  q_1..q_l | a            max|S|=    1056.5  (#terms 2133330)  RHS(K*)=  872893.8  ratio=0.0012  nontrivial
+  q=600011*15 N=4000000  q_l | a                 max|S|=    1195.2  (#terms 2133331)  RHS(K*)=  872893.8  ratio=0.0014  nontrivial
+  q=600011*15 N=4000000  p | a for one p | q_1   max|S|=    1855.8  (#terms 2133331)  RHS(K*)=  872893.8  ratio=0.0021  nontrivial
+  q=600011*15 N=4000000  a = 0 mod q0 only       max|S|=  266665.8  (#terms 2133331)  RHS(K*)=23878447.3  ratio=0.0112  trivial
+  q=600011*77 N=6000000  (a,q)=1                 max|S|=    2493.5  (#terms 4675318)  RHS(K*)= 1173464.6  ratio=0.0021  nontrivial
+  q=600011*77 N=6000000  q_1..q_l | a            max|S|=    1083.2  (#terms 4675318)  RHS(K*)= 1173464.6  ratio=0.0009  nontrivial
+  q=600011*77 N=6000000  q_l | a                 max|S|=    1288.1  (#terms 4675317)  RHS(K*)= 1173464.6  ratio=0.0011  nontrivial
+  q=600011*77 N=6000000  p | a for one p | q_1   max|S|=    1428.7  (#terms 4675317)  RHS(K*)= 1173464.6  ratio=0.0012  nontrivial
+  q=600011*77 N=6000000  a = 0 mod q0 only       max|S|=   77922.7  (#terms 4675318)  RHS(K*)=31506069.3  ratio=0.0025  trivial
+  q=600011*3*5 N=5000000  (a,q)=1                 max|S|=    1441.1  (#terms 2666663)  RHS(K*)= 4381005.8  ratio=0.0003  nontrivial
+  q=600011*3*5 N=5000000  q_1..q_l | a            max|S|=     809.1  (#terms 2666661)  RHS(K*)= 4381005.8  ratio=0.0002  nontrivial
+  q=600011*3*5 N=5000000  q_l | a                 max|S|=     586.9  (#terms 2666663)  RHS(K*)= 4381005.8  ratio=0.0001  nontrivial
+  q=600011*3*5 N=5000000  p | a for one p | q_1   max|S|=    1691.5  (#terms 2666663)  RHS(K*)= 4381005.8  ratio=0.0004  nontrivial
+  q=600011*3*5 N=5000000  a = 0 mod q0 only       max|S|=  333334.2  (#terms 2666664)  RHS(K*)=21879614.0  ratio=0.0152  trivial
+  q=600011*15*7 N=6000000  (a,q)=1                 max|S|=    2474.6  (#terms 2742852)  RHS(K*)= 5266599.9  ratio=0.0005  nontrivial
+  q=600011*15*7 N=6000000  q_1..q_l | a            max|S|=    1529.6  (#terms 2742853)  RHS(K*)= 5266599.9  ratio=0.0003  nontrivial
+  q=600011*15*7 N=6000000  q_l | a                 max|S|=    2049.9  (#terms 2742855)  RHS(K*)= 5266599.9  ratio=0.0004  nontrivial
+  q=600011*15*7 N=6000000  p | a for one p | q_1   max|S|=    1432.9  (#terms 2742853)  RHS(K*)= 5266599.9  ratio=0.0003  nontrivial
+  q=600011*15*7 N=6000000  a = 0 mod q0 only       max|S|=   57145.9  (#terms 2742852)  RHS(K*)=25688786.7  ratio=0.0022  trivial
+  q=150001*21 N=3000000  (a,q)=1                 max|S|=    1438.3  (#terms 1714274)  RHS(K*)=  673691.6  ratio=0.0021  nontrivial
+  q=150001*21 N=3000000  q_1..q_l | a            max|S|=     482.6  (#terms 1714276)  RHS(K*)=  673691.6  ratio=0.0007  nontrivial
+  q=150001*21 N=3000000  q_l | a                 max|S|=     516.7  (#terms 1714275)  RHS(K*)=  673691.6  ratio=0.0008  nontrivial
+  q=150001*21 N=3000000  p | a for one p | q_1   max|S|=     825.0  (#terms 1714275)  RHS(K*)=  673691.6  ratio=0.0012  nontrivial
+  q=150001*21 N=3000000  a = 0 mod q0 only       max|S|=  142856.4  (#terms 1714275)  RHS(K*)=12961667.5  ratio=0.0110  trivial
+worst ratio 0.015234922456767002
+Lemma D, brute force, a = 0 mod q and general a
+Lemma D worst LHS/RHS = 0.4857 over random cases (incl. q | a, a = 0)
+
+real	0m18.850s
+user	0m17.099s
+sys	0m1.417s

@@ -1,0 +1,7 @@
+# primelab commit 6237503a184372335cee942828e2f027a64529cf
+P1: 1.6-3.2e5 brute force +2.773039, reduction +2.775005, excess +0.071% in [0, 0.15%]: pass
+  N=1e+07: TOTAL red +3.85029 dev -0.00008  UP red +1.44487 dev -0.00001
+  N=3e+07: TOTAL red +4.13594 dev +0.00001  UP red +1.55909 dev -0.00001
+  N=1e+08: TOTAL red +4.44888 dev +0.00000  UP red +1.68428 dev -0.00000
+P2 (|dev(1e8)| <= 0.003 TOTAL, 0.0015 UP, not larger than at 1e7): pass
+P3 (B(1e8)/B(1e7) < 1): TOTAL 0.8760 UP 0.8837 (formula 0.876, 0.884) -> pass

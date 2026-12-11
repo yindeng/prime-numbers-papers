@@ -1,0 +1,355 @@
+%% s4_klooster.tex -- section body (heading supplied by the wrapper).
+\providecommand{\Z}{\mathbf{Z}}
+\providecommand{\R}{\mathbf{R}}
+\providecommand{\C}{\mathbf{C}}
+\providecommand{\F}{\mathbf{F}}
+\providecommand{\Fpbar}{\overline{\mathbf{F}}_p}
+\providecommand{\e}{\mathrm{e}}
+\providecommand{\cT}{\mathcal{T}}
+\providecommand{\ov}[1]{\overline{#1}}
+\providecommand{\abs}[1]{\lvert #1\rvert}
+\providecommand{\Abs}[1]{\Bigl\lvert #1\Bigr\rvert}
+\providecommand{\fl}[1]{\lfloor #1\rfloor}
+\providecommand{\Var}{\operatorname{Var}}
+
+The only deep input of this section is Weil's bound. Lemma~\ref{lem:K0} is the classical completion
+argument; Lemma~\ref{lem:K} is a $q$-analogue of van der Corput's differencing, whose constants are kept
+explicit because it is applied where the saving is only a power of $\ln H$.
+
+\subsection*{Notation}
+
+We write $\e(x)=e^{2\pi ix}$, $\omega(Q)$ for the number of distinct prime factors of $Q$, $\tau$ and $\varphi$ for the
+divisor and Euler functions, and $(x,y)$ for the greatest common divisor, with $(0,Q)=Q$. An \emph{interval}
+is a bounded interval $I\subset\R$ of any type (possibly empty), of length $\abs I=\sup I-\inf I$ \textup{(}and $\abs\emptyset=0$\textup{)}; an interval
+of length $N$ satisfies
+\begin{equation}\label{eq:count}
+N-1\le\#(I\cap\Z)\le N+1 .
+\end{equation}
+An inverse $\ov x$ in a fraction with denominator $Q$ is any integer with $x\ov x\equiv1\pmod Q$; it is used
+only when $(x,Q)=1$, and $\e(u/1)=1$. For $q\ge1$, $a\in\Z$ and an interval $I$ put
+\[
+S(a;q;I)=\sum_{\substack{n\in I\\ (n,q)=1}}\e\Bigl(\frac{a\ov n}q\Bigr),\qquad
+c_q(a)=\sum_{\substack{n\bmod q\\ (n,q)=1}}\e\Bigl(\frac{an}q\Bigr).
+\]
+For squarefree $q$, $c_q(a)=\prod_{p\mid q}c_p(a)$ with $c_p(a)=p-1$ if $p\mid a$ and $c_p(a)=-1$ otherwise;
+in particular $\abs{c_q(a)}\le(a,q)$.
+
+A \emph{shift family} is a finite family $\cT=((t_i,\varepsilon_i))_{1\le i\le D}$ with $t_i\in\Z$,
+$\varepsilon_i\in\{\pm1\}$ (repetitions allowed); put $\pi_\cT(m)=\prod_i(m+t_i)$. For $Q\ge1$ and $m\in\Z$ with $(\pi_\cT(m),Q)=1$ put
+$R_\cT(m;Q)=\sum_{i}\varepsilon_i\,\ov{(m+t_i)}\pmod Q$, and for $a,b\in\Z$ and a finite $J\subset\Z$ define
+\[
+U(a;Q;\cT;J)=\sum_{\substack{m\in J\\ (\pi_\cT(m),Q)=1}}\e\Bigl(\frac{aR_\cT(m;Q)}Q\Bigr),\quad
+W(a,b;Q;\cT)=\sum_{\substack{m\bmod Q\\ (\pi_\cT(m),Q)=1}}\e\Bigl(\frac{aR_\cT(m;Q)+bm}Q\Bigr).
+\]
+With $\cT_0=((0,1))$ we have $S(a;q;I)=U(a;q;\cT_0;I\cap\Z)$, and $W(a,b;q;\cT_0)$ is the Kloosterman sum.
+For a prime $p$ and $\tau\in\Z/p\Z$ let $c_\tau(\cT;p)=\sum_{i:\,t_i\equiv\tau\ (p)}\varepsilon_i$; the family
+$\cT$ is \emph{degenerate modulo $p$} if $c_\tau(\cT;p)\equiv0\pmod p$ for every $\tau$.
+
+\subsection*{Auxiliary lemmas}
+
+\begin{lemma}[CRT and completion]\label{lem:crt}\label{lem:completion}
+\textup{(i)} Let $Q=Q'q$ with $(Q',q)=1$, $q\ov q\equiv1\pmod{Q'}$, $Q'\ov{Q'}\equiv1\pmod q$. Then for every
+shift family $\cT$, every $a\in\Z$ and every $m$ with $(\prod_i(m+t_i),Q)=1$,
+\begin{equation}\label{eq:crt2}
+\e\Bigl(\frac{aR_\cT(m;Q)}Q\Bigr)=\e\Bigl(\frac{a\ov q\,R_\cT(m;Q')}{Q'}\Bigr)\e\Bigl(\frac{a\ov{Q'}\,R_\cT(m;q)}q\Bigr).
+\end{equation}
+\textup{(ii)} If $Q$ is squarefree, then for all $a,b\in\Z$, with $Q_p=Q/p$ and $Q_p\ov{Q_p}\equiv1\pmod p$,
+\[
+W(a,b;Q;\cT)=\prod_{p\mid Q}W\bigl(a\ov{Q_p},b\ov{Q_p};p;\cT\bigr).
+\]
+\textup{(iii)} Let $q\ge1$ be odd, $f\colon\Z\to\C$ periodic modulo $q$, $\widehat f(b)=\sum_{m\bmod q}f(m)\e(-bm/q)$,
+and let $J$ be a set of $M\ge0$ consecutive integers. Then
+\begin{equation}\label{eq:completion}
+\Abs{\sum_{m\in J}f(m)-\frac Mq\widehat f(0)}\le\sum_{1\le\abs b\le(q-1)/2}\frac{\abs{\widehat f(b)}}{2\abs b}
+\le\ell(q)\max_{b\not\equiv0\ (q)}\abs{\widehat f(b)},\qquad \ell(q):=\sum_{1\le b\le(q-1)/2}\frac1b ,
+\end{equation}
+where $\ell(1)=0$ \textup{(}the empty maximum is $0$\textup{)} and $\ell(q)\le1+\ln q-\ln2$ for $q\ge3$.
+\end{lemma}
+
+\begin{proof}
+(i) $q\ov q+Q'\ov{Q'}\equiv1$ modulo $Q'$ and $q$, hence modulo $Q$, so $u/Q\equiv u\ov q/Q'+u\ov{Q'}/q\pmod1$
+for every $u\in\Z$; an inverse modulo $Q$ is an inverse modulo $Q'$ and modulo $q$, so
+$R_\cT(m;Q)\equiv R_\cT(m;Q')\pmod{Q'}$ and similarly for $q$. Take $u=aR_\cT(m;Q)$.
+(ii) Likewise $\sum_{p\mid Q}Q_p\ov{Q_p}\equiv1\pmod Q$ gives $\e(u/Q)=\prod_{p\mid Q}\e(u\ov{Q_p}/p)$; apply this
+with $u=aR_\cT(m;Q)+bm$, use $R_\cT(m;Q)\equiv R_\cT(m;p)\pmod p$, and note that $m\mapsto(m\bmod p)_{p\mid Q}$
+is a bijection $\Z/Q\Z\to\prod_{p\mid Q}\Z/p\Z$ under which the coprimality condition splits into the local ones.
+(iii) By Fourier inversion $\sum_{m\in J}f(m)=\frac1q\sum_{b\bmod q}\widehat f(b)\sum_{m\in J}\e(bm/q)$. The term
+$b\equiv0$ is $\frac Mq\widehat f(0)$; as $q$ is odd the other classes are the $b$ with $1\le\abs b\le(q-1)/2$,
+and for these $\abs{\sum_{m\in J}\e(bm/q)}\le\abs{\sin(\pi b/q)}^{-1}\le q/(2\abs b)$ since
+$\abs{\sin\pi x}\ge2\abs x$ for $\abs x\le\frac12$. Finally $\ell(q)\le1+\ln\frac{q-1}2$ for $q\ge3$.
+\end{proof}
+
+\begin{lemma}[Weil's bound for rational functions; cited]\label{lem:weil}
+Let $p$ be a prime and $f=P/Q_0$ with coprime $P,Q_0\in\F_p[X]$, $Q_0\ne0$; let $s$ be the number of distinct
+zeros of $Q_0$ in $\Fpbar$. If $f$ is not of the form $h^p-h+c$ with $h\in\Fpbar(X)$ and $c\in\Fpbar$, then
+\[
+\Abs{\sum_{\substack{x\in\F_p\\ Q_0(x)\ne0}}\e\Bigl(\frac{f(x)}p\Bigr)}\le\bigl(\max(\deg P,\deg Q_0)+s^*-2\bigr)\sqrt p+\delta,
+\]
+where $(s^*,\delta)=(s,1)$ if $\deg P\le\deg Q_0$ and $(s^*,\delta)=(s+1,0)$ if $\deg P>\deg Q_0$.
+The hypothesis holds in particular if $f$ has a pole in $\mathbf P^1(\Fpbar)$ of order prime to $p$, for
+instance a simple pole.
+\end{lemma}
+
+Since every $c\in\Fpbar$ is $a^p-a$ for some $a\in\Fpbar$ \textup{(}a root of $T^p-T-c$\textup{)}, and then
+$h^p-h+c=(h+a)^p-(h+a)$, the hypothesis is equivalent to ``$f$ is not of the form $h^p-h$ with $h\in\Fpbar(X)$'',
+the form used in the version of October 29, 2026.  In particular it excludes every constant $f$.  It is
+\emph{not} equivalent to the same condition with $h\in\F_p(X)$, which would allow constant $f$, for which the
+bound fails \textup{(}for $f=1$ the left side is $p$\textup{)}.  For the last sentence: if
+$f=h^p-h+c$ then $f$ and $h$ have the same poles, and a pole of $h$ of order $k\ge1$ is a pole of $f$ of order
+$pk$; so if $f$ has a pole at all, $h$ is not constant and every pole of $f$ has order divisible by $p$.
+
+This is the case of the projective line of the Weil--Bombieri bound $(t-2+\deg(f)_\infty)\sqrt p$ for the
+sum over the non-poles of $f$ in $\mathbf P^1(\F_p)$, $t$ being the number of distinct poles of $f$ in
+$\mathbf P^1(\Fpbar)$ (E.~Bombieri, \emph{On exponential sums in finite fields}, Amer.\ J.\ Math.\ \textbf{88}
+(1966), 71--105, Theorem~5): if $\deg P\le\deg Q_0$ then $\infty$ is not a pole and contributes the term
+$\delta=1$; otherwise $\infty$ is a pole and $t=s+1$. In the stated form it is Theorem~2 of C.~J.~Moreno and
+O.~Moreno, \emph{Exponential sums and Goppa codes: I}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{111} (1991),
+523--531, whose condition (B) is our hypothesis in the form ``not $h^p-h$ with $h$ over the algebraic closure''; Bombieri's
+theorem, as quoted there \textup{(}Appendix, Theorem~4\textup{)}, has the same hypothesis. For $f=\alpha X^{-1}+\beta X$, $\alpha\beta\ne0$, it is Weil's bound $2\sqrt p$ for Kloosterman sums
+(A.~Weil, \emph{On some exponential sums}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{34} (1948), 204--207).
+
+\begin{lemma}[Local complete sums]\label{lem:local}
+Let $p$ be a prime, $\cT$ a shift family with $D$ shifts, and $\alpha,\beta\in\Z$.
+\textup{(i)} The rational function $R(X)=\sum_{i=1}^D\varepsilon_i/(X+t_i)\in\F_p(X)$ is constant if and only
+if it is $0$, if and only if $\cT$ is degenerate modulo $p$.
+\textup{(ii)} $\abs{W(\alpha,\beta;p;\cT)}\le p$ always.
+\textup{(iii)} If $p\nmid\beta$, or if $p\nmid\alpha$ and $\cT$ is not degenerate modulo $p$, then
+$\abs{W(\alpha,\beta;p;\cT)}\le2D\sqrt p$.
+\end{lemma}
+
+\begin{proof}
+Collecting equal poles, $R=\sum_{\tau\in\F_p}\bar c_\tau/(X+\tau)$ with $\bar c_\tau=c_\tau(\cT;p)\bmod p$. Let
+$V=\{\tau:\bar c_\tau\ne0\}$, $v=\#V$, and $u\le D$ the number of distinct residues $t_i\bmod p$, so $v\le u$.
+(i) If all $\bar c_\tau$ vanish then $R=0$; if $\bar c_{\tau_0}\ne0$ then $(X+\tau_0)R$ takes the value
+$\bar c_{\tau_0}\ne0$ at $-\tau_0$, so $R$ has a simple pole there and is not constant. (ii) is trivial.
+
+(iii) For $m\in\F_p$ with $m\ne-t_i$ for all $i$ we have $R_\cT(m;p)\equiv R(m)$, so $W(\alpha,\beta;p;\cT)$ is
+the sum of $\e(f(m)/p)$ over these $m$, where $f=\alpha R+\beta X$. Let $V'=V$ if $p\nmid\alpha$, $V'=\emptyset$
+if $p\mid\alpha$, $v'=\#V'$, and $Q_0=\prod_{\tau\in V'}(X+\tau)$. Then $f=P/Q_0$ with
+$P=\alpha\sum_{\tau\in V'}\bar c_\tau\prod_{\sigma\in V'\setminus\{\tau\}}(X+\sigma)+\beta XQ_0$, and
+$P(-\tau)\ne0$ for $\tau\in V'$, so $P,Q_0$ are coprime, $s=v'$, and all finite poles of $f$ are simple. In
+both cases of (iii) $f$ has a pole and all its poles are simple: if $p\nmid\beta$ there is a simple pole at
+$\infty$ (as $R(\infty)=0$); if $p\mid\beta$, $p\nmid\alpha$ and $\cT$ is not degenerate, then $v\ge1$ and
+$f=\alpha R$. Since $f$ has a simple pole, the last sentence of Lemma~\ref{lem:weil} shows that $f$ is not of
+the form $h^p-h+c$, so that lemma applies. If $p\nmid\beta$ then $\deg P=v'+1>\deg Q_0$ and the bound is
+$2v'\sqrt p$; if $p\mid\beta$ then $V'=V$, $\deg P\le v-1<\deg Q_0=v$, and the bound is $(2v-2)\sqrt p+1$. The
+sum $W$ differs from the sum in Lemma~\ref{lem:weil} by at most $u-v'$ terms of modulus $1$ (the $m=-t_i$ with
+$-t_i\notin -V'$), so in both cases $\abs W\le2v'\sqrt p+(u-v')\le2u\sqrt p\le2D\sqrt p$.
+\end{proof}
+
+\begin{lemma}[K0]\label{lem:K0}
+Let $q\ge1$ be odd and squarefree, $a\in\Z$, and $I$ an interval of length $N\ge0$. Put
+\begin{equation}\label{eq:E}
+\mathcal E(a;q):=2^{\omega(q)}\Bigl(\frac q{(a,q)}\Bigr)^{1/2}(1+\ln q)\ \le\ 2^{\omega(q)}(a,q)^{1/2}q^{1/2}(1+\ln q).
+\end{equation}
+Then
+\begin{equation}\label{eq:K0}
+\Abs{S(a;q;I)-\frac Nq\,c_q(a)}\le2\,\mathcal E(a;q),\qquad\text{so}\qquad
+\abs{S(a;q;I)}\le\frac{N(a,q)}q+2\cdot2^{\omega(q)}(a,q)^{1/2}q^{1/2}(1+\ln q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $g=(a,q)$, $J=I\cap\Z$, $M=\#J$, so $\abs{M-N}\le1$ by \eqref{eq:count}, and
+$f(m)=\mathbf 1_{(m,q)=1}\e(a\ov m/q)$, periodic modulo $q$ with $S(a;q;I)=\sum_{m\in J}f(m)$. Here
+$\widehat f(b)=W(a,-b;q;\cT_0)$ and $\widehat f(0)=c_q(a)$ because $n\mapsto\ov n$ permutes the reduced residues.
+By Lemma~\ref{lem:crt}(ii), $\abs{\widehat f(b)}=\prod_{p\mid q}\abs{W(\alpha_p,\beta_p;p;\cT_0)}$ with
+$p\mid\alpha_p\iff p\mid a$ and $p\mid\beta_p\iff p\mid b$. If $p\nmid a$, Lemma~\ref{lem:local}(iii) with $D=1$
+gives $\abs W\le2\sqrt p$ ($\cT_0$ is never degenerate). If $p\mid a$, the local sum is
+$\sum_{x\in\F_p^\times}\e(\beta_px/p)$, which is $p-1$ or $-1$; in either case $\abs W\le(p,b)$. Hence
+$\abs{\widehat f(b)}\le2^{\omega(q/g)}(q/g)^{1/2}(b,g)$. Since $(b,g)=\sum_{d\mid(b,g)}\varphi(d)$, we have
+$\sum_{1\le\abs b\le(q-1)/2}(b,g)/(2\abs b)=\sum_{d\mid g}\frac{\varphi(d)}d\sum_{b'\le(q-1)/(2d)}1/b'
+\le\tau(g)\ell(q)\le2^{\omega(g)}(1+\ln q)$, so the first inequality in \eqref{eq:completion} gives
+$\abs{\sum_{m\in J}f(m)-\frac Mqc_q(a)}\le2^{\omega(q)}(q/g)^{1/2}(1+\ln q)$. Finally
+$\abs{(M-N)c_q(a)/q}\le g/q\le1\le\mathcal E(a;q)$, and adding the two bounds proves the first inequality in \eqref{eq:K0}; the second
+follows from $\abs{c_q(a)}\le(a,q)$ and the inequality in \eqref{eq:E}, i.e.\ $q/g\le gq$.
+\end{proof}
+
+\subsection*{Differencing}
+
+\begin{lemma}[D: one differencing step]\label{lem:diff}
+Let $Q=Q'q$ with integers $Q',q\ge1$, $(Q',q)=1$, $q\ov q\equiv1\pmod{Q'}$, let $a\in\Z$, and let
+$\cT=((t_i,\varepsilon_i))_{i\le D}$ be a shift family. Let $N\ge1$ be real, $J$ a finite set of consecutive
+integers with $\#J\le N+1$, and $K$ an integer with $1\le K\le N/q$. For $\kappa\in\Z$ let
+\[
+\cT_\kappa=\bigl((t_i,\varepsilon_i)\bigr)_{i\le D}\cup\bigl((t_i+\kappa q,-\varepsilon_i)\bigr)_{i\le D},
+\qquad J_\kappa=J\cap(J-\kappa q)\subset J .
+\]
+Then
+\begin{equation}\label{eq:diff}
+\abs{U(a;Q;\cT;J)}^2\le\frac{4N^2}K+\frac{2N}K\sum_{0<\abs\kappa<K}\Bigl(1-\frac{\abs\kappa}K\Bigr)\abs{U(a\ov q;Q';\cT_\kappa;J_\kappa)}.
+\end{equation}
+The differenced sums have modulus $Q'$, coefficient $a\ov q$, and carry \emph{no} coprimality condition modulo $q$.
+\end{lemma}
+
+\begin{proof}
+With $\ov{Q'}$ an inverse of $Q'$ modulo $q$ put
+\[
+G'(m)=\mathbf 1_{(\prod_i(m+t_i),Q')=1}\,\e\Bigl(\frac{a\ov q\,R_\cT(m;Q')}{Q'}\Bigr),\qquad
+G''(m)=\mathbf 1_{(\prod_i(m+t_i),q)=1}\,\e\Bigl(\frac{a\ov{Q'}R_\cT(m;q)}q\Bigr).
+\]
+By \eqref{eq:crt2} the summand of $U:=U(a;Q;\cT;J)$ is $G'(m)G''(m)$; $G''$ is $q$-periodic with $\abs{G''}\le1$.
+Put $H=\mathbf 1_JG'$, so $U=\sum_{n\in\Z}H(n)G''(n)=\sum_{n}G''(n)H(n+kq)$ for every $k$, by the shift
+$n\mapsto n+kq$ and the periodicity of $G''$ (this is why the $q$-periodic factor must be separated before
+Cauchy--Schwarz). Summing over $1\le k\le K$,
+$KU=\sum_{n\in\mathcal N}G''(n)\sum_{k=1}^KH(n+kq)$ with $\mathcal N=\bigcup_{k\le K}(J-kq)$, and if
+$J\ne\emptyset$ then $\#\mathcal N\le\#J+(K-1)q\le(N+1)+(N-q)\le2N$. By Cauchy--Schwarz and $\abs{G''}\le1$,
+\[
+K^2\abs U^2\le\#\mathcal N\sum_{k,k'=1}^K\sum_{m\in\Z}H(m)\ov{H(m+(k'-k)q)}
+\le2N\Bigl(KU_0+\sum_{0<\abs\kappa<K}(K-\abs\kappa)\abs{U_\kappa}\Bigr),
+\]
+where $U_\kappa=\sum_mH(m)\ov{H(m+\kappa q)}$ and $K-\abs\kappa$ counts the pairs with $k'-k=\kappa$. Here
+$U_0\le\#J\le2N$, which gives the term $4N^2/K$ after division by $K^2$. For $\kappa\ne0$, $H(m)\ov{H(m+\kappa q)}$
+vanishes unless $m\in J_\kappa$, and then equals
+$\mathbf 1_{(\prod_i(m+t_i)(m+t_i+\kappa q),Q')=1}\,\e\bigl(a\ov q\,\rho(m)/Q'\bigr)$ with
+$\rho(m)=R_\cT(m;Q')-R_\cT(m+\kappa q;Q')=R_{\cT_\kappa}(m;Q')$; so $U_\kappa=U(a\ov q;Q';\cT_\kappa;J_\kappa)$.
+\end{proof}
+
+\begin{lemma}[Degeneracy of iterated differences]\label{lem:degen}
+Let $l\ge1$, $h_1,\dots,h_l\in\Z$, and let $\cT$ be the shift family with the $2^l$ shifts
+$(t_A,(-1)^{\#A})_{A\subset\{1,\dots,l\}}$, $t_A=\sum_{i\in A}h_i$. For a prime $p$, $\cT$ is degenerate modulo
+$p$ if and only if $p\mid h_1\cdots h_l$ or $p\le l$.
+\end{lemma}
+
+\begin{proof}
+In $\mathcal A=\F_p[x]/(x^p-1)$, with basis $x^\tau$, $\tau\in\Z/p\Z$, we have
+$\prod_{i\le l}(1-x^{h_i})=\sum_A(-1)^{\#A}x^{t_A}=\sum_\tau\bar c_\tau x^\tau$, $\bar c_\tau=c_\tau(\cT;p)\bmod p$,
+so $\cT$ is degenerate if and only if this product is $0$. Put $y=x-1$; since $x^p-1=y^p$,
+$\mathcal A=\F_p[y]/(y^p)$, in which $y^j\ne0$ for $j<p$ and every element with non-zero constant term is a
+unit. If $p\mid h_i$ then $x^{h_i}=1$ and the product is $0$. Otherwise, with $h_i'\in\{1,\dots,p-1\}$ the
+residue of $h_i$, $1-x^{h_i}=1-(1+y)^{h_i'}=-y\,u_i$ with $u_i=h_i'+\binom{h_i'}2y+\dots$ a unit, so the product
+is $(-1)^ly^l\prod_iu_i$, which vanishes if and only if $l\ge p$.
+\end{proof}
+
+\begin{lemma}[K]\label{lem:K}
+Let $l\ge1$ and let $q=q_0q_1\cdots q_l$ be odd and squarefree, with integers $q_i\ge1$. Let $a\in\Z$ and let
+$N\ge1$ be real with
+\[
+K_i:=\fl{N/q_i}\ge1\qquad(1\le i\le l).
+\]
+Put $c_l=2^{3l/2+1}$. Then for every interval $I$ of length at most $N$,
+\begin{equation}\label{eq:Kstar}
+\abs{S(a;q;I)}\le2\sum_{j=1}^lN\,K_{l-j+1}^{-2^{-j}}
++2N\biggl[\frac12\,c_l^{\omega(q_0)}(a,q_0)^{1/2}\Bigl(\frac1{q_0^{1/2}}+\frac{q_0^{1/2}(1+\ln q_0)}N\Bigr)\biggr]^{2^{-l}},
+\tag{K$^*$}
+\end{equation}
+and in particular, with $\Lambda=c_l^{\omega(q_0)}(a,q_0)^{1/2}(1+\ln q_0)$,
+\begin{equation}\label{eq:K}
+\abs{S(a;q;I)}\le2\sum_{j=1}^lN\,K_{l-j+1}^{-2^{-j}}+2N\Bigl[\Lambda\Bigl(\frac{q_0^{1/2}}N+\frac1{q_0^{1/2}}\Bigr)\Bigr]^{2^{-l}}.
+\tag{K}
+\end{equation}
+\end{lemma}
+
+The first $l$ terms carry only the absolute constant $2$. Nothing is assumed about $(a,q_i)$ for $1\le i\le l$:
+these moduli enter only through the periodicity of the corresponding factors of the summand.
+
+\begin{proof}
+\emph{Notation.} Let $J=I\cap\Z$, so $\#J\le N+1$. For $0\le i\le l$ put
+$Q_i=q_0q_1\cdots q_{l-i}$, $r_i=q_{l-i+1}\cdots q_l$, and choose $a_i\in\Z$ with $a_ir_i\equiv a\pmod{Q_i}$
+(possible as $(r_i,Q_i)=1$); so $Q_0=q$, $a_0=a$, $Q_l=q_0$. For a tuple
+$\kappa=(\kappa_l,\dots,\kappa_{l-i+1})\in\Z^i$ (indexed by $\{l-i+1,\dots,l\}$; $\kappa=\emptyset$ for $i=0$)
+let $\cT(\kappa)$ be the shift family with the $2^i$ shifts $(t_A,(-1)^{\#A})_{A\subset\{l-i+1,\dots,l\}}$,
+$t_A=\sum_{j\in A}\kappa_jq_j$, let $J(\kappa)=\bigcap_A(J-t_A)$, a set of at most $N+1$ consecutive integers,
+and
+\[
+S(\kappa)=U\bigl(a_i;Q_i;\cT(\kappa);J(\kappa)\bigr),\qquad S(\emptyset)=S(a;q;I).
+\]
+For $1\le j\le l$ let $w_j(x)=\frac1{K_j}(1-\frac{\abs x}{K_j})$ if $0<\abs x<K_j$ and $w_j(x)=0$ otherwise,
+and $w(\kappa)=\prod_jw_j(\kappa_j)$, $w(\emptyset)=1$. Since $\sum_{0<\abs x<K}(1-\abs x/K)=K-1$,
+\begin{equation}\label{eq:wsum}
+\sum_{x\in\Z}w_j(x)\le1,\qquad\sum_{\kappa\in\Z^i}w(\kappa)\le1 .
+\end{equation}
+
+\emph{One step.} Let $0\le i<l$ and $\kappa\in\Z^i$. Apply Lemma~\ref{lem:diff} to $S(\kappa)$ with
+$Q=Q_i=Q_{i+1}q_{l-i}$ (coprime factors, as $q$ is squarefree), $\cT=\cT(\kappa)$, $J=J(\kappa)$ and
+$K=K_{l-i}\le N/q_{l-i}$. Writing $(\kappa,\kappa')\in\Z^{i+1}$ for the tuple with $\kappa_{l-i}=\kappa'$, one
+checks directly that $\cT(\kappa)_{\kappa'}=\cT(\kappa,\kappa')$ (a subset of $\{l-i,\dots,l\}$ either avoids
+$l-i$, or is $A\cup\{l-i\}$ with shift $t_A+\kappa'q_{l-i}$ and opposite sign), that
+$J(\kappa)\cap(J(\kappa)-\kappa'q_{l-i})=J(\kappa,\kappa')$, and that the new coefficient
+$a_i\ov{q_{l-i}}$ satisfies $a_i\ov{q_{l-i}}\,r_{i+1}\equiv a_ir_i\equiv a\pmod{Q_{i+1}}$, i.e.\ it is
+$a_{i+1}$. Thus \eqref{eq:diff} reads
+\begin{equation}\label{eq:onestep}
+\abs{S(\kappa)}^2\le\frac{4N^2}{K_{l-i}}+2N\sum_{\kappa'\in\Z}w_{l-i}(\kappa')\abs{S(\kappa,\kappa')}.
+\end{equation}
+
+\emph{Recursion.} Let $B_i=\sum_{\kappa\in\Z^i}w(\kappa)\abs{S(\kappa)}^2$, so $B_0=\abs{S(a;q;I)}^2$. Multiplying
+\eqref{eq:onestep} by $w(\kappa)$, summing over $\kappa$, using \eqref{eq:wsum} for the first term and
+Cauchy--Schwarz with the weights $w(\kappa)w_{l-i}(\kappa')=w(\kappa,\kappa')$ of total mass $\le1$ for the
+second,
+\begin{equation}\label{eq:rec}
+B_i\le\frac{4N^2}{K_{l-i}}+2N\,B_{i+1}^{1/2}\qquad(0\le i<l).
+\end{equation}
+We claim that for $0\le i\le l$
+\begin{equation}\label{eq:unroll}
+B_i^{1/2}\le2\sum_{j=1}^{l-i}N\,K_{l-i-j+1}^{-2^{-j}}+2N\Bigl(\frac{B_l^{1/2}}{2N}\Bigr)^{2^{-(l-i)}}.
+\end{equation}
+For $i=l$ this is an identity. If it holds for $i+1$, then by \eqref{eq:rec} and $(x+y)^{1/2}\le x^{1/2}+y^{1/2}$,
+\[
+B_i^{1/2}\le2NK_{l-i}^{-1/2}+(2N)^{1/2}\Bigl[\sum_{j=1}^{l-i-1}\bigl(2NK_{l-i-j}^{-2^{-j}}\bigr)^{1/2}
++(2N)^{1/2}\Bigl(\frac{B_l^{1/2}}{2N}\Bigr)^{2^{-(l-i)}}\Bigr],
+\]
+and $(2N)^{1/2}(2NK_{l-i-j}^{-2^{-j}})^{1/2}=2NK_{l-i-(j+1)+1}^{-2^{-(j+1)}}$, which is the term $j+1$ of
+\eqref{eq:unroll}. For $i=0$,
+\begin{equation}\label{eq:unrolled}
+\abs{S(a;q;I)}\le2\sum_{j=1}^lN\,K_{l-j+1}^{-2^{-j}}+2N\Bigl(\frac{B_l^{1/2}}{2N}\Bigr)^{2^{-l}}.
+\end{equation}
+
+\emph{The fully differenced sums.} Let $\kappa=(\kappa_l,\dots,\kappa_1)\in\Z^l$ with $w(\kappa)\ne0$, so all
+$\kappa_j\ne0$. Then $S(\kappa)=U(a_l;q_0;\cT(\kappa);J(\kappa))$ is the sum over the $M_\kappa\le N+1$
+consecutive integers of $J(\kappa)$ of the $q_0$-periodic function
+$f(m)=\mathbf 1_{(\prod_A(m+t_A),q_0)=1}\e(a_lR_{\cT(\kappa)}(m;q_0)/q_0)$, with
+$\widehat f(b)=W(a_l,-b;q_0;\cT(\kappa))$. By \eqref{eq:completion},
+\begin{equation}\label{eq:Skappa1}
+\abs{S(\kappa)}\le\Bigl(\frac{M_\kappa}{q_0}+\ell(q_0)\Bigr)\max_b\abs{\widehat f(b)}
+\le\Bigl(\frac N{q_0}+1+\ln q_0\Bigr)\max_b\abs{\widehat f(b)},
+\end{equation}
+since $M_\kappa/q_0+\ell(q_0)\le N+1$ if $q_0=1$, and
+$\frac{N+1}{q_0}+\ell(q_0)\le\frac N{q_0}+\frac13+1+\ln q_0-\ln2$ if $q_0\ge3$. By Lemma~\ref{lem:crt}(ii),
+$\abs{\widehat f(b)}=\prod_{p\mid q_0}\abs{W(\alpha_p,\beta_p;p;\cT(\kappa))}$ with $p\mid\alpha_p\iff p\mid a$
+(as $a_lr_l\equiv a\pmod{q_0}$, $(r_l,q_0)=1$). Fix $p\mid q_0$. The family $\cT(\kappa)$ is as in
+Lemma~\ref{lem:degen} with $h_j=\kappa_jq_j$, and $p\nmid q_j$. If $p\nmid a\kappa_1\cdots\kappa_l$ and $p>l$,
+then $\cT(\kappa)$ is not degenerate modulo $p$ and $p\nmid\alpha_p$, so Lemma~\ref{lem:local}(iii) with
+$D=2^l$ gives $\abs W\le2^{l+1}\sqrt p$. If $p\nmid a\kappa_1\cdots\kappa_l$ and $p\le l$ (the rational function
+is then identically $0$ modulo $p$), Lemma~\ref{lem:local}(ii) gives $\abs W\le p\le\sqrt l\sqrt p\le2^{l+1}\sqrt p$.
+If $p\mid a\kappa_1\cdots\kappa_l$, $\abs W\le p=\sqrt p\cdot\sqrt p$. Hence, with
+$g(\kappa)=(a\kappa_1\cdots\kappa_l,q_0)\le(a,q_0)\prod_j(\kappa_j,q_0)$,
+\begin{equation}\label{eq:What}
+\max_b\abs{\widehat f(b)}\le2^{(l+1)\omega(q_0)}q_0^{1/2}g(\kappa)^{1/2}.
+\end{equation}
+
+\emph{Averaging the gcd.} For every integer $K\ge1$ and $w(x)=\frac1K(1-\frac{\abs x}K)$ on $0<\abs x<K$ (and
+$0$ otherwise),
+\begin{equation}\label{eq:gcdavg}
+\sum_{x\in\Z}w(x)(x,q_0)\le\sum_{d\mid q_0}\frac{\varphi(d)}d\le\tau(q_0)=2^{\omega(q_0)}:
+\end{equation}
+indeed $(x,q_0)=\sum_{d\mid(x,q_0)}\varphi(d)$, and with $n=\fl{(K-1)/d}$, $\xi=dn/K\in[0,1)$,
+$\sum_{x\ne0,\,d\mid x}w(x)=\frac2K\sum_{j=1}^n(1-\frac{jd}K)\le\frac{2n}K(1-\frac{dn}{2K})=\frac{2\xi-\xi^2}d\le\frac1d$.
+By \eqref{eq:Skappa1}, \eqref{eq:What} and \eqref{eq:gcdavg} applied to each $w_j$,
+\[
+B_l\le4^{(l+1)\omega(q_0)}q_0\Bigl(\frac N{q_0}+1+\ln q_0\Bigr)^2(a,q_0)\prod_{j=1}^l\sum_{x}w_j(x)(x,q_0)
+\le c_l^{2\omega(q_0)}(a,q_0)\,q_0\Bigl(\frac N{q_0}+1+\ln q_0\Bigr)^2,
+\]
+because $4^{l+1}\cdot2^l=c_l^2$. Hence
+$B_l^{1/2}/(2N)\le\frac12c_l^{\omega(q_0)}(a,q_0)^{1/2}\bigl(q_0^{-1/2}+q_0^{1/2}(1+\ln q_0)/N\bigr)$, and
+\eqref{eq:unrolled} gives \eqref{eq:Kstar}; \eqref{eq:K} follows since $1+\ln q_0\ge1$.
+\end{proof}
+
+\begin{corollary}[Bounded variation]\label{cor:bv}
+Let $q\ge1$, $a\in\Z$, $I$ an interval and $g\colon I\to\C$ of bounded variation $\Var_I(g)$. Then
+\begin{equation}\label{eq:bv}
+\Abs{\sum_{\substack{n\in I\\ (n,q)=1}}g(n)\,\e\Bigl(\frac{a\ov n}q\Bigr)}\le\Bigl(\sup_I\abs g+\Var_I(g)\Bigr)\max_{I'}\abs{S(a;q;I')},
+\end{equation}
+the maximum over the subintervals $I'=I\cap(-\infty,x]$, $x\in\R$. Consequently \textup{(i)} under the
+hypotheses of Lemma~\ref{lem:K} and if $\abs I\le N$, the left side is at most $(\sup_I\abs g+\Var_I(g))$ times
+the right side of \eqref{eq:Kstar} or \eqref{eq:K}; and \textup{(ii)} if $q$ is odd and squarefree, it is
+$\ll(\sup_I\abs g+\Var_I(g))\bigl(\abs I(a,q)/q+\mathcal E(a;q)\bigr)$.
+\end{corollary}
+
+\begin{proof}
+Let $n_1<\dots<n_M$ be the integers in $I$, $F(n)=\mathbf 1_{(n,q)=1}\e(a\ov n/q)$ and
+$A_k=\sum_{i\le k}F(n_i)=S(a;q;I\cap(-\infty,n_k])$, $A_0=0$. By partial summation the sum in \eqref{eq:bv} equals
+$g(n_M)A_M-\sum_{k<M}(g(n_{k+1})-g(n_k))A_k$, whose modulus is at most $V\max_k\abs{A_k}$, where
+$V=\abs{g(n_M)}+\sum_{k<M}\abs{g(n_{k+1})-g(n_k)}$ is at most $\sup_I\abs g+\Var_I(g)$. Each
+$I\cap(-\infty,n_k]$ has length at most $\abs I$, so (i) follows because Lemma~\ref{lem:K} holds for every
+interval of length at most $N$ with the same right side, and (ii) from \eqref{eq:K0}.
+\end{proof}

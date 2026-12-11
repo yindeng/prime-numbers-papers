@@ -1,0 +1,4 @@
+sptmod 1.6e7 (9 primes) wall 1881 s
+sptmod 1.6e7 (5,7,13) wall 346 s
+h712 1.6e7 wall 2005 s
+cls712 wall 2263 s

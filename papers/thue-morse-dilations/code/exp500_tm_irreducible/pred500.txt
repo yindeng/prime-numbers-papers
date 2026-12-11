@@ -1,0 +1,14 @@
+Exp 500 pre-registration. Written before any code for this experiment.
+
+Polynomials (exp 496): F_k(z) = z^{k+1} - z + 2 (a = 2^k + 1); G_k(z) = (z^{k+1} + (-1)^k (z + 2)) / (z + 1) (a = 2^k - 1).
+Seen beforehand: sympy factor_list in exp 496 printed each as a single irreducible factor for k = 3..24.
+
+Computation: factor F_k and G_k over Z with python-flint (fmpz_poly.factor) for k = 2..1000.
+
+Predictions.
+ I1: F_k is irreducible over Q for every k = 2..1000.
+ I2: G_k is irreducible over Q for every k = 2..1000.
+ I3 (literature, graded as Found / Not found): a published theorem covering the irreducibility of
+     x^n - x + 2 for all n is Found within 6 searches.
+Consequence if I1 holds (argument, not a prediction): for a = 2^k + 1 the start vector's minimal polynomial
+is (z - 1) F_k times a divisor of (z^k - 1)/(z - 1), so the dominant root occurs and k*rate -> log2 3.

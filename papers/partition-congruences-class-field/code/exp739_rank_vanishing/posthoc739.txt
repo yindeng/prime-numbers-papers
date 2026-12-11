@@ -1,0 +1,6 @@
+14a ungated, exp 738 range: 0.1052 (1902) -> 0.1520 (1171), ratio 1.45 +- 0.14
+14a ungated, fresh lower half: 0.0947 (2704) -> 0.1336 (1684), ratio 1.41 +- 0.12
+14a ungated, fresh upper half: 0.0841 (2627) -> 0.1393 (1759), ratio 1.66 +- 0.14
+26b ungated, exp 738 range: 0.0654 (2341) -> 0.0739 (406), ratio 1.13 +- 0.22
+26b ungated, fresh lower half: 0.0540 (2794) -> 0.1185 (498), ratio 2.19 +- 0.32
+26b ungated, fresh upper half: 0.0455 (2770) -> 0.0751 (519), ratio 1.65 +- 0.29

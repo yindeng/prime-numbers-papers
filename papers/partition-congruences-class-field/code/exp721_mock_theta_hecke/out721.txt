@@ -1,0 +1,64 @@
+# primelab commit 003f1ef28def712085a4fca9e19b43e02b4b0056
+l 79 rank 9 D 9 words_after_last_increase 13 basis [(), (5,), (7,), (11,), (13,), (5, 5), (5, 7), (7, 7), (5, 11)] pieces ['237.2.a.c', '474.2.a.d']
+  q 5 cols 264 consistent True trace 63 predicted 63 OK charpoly n/a
+  q 7 cols 134 consistent True trace 23 predicted 23 OK charpoly n/a
+  q 11 cols 54 consistent True trace 35 predicted 35 OK charpoly n/a
+  q 13 cols 39 consistent True trace 67 predicted 67 OK charpoly n/a
+  q 17 cols 22 consistent True trace 14 predicted 14 OK charpoly n/a
+  q 19 cols 18 undetermined
+l 83 rank 7 D 7 words_after_last_increase 15 basis [(), (5,), (7,), (11,), (13,), (5, 5), (5, 7)] pieces ['249.2.a.d', '498.2.a.b', '498.2.a.c']
+  q 5 cols 653 consistent True trace 82 predicted 82 OK charpoly EQUAL
+  q 7 cols 333 consistent True trace 60 predicted 60 OK charpoly n/a
+  q 11 cols 134 consistent True trace 60 predicted 60 OK charpoly n/a
+  q 13 cols 96 consistent True trace 32 predicted 32 OK charpoly n/a
+  q 17 cols 56 consistent True trace 39 predicted 39 OK charpoly n/a
+  q 19 cols 45 consistent True trace 9 predicted 9 OK charpoly n/a
+l 89 rank 8 D 8 words_after_last_increase 13 basis [(), (5,), (7,), (11,), (13,), (5, 5), (5, 7), (5, 11)] pieces ['267.2.a.b', '267.2.a.e', '534.2.a.e']
+  q 5 cols 264 consistent True trace 34 predicted 34 OK charpoly EQUAL
+  q 7 cols 134 consistent True trace 0 predicted 0 OK charpoly n/a
+  q 11 cols 54 consistent True trace 24 predicted 24 OK charpoly n/a
+  q 13 cols 39 consistent True trace 63 predicted 63 OK charpoly n/a
+  q 17 cols 22 consistent True trace 5 predicted 5 OK charpoly n/a
+  q 19 cols 18 consistent True trace 14 predicted 14 OK charpoly n/a
+l 97 rank 9 D 9 words_after_last_increase 13 basis [(), (5,), (7,), (11,), (13,), (5, 5), (5, 7), (7, 7), (5, 11)] pieces ['291.2.a.h', '582.2.a.f']
+  q 5 cols 264 consistent True trace 76 predicted 76 OK charpoly n/a
+  q 7 cols 134 consistent True trace 29 predicted 29 OK charpoly n/a
+  q 11 cols 54 consistent True trace 44 predicted 44 OK charpoly n/a
+  q 13 cols 39 consistent True trace 68 predicted 68 OK charpoly n/a
+  q 17 cols 22 consistent True trace 74 predicted 74 OK charpoly n/a
+  q 19 cols 18 undetermined
+l 101 rank 10 D 10 words_after_last_increase 12 basis [(), (5,), (7,), (11,), (13,), (5, 5), (5, 7), (7, 7), (5, 11), (5, 13)] pieces ['303.2.a.d', '606.2.a.b', '606.2.a.k']
+  q 5 cols 189 consistent True trace 39 predicted 39 OK charpoly n/a
+  q 7 cols 96 consistent True trace 15 predicted 15 OK charpoly n/a
+  q 11 cols 39 consistent True trace 54 predicted 54 OK charpoly n/a
+  q 13 cols 28 consistent True trace 16 predicted 16 OK charpoly n/a
+  q 17 cols 16 undetermined
+  q 19 cols 13 undetermined
+l 103 rank 10 D 10 words_after_last_increase 12 basis [(), (5,), (7,), (11,), (13,), (5, 5), (5, 7), (7, 7), (5, 11), (5, 13)] pieces ['309.2.a.d', '618.2.a.i']
+  q 5 cols 189 consistent True trace 20 predicted 20 OK charpoly n/a
+  q 7 cols 96 consistent True trace 45 predicted 45 OK charpoly n/a
+  q 11 cols 39 consistent True trace 27 predicted 27 OK charpoly n/a
+  q 13 cols 28 consistent True trace 72 predicted 72 OK charpoly n/a
+  q 17 cols 16 undetermined
+  q 19 cols 13 undetermined
+l 107 rank 9 D 9 words_after_last_increase 11 basis [(), (5,), (7,), (11,), (13,), (5, 5), (5, 7), (7, 7), (7, 11)] pieces ['321.2.a.c', '642.2.a.b', '642.2.a.e']
+  q 5 cols 134 consistent True trace 20 predicted 20 OK charpoly n/a
+  q 7 cols 68 consistent True trace 62 predicted 62 OK charpoly n/a
+  q 11 cols 27 consistent True trace 87 predicted 87 OK charpoly n/a
+  q 13 cols 20 consistent True trace 41 predicted 41 OK charpoly n/a
+  q 17 cols 11 undetermined
+  q 19 cols 9 undetermined
+l 109 rank 12 D 12 words_after_last_increase 10 basis [(), (5,), (7,), (11,), (13,), (5, 5), (5, 7), (7, 7), (5, 11), (5, 13), (7, 11), (7, 13)] pieces ['327.2.a.d', '654.2.a.c']
+  q 5 cols 96 consistent True trace 21 predicted 21 OK charpoly n/a
+  q 7 cols 49 consistent True trace 16 predicted 16 OK charpoly n/a
+  q 11 cols 20 undetermined
+  q 13 cols 14 undetermined
+  q 17 cols 8 undetermined
+  q 19 cols 6 undetermined
+l 113 rank 11 D 11 words_after_last_increase 11 basis [(), (5,), (7,), (11,), (13,), (5, 5), (5, 7), (7, 7), (5, 11), (5, 13), (7, 11)] pieces ['339.2.a.f', '339.2.a.g', '678.2.a.k']
+  q 5 cols 134 consistent True trace 44 predicted 44 OK charpoly n/a
+  q 7 cols 68 consistent True trace 97 predicted 97 OK charpoly n/a
+  q 11 cols 27 consistent True trace 10 predicted 10 OK charpoly n/a
+  q 13 cols 20 undetermined
+  q 17 cols 11 undetermined
+  q 19 cols 9 undetermined

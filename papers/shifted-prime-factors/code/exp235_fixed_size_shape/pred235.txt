@@ -1,0 +1,35 @@
+Exp 235 — registered predictions. Committed before the data run (data mode of lib/primelab/shiftomega
+has not been run on these windows; its library test counted p only below 3e10 + 3e7 and near 1e12 + 6e4).
+
+Windows: odd primes p in (x0, x0 + 2e9], x0 = 1e12, 1e14, 1e16, 1e18. P_k = #{p : Omega(p+2) = k} (Pw_k for omega).
+M_k = per-integer HL model (exp 232), base_k = random odd numbers of the same size (weight 2/log(m-2)).
+Inputs available now: model235_h*.txt (model mode), theory235.txt (kernel t_j, R_inf), pred235_values.txt.
+
+Theory found before data (theory235.py; checked against the model, not the data):
+ (i) Extra-factor law. Over odd m the HL weight is multiplicative with local ratio T_l(w) = 1 + (w-1)/(l-1)^2,
+     so at leading order Omega(p+2) =_d Omega(random odd of the same size) + sum_{l>=3} Bernoulli(c_l),
+     c_l = 1/(l-1)^2, independent. Kernel t_j (number of extra factors): 0.6602, 0.3060, 0.0325, 0.0013, ...
+ (ii) Size bite. Each extra factor l uses log l of the size, lowering the cofactor's mean Omega by log l / log x:
+     mean shift = sum c_l - (sum c_l log l)/log x = 0.375065 - 0.533822/log x;
+     variance shift ~ sum c_l(1-c_l) - (3 sum c log l - 2 sum c^2 log l)/log x = 0.307705 - 1.44763/log x.
+     Against the model: mean within 0.0002, variance within 0.0021 at all four heights.
+ (iii) Tail constant. As k -> infinity at fixed x, P_k/base_k -> T(3) = prod_{l>=3} (1 + 2/(l-1)^2) = 1.90890
+     (the pole at w = 3 shared by p+2 and odd numbers; p+2 is 3/2 as likely to carry each power of 3).
+     The model's ratio plateaus at 1.84-1.86 for k = 12-16, below 1.909, rising with height.
+
+P1 (model). |P_k - M_k| <= 4 sqrt(M_k) for every cell with M_k >= 100, Omega and omega, four heights.
+
+P2 (size-bite law). Data mean of Omega(p+2) minus base mean is within 0.0015 of 0.375065 - 0.533822/log x0;
+   data variance minus base variance within 0.006 of 0.307705 - 1.44763/log x0. Each height.
+
+P3 (ratio to random odd numbers). (a) P_1/base_1 = C2 = 0.66016 within 0.003 at each height.
+   (b) The pooled ratio R = sum_{k=12..14} P_k / sum base_k lies within 3 sigma + 0.01 of the model's pooled ratio
+       and more than 3 sigma below R_inf = 1.9089 at each height (sigma = R / sqrt(sum P_k)).
+
+P4 (convolution law accuracy). With T~_k = sum_j t_j base_{k-j}:
+   (a) |T~_k / P_k - 1| <= 0.015 for k = 1..5 at every height;
+   (b) the tail overshoot T~_8/P_8 - 1 = +0.063, +0.048, +0.037, +0.030 (1e12..1e18) within 0.01 each,
+       i.e. it shrinks with height (a first-order size effect, not a wrong kernel).
+
+Descriptive (not graded): skewness of Omega(p+2) at fixed size (model: +0.627, +0.613, +0.602, +0.592) against 0 for
+the bell curve; R(k) curve; consecutive ratios P_{k+1}/P_k in the tail (model: 0.30-0.32, toward 1/3).

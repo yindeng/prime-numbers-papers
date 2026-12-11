@@ -1,0 +1,45 @@
+
+=== 1e6  (cyc752_1e6.txt, n=27782) ===
+  proxy round(T/l) vs genuine hc disagree on 22.3% of primes
+   hc      n  Var/sig2  mean f
+    1  11055     0.536   1.000
+    2   9315     0.520   0.603
+    3   1665     2.032   0.326
+    4   1779     1.090   0.249
+    5    542     2.806   0.193
+    6   1359     1.517   0.196
+    7    256     2.793   0.136
+  hc>=3 pooled: n=7412, Var/sig2=1.860
+  hc=1 split: short-l 0.587  long-l 0.482
+
+=== 1e7  (cyc752_1e7.txt, n=30739) ===
+  proxy round(T/l) vs genuine hc disagree on 21.6% of primes
+   hc      n  Var/sig2  mean f
+    1  11835     0.548   1.000
+    2   9935     0.529   0.601
+    3   1899     2.037   0.330
+    4   1942     1.039   0.250
+    5    589     2.770   0.197
+    6   1535     1.600   0.199
+    7    288     3.186   0.140
+  hc>=3 pooled: n=8969, Var/sig2=1.968
+  hc=1 split: short-l 0.609  long-l 0.484
+
+=== 1e8  (cyc752_1e8.txt, n=27029) ===
+  proxy round(T/l) vs genuine hc disagree on 20.3% of primes
+   hc      n  Var/sig2  mean f
+    1  10322     0.551   1.000
+    2   8625     0.519   0.600
+    3   1633     1.873   0.332
+    4   1705     0.976   0.250
+    5    531     2.577   0.199
+    6   1392     1.780   0.200
+    7    250     3.120   0.142
+  hc>=3 pooled: n=8082, Var/sig2=2.014
+  hc=1 split: short-l 0.607  long-l 0.494
+
+# POST-HOC VERDICT (binning by genuine cycle count hc)
+1e7: hc1=0.548 hc2=0.529 hc3=2.037 hc>=3=1.968 two-level=HOLDS; long<short=True
+1e8: hc1=0.551 hc2=0.519 hc3=1.873 hc>=3=2.014 two-level=HOLDS; long<short=True
+hc=1 across decades: [np.float64(0.536), np.float64(0.548), np.float64(0.551)] (spread 0.014)
+proxy-vs-genuine disagreement: [np.float64(22.3), np.float64(21.6), np.float64(20.3)] %

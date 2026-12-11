@@ -1,0 +1,26 @@
+Exp 499 pre-registration. Written after: the derivation, its numerical check (limit499_out.txt),
+validation of gapcov499 (check499_out.txt), one development census line at [1e15, 1e15+4e9) (devcensus499_out.txt),
+and the two-cumulant (R=2) model at L=100 only. Written BEFORE: evaluating the order-3 and order-4 exact models at
+any L below 100, and any census window other than the development one.
+
+Derivation (HEURISTIC): sum_n g_n g_{n+j} = sum_m (d_{j+1}(m) - d_j(m)), so E_p[g_n g_{n+j}] = L sum_h P_j(h),
+P_j(h) = P(exactly j primes among h consecutive integers). With two HL factorial cumulants
+(c1 = h/L, c2 = (2B(h) - h)/L^2, B(h) = -h ln h/2 + b h), the ln L and b terms cancel and the correction is minus
+one half of the second difference of k psi(k+1) at k = j, which is 1/j: Cov(g_n, g_{n+j}) = -L/(2j) + o(L), so
+kappa_j = 1/2 for EVERY j >= 1 (exp 36's harmonic law, including j = 1). limit499: kappa_1 = 0.644, 0.580, 0.517,
+0.503, 0.5004 at L = 30, 100, 1e3, 1e4, 1e5 (and c_V -> -ln 2pi, as exp 497). So exp 36's flat 0.466 must be a
+finite-height value if HL holds; the two-cumulant model at L = 30 (0.64) is far from it.
+
+Model (no fit; model499.py with exact HL window cumulants of orders <= R from lib wincumul):
+M1: the R = 4 model's kappa_1 at exp 36's L (19.10, 21.40, 23.71, 26.01, 27.16, 29.94, 32.24, 34.54) is within 0.010
+    of exp 36's measured value (0.463, 0.465, 0.465, 0.466, 0.465, 0.466, 0.467, 0.468) at every L.
+M2: the R = 4 model's c_V is within 0.020 of exp 497's measured c_V at its ten L values (21.11 ... 41.45).
+M3: the cumulant series converges at L = 30: |X(R=4) - X(R=3)| < |X(R=3) - X(R=2)|/2 for X = kappa_1 and c_V.
+
+Census (gapcov499, 20 blocks, jackknife):
+C0 (validation): [1e15, 1e15 + 1e11): kappa_1..kappa_4 each within 2.5 x sqrt(se^2 + 0.002^2) of exp 36's 1e15
+    row (0.468, 0.479, 0.488, 0.493).
+C1 (primary, fresh): [1e16, 1e16+2e11), [1e17, 1e17+2e11), [1e18, 1e18+2e11): kappa_1 in [0.462, 0.476] in each.
+C2 (fresh): kappa_2, kappa_3, kappa_4 within 0.012 of 0.479, 0.488, 0.493 in each fresh window.
+C3 (exploratory, direction): the least-squares slope of kappa_1 against L over the four census windows 1e15-1e18 is
+    positive (a drift toward 1/2), reported with its standard error; not a pass/fail criterion.

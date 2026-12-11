@@ -1,0 +1,7 @@
+k=0 (check, Rubinstein-Sarnak 2.6e-7): delta = 2.630e-07
+k=1: b = 0.3333, Var X = 0.04604, delta (char. fn, 3000 zeros + tail) = 0.06056
+k=2: b = 0.2000, Var X = 0.04576, delta (char. fn, 3000 zeros + tail) = 0.17731
+k=3: b = 0.1429, Var X = 0.04534, delta (char. fn, 3000 zeros + tail) = 0.25368
+k=0.5: b = 0.5000, Var X = 0.04614, delta (char. fn, 3000 zeros + tail) = 0.00921
+k=4: b = 0.1111, Var X = 0.04481, delta (char. fn, 3000 zeros + tail) = 0.30208
+k=5: b = 0.0909, Var X = 0.04419, delta (char. fn, 3000 zeros + tail) = 0.33462

@@ -1,0 +1,17 @@
+Exp 311 pre-registration.  Written after tau311 was validated (known values, 12191 multiplicativity tests,
+Hecke relation at 418 primes, max |a(p)| = 1.997 <= 2) and before any test statistic below was computed.
+a(n) = tau(n)/n^{11/2}, n <= N = 2^23 = 8388608 (multiplicative; a(p) = 2 cos theta_p, Sato-Tate).  lambda = Liouville (control).
+z-scores are self-normalised: z = sum X / sqrt(sum X^2), so that no variance model is needed.
+
+A1 (one point; L(s, Delta) entire, partial sums O(x^{1/3+eps}) for a; lambda ~ sqrt x)  Envelope M(x) = max_{y<=x} |sum_{n<=y} f(n)|
+   on a log grid of x from 1e4 to N; least-squares slope of log M vs log x:  a <= 0.45;  lambda in [0.35, 0.65].
+A2 (two point; shifted convolution, proven for a with power saving; Chowla for lambda)  z(h) = sum_{n<=N-20} f(n) f(n+h) / sqrt(sum f(n)^2 f(n+h)^2),
+   h = 1..20.  For each of a and lambda: max |z| <= 4.0 and rms z in [0.5, 1.6].
+A3 (the parity principle in conditional form: knowing Omega(n) tells nothing about f(n+h))  z_{k,h} = sum_{Omega(n)=k} f(n+h) / sqrt(sum_{Omega(n)=k} f(n+h)^2),
+   k = 1..6, h = 1, 2 (12 cells).  For each of a and lambda: max |z| <= 4.0, rms in [0.5, 1.6].
+A4 (primes)  Z = sum_{p<=N} a(p) / sqrt(sum_{p<=N} a(p)^2):  |Z| <= 4.
+A5 (the exp 307 coupling, SU(2) version)  g_s = a on the y-smooth part of n, g_l = a on the rest (a = g_s g_l exactly).
+   (i) fixed y: mean of g_s within 5% (y = 10) and 10% (y = 100) of prod_{p<=y} (1 - 1/p)/(1 - a(p)/p + 1/p^2) (theory308-style limit);
+   (ii) coupling at y = N^{1/2} and N^{1/3}: |mean a| <= 0.05 |mean(g_s) mean(g_l)|.
+A6 (echo on squares: lambda(m^2) = 1 exactly; for a, sum a(m^2) m^-s = L(s, sym^2 Delta)/zeta(2s) has no pole)
+   Z_sq = sum_{m<=sqrt N} a(m^2) / sqrt(sum a(m^2)^2):  |Z_sq| <= 4  (contrast: lambda gives sum = sqrt N exactly).

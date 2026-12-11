@@ -1,0 +1,39 @@
+F1 plateau: F = mean(fwd) log^2 X vs P, tolerance 0.10|P| + 3 log X/sqrt(K)
+  X=1e+09 u=1.5: F = -1.416  P = -4.153  tol 2.381  FAIL
+  X=1e+09 u=1.75: F = -3.217  P = -4.153  tol 1.148
+  X=1e+10 u=1.5: F = -2.084  P = -4.066  tol 1.895  FAIL
+  X=1e+10 u=1.75: F = -3.494  P = -4.066  tol 0.904
+  X=1e+11 u=1.5: F = -2.559  P = -3.996  tol 1.515
+  X=1e+11 u=1.75: F = -3.649  P = -3.996  tol 0.733
+F1 failures 2 of 6 (<= 1) -> FAIL
+F2 top end: mean(fwd) log X vs B(K) + D(K)/log X, tolerance 0.05 + 0.10|pred|
+  X=1e+09: K=2: +1.015 (pred +1.015)  K=3: +1.015 (pred +1.015)  K=5: +0.837 (pred +0.838)  K=10: +0.638 (pred +0.641)  K=30: +0.395 (pred +0.402)  K=100: +0.164 (pred +0.179)
+  X=1e+10: K=2: +1.013 (pred +1.013)  K=3: +1.013 (pred +1.013)  K=5: +0.837 (pred +0.838)  K=10: +0.640 (pred +0.642)  K=30: +0.400 (pred +0.406)  K=100: +0.175 (pred +0.187)
+  X=1e+11: K=2: +1.012 (pred +1.012)  K=3: +1.012 (pred +1.012)  K=5: +0.837 (pred +0.837)  K=10: +0.642 (pred +0.643)  K=30: +0.405 (pred +0.409)  K=100: +0.183 (pred +0.193)
+F2 failures 0 of 18 (<= 2) -> PASS
+F3 forward beyond u = 2: F / F_lead
+  X=1e+10: u=2.5: F=+6.11 lead=+5.01 ratio=1.22  u=3: F=+5.00 lead=+2.03 ratio=2.47!  u=4: F=+8.23 lead=+8.48 ratio=0.97  u=5: F=+12.58 lead=+12.99 ratio=0.97  u=6: F=+17.44 lead=+18.66 ratio=0.93
+  X=1e+11: u=2.5: F=+6.41 lead=+5.01 ratio=1.28  u=3: F=+4.81 lead=+2.03 ratio=2.38!  u=4: F=+8.42 lead=+8.48 ratio=0.99  u=5: F=+12.54 lead=+12.99 ratio=0.97  u=6: F=+17.68 lead=+18.66 ratio=0.95
+F3 failures 2 of 10 (<= 1) -> FAIL
+F4 fixed small y: mean(fwd) vs prod (p-1)/(p+1)
+  X=1e+09 y=10: 0.08333 vs 0.08333 (ratio 1.0000)
+  X=1e+09 y=100: 0.02386 vs 0.02377 (ratio 1.0039)
+  X=1e+10 y=10: 0.08333 vs 0.08333 (ratio 1.0000)
+  X=1e+10 y=100: 0.02374 vs 0.02377 (ratio 0.9986)
+  X=1e+11 y=10: 0.08333 vs 0.08333 (ratio 1.0000)
+  X=1e+11 y=100: 0.02377 vs 0.02377 (ratio 1.0001)
+F4 -> PASS
+R1 reverse dial: mean(rev) vs g(u), tolerance 1.5/log X
+  X=1e+09: u=1.25: +0.5961 (g +0.5537)  u=1.5: +0.2324 (g +0.1891)  u=1.75: -0.0753 (g -0.1192)  u=2.25: -0.5336 (g -0.5683)  u=2.5: -0.6268 (g -0.6461)  u=3: -0.6168 (g -0.6083)  u=4: -0.3073 (g -0.2673)  u=5: -0.1093 (g -0.0683)  u=6: -0.0402 (g -0.0121)  u=8: -0.0080 (g -0.0002)
+  X=1e+10: u=1.25: +0.5919 (g +0.5537)  u=1.5: +0.2279 (g +0.1891)  u=1.75: -0.0802 (g -0.1192)  u=2.25: -0.5387 (g -0.5683)  u=2.5: -0.6303 (g -0.6461)  u=3: -0.6176 (g -0.6083)  u=4: -0.3047 (g -0.2673)  u=5: -0.0948 (g -0.0683)  u=6: -0.0287 (g -0.0121)  u=8: -0.0042 (g -0.0002)
+  X=1e+11: u=1.25: +0.5885 (g +0.5537)  u=1.5: +0.2241 (g +0.1891)  u=1.75: -0.0840 (g -0.1192)  u=2.25: -0.5425 (g -0.5683)  u=2.5: -0.6330 (g -0.6461)  u=3: -0.6167 (g -0.6083)  u=4: -0.2930 (g -0.2673)  u=5: -0.0926 (g -0.0683)  u=6: -0.0248 (g -0.0121)  u=8: -0.0031 (g -0.0002)
+R1 failures 0 of 30 (<= 2) -> PASS
+R2 |mean(rev)| at u = 8, 10: X=1e+09: -0.00804, -0.00266  X=1e+10: -0.00421, -0.00085  X=1e+11: -0.00311, -0.00050 -> PASS
+C1 coupling at X = 1e11: mean(lambda) = -3.422e-06
+  u=1.25: mean(fwd) +4.791e-03 x mean(rev) +0.5885 = +2.819e-03;  ratio mean(lambda)/product = -0.0012
+  u=1.5: mean(fwd) -3.989e-03 x mean(rev) +0.2241 = -8.941e-04;  ratio mean(lambda)/product = +0.0038
+  u=2.5: mean(fwd) +9.991e-03 x mean(rev) -0.6330 = -6.324e-03;  ratio mean(lambda)/product = +0.0005
+  u=3: mean(fwd) +7.503e-03 x mean(rev) -0.6167 = -4.627e-03;  ratio mean(lambda)/product = +0.0007
+  u=4: mean(fwd) +1.312e-02 x mean(rev) -0.2930 = -3.844e-03;  ratio mean(lambda)/product = +0.0009
+  u=5: mean(fwd) +1.955e-02 x mean(rev) -0.0926 = -1.812e-03;  ratio mean(lambda)/product = +0.0019
+C1 -> PASS

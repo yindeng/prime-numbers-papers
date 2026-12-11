@@ -1,0 +1,6 @@
+Test: n in [1e8, 2e8] (out658.txt, out658_ana.txt; model grid 20000).
+P1 PASS: G = #(P+ > n) 73,674,419 vs BH 73,674,662, z -0.06 (U: z +945).
+P2 PASS: 10 a-bins vs BH chi^2 5.4 (< 25.2).
+P3 FAIL: 7 bins in [1.0, 1.7) vs U: z -1.2, +0.7, -1.1, +1.0, +1.0, +5.5, +10.2; chi^2 = 139.4 (> 20.3).
+   The bins [1.5, 1.7) already need the BH small-cofactor terms at this size; BH fits them (z +0.67, -0.31).
+P4 PASS: cofactor m <= 2000 total z -0.29; chi^2 194.8 on 359 (0.54 per m < 1.3).

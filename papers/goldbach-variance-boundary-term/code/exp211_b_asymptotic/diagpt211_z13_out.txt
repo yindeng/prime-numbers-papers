@@ -1,0 +1,7 @@
+z=13 E=1e+03: C_pred =    -0.128  with tail    +1.809  (tail truncated at Q <= 100000000)
+z=13 E=1e+04: C_pred =    +2.249  with tail    +8.842  (tail truncated at Q <= 100000000)
+z=13 E=1e+05: C_pred =   +10.266  with tail   +22.795  (tail truncated at Q <= 100000000)
+z=13 E=1e+06: C_pred =   +25.170  with tail   +43.633  (tail truncated at Q <= 100000000)
+z=13 E=3e+06: C_pred =   +34.747  with tail   +55.787  (tail truncated at Q <= 100000000)
+z=13 E=9e+06: C_pred =   +45.918  with tail   +68.881  (tail truncated at Q <= 100000000)
+z=13 E=3e+07: C_pred =   +59.991  with tail   +82.707  (tail truncated at Q <= 100000000)

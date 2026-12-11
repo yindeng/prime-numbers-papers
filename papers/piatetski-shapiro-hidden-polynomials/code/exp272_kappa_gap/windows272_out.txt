@@ -1,0 +1,39 @@
+== diag272t_m3e4.txt: total diff -0.06959 (measured -1.93955, theory -1.86996)
+   q= 2: windows around +-2j/q contribute +0.04201
+   q= 3: windows around +-2j/q contribute -0.10168
+   q= 4: windows around +-2j/q contribute -0.00278
+   q= 5: windows around +-2j/q contribute -0.00363
+   q= 6: windows around +-2j/q contribute -0.00189
+   q= 7: windows around +-2j/q contribute -0.00616
+   q= 8: windows around +-2j/q contribute +0.00071
+   q= 9: windows around +-2j/q contribute -0.00168
+   q=10: windows around +-2j/q contribute -0.00156
+   q=11: windows around +-2j/q contribute +0.00040
+   q=12: windows around +-2j/q contribute -0.00204
+   elsewhere: +0.00871  (|bin| noise sd ~ 0.00064 per bin)
+== diag272t_m1e5.txt: total diff -0.08048 (measured -1.95047, theory -1.86999)
+   q= 2: windows around +-2j/q contribute +0.04675
+   q= 3: windows around +-2j/q contribute -0.12307
+   q= 4: windows around +-2j/q contribute -0.00390
+   q= 5: windows around +-2j/q contribute -0.01187
+   q= 6: windows around +-2j/q contribute -0.00563
+   q= 7: windows around +-2j/q contribute -0.00403
+   q= 8: windows around +-2j/q contribute +0.00131
+   q= 9: windows around +-2j/q contribute -0.00554
+   q=10: windows around +-2j/q contribute +0.00087
+   q=11: windows around +-2j/q contribute +0.00463
+   q=12: windows around +-2j/q contribute +0.00216
+   elsewhere: +0.01785  (|bin| noise sd ~ 0.00135 per bin)
+== diag272t_m3e5.txt: total diff -0.03476 (measured -1.90471, theory -1.86995)
+   q= 2: windows around +-2j/q contribute +0.03570
+   q= 3: windows around +-2j/q contribute -0.13225
+   q= 4: windows around +-2j/q contribute -0.00349
+   q= 5: windows around +-2j/q contribute -0.00979
+   q= 6: windows around +-2j/q contribute -0.01023
+   q= 7: windows around +-2j/q contribute -0.00362
+   q= 8: windows around +-2j/q contribute -0.00139
+   q= 9: windows around +-2j/q contribute +0.00045
+   q=10: windows around +-2j/q contribute +0.00033
+   q=11: windows around +-2j/q contribute -0.00167
+   q=12: windows around +-2j/q contribute +0.00784
+   elsewhere: +0.08336  (|bin| noise sd ~ 0.00137 per bin)

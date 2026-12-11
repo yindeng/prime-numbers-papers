@@ -1,0 +1,19 @@
+Exp 687 pre-registration. Written before pk687 is run beyond x = 10^9.
+
+Object. E_k(x) = (pi_k(x) - li(x^{k+1})) log x / x^{k+1/2}, pi_k(x) = sum_{p<=x} p^k, at the new exponents k = 1/2, 4, 5
+(k = 1 is carried along as a control; pk687 reproduces exp 644's E_1 at every common table point to 10^7).
+Model (model687.py): exp 644's explicit-formula curve with the first 3000 zeta zeros, and limiting logarithmic
+densities under RH + LI by Fourier inversion of prod J0(r_g t) (tail variance (1/pi)(log(T/2pi)+1)/T; exp 644's tail
+formula dropped the +1). Densities (densities687.txt, stable to 1e-5 between 1000, 2000 and 3000 zeros):
+   delta_1/2 = 0.00921, delta_1 = 0.06056, delta_2 = 0.17731, delta_3 = 0.25368, delta_4 = 0.30208, delta_5 = 0.33462;
+   k = 0 check: 2.63e-7 (Rubinstein-Sarnak: 2.6e-7).
+Calibration (looked at; [10^6, 10^9], calib687_grade.txt): rms misfit 0.0254-0.0256, sign agreement 600/600,
+502/502, 496/498 for k = 1/2, 4, 5; grid share positive obs/pred 0.002/0.002, 0.268/0.278, 0.305/0.307.
+
+Registered run: ./pk687 100000000000 > out687.txt; python3 grade687.py zeros687.txt out687.txt 1e9 1e11.
+For each of k = 1/2, 4, 5, on the table points in [10^9, 10^11]:
+P1. rms misfit (E_k - curve) <= 0.035 and |mean misfit| <= 0.010.
+P2. sign agreement >= 98% of the points with |curve| > 0.05.
+P3. |grid share positive observed - grid share positive of the curve| <= 0.03.
+P4. positive log-measure share over [10^6, 10^11] (posmeasure, interpolated): k = 4 and k = 5 within 0.10 of
+    delta_4 = 0.302 and delta_5 = 0.335; k = 1/2 below 0.05 (delta = 0.009).

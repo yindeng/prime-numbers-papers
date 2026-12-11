@@ -1,0 +1,15 @@
+run274_4_3.txt: blocks 30 primes 104,292,757
+   W0 plain  obs/model-1 = -0.0419%  z = -4.69 (phi 0.83)
+   Wm        obs/model-1 = +0.0043%  z = +0.53 (phi 0.68)
+   Wloc      obs/model-1 = +0.0038%  z = +0.47 (phi 0.69)
+   model Wloc/W0-1 = -0.0457%
+run274_5_4.txt: blocks 20 primes 78,555,291
+   W0 plain  obs/model-1 = -0.0318%  z = -2.18 (phi 1.67)
+   Wm        obs/model-1 = -0.0113%  z = -1.24 (phi 0.66)
+   Wloc      obs/model-1 = -0.0113%  z = -1.22 (phi 0.67)
+   model Wloc/W0-1 = -0.0205%
+run274_6_5.txt: blocks 10 primes 42,362,877
+   W0 plain  obs/model-1 = -0.0271%  z = -1.49 (phi 1.40)
+   Wm        obs/model-1 = -0.0042%  z = -0.26 (phi 1.08)
+   Wloc      obs/model-1 = -0.0046%  z = -0.29 (phi 1.07)
+   model Wloc/W0-1 = -0.0226%

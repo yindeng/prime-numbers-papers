@@ -1,0 +1,2 @@
+A: model=23260689.1 model_sd=3426.9 poisson_sd=4822.9 combined_sd=5916.4
+B: model=34661916.5 model_sd=3938.5 poisson_sd=5887.4 combined_sd=7083.3

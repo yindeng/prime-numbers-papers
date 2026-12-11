@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\newtheorem{proposition}{Proposition}\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{conjecture}[proposition]{Conjecture}\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Li}{\operatorname{Li}}
+\title{Semiprimes in short intervals: a no-fit variance law, its large-$x$ limit,\\ and an entropy law for the prime--semiprime covariance\\
+\large Draft 2.1 (not refereed; heuristic and numerical, with two proofs)}
+\author{Yindeng Jiang}
+\date{November 9, 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+Let $N_k(x;Y)$ count the integers $n\in(x,x+Y]$ with exactly $k$ prime factors (with multiplicity), and let
+$V_k=\mathrm{Var}(N_k)/\mathbb E N_k$ over windows of length $Y=x^\theta$. For primes ($k=1$) the Hardy--Littlewood heuristic gives
+$V_1\to1-\theta$ (Goldston--Montgomery, Montgomery--Soundararajan). We give a prediction for every $k\le4$, with no fitted constant,
+by extracting the coefficient of $z^k$ from a circle-method (one-swap) formula for the window variance of $\sum z^{\Omega(n)}$.
+It matches $96$ measured cells ($10^9$--$10^{15}$, $\theta=0.2$--$0.56$, $k=1,\dots,4$) within a registered tolerance in $95$;
+for semiprimes it is within $0.0006$ of the data at $x\approx2.6\cdot10^{10}$, where an earlier channel model was off by $0.03$--$0.05$.
+Letting $x\to\infty$ in the same formula gives, for semiprimes,
+\[
+V_2=1-\theta+\frac{v_{11}(\theta)}{\ln\ln x+B_1}+O\Bigl(\frac{\ln\ln x}{\ln x}\Bigr),
+\]
+where $B_1$ is the Meissel--Mertens constant and $v_{11}$ is an explicit series that changes sign at $\theta^*=0.47747$:
+semiprimes approach the prime law, but from below and only like $1/\ln\ln x$ (at $\theta=0.3$, $V_2=0.57$ at $2^{34}$ and
+$0.62$ at $10^{100}$, against the limit $0.7$). The covariance of prime and semiprime counts is
+$-H(\theta)\,Y/\ln x$, where $H(\theta)=-\theta\ln\theta-(1-\theta)\ln(1-\theta)$ is the binary entropy; more generally the covariance of primes with
+numbers having exactly $k$ prime factors is $\frac{Y}{\ln x}[w^{k-1}]\frac{\sin\pi w}{\pi w}\int_\theta^1(\frac{1-u}{u})^wdu$, from a closed form for the
+largest-row law of the $z$-measures at $z=0$ which we prove. In the large-$q$ function-field setting the same covariances are a theorem.
+Data for $k=2,3,4$ at $10^9$--$10^{15}$ match the finite-height version in all 36 registered cells.
+Pairs $n,n+h$ of semiprimes follow the same extraction to $0.2\%$, with limit the Hardy--Littlewood series $\mathfrak S(h)$. A large-$q$ function-field analogue, evaluated exactly from Rodgers' character formula for degrees up to $300$, agrees with the
+same law up to $-1/(2n)$.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/semiprime-variance/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{Introduction and results}
+\paragraph{Primes.} Let $\Lambda$ be von Mangoldt's function. Assuming the Hardy--Littlewood conjectures with enough uniformity,
+Goldston and Montgomery~\cite{GM} and Montgomery and Soundararajan~\cite{MS} showed that the number of primes in $(x,x+Y]$, $Y=x^\theta$,
+$0<\theta<1$, has variance $\sim(1-\theta)\,Y/\ln x$, so $V_1\to1-\theta$: primes are sub-Poisson, and more so in longer windows.
+
+\paragraph{Almost primes.} Log-weighted almost primes are better understood: Rodgers \cite{R24} conjectures (and derives
+from GUE in a weighted form) $\mathrm{Cov}(\psi_j,\psi_k)\sim\frac{jk}{j+k-1}H(\log X-\log H)^{j+k-1}$ for $\Lambda_j=\mu*\log^j$, which gives a negative
+prime--$\Lambda{*}\Lambda$ covariance polynomial in $\theta$; see also \cite{Ir}. The unweighted counts below behave differently (log log terms, entropy). For $\Omega(n)=k\ge2$ the density is $\asymp(\ln\ln x)^{k-1}/\ln x$ (Landau; Sathe--Selberg). Numerically
+the window variance of $N_k$ behaves very differently from primes (an earlier exploratory computation of ours, not included here): at reachable heights $V_2,V_3,V_4$ nearly coincide,
+are well below $V_1$ for small $\theta$ and well above it for $\theta>0.45$. In the function-field limit $q\to\infty$, Rodgers' formula
+\cite[Thm.~3.1]{R18} covers every factorisation function, $1_{\Omega=k}$ included, though it is not worked out there; Rodgers \cite{R15} treats
+$\Lambda_j$-weighted almost primes. We found no variance law for the plain indicators over the integers.
+
+\paragraph{The method.} Write $f_z(n)=z^{\Omega(n)}$. Its window variance has a circle-method (``one-swap'') description, one wave per
+rational frequency $a/q$ with amplitude $A_q(z)$ built from exact local factors and cofactor densities (Section~2), whose limit
+as $x\to\infty$ is the largest-row law of the $z$-measures (\cite{GR}; \cite[exps.~129, 202]{nb}). Since $1_{\Omega(n)=k}=[z^k]f_z(n)$ and
+$A_q$ is analytic near $z=0$, the semiprime amplitude is $[z^2]A_q(z)$. No new model is needed.
+
+\paragraph{Results.} All statements about the integers are heuristic: they rest on the one-swap description of window variances,
+which is supported numerically but not proved.
+\begin{enumerate}
+\item (Finite $x$; Section~3.) The prediction $V_k=1-\hat m_k(1+S_k/m_k^2)$, \eqref{eq:Vk}, matches 95 of 96 registered cells
+(Table~\ref{tab:A}, \ref{tab:B}).
+\item (Large $x$; Section~4.) $V_k$ is a ratio of two polynomials of degree $k-1$ in $\ell=\ln\ln x$, with coefficients from the
+Taylor expansion of $V^*_{z,w}$ at $(0,0)$, \eqref{eq:law}; for $k=2$, $V_2=1-\theta+v_{11}(\theta)/(\ell+B_1)$.
+\item (Primes against $\Omega=k$; Section~5.) $V^*_{0,w}(\theta)=\frac{\sin\pi w}{\pi w}\int_\theta^1(\frac{1-u}{u})^wdu$ (Proposition~\ref{prop:H}, proved),
+hence $\mathrm{Cov}(N_1,N_k)\sim\frac{Y}{\ln x}[w^{k-1}]V^*_{0,w}$; for $k=2$ this is $-H(\theta)Y/\ln x$. Theorem~\ref{thm:FF} proves the
+large-$q$ function-field version.
+\item (Function field; Section~6.) The exact large-$q$ variance of ``exactly $k$ irreducible factors'' agrees with the same law,
+$\ell+B_1$ replaced by $H_{n-1}$, to $\approx-1/(2n)$ for $n\le300$.
+\end{enumerate}
+
+\section{The dial amplitude and its $z^k$ coefficient}
+Let $m_z(y)$ be the density of $z^{\Omega}$ near $y$, taken with four Selberg--Delange terms,
+\[m_z(y)=(\ln y)^{z-1}\sum_{j<4}\lambda_j(z)\bigl[(\ln y)^{-j}+(z-1-j)(\ln y)^{-j-1}\bigr].\]
+For $q\ge2$ with prime factorisation $\prod p^{e_p}$ put
+\[
+A_q(z)=\sum_{(k_p)_{p\mid q}}\ \prod_{p\mid q}w_p(k_p)\;m_z\!\Bigl(\frac{x}{d}\Bigr)\Bigl(1+\frac{(z-1)\beta_q(z)}{\ln(x/d)}\Bigr),\qquad d=\prod_pp^{k_p},
+\]
+with $w_p(e_p-1)=-(1-z/p)(z/p)^{e_p-1}/(p-1)$, $w_p(k)=(1-z/p)(z/p)^k$ for $k\ge e_p$, and $\beta_q(z)=\sum_{p\mid q}z\ln p/(p-z)$
+(a first-order coprimality factor, \cite[exps.~133, 137]{nb}). With
+\[W_Y(q)=\varphi(q)-\frac1Y\sum_{0<a\le q,\,(a,q)=1}\Bigl|\sum_{0\le h<Y}e(ah/q)\Bigr|^2,\]
+the one-swap prediction for the window variance of $\sum f_z$, normalised by its diagonal $D=\mathbb E|f_z|^2$, is
+\[1-\frac{|m_z(x)|^2}{D}\Bigl(1+\sum_{q\ge2}\Bigl|\frac{A_q(z)}{m_z(x)}\Bigr|^2W_Y(q)\Bigr);\]
+for real primes and $x\le10^{17}$ it reproduces measured
+dial variances to about $10^{-3}$ \cite[exps.~133, 137]{nb}.
+
+Every pattern $(k_p)$ contributes a power series starting at $z^{\sum k_p}$, so only patterns with $\sum k_p\le k$ reach $z^k$.
+For the indicator of $\Omega=k$ (where $|f|^2=f$, so $D=$ mean),
+\begin{equation}\label{eq:Vk}
+V_k=1-\hat m_k\Bigl(1+\frac{S_k}{m_k^2}\Bigr),\qquad S_k=\sum_{q\ge2}\bigl|[z^k]A_q(z)\bigr|^2W_Y(q),\quad m_k=[z^k]m_z(x),
+\end{equation}
+with $\hat m_k$ the measured density (or $m_k$). For $k=1$, $S_1/m_1^2$ reduces to the Hardy--Littlewood sum over squarefree $q$ of $W_Y(q)/\varphi(q)^2$ (up to the coprimality factor),
+and \eqref{eq:Vk} includes the binomial diagonal term $-m_1$ (which an earlier comparison of ours omitted, producing an apparent offset of $1/\ln x$).
+Numerically, $S_k$ is summed to $q=10Y$ plus a tail estimate; the Selberg--Delange coefficients are expanded in $z$ by a DFT on $|z|=1$.
+
+\section{Numerics at finite height}
+The counts come from a segmented $\Omega$ sieve. Set A uses contiguous windows near $x_0=10^9,10^{11},10^{13},10^{15}$. Set B uses the
+aligned blocks $2^i$ in $[2^{34},2^{35})$. The predictions and the tolerance $|\Delta|\le3\sigma+0.005$ were committed before counting.
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Set A, semiprimes: measured $V_2$ (error in last digits) / prediction \eqref{eq:Vk}.}\label{tab:A}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccc}\hline
+height & $\theta=0.2$ & $0.3$ & $0.4$ & $0.5$\\\hline
+$10^9$ & 0.6096(5)/0.6136 & 0.5657(13)/0.5671 & 0.5289(42)/0.5316 & 0.4900(68)/0.4975\\
+$10^{11}$ & 0.6190(3)/0.6190 & 0.5723(11)/0.5704 & 0.5372(30)/0.5328 & 0.494(15)/0.497\\
+$10^{13}$ & 0.6248(4)/0.6252 & 0.5749(28)/0.5745 & 0.5443(70)/0.5350 & --\\
+$10^{15}$ & 0.6305(10)/0.6306 & 0.5801(43)/0.5782 & 0.556(28)/0.537 & --\\\hline
+\end{tabular}}\end{table}
+\begin{table}[ht]\centering\small
+\caption{Set B ($[2^{34},2^{35})$): measured / predicted, and the channel model of an earlier heuristic of ours.}\label{tab:B}
+\begin{tabular}{lccccc}\hline
+$\theta$ & $V_2$ & pred. & channel & $V_1$ & pred.\\\hline
+0.294 & 0.5730(5) & 0.5733 & 0.610 & 0.6515(6) & 0.6522\\
+0.382 & 0.5398(8) & 0.5404 & 0.584 & 0.5651(5) & 0.5653\\
+0.471 & 0.5101(15) & 0.5101 & 0.556 & 0.4792(13) & 0.4785\\
+0.559 & 0.4777(38) & 0.4775 & 0.503 & 0.3940(36) & 0.3917\\\hline
+\end{tabular}\end{table}
+All set B cells ($k=1..4$, ten $\theta$) pass. In set A, $k=1,2,3$ pass every cell and $k=4$ fails one ($10^9$, $Y=63$, by $0.007$).
+The predicted differences $V_2-V_3$ (from $-0.034$ to $+0.013$) and $V_3-V_4$ ($\approx-0.022$) match all 20 measured differences,
+so the near-coincidence of the $k\ge2$ curves is a finite-height property of the formula. For $0.59\le\theta\le0.71$ (exploratory)
+the prediction holds within noise; at $\theta=0.735$ all $k$ sit $1.4$--$1.7\sigma$ below it.
+
+\section{The large-$x$ law}
+Let $V^*_{z,w}(\theta)$ be the limit of the normalised one-swap covariance of $\sum f_z$ and $\sum f_w$ (\cite[exp.~129]{nb}; for
+$\theta\le\frac12$ it equals the $z$-measure law $F_{z,w}(1-\theta)$ of Gorodetsky--Rodgers~\cite{GR}, Olshanski~\cite{O}). Explicitly, with
+$t=zw$, $c=(1-z)(1-w)$ and $a_j(z)=\binom{z-1}{j}(-z)_j$, $b_n=\sum_{j\le n}a_j(z)a_{n-j}(w)$,
+\begin{equation}\label{eq:Vstar}
+V^*_{z,w}(\theta)=1-\frac{\theta^{c}}{\Gamma(z)\Gamma(w)}\sum_{n,m\ge0}b_n(-1)^{n+m}\theta^{n+m}\binom{z+w-2-n}{m}\frac{\Gamma(t+m)}{\Gamma(t+m+n+2-z-w)}.
+\end{equation}
+The covariance is $\mathrm{Cov}_W(\sum f_z,\sum f_w)/Y=D_{zw}(x)V^*_{z,w}(\theta)(1+o(1))$ with $D_{zw}(x)=(\ln x)^{zw-1}\Lambda(zw)$, $\Lambda(u)=u\,h(u)$,
+\[
+h(u)=\frac{1}{\Gamma(1+u)}\prod_p\Bigl(1-\frac up\Bigr)^{-1}\Bigl(1-\frac1p\Bigr)^{u}=1+B_1u-0.56215u^2+0.30598u^3+\cdots,
+\]
+($\ln h=B_1u+\sum_{m\ge2}(P(m)-(-1)^m\zeta(m))u^m/m$, $P$ the prime zeta function). Writing $V^*=\sum v_{ab}z^aw^b$ and extracting $z^kw^k$:
+\begin{equation}\label{eq:law}
+V_k=\frac{\sum_{j<k}\frac{\ell^j}{j!}\sum_{i\le k-1-j}h_i\,v_{k-1-j-i,\,k-1-j-i}}{\sum_{j<k}\frac{\ell^j}{j!}h_{k-1-j}}+\text{error},\qquad\ell=\ln\ln x .
+\end{equation}
+For $k=1$, $V_1=v_{00}=1-\theta$; for $k=2$, $V_2=1-\theta+v_{11}/(\ell+B_1)$. Similarly $\mathrm{Cov}(N_1,N_2)/Y=v_{01}/\ln x$.
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Coefficients and the law for semiprimes.}\label{tab:v}
+\begin{tabular}{lcccccccc}\hline
+$\theta$ & 0.05 & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 & 0.6 & 0.7\\\hline
+$v_{11}$ & $-0.5574$ & $-0.6672$ & $-0.6224$ & $-0.4387$ & $-0.1994$ & $0.0583$ & $0.3101$ & $0.5321$\\
+$H(\theta)$ & 0.1985 & 0.3251 & 0.5004 & 0.6109 & 0.6730 & 0.6931 & 0.6730 & 0.6109\\
+$V_2$, $x=2^{34}$ & 0.788 & 0.706 & 0.619 & 0.572 & 0.542 & 0.517 & 0.490 & --\\
+$V_2$, $x=10^{100}$ & 0.852 & 0.783 & 0.691 & 0.623 & 0.565 & 0.510 & 0.454 & --\\\hline
+\end{tabular}\end{table}
+
+\paragraph{$v_{11}$.} Expanding \eqref{eq:Vstar} to second order (Section~5) gives, with $L=\ln\theta$, $M=\ln(1-\theta)$, $\gamma$ Euler's constant,
+\[
+v_{11}=-\theta\Bigl\{L+(\gamma-L)^2+2(\gamma-L)(1-\gamma-S_1)-\gamma+T-M\Bigr\},\quad S_1=\sum_{n\ge1}\frac{\theta^n}{n(n+1)}=1+\Bigl(\frac1\theta-1\Bigr)M,
+\]
+\[
+T=-\psi(2)+\psi(2)^2-\psi'(2)+\sum_{n\ge1}\theta^n\Bigl[\frac{1}{(n+1)!}\sum_{j=1}^{n-1}(j-1)!(n-j-1)!-\frac{2\psi(n+2)}{n(n+1)}\Bigr].
+\]
+This agrees with a two-dimensional DFT of \eqref{eq:Vstar} to $10^{-12}$ at 15 values of $\theta$. We found no closed form (integer-relation
+searches over logarithms, $\Li_2(\theta)$, $\Li_2(\theta/2)$, $\pi^2$ and $1/\theta$ terms). $v_{11}<0$ for $\theta<\theta^*=0.477470$.
+
+\paragraph{Reading.} Semiprimes approach the prime law $1-\theta$, as our earlier exploration anticipated, but the approach is governed by
+$1/(\ln\ln x+B_1)$, slow on any computable scale, and for $\theta<\theta^*$ it is from \emph{below}. A heuristic treating the factor scales
+$p\approx x^s$ as independent channels gives the opposite sign at this order; summed over the many channels, their pairwise
+correlations, each $o(1)$, are of order $1/\ln\ln x$.
+
+\paragraph{The error term.} Comparing \eqref{eq:law} with the finite-$x$ sum \eqref{eq:Vk} (both theoretical, $\theta=0.2$, $x$ up to
+$10^{40}$): for $k=1$ the difference is $-1.400/\ln x$ throughout; for $k=2$ it is $-0.0063$ at $10^{20}$ and $-0.0051$ at $10^{40}$, with
+$(\ln x)\times$difference drifting by about $-0.25$ per unit of $\ell$: the remainder is $O(\ln\ln x/\ln x)$, not $O(1/\ln x)$ (a registered
+$1/\ln x$ rate test failed). Against the data, \eqref{eq:law} alone is within $0.002$--$0.007$ of the measured $V_2$ for $\theta\le0.38$.
+
+\section{Primes against numbers with $k$ prime factors; the entropy law}
+\begin{proposition}\label{prop:H}
+For $0<\theta<1$, $V^*$ of \eqref{eq:Vstar} is analytic in $(z,w)$ near $(0,0)$, and
+\[
+V^*_{0,w}(\theta)=1-\frac{\sin\pi w}{\pi w}B_\theta(1-w,1+w)=\frac{\sin\pi w}{\pi w}\int_\theta^1\Bigl(\frac{1-u}{u}\Bigr)^{w}du ,
+\]
+$B_\theta$ the incomplete beta function. In particular $V^*_{0,0}=1-\theta$ and $\partial_wV^*_{0,w}|_{w=0}=\theta\ln\theta+(1-\theta)\ln(1-\theta)=-H(\theta)$.
+\end{proposition}
+\begin{proof}
+Write $1/(\Gamma(z)\Gamma(w))=zw/(\Gamma(1+z)\Gamma(1+w))$ and $zw\,\Gamma(zw)=\Gamma(1+zw)$; each $m\ge1$ term of \eqref{eq:Vstar} carries the
+regular factor $zw\,\Gamma(zw+m)/(\Gamma(1+z)\Gamma(1+w))$. Standard estimates ($|a_j(z)|\ll j!\,|z|$ for $j\ge1$, $|z|\le\frac12$, and
+$\binom{\beta}{m}\Gamma(t+m)/\Gamma(t+m+n+2-z-w)\ll m^{-1}/n!$; not written out in detail) give absolute and uniform convergence for
+$|z|,|w|\le\frac12$, hence analyticity. At $z=0$ the $m\ge1$ terms vanish, $b_n=a_n(w)$ and $(-1)^na_n(w)=(1-w)_n(-w)_n/n!$, so
+\[
+V^*_{0,w}=1-\frac{\theta^{1-w}}{\Gamma(1+w)}\sum_{n\ge0}\frac{(1-w)_n(-w)_n\,\theta^n}{n!\,\Gamma(n+2-w)} .
+\]
+Since $B_\theta(a,b)=\frac{\theta^a}{a}\,{}_2F_1(a,1-b;a+1;\theta)$, and $(1-w)\Gamma(1-w)(2-w)_n=\Gamma(n+2-w)$, $\Gamma(1+w)\Gamma(1-w)=\pi w/\sin\pi w$,
+the sum equals $\frac{\sin\pi w}{\pi w}B_\theta(1-w,1+w)$; and $B(1-w,1+w)=\pi w/\sin\pi w$ gives the integral form. The last statement follows
+from $\int_\theta^1\ln\frac{1-u}{u}\,du=\theta\ln\theta+(1-\theta)\ln(1-\theta)$.
+\end{proof}
+Numerically the closed form agrees with \eqref{eq:Vstar} to $10^{-12}$ at 16 points (real and complex $w$, $\theta=0.1$--$0.7$).
+Since $\mathrm{Cov}(N_1,\sum w^{\Omega})/Y=[z^1]D_{zw}V^*_{z,w}=w\,V^*_{0,w}/\ln x$, within the heuristic of Section~4
+\[
+\mathrm{Cov}(N_1,N_k)=\frac{Y}{\ln x}\,[w^{k-1}]\,\frac{\sin\pi w}{\pi w}\int_\theta^1\Bigl(\frac{1-u}{u}\Bigr)^{w}du\,\bigl(1+o(1)\bigr),
+\]
+so $\mathrm{Cov}(N_1,N_2)\sim-H(\theta)Y/\ln x$ and $\mathrm{Cov}(N_1,N_3)\sim\frac{Y}{\ln x}\bigl(\frac12\int_\theta^1\ln^2\frac{1-u}{u}du-\frac{\pi^2}{6}(1-\theta)\bigr)$.
+
+\begin{theorem}[function fields]\label{thm:FF}
+Let $N_k(f)$ count the monic $g$ with $\deg(g-f)\le h$ having exactly $k$ irreducible factors, $\deg f=n$, $0\le h\le n-5$. Then
+\[
+\lim_{q\to\infty}\frac{n}{q^{h+1}}\mathrm{Cov}_f\bigl(N_1,N_k\bigr)=\frac1n\sum_{r=h+2}^{n-1}[t^{k-1}]P_r(t),\qquad P_r(t)=\prod_{j=1}^{n-r-1}\Bigl(1+\frac tj\Bigr)\prod_{i=1}^{r}\Bigl(1-\frac ti\Bigr),
+\]
+which for $k=2$ is $\frac1n\sum_{r=h+2}^{n-1}(H_{n-1-r}-H_r)$. As $n\to\infty$ with $(h+1)/n\to\theta$ it tends to $[w^{k-1}]V^*_{0,w}(\theta)$; for $k=2$, to $-H(\theta)$.
+\end{theorem}
+\begin{proof}
+\emph{The finite formula.} By Rodgers' covariance theorem \cite[Thm.~10.1]{R18} (valid for $0\le h\le n-5$), the covariance is
+\[q^{h+1}\sum_{\lambda\vdash n,\ \lambda_1\le n-h-2}\hat a_\lambda(1)\hat a_\lambda(k)+O(q^{h+1/2}),\]
+and by \cite[eq.~(62)]{R18}, $\hat a_\lambda(k)=[t^k]s_\lambda(1^t)=[t^k]\prod_{u\in\lambda}(t+c(u))/h(u)$. A non-hook contains the cells $(1,1)$ and
+$(2,2)$, both of content $0$, so $s_\lambda(1^t)=O(t^2)$ and $\hat a_\lambda(1)=0$. For the hook with arm $n-r$ and leg $r$ the contents are
+$0,1,\dots,n-r-1$ and $-1,\dots,-r$, the hook lengths $n$, $n-r-1,\dots,1$ and $r,\dots,1$, so
+\[s_\lambda(1^t)=\frac{(-1)^rt}{n}\prod_{j=1}^{n-r-1}\Bigl(1+\frac tj\Bigr)\prod_{i=1}^{r}\Bigl(1-\frac ti\Bigr)=\frac{(-1)^rt}{n}P_r(t),\]
+hence $\hat a(1)=(-1)^r/n$ and $\hat a(k)=\frac{(-1)^r}{n}[t^{k-1}]P_r(t)$; the condition $\lambda_1=n-r\le n-h-2$ is $r\ge h+2$. For $k=2$,
+$[t]P_r=H_{n-r-1}-H_r$.
+
+\emph{The limit.} Fix $\theta\in(0,1)$, let $\theta_n=(h+1)/n\to\theta$, and take $n$ so large that $\theta_n\ge\theta/2$. Put
+\[F_n(t)=\frac1n\sum_{r=h+2}^{n-1}P_r(t),\qquad G(t)=S(t)\int_\theta^1f(u)\,du,\quad S(t)=\frac{\sin\pi t}{\pi t},\ f(u)=\Bigl(\frac{1-u}{u}\Bigr)^{t}.\]
+Both are analytic in $|t|<1$, and by Cauchy's formula $|[t^{k-1}](F_n-G)|\le2^{k-1}\sup_{|t|=1/2}|F_n(t)-G(t)|$, so it suffices to show
+$\sup_{|t|=1/2}|F_n-G|\le C_\theta(n^{-1/2}+|\theta_n-\theta|)$. Below $|t|=\frac12$, $s=n-r\in[1,n-h-2]$, and $C$, $C_\theta$ denote constants depending
+at most on $\theta$.
+
+(i) \emph{Exact form.} $\prod_{j=1}^{s-1}(1+t/j)=\Gamma(s+t)/(\Gamma(1+t)\Gamma(s))$ and $\prod_{i=1}^{r}(1-t/i)=\Gamma(r+1-t)/(\Gamma(1-t)\Gamma(r+1))$, and
+$\Gamma(1+t)\Gamma(1-t)=1/S(t)$, so
+\[P_r(t)=S(t)\,\frac{\Gamma(s+t)}{\Gamma(s)}\,\frac{\Gamma(r+1-t)}{\Gamma(r+1)} .\]
+
+(ii) \emph{Uniform Stirling.} For real $x\ge1$ and complex $|t|\le\frac12$, $\Gamma(x+t)/\Gamma(x)=x^t(1+\epsilon)$ with $|\epsilon|\le C/x$. (From
+$\log\Gamma(z)=(z-\frac12)\log z-z+\frac12\log2\pi+R(z)$, $|R(z)|\le C/|z|$ for $\operatorname{Re}z\ge\frac12$: the difference
+$\log\Gamma(x+t)-\log\Gamma(x)-t\log x=(x+t-\frac12)\log(1+t/x)-t+R(x+t)-R(x)$ is $O(1/x)$.) Applying this with $x=s$ and $x=r+1$, and
+$((n-r)/(r+1))^t=f(r/n)(1+1/r)^{-t}$,
+\[P_r(t)=S(t)\,f(r/n)\,(1+\epsilon_r),\qquad|\epsilon_r|\le C\Bigl(\frac1s+\frac1r\Bigr).\]
+
+(iii) \emph{Size of $f$.} For $u\ge\theta/2$, $|f(u)|=((1-u)/u)^{\operatorname{Re}t}\le C_\theta(1-u)^{-1/2}$, and $f'(u)=-t\,f(u)/(u(1-u))$ gives
+$|f'(u)|\le C_\theta(1-u)^{-3/2}$. In particular $|f(r/n)|\le C_\theta(n/s)^{1/2}$.
+
+(iv) \emph{The error terms $\epsilon_r$.} With $|S(t)|\le C$ and $r\ge\theta n/2$,
+\[\frac1n\sum_r|S\,f(r/n)\,\epsilon_r|\le\frac{C_\theta}{n}\sum_{s=1}^{n}\Bigl(\frac ns\Bigr)^{1/2}\Bigl(\frac1s+\frac{2}{\theta n}\Bigr)\le C_\theta\,n^{-1/2}\Bigl(\zeta(\tfrac32)+\frac4\theta\Bigr).\]
+
+(v) \emph{Riemann sum.} For $h+2\le r\le n-2$ and $u\in[r/n,(r+1)/n]$, $|f(r/n)-f(u)|\le n^{-1}\sup|f'|\le C_\theta n^{-1}(n/(s-1))^{3/2}$, since
+$1-u\ge(s-1)/n$. Hence
+\[\Bigl|\frac1n\sum_{r=h+2}^{n-1}f\Bigl(\frac rn\Bigr)-\int_{(h+2)/n}^{1}f\Bigr|\le\sum_{s=2}^{n}\frac{C_\theta}{n^2}\Bigl(\frac{n}{s-1}\Bigr)^{3/2}+\frac{|f(1-\frac1n)|}{n}+\int_{1-1/n}^{1}|f|
+\le C_\theta\,n^{-1/2},\]
+and $|\int_\theta^{(h+2)/n}f|\le C_\theta|\theta_n+\frac1n-\theta|$.
+
+Combining (ii)--(v), $\sup_{|t|=1/2}|F_n-G|\le C_\theta(n^{-1/2}+|\theta_n-\theta|)\to0$, which proves the limit; for $k=2$,
+$[t]G=\int_\theta^1\ln\frac{1-u}{u}du=\theta\ln\theta+(1-\theta)\ln(1-\theta)$.
+\end{proof}
+\begin{remark}
+The bound $n^{-1/2}$ is crude: it comes from estimating the sum near $u=1$ term by term. Numerically $\sup_{|t|=1/2}|F_n-G|\approx1.6/n$ ($\theta=0.2$) and
+$1.5/n$ ($\theta=0.5$) for $n=10^2,\dots,10^5$; the true rate is $1/n$ because $\sum_{s\le N}\Gamma(s+t)/\Gamma(s)=\Gamma(N+1+t)/((1+t)\Gamma(N))$ telescopes, so
+no $\zeta(-t)$-type boundary term arises (script \url{papers/semiprime_fflimit_check.py}).
+\end{remark}
+Exact evaluation (rational arithmetic, $n\le800$) shows the $1/n$ approach: at $\theta=0.2$, $k=2$, the left side is $-0.51707$, $-0.50900$, $-0.50477$, $-0.50260$, $-0.50151$ for
+$n=50,100,200,400,800$, against $-H(0.2)=-0.50040$.
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{$c_k=-\mathrm{Cov}(N_1,N_k)\ln x/Y$: measured / finite-height prediction (one-swap cross sums) / large-$x$ limit (registered, 36 cells, all pass).}\label{tab:cov}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}\hline
+cell & $k=2$ & $k=3$ & $k=4$\\\hline
+$10^{11}$, $\theta=0.2$ & 0.5195(4) / 0.5200 / 0.5004 & 0.3189(7) / 0.3203 / 0.4084 & 0.0191(7) / 0.0168 / 0.0498\\
+$10^{15}$, $\theta=0.2$ & 0.5157(15) / 0.5160 / 0.5004 & 0.3401(14) / 0.3421 / 0.4084 & 0.0271(15) / 0.0244 / 0.0498\\
+$10^{11}$, $\theta=0.3$ & 0.6019(11) / 0.6011 / 0.6109 & 0.2146(17) / 0.2136 / 0.3061 & $-0.0930(17)$ / $-0.0901$ / $-0.1081$\\
+$10^{9}$, $\theta=0.4$ & 0.6293(49) / 0.6294 / 0.6730 & 0.0697(62) / 0.0651 / 0.1618 & $-0.1326(47)$ / $-0.1337$ / $-0.2058$\\\hline
+\end{tabular}}\end{table}
+Measured at $\theta=0.2$ the prime--semiprime coefficient is $0.513$--$0.520$ at $10^9$--$10^{15}$; an earlier heuristic of ours had $\ln2=0.693$ for all $\theta$, which holds only at $\theta=\frac12$.
+
+\begin{remark}
+As $z,w\to0$ the $z$-measure (at $\beta=2$) concentrates on hooks, and $V^*_{0,0}=1-\theta$ says that the largest row is then uniform;
+the entropy is the first-order correction in one parameter. (This limit is not the Ewens/Poisson--Dirichlet one, which arises as the Jack parameter tends
+to $0$; cf.\ Olshanski's survey, arXiv:1104.1266, \S4.4.) In Theorem~\ref{thm:FF} the variable $u$ is the log-proportion of the leg of the hook, i.e.\ of the
+split of the competing polynomial; the weight $((1-u)/u)^w$ is what turns the hook sum into the entropy at first order. We found no statement of
+Proposition~\ref{prop:H}, of Theorem~\ref{thm:FF} for cycle-count indicators, or of the two-parameter cross term in the literature (Rodgers
+states the covariance form \cite[Thm.~10.1]{R18} but evaluates it for $\mu$, $\Lambda$, $\Lambda_j$ and $\omega$ only).
+\end{remark}
+
+\section{A function-field check}
+For a factorisation function $a$ on monic polynomials of degree $n$ over $\mathbb F_q$, Rodgers~\cite[Thm.~3.1]{R18} gives, as $q\to\infty$, the
+variance in short intervals of size $q^{h+1}$ as $q^{h+1}\sum_{\lambda\vdash n,\ \lambda_1\le n-h-2}|\hat a_\lambda|^2$ (on squarefree polynomials,
+$a$ is a class function on $S_n$). For $a=1_{\#\text{cycles}=k}$, the identity $t^{c(\sigma)}=\sum_\lambda\chi^\lambda(\sigma)s_\lambda(1^t)$ gives
+$\hat a_\lambda=[t^k]s_\lambda(1^t)=[t^k]\prod_{\square\in\lambda}(t+c(\square))/h(\square)$, so
+\[
+V_k^{FF}(n,h)=1-\frac{n!}{|s(n,k)|}\sum_{\lambda_1\ge n-h-1}\Bigl([t^k]\prod_{\square}\frac{t+c(\square)}{h(\square)}\Bigr)^2 .
+\]
+(Parseval checks $\sum_\lambda\hat a_\lambda^2=|s(n,k)|/n!$ to 18 digits at $n=30$.) The analogue of \eqref{eq:law} replaces $\ell^j/j!$ and $h_i$ by the
+coefficients of $(u)_n/n!$; for $k=2$ it reads $1-\theta+v_{11}/H_{n-1}$ with $\theta=(h+1)/n$. Evaluated exactly (up to $6.6\cdot10^6$ partitions),
+the difference is exactly $-1/n$ for $k=1$ and $\approx-1/(2n)$ for $k=2,3,4$: e.g.\ $\theta=0.3$, $n=200$: $V_2^{FF}=0.62259$ against $0.62531$.
+
+\section{Pairs $n$, $n+h$}
+The same extraction applies to correlations. With the two-dial law of \cite[exp.~124]{nb},
+\[\mathbb E\,z^{\Omega(n)}w^{\Omega(n+h)}\approx m_zm_w\,\mathfrak S_{z,w}(h)\Bigl(1+\frac{c}{\ln x}\Bigr),\]
+where $\mathfrak S_{z,w}(h)=\prod_pr_p$, $r_p=1-(z-1)(w-1)/(p-1)^2$ for $p\nmid h$ (an exact local law for $p\mid h$),
+the ratio $R(h)=\#\{n\le x:\Omega(n)=\Omega(n+h)=2\}/(x\,m_2^2)$ is predicted by $[z^2w^2](m_zm_w\mathfrak S_{z,w}(1+c/\ln x))/m_2^2$.
+For $h\le30$ at $10^9,10^{11},10^{13},10^{15}$ (120 registered cells) the largest deviation is $0.22\%$. As $x\to\infty$,
+\[
+R(h)=s_{00}(h)+\frac{s_{01}(h)+s_{10}(h)}{\ln\ln x+B_1}+\frac{s_{11}(h)}{(\ln\ln x+B_1)^2}+\dots,\qquad s_{00}(h)=\mathfrak S_{0,0}(h)=\mathfrak S(h),
+\]
+the Hardy--Littlewood twin-prime series: $0$ for odd $h$ (one of $n$, $n+h$ must be $2p$), $2C_2\prod_{p\mid h,p>2}\frac{p-1}{p-2}$ for even $h$.
+So semiprime pairs keep the prime-pair pattern in the limit, approached like $1/\ln\ln x$: $R(1)=0.421,\ 0.355$ (measured, $10^9$, $10^{15}$),
+$0.23$ at $10^{100}$; $R(6)=1.592,\ 1.736$, limit $2.641$. The law also predicts $R(4)=R(8)=R(16)$, $R(3)=R(9)=R(27)$, $R(5)=R(25)$ and
+$R(12)=R(24)$ exactly; the measured differences vanish within $3\sigma$ (24 checks). The limit $R(h)\to\mathfrak S(h)$ is known on average over $h$:
+Evans~\cite{Ev} proves the pair density of $E_2$ numbers is $\sim\mathfrak S(h)$ times independence for all but few $h\le H$; the fixed-$h$
+finite-height law and the $1/\ln\ln x$ rate are what the extraction adds.
+
+\section{Remarks and open problems}
+\begin{enumerate}
+\item The integer statements need the one-swap description of window variances, i.e.\ Hardy--Littlewood-type correlations of $z^\Omega$ with
+uniformity, for all $\theta<1$; above $\theta=\frac12$, $V^*$ is the one-swap curve, not $F_{z,w}(1-\theta)$ \cite[exp.~202]{nb}.
+\item A closed form for $v_{11}$, and the $\ln\ln x/\ln x$ term.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{GM} D.~A.~Goldston and H.~L.~Montgomery, Pair correlation of zeros and primes in short intervals, in \emph{Analytic Number Theory and Diophantine Problems}, Birkh\"auser, 1987, 183--203.
+\bibitem{MS} H.~L.~Montgomery and K.~Soundararajan, Primes in short intervals, \emph{Comm. Math. Phys.} 252 (2004), 589--617.
+\bibitem{R15} B.~Rodgers, The covariance of almost-primes in $\mathbb F_q[T]$, \emph{IMRN} 2015, 5976--6004 (arXiv:1311.4905).
+\bibitem{R18} B.~Rodgers, Arithmetic functions in short intervals and the symmetric group, \emph{Algebra \& Number Theory} 12 (2018), 1243--1279 (arXiv:1609.02967).
+\bibitem{GR} O.~Gorodetsky and B.~Rodgers, The variance of the number of sums of two squares in $\mathbb F_q[T]$ in short intervals, \emph{Amer. J. Math.} 143 (2021), 1703--1745 (arXiv:1810.06002).
+\bibitem{R24} B.~Rodgers, Arithmetic consequences of the GUE conjecture for zeta zeros, \emph{Michigan Math. J.} 74 (2024), 899--976.
+\bibitem{Ir} A.~Irfan, Sums of von Mangoldt convolutions via trace-sum averages over $U(N)$, arXiv:2609.33953 (2026).
+\bibitem{Ev} J.~Evans, Correlations of almost primes, \emph{Math. Proc. Cambridge Philos. Soc.} (2022+), arXiv:2102.12297.
+\bibitem{O} G.~Olshanski, Point processes related to the infinite symmetric group, arXiv:math/9804086.
+\bibitem{nb} Code and data for this paper: \url{papers/semiprime-variance/} in \url{https://github.com/yindeng/prime-numbers-papers}; computation $N$ (``exp.~$N$'') is in \texttt{code/exp$N$\_*}.
+\end{thebibliography}
+\end{document}

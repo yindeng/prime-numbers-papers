@@ -1,0 +1,40 @@
+# primelab commit ebdbb62d218f6d6509b67329c96700e089fdd577
+A: lag  b_h (grid mean B_h/sqrt pi)  t_h (square classes)  r_h = b_h - t_h   B_h at 1e11
+   -12   -0.702   -0.558   -0.144   -54627
+    -8   -0.488   -0.109   -0.378   -6321
+    -6   +0.166   -0.576   +0.742   -29573
+    -4   +0.117   -0.188   +0.305   -49541
+    -3   -0.635   +0.207   -0.842   -15695
+    -2   -0.162   -0.117   -0.045   -18001
+    -1   -0.160   +0.274   -0.435   +30471
+    +1   -1.386   -0.425   -0.961   -99573
+    +2   -1.254   -0.006   -1.249   -116117
+    +3   -0.732   +0.174   -0.906   -101787
+    +4   -0.815   -0.640   -0.174   -45105
+    +6   +0.817   -0.494   +1.310   +88327
+    +8   -0.442   -0.007   -0.435   +5555
+   +12   -0.364   -0.430   +0.066   +16895
+A1 corr(b, t) over 14 lags = -0.142 (>= 0.2) -> FAIL
+A2 mean b over T>0 lags -0.509 minus over strongly negative lags -0.381 = -0.129 (>= +0.3) -> FAIL
+A3 mean residual over lags = -0.225 (< 0); se ~ 0.185 -> PASS
+B: 121 checkpoints in [1e7, 1e10], 32 block-shuffle replicates
+   a=3: sd 0.491; replicates median 0.909 range [0.438, 1.715]; rank 3/33 in
+   a=4: sd 0.672; replicates median 1.031 range [0.501, 1.602]; rank 5/33 in
+   a=5: sd 0.617; replicates median 0.846 range [0.338, 1.746]; rank 7/33 in
+   a=6: sd 1.007; replicates median 0.836 range [0.437, 1.563]; rank 25/33 in
+   a=7: sd 0.772; replicates median 0.800 range [0.381, 1.734]; rank 16/33 in
+   a=8: sd 0.696; replicates median 0.636 range [0.405, 1.408]; rank 20/33 in
+B1 6/6 inside (>= 5) -> PASS
+B2 cross-covariance (a,b <= 8): actual -0.2954; replicates median -0.7929 range [-1.3728, -0.2986] -> FAIL
+   a=1: grid mean S/sqrt x -0.279; replicates median -0.072 range [-0.434, +0.082]; actual below 29/32
+   a=2: grid mean S/sqrt x -0.479; replicates median +0.203 range [-0.380, +0.526]; actual below 32/32
+B3 -> PASS
+   A30: sd 0.276; coin null 5/50% 0.444 0.700; mean A/sqrt N +0.686 rigid
+   A31: sd 0.242; coin null 5/50% 0.446 0.699; mean A/sqrt N +0.249 rigid
+   A32: sd 0.233; coin null 5/50% 0.445 0.694; mean A/sqrt N -2.123 rigid
+   A40: sd 0.272; coin null 5/50% 0.448 0.703; mean A/sqrt N -0.678 rigid
+   A41: sd 0.334; coin null 5/50% 0.453 0.695; mean A/sqrt N -0.434 rigid
+   A42: sd 0.199; coin null 5/50% 0.446 0.703; mean A/sqrt N +1.651 rigid
+   A43: sd 0.319; coin null 5/50% 0.441 0.702; mean A/sqrt N -1.912 rigid
+C 7/7 residue parts rigid (all 7) -> PASS
+   (check: the Omega(n) <= 12 total on this grid: sd 0.278, coin 5% 0.448)

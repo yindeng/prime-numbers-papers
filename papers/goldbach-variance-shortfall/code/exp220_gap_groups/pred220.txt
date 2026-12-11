@@ -1,0 +1,19 @@
+Exp 220 predictions, registered before the runs. Exploration done before registering: one band N1 = 1e5
+(run220_explore1e5.npz, grade220.py explore1e5): gap-group se is 10-20x the N-block se in every fine bin; chi2/dof of the
+nine TOTAL bins against 0 is 63 with N-block errors and 0.33 with combined errors; gap-group se of TOTAL D4 over all d = 0.15.
+
+Runs: python3 run220.py N1 13 4 for N1 = 5e5, 1e6, 2e6 (exp 219's bands and bins), then python3 grade220.py.
+
+P0 (sanity): the N-block sums reproduce exp 219's npz (M4N, Q, M173) to relative 1e-12 at all three heights.
+P1 (diagnosis): gap-group se >= 3x N-block se for TOTAL D4 in bins (.02,.05] and (.05,.1] at all three heights.
+   Expected: pass (the swings of exp 219 are gap-level noise).
+P2 (calibration, decision): chi2/dof of the 27 TOTAL bin values (3 heights x 9 bins) against 0 with combined errors.
+   In [0.5, 2]: gap-group errors calibrated for single bins. Below 0.5: overstated (an upper bound; gap contributions
+   anticorrelated). Above 2: still understated.
+   Expected: below 0.5 ("overstated"), as at 1e5.
+P3 (exp 218 retest): TOTAL D4 over d/N1 in (0.01, 0.1] within 2 combined se of 0 at all three heights.
+   Expected: pass (exp 218's d-signature stays "not established").
+P4 (region totals): gap-group se of TOTAL D4 over all d >= 0.03 at all three heights, i.e. far above the +-0.001-0.003
+   that exp 207's region totals are stable to across heights. If so, the iid-gap model fails for full sums (exp 207's
+   cancellation), and gap-group errors are an upper bound, not an error bar.
+   Expected: pass.

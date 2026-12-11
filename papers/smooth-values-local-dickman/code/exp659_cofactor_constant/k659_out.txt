@@ -1,0 +1,15 @@
+Euler product over primes < 1000000: H(0) = 0.927467262793, H'(0)/H(0) = 0.8040452972 (tail bound ~ 2.0e-06)
+L'/L(1, chi_-4) = gamma + 2 ln 2 + 3 ln pi - 4 ln Gamma(1/4) = 0.245609584777
+A = 1/(L(1) H(0)) = 1.3728134629   (n^2+1 Bateman-Horn constant 1.3728134628)
+K = 2 gamma + 2 ln 2 + 3 ln pi - 4 ln Gamma(1/4) + H'(0)/H(0) = 1.62687055
+
+Euler product over primes < 10000000: H(0) = 0.927467262830, H'(0)/H(0) = 0.8040461967 (tail bound ~ 2.0e-07)
+L'/L(1, chi_-4) = gamma + 2 ln 2 + 3 ln pi - 4 ln Gamma(1/4) = 0.245609584777
+A = 1/(L(1) H(0)) = 1.3728134628   (n^2+1 Bateman-Horn constant 1.3728134628)
+K = 2 gamma + 2 ln 2 + 3 ln pi - 4 ln Gamma(1/4) + H'(0)/H(0) = 1.62687145
+
+Euler product over primes < 100000000: H(0) = 0.927467262829, H'(0)/H(0) = 0.8040462867 (tail bound ~ 2.0e-08)
+L'/L(1, chi_-4) = gamma + 2 ln 2 + 3 ln pi - 4 ln Gamma(1/4) = 0.245609584777
+A = 1/(L(1) H(0)) = 1.3728134628   (n^2+1 Bateman-Horn constant 1.3728134628)
+K = 2 gamma + 2 ln 2 + 3 ln pi - 4 ln Gamma(1/4) + H'(0)/H(0) = 1.62687154
+

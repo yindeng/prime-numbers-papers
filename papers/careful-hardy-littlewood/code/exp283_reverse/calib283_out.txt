@@ -1,0 +1,4 @@
+[3.000e+08, 1.300e+09] n=200000000 primes=9796428  sum 1/lnM=9795512.1 (obs/that-1=+0.009%)  filtered model=9860168.9 (obs/model-1=-0.646%, se 0.032%)
+[9.000e+08, 1.900e+09] n=200000000 primes=9511491  sum 1/lnM=9507765.1 (obs/that-1=+0.039%)  filtered model=9548007.1 (obs/model-1=-0.382%, se 0.032%)
+[3.000e+10, 1.300e+11] n=200000000 primes=7991636  sum 1/lnM=7992265.0 (obs/that-1=-0.008%)  filtered model=7985076.8 (obs/model-1=+0.082%, se 0.035%)
+[9.000e+10, 1.900e+11] n=200000000 primes=7802181  sum 1/lnM=7800003.3 (obs/that-1=+0.028%)  filtered model=7795461.3 (obs/model-1=+0.086%, se 0.036%)

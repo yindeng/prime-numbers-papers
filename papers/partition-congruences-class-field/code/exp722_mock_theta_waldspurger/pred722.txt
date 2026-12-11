@@ -1,0 +1,21 @@
+Exp 722 pre-registration. Written before any L-value with N > 1500 was computed.
+
+Objects.
+- alpha(n): coefficients of Ramanujan's mock theta f(q), mod 11 (lib mockf). N = 24n - 1.
+- E = 66a, y^2 + xy + y = x^3 - 6x + 4 (a_p checked equal to LMFDB 66.2.a.a for p <= 1000, p not 2, 3, 11).
+  a_p for p <= 10^6 from lib ecap; a_n by multiplicativity (lib twistl, bad primes 2, 3, 11).
+- r(N) = L(E x chi_{-N}, 1) * sqrt(N) by lib twistl.central_twist (root number +1 assumed; for these N it is
+  w(E) chi_{-N}(-66) with w(E) = -(w2 w3 w11) = +1 and chi_{-N}(-66) = +1 in this class; the script also checks
+  numerically and reports any N where the smoothed sum is not stable).
+- Omega = r(23) = 9.381121064144 (the smallest nonzero value in the exploration, b(23) = 1).
+Graded N: squarefree, N = 23 mod 24, 11 does not divide N, (-N | 11) = -1, 1500 < N, and N small enough that
+  a_n for n <= 10^6 suffice (twistl returns a value). Exploration (N < 1500, 26 values, scratch) is recorded in the note.
+
+P1 (squares). For every graded N, r(N)/Omega is within 10^-4 of the square b(N)^2 of a non-negative integer.
+P2 (Waldspurger mod 11). For every graded N, N * alpha(n)^2 = b(N)^2 (mod 11).
+P3 (zeros). Every graded N with r(N) = 0 (|r/Omega| < 10^-4) has alpha(n) = 0 mod 11; and alpha(n) = 0 mod 11 only
+   when 11 | b(N) (including b = 0). (Implied by P2; stated so the zero link to exp 705 is graded on its own.)
+Pass: each P passes iff it holds for all graded N (no exceptions).
+
+Not graded (post hoc, labelled as such): how much of exp 705's zero excess at small prime factors of N, for l = 11,
+comes from vanishing L-values (b = 0) versus 11 | b > 0; the other primes l (rank-2 modules: 17, 19, 23).

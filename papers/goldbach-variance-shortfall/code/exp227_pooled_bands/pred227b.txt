@@ -1,0 +1,11 @@
+Exp 227, second registration, written after pool227_out.txt and the four high windows (1e7, 1.5e7, 2e7, 3e7)
+were in hand, before any run below.
+
+Three more independent far windows, far term only (farhigh227.py, 2% bands, S = 1 per block): N1 = 4e7, 5e7, 6e7.
+At the four windows so far: far + near (TOTAL) = -0.0003, +0.0020, -0.0179, -0.0291 (mean -0.0113, sd 0.015) against
+the closed form -0.0122, -0.0092, -0.0104, -0.0111 (mean -0.0107); UP far - steady = +0.0004, +0.0023, +0.0000, -0.0001.
+
+P6 (TOTAL): over the seven windows (four so far + three new), the mean of far + near lies within 0.012 (2 x 0.015/sqrt(7)
+    rounded up) of the mean closed form. Expected: pass. (A fail would mean the closed form is not even the long-run mean.)
+P7 (UP): at each of the three new windows, |far - steady| <= 0.003. Expected: pass.
+Descriptive: far and near separately; the sign of their correlation across the seven windows; block sd.

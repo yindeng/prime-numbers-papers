@@ -1,0 +1,37 @@
+Exp 253 pre-registration. Written Nov 11, 2026, before K3 or any M3 value
+has been computed. Data are exp 252's (census252_h11..h14, OeS t0.txt.gz) and were seen
+there; these predictions concern the new model term only.
+
+DEFINITIONS (exp 252's notation)
+- For a prime p, L = ln p, N = #primes among p+1..p+t-1; gap >= t <=> N = 0.
+- Factorial-cumulant expansion of ln P(N = 0) = -kappa1 + kappa2/2 - kappa3/6 + ...
+  with Hardy-Littlewood factorial moments (sums over distinct even k < t):
+    kappa1 = A/L,  kappa2 = (Cn - Q)/L^2   (exp 252),
+    kappa3 = K3/L^3,  K3 = 6 S_4 - 3 (2 S_3)(S_2) + 2 S_2^3,
+    S_2 = sum_k Sg(0,k), S_3 = sum_{k<k'} Sg(0,k,k'), S_4 = sum_{k<k'<k''} Sg(0,k,k',k'').
+  Singular series with exact local factors at every prime l <= 1298 and the tail
+  product over larger l (relative accuracy 1e-9 or better).
+- M2: exp 252's second-order model. M3: ln P_M3 = ln P_M2 - K3/(6 L^3).
+- Model counts, cells, grading rule (obs >= 30), errors: exactly as exp 252.
+  R2 = obs/M2, R3 = obs/M3.
+
+Post-hoc guide (from exp 252's residuals, not a derivation): ln R2 = -0.024 at t = 40,
+L ~ 25.3 and -0.42 at t = 1000 on D1 would both be removed by K3 ~ 4 t (ln t)^2.
+
+PREDICTIONS
+P0 (sign): K3(t) > 0 for every even t from 20 to 1300 (the third term lowers the
+   predicted number of long gaps).
+P1 (small t): at t = 10, 20, 40 at all four D2 heights (12 cells): |ln R3| < |ln R2| in
+   all 12 and |ln R3| <= 0.010 in all 12.
+P2 (MAIN, decision): |ln R3| <= 0.20 on D1 at t = 200, 400, 600, 800, 1000 (all five),
+   and in >= 80% of the 17 graded D2 cells with beta >= 0.2 (exp 252's cells).
+P3 (improvement): |ln R3| < |ln R2| in >= 21 of the 23 graded cells with beta >= 0.2
+   (D1 beta cells and D2).
+P4 (series still decreasing): |K3/(6 L^3)| < |kappa2/2| in every graded cell with
+   beta <= 0.5, with L = ln of the cell's reference height (D1: ln 4e18; D2: ln 10^h).
+
+DECISION
+- P2 pass: "HL to third order accounts for the long-gap tail to about 20% at accessible heights".
+- P2 fail, P3 pass: "the series converges, but slowly; more orders needed beyond beta ~ 0.4".
+- P3 fail: "the third term overshoots or has the wrong sign: the cumulant series is
+  asymptotic at best at this scale".

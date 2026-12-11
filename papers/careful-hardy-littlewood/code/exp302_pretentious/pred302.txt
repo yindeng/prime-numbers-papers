@@ -1,0 +1,21 @@
+Exp 302 pre-registration.  Written after: brute-force validation of echo302 (pair counts for f = sqrt2,
+pi Beatty and n^{3/2} on [300,700)/[300,1200); measurements of all four f on [1000,5000)) and of fam302 at N = 3000
+(seen: lambda, lambda*chi_{-4}, g5 sums and correlations at N = 3000, e.g. g5's C1 = 211); and the predictions in
+predict302.txt (pair counts, no lambda).  No measurement on the graded windows or at N = 1e8 has been made.
+
+A. Family check (./fam302 100000000).  z = sum / sqrt(count).
+  A1  non-pretentious multiplicative g (lambda, lambda*chi_{-4}, three random multiplicative): every residue-class z
+      (q = 2..12, 77 classes each) has |z| <= 4.5; the 9 independence statistics (mean of g, C1, C2, S_1..S_6 given
+      Omega(n)) have |z| <= 4; exception shares exactly 1 (both).
+  A2  pretentious g5 (= chi_5 off 2, 5): its largest residue-class |z| over q = 5, 10 is >= 10 (fails blind-to-residues),
+      while |z(mean)| <= 4; and at least one of its independence statistics has |z| >= 5.
+  A3  i.i.d. coins: residue classes |z| <= 4.5 and independence |z| <= 4 (as for lambda), but both exception shares in
+      [0.49, 0.51] (fails the exception clause).
+B. Echo prediction (./echo302 measure on the windows of predict302.txt).  V_a = N_a + 2 P_a from predict302.txt;
+   T = sum_{a=1..8} S_a^2 / V_a for each (f, window).
+  B1  each of the 10 values T (Beatty sqrt2, pi on [3e9,6e9) and [6e9,1.2e10); n^{3/2} and n^2+1 on [1e7,2e7),
+      [2e7,4e7), [4e7,8e7)) lies in the chi^2(8) 0.5%-99.5% range [1.34, 21.95]; at most one outside.
+  B2  Beatty pooled over the 4 (f, window) pairs (32 cells): T_pred in the chi^2(32) 1%-99% range [16.36, 53.49], and the
+      naive T_naive = sum S_a^2 / N_a above the chi^2(32) 95% point 46.19 (the inflation is visible and predicted).
+  B3  n^{3/2}: the predicted inflation is confined to even a; pooled over windows, T_pred(odd a) and T_pred(even a)
+      both in their chi^2 1%-99% ranges (12 cells each: [3.57, 26.22]).

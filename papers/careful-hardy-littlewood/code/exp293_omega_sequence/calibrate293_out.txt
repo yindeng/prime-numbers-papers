@@ -1,0 +1,7 @@
+# 400 random-bit sequences of length 999 999 999, K = 20
+null Fisher X: mean 39.80 sd 19.47 (independent-p theory: mean 40, sd 8.94)
+null correlation of z_k with z_(k+1), averaged over k: +0.702
+null sd of mean z over k >= 10: 0.612 (independent: 0.302)
+null rejection rate of the uncalibrated Fisher test at nominal 1%: 0.105
+lambda: Fisher X = 21.97; calibrated p(X >= obs) = 0.8379, p(X <= obs) = 0.1646; min per-k p = 0.0859, calibrated p(min <= obs) = 0.5860
+lambda: mean z over k >= 10 = -1.319; null fraction at or below: 0.0175

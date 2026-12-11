@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}\newtheorem{remark}[proposition]{Remark}
+\title{Why Goldbach counts vary less than the pair formula predicts:\\ a four-point term and Hardy--Littlewood's negative variance on long windows\\
+\large Draft 2 (not refereed; numerical and heuristic)}
+\author{Yindeng Jiang}
+\date{November 7, 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+Let $r(N)=\sum_{p+q=N}\Lambda(p)\Lambda(q)$. Over even $N$ in a band, the variance of $r(N)$ about its Hardy--Littlewood (HL) mean
+falls short of a no-fit formula built from HL pair correlations by a few per cent of its diagonal. We account for this shortfall,
+in a $z$-centred form, as the sum of two terms of opposite sign. The first is HL's own four-point (crossed-link) correction $B$,
+which the pair formula drops; it is an explicit singular-series sum, $\asymp1/\ln N$. The second comes from HL's pair means at
+separations comparable to $N$: summed over all lags of the window $(N/2,N)$ they imply the variance
+$(\log(2/\pi)-\gamma)\,N/2<0$ for its prime count, Montgomery and Soundararajan's law taken outside its range, whereas the
+true value, set by the zeros of $\zeta$, is positive. Their difference, divided by the diagonal, is a term
+$2[\log(2/\pi)-\gamma-e(N)]/(\ln^2N-2\ln N+2-\pi^2/6)$, with $e(N)$ computable from the zeros. What remains is consistent with
+noise at five heights between $5\cdot10^5$ and $4.4\cdot10^6$. A forecast made without counting at $N\in[6,6.6]\cdot10^6$
+passed a registered test (Section~6), but its error band is wider than the cancelling term itself. Pooling the full count over
+eighteen disjoint 10\% bands between $5\cdot10^5$ and $6.6\cdot10^6$ (Section~7, registered) resolves it: the shortfall minus
+$B$ averages $-0.0098$ (jackknife se $0.0040$, 14 of 18 negative), against $-0.0108$ predicted from the steady term and the near term, and the genuinely four-point remainder
+averages $+0.0044$ (se $0.0040$). The closed form matches the mean of far $+$ near (the near term compensating a $0.004$--$0.008$ excess of the far term) at these heights and at four independent windows above $10^7$, but in a single window the far term departs from it by up to $0.03$, so without counting, the account forecasts $B$ to 1\% and the second term only to its
+own size. Nothing here contradicts the HL conjecture for fixed shifts; the issue is its
+use, summed, at shifts $\asymp N$.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/goldbach-variance-shortfall/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{The statistic}
+Fix $z$ (here $13$) and let $\mu_z(n)$ be the expected value of $\Lambda(n)$ given $n$'s residues modulo primes $l\le z$
+($\mu_z(n)=2\prod_{3\le l\le z}\frac{l}{l-1}$ if $n$ is coprime to every prime $l\le z$, and $0$ otherwise). Write $\delta=\Lambda-\mu_z$ on odd integers.
+For even $N$ and a gap $g=q-p>0$, a pair of Goldbach terms $(p,N-p)$, $(q,N-q)$ is a parallelogram $x,\,x+g,\,m,\,m+g$
+with $x=p$ (near pair) and $m=N-x-g>N/2$ (far pair). Exp.~207's statistic is
+\[
+Q=\sum_N\sum_{x,g}\Lambda_x\Lambda_{x+g}\,\delta_m\delta_{m+g},
+\]
+summed over even $N$ in a band $[N_1,1.1N_1)$, with the near prime in a region $p/N\in[a,b)$ (TOTAL $[0,\tfrac12)$, UP $[0.3,\tfrac12)$).
+Three HL models of it are used: $M_{173}=\sum S_2(g)\,c(g)$ (exp.~173's pair bookkeeping: near pair at its density $S_2$, far pair at
+its centred correlation $c$), $M_{4N}$ (HL's four-point density at the actual crossed link $e=N-2x-g$), and their difference.
+With $\mathrm{diag}$ the diagonal of the variance (exp.~207),
+\[
+D_{173}=\frac{2(M_{173}-Q)}{\mathrm{diag}},\qquad B=\frac{2(M_{173}-M_{4N})}{\mathrm{diag}},\qquad D_4=D_{173}-B .
+\]
+$D_{173}$ is the shortfall against the pair formula; $B$ is HL's four-point correction; $D_4$ is the departure of the primes from HL's
+four-point law.
+
+\section{HL's four-point term}
+$B$ involves no primes: it is a finite sum of singular-series products over shapes $(d,e)$. Exps.~211--213 reduce it to one
+dimension and show $B\,\mathrm{diag}/2N^2=(\tfrac38\ln2+\alpha_\Phi(z))\ln N+\beta(z)+O(N^{-1/4+\varepsilon})$ (the reduction step argued,
+not proved), so $B\asymp1/\ln N$. At $z=13$, $B=0.0258$--$0.0260$ (TOTAL) and $0.0086$--$0.0091$ (UP) for $N\in[5\cdot10^5,4.4\cdot10^6]$.
+
+\section{An exact split}
+Write $\Lambda_x\Lambda_{x+g}=S_2+(\Lambda_x\Lambda_{x+g}-S_2)$ and $\delta_m\delta_{m+g}=c+(\delta_m\delta_{m+g}-c)$. Then exactly
+\[
+Q-M_{173}=\underbrace{S_2\textstyle\sum[\delta_m\delta_{m+g}-c]}_{\text{far}}+\underbrace{c\sum[\Lambda_x\Lambda_{x+g}-S_2]}_{\text{near}}
++\underbrace{\sum(\Lambda_x\Lambda_{x+g}-S_2)(\delta_m\delta_{m+g}-c)}_{\text{connected}},
+\]
+and, since the far and near terms have HL mean zero and $Q$ has HL mean $M_{4N}$, the connected term's HL mean is exactly $M_{4N}-M_{173}$. Hence $D_4=\mathrm{far}+\mathrm{near}+R$ (in units of $-2/\mathrm{diag}$),
+where $R$ is the connected term minus its HL mean. The far and near terms are 2-point sums computable by FFT.
+Numerically (exp.~223; every even $N$ and gap, five bands $N_1=5\cdot10^5,\dots,4\cdot10^6$), $R$ is below $6\cdot10^{-4}$ in every
+$d$-bin with $d\le0.02N$ and within one $N$-block standard error in total ($\pm0.014$--$0.019$). A registered test at $N_1=3\cdot10^6$
+passed: the 2-point terms predicted $D_4$ bin by bin in 25 of 27 cells within $2\sigma$.
+
+\section{The long window: HL's negative variance}
+Replace $S_2(g)$ by its count-weighted mean $\bar S$ ($=4$, the mean pair density per odd slot). In the TOTAL region the far pairs are
+all pairs inside $W=(N/2,N]$, so $\sum_g C(g)=\tfrac12(E_N^2-\sum_W\delta^2)$ with $E_N=\sum_W\delta$, and
+\[
+\mathrm{far}\approx\frac{\bar S}{2}\bigl[E_N^2-V_{HL}(W)\bigr],\qquad V_{HL}(W)=\sum_W\delta^2+2\sum_g c(g)\,\mathrm{cnt}_W(g),
+\]
+$V_{HL}$ being the variance of $E_N$ implied by HL's pair means.
+\begin{proposition}[heuristic]\label{prop:v}
+With Montgomery and Soundararajan's singular-series average,
+$V_{HL}(aN,bN]\approx H\bigl(\langle\ln(x/H)\rangle_{x\in(aN,bN)}+1-\gamma-\ln2\pi\bigr)$, $H=(b-a)N$. For $(a,b)=(\tfrac12,1)$ this is
+$(\log(2/\pi)-\gamma)\,N/2=-1.0288\,N/2$; for UP's window $(\tfrac12,0.7]$ it is $-0.321\,H$.
+\end{proposition}
+Montgomery and Soundararajan state their law for $H\le N^{1-\delta}$ and remark that it ``does not hold when $H\asymp N$''; here
+it is negative, which a variance cannot be. Exact HL sums agree with the closed form to $10^{-4}$ (in $D_4$ units) at seven heights,
+$5\cdot10^5$--$10^8$. The true $E_N\approx-\sum_\rho\bigl(N^\rho-(N/2)^\rho\bigr)/\rho$ (explicit formula), so
+$e(N):=E_N^2/(N/2)$ is an almost periodic function of $\ln N$, with mean $4\sum_{\gamma>0}|1-2^{-\rho}|^2/|\rho|^2=0.1875$ if the
+ordinates are linearly independent; 3000 zeros reproduce its band means (0.12--0.30) to 3\%. With
+$\mathrm{diag}\approx\#N\cdot N(\ln^2N-2\ln N+2-\pi^2/6)$ (to 0.1\%),
+\[
+\mathrm{far}_{\rm steady}=\frac{\bar S(b-a)\,[V_{HL}/H-e(N)]}{\ln^2N-2\ln N+2-\pi^2/6}
+\quad\Bigl(=\frac{2[\log(2/\pi)-\gamma-e(N)]}{\ln^2N-2\ln N+2-\pi^2/6}\ \text{for TOTAL}\Bigr).
+\]
+This is $-0.012$ to $-0.016$ in the measured range and fades like $1/\ln^2N$, faster than $B$. The same mechanism, with the
+four-point model inheriting the one-prime deficit four times, explains a residual that we observed in the variance of prime-pair counts.
+
+\section{Accounting}
+\begin{center}\begin{tabular}{rcccccc}
+$N_1$ & $e(N)$ & far, steady & far, exact & $B$ & $B$+steady & $D_{173}$ measured\\\hline
+$5\cdot10^5$ & 0.115 & $-0.0155$ & $-0.0252$ & 0.0259 & 0.0104 & 0.0056\\
+$10^6$ & 0.296 & $-0.0161$ & $-0.0143$ & 0.0260 & 0.0099 & 0.0226\\
+$2\cdot10^6$ & 0.295 & $-0.0145$ & $-0.0249$ & 0.0259 & 0.0115 & 0.0038\\
+$3\cdot10^6$ & 0.298 & $-0.0137$ & $-0.0148$ & 0.0259 & 0.0122 & 0.0227\\
+$4\cdot10^6$ & 0.199 & $-0.0121$ & $-0.0080$ & 0.0258 & 0.0136 & 0.0310\\
+\end{tabular}\end{center}
+(TOTAL, all $d$, units of the diagonal.) Exact minus steady far: mean $-0.003$, sd $0.007$ (lag-level weighting by $S_2(g)$); measured
+minus $(B+\text{steady})$: mean $+0.006$, sd $0.011$ (TOTAL), $+0.001$, sd $0.005$ (UP), consistent with the per-$N$ noise.
+
+\section{A forecast without counting}
+Before any count at $N\in[6\cdot10^6,6.6\cdot10^6)$ we registered (exp.~226): $B=0.02563$ (TOTAL), $0.00908$ (UP), interpolated
+from exp.~211's reduction; the steady term with $e(N)$ from 3000 zeros, $-0.0121$ (TOTAL), $-0.0023$ (UP); hence $D_{173}=0.0135\pm0.0222$
+(TOTAL) and $0.0068\pm0.0096$ (UP), the bands being twice the scatter of measured minus $(B+\text{steady})$ over the five earlier heights.
+The full count over every even $N$ and gap (11\,300\,s on 4 cores) gave
+\begin{center}\begin{tabular}{lcccc}
+ & $D_{173}$ measured & forecast & $B$ measured & $B$ forecast\\\hline
+TOTAL & $0.0270\pm0.0157$ & $0.0135\pm0.0222$ & 0.02566 & 0.02563\\
+UP ($p\ge0.3N$) & $0.0103\pm0.0027$ & $0.0068\pm0.0096$ & 0.00910 & 0.00908\\
+\end{tabular}\end{center}
+($\pm$ for the measurement: 20-block $N$ jackknife.) The decision test (UP) and the TOTAL test pass, and $B$ is forecast to $0.3\%$.
+A weak directional check, that $D_{173}<B$ at this height (a visible cancellation), fails: $D_{173}-B=+0.0013$. Pooled over all six
+heights, $D_{173}-B=-0.0071\pm0.0047$ (TOTAL) against the steady term's mean $-0.0140$, and $-0.0015\pm0.0021$ (UP) against $-0.0029$:
+the data lie between ``$B$ alone'' and ``$B$ plus the steady term'' and exclude neither at $2\sigma$. Separating them needs either many
+more heights or a reduction of the remaining lag-level fluctuation to the zeros.
+
+\section{The account pooled over eighteen bands, and independent windows}
+The intrinsic fluctuation of the all-$d$ shortfall in a 10\% band (about $\pm0.015$, TOTAL) is the per-$N$ noise of the connected
+four-point part, so it averages down over bands while the steady term does not. Exp.~227 counted twelve further disjoint 10\% bands,
+$N_1=5.5\cdot10^5,\dots,1.77\cdot10^6$ (each ending where the next starts), with the exact far and near terms at each, and pooled them
+with the six earlier bands; the predictions were registered before any run. Per band, exactly, $D_{173}=B+\mathrm{far}+\mathrm{near}+R$.
+\begin{center}\begin{tabular}{lcccccc}
+ & $n$ & $D_{173}-B$ & steady $+$ near & $R$ & far $-$ steady & $B$\\\hline
+TOTAL, 12 new bands & 12 & $-0.0112\pm0.0050$ & $-0.0108$ & $+0.0038\pm0.0050$ & $-0.0042$ & 0.0259\\
+TOTAL, all 18 bands & 18 & $-0.0098\pm0.0040$ & $-0.0108$ & $+0.0044\pm0.0040$ & $-0.0034$ & 0.0259\\
+UP ($p\ge0.3N$), all 18 & 18 & $-0.0017\pm0.0009$ & $-0.0029$ & $+0.0020\pm0.0008$ & $-0.0008$ & 0.0089\\
+\end{tabular}\end{center}
+(Means; errors are the per-band 20-block jackknives combined, $\sqrt{\sum\sigma_b^2}/n$; the scatter of the band values gives smaller
+errors, $0.0019$ for $D_{173}-B$ and $0.0014$ for $R$ over 18 TOTAL bands, probably optimistic because the bands share near windows.) Registered: the remainder has mean zero (pass), the pooled $D_{173}-B$ is below $-2$ se (pass, $-0.0098\le-0.0081$), the account closes without counting the far term (pass, $0.0010\le0.0081$); the closed form matches the far term's mean to $0.004$ (fail by $0.0002$).
+
+\paragraph{Independent far windows.} The far windows $(N/2,N)$ of bands below $2\cdot10^6$ overlap heavily, so their agreement with the
+closed form (far $-$ steady $-0.004$) is one measurement, not eighteen. At windows that share no primes with them, the far term alone
+(no four-point count is possible there) gives far $-$ steady $=+0.0168$, $+0.0066$, $-0.0244$, $-0.0304$ at $N\approx10^7$, $1.5\cdot10^7$, $2\cdot10^7$, $3\cdot10^7$ (TOTAL; 2\% bands, the first 10\%), with the near term $-0.0048$, $+0.0045$, $+0.0168$, $+0.0124$; the far term averages $-0.0186$ against the closed form's $-0.0107$ and the near term $+0.0072$, so far $+$ near, the quantity that enters the shortfall, averages $-0.0113$, with a spread of $\pm0.015$; at $5\cdot10^5$--$2\cdot10^6$ likewise far $-$ steady $=-0.004$ and near $=+0.004$. The closed form is thus the long-run mean of far $+$ near, the near term compensating the far term's excess, not of the far term alone Three further windows, registered in advance, give far $+$ near $=-0.0257$, $-0.0176$, $-0.0020$ at $4$, $5$, $6\cdot10^7$ against $-0.0083$, $-0.0085$, $-0.0083$; over all seven, far $+$ near averages $-0.0129$ (sd $0.012$) against the closed form's $-0.0097$ (registered bound $0.012$: pass), with far alone $-0.0158$ and near $+0.0029$, the two anticorrelated ($-0.84$). At $10^8$ (registered separately) the far term is $+0.0205$ and far $+$ near $+0.0150$ against $-0.0081$, both outside their bounds, while the eight windows together still average $-0.0095$ against $-0.0095$. In UP, whose far window is $0.2N$ long, far $-$ steady is within $0.0023$ at the five windows to $4\cdot10^7$ and at $10^8$, but $+0.0066$ and $+0.0092$ at $5$ and $6\cdot10^7$ (registered bound $0.003$: fail). Three further 10\% bands at $2.2$--$2.9\cdot10^6$ bring the pooled count to 21: $D_{173}-B=-0.0089\pm0.0037$ (16 of 21 negative) against $-0.0105$, $R=+0.0044\pm0.0037$, and in UP a remainder $R_{\rm UP}=+0.0019\pm0.0008$ (registered; 21\% of $B_{\rm UP}$; the bands share near windows), a possible excess of the four-point part over HL's $B$ in that region. The registered forecast of exp.~225 for $[10^7,1.1\cdot10^7)$, $-0.0122\pm0.0132$,
+fails: the far term is $+0.0045$ (slicing, the zeros and the HL piece were each checked). Across a band the far term varies slowly
+(block to block sd 0.002--0.013), so these departures are not noise but a slowly varying function of $N$ that the constant-$\bar S$
+reduction drops. That part has an exact form. Since $S_2(g)=4C_2\sum_{d\mid g}f(d)$ over odd squarefree $d$ with
+$f(d)=\prod_{p\mid d}(p-2)^{-1}$,
+\[
+\mathrm{far}_N=4C_2\sum_df(d)\,T_d(N),\qquad T_d(N)=\tfrac12\Bigl[\sum_{r\bmod d}E_r^2-V_{HL}^{(d)}\Bigr],
+\]
+$E_r$ the window's centred count in the residue class $r$ (of the odd slots) and $V_{HL}^{(d)}$ HL's implied value of
+$\sum_rE_r^2$; the constant-$\bar S$ reduction is the $d=1$ term with $4$ in place of $4C_2f(1)$. So the lag-level part is
+the residue-class analogue of Proposition~\ref{prop:v}'s mechanism. Numerically (exp.~227), modulus 3 is a second steady
+term of the same origin (actual class variance $+0.2$ to $+0.7$ per slot against an implied $-0.96$, giving $-0.004$ to
+$-0.006$), and the swings between windows come from the first primes above the centring depth, $p=17,19,23$ and $3p$,
+whose Hooley-type class variances against HL's implied values move by $\pm0.004$--$0.008$ each; the sum over $d$ is
+complete by $d\le10^3$. Empirically, the lag-level part is $-0.020\,E_{\rm far}/\sqrt{N/2}$ and the near term $-0.024\,E_{\rm near}/\sqrt{N/2}$ ($E$ the windows' centred count errors; registered at 32 fresh heights between $1.2\cdot10^6$ and $2.5\cdot10^7$ after nine exploratory ones: correlations $-0.91$ and $-0.93$, residuals $0.004$ and $0.002$), and the two errors are anticorrelated, which is why their sum follows the closed form; both are exactly invariant under a uniform recentring of the window, and HL's pair means contain no such first-order term, The coefficients follow from the modulus identity: for $d=mp$ with $p>z$ the class $0\bmod p$ carries the deterministic
+$\mu_z$ mass $-2X/(p\varphi(m))$ per coprime class of $m$ while the primes' excess sits in the other classes, so
+$\sum_rE_r^2$ has the first-order part $4XE/(p(p-1)\varphi(m))$; summing with the weights $4C_2f(d)$ (and the near term's
+$4f(d)[C_2-C_z1_{d\mid P(z)}]$, whose $z$-smooth pieces cancel) gives
+\[
+\mathrm{lag}^{(1)}=K\,\tfrac N4\,E_{\rm far},\qquad \mathrm{near}^{(1)}=K\,\tfrac N4\,E_{\rm near},\qquad
+K=8C_z\Pi_z\Bigl[\prod_{p>z}\bigl(1+(p-1)^{-3}\bigr)-1\Bigr]=6.40\cdot10^{-3},\quad \Pi_z=\prod_{3\le l\le z}\Bigl(1+\frac1{(l-1)(l-2)}\Bigr),
+\]
+the same $K$ for both (the far term's $8C_2\Pi_z\sum_{p>z}[(p-2)p(p-1)]^{-1}$ plus pair products agrees to four digits).
+Against the measured terms at 41 heights the slopes are $0.96$ and $0.97$ ($r=0.97$, $0.997$; residual sd $0.0024$ and
+$0.0005$), with constant offsets $-0.0022$ and $+0.0038$; with $E$ taken from 3000 zeros, lag $+$ near is reproduced with
+$r=0.94$ and residual sd $0.0027$. So the 2-point correction is steady part $+K\frac N4(E_{\rm far}+E_{\rm near})$ (times
+$-2/\mathrm{diag}$) $+$ about $0.002$, computed from the zeros with no fitted constant; the first-order term is a property of
+the $z$-centred statistic (it vanishes as $z\to\infty$), not a correlation beyond HL. The constant's leading pieces are the
+principal one and the modulus-3 one, the latter the same mechanism as Proposition~\ref{prop:v} for the character $\chi_{-3}$:
+HL's pair means summed over lags divisible by 3 imply $-0.96$ per slot for the variance of the primes' split between the classes
+$1$ and $2$ mod 3, where the zeros of $L(s,\chi_{-3})$ give $+0.24$; together they give $-0.50/(\ln^2N-2\ln N+2-\pi^2/6)$
+against the measured $-0.0022$. Deriving those two coefficients, or reducing the pieces to the zeros of $L(s,\chi)$ for $d\le3$ and $p=17$--$31$, is the open step.
+
+\section{Discussion and limits}
+The shortfall is not a failure of HL's local factors: the genuinely four-point part matches HL's $B$ within noise. It is $B$,
+partly cancelled because HL's pair means, summed out to lags $\asymp N$, over-predict long-range anticorrelation. HL is not
+contradicted for any fixed shift: restoring a positive window variance needs an average error of order $N/H$ per shift, far inside
+HL's allowed $N^{1/2}$. Limits: the constant-$\bar S$ reduction (its error, $\pm0.007$, is measured, not derived); the diagonal's
+factor 2 is fitted; Proposition~\ref{prop:v} uses MS's constant beyond its stated range (checked against exact HL sums, not proved);
+everything is in one centring ($z=13$) and the four-point counts are below $6.6\cdot10^6$; the lag-level part of the far term is not derived, and at independent windows it is as large as the steady term; a literature search found MS's one-line remark on
+$H\asymp N$ but not the negative variance or its role here (``not found'', not ``new''). A reader's check of Section~3's identity and of
+Proposition~\ref{prop:v}'s extrapolation is the next step.
+
+\begin{thebibliography}{9}
+\bibitem{MS} H.~L.~Montgomery, K.~Soundararajan, Primes in short intervals, \emph{Comm. Math. Phys.} 252 (2004) 589--617.
+\bibitem{GM} D.~A.~Goldston, H.~L.~Montgomery, Pair correlation of zeros and primes in short intervals (1987).
+\bibitem{SV} B.~Saffari, R.~C.~Vaughan, On the fractional parts of $x/n$ and related sequences II, \emph{Ann. Inst. Fourier} 27 (1977).
+\bibitem{GS} D.~A.~Goldston, A.~I.~Suriajaya, The prime number theorem and pair correlation of zeros, and Goldbach (2021--22).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,23 @@
+Exp 271 predictions, written after the kappa series, the lemma
+check to 1e8 and the kappa-law design, and BEFORE any primality test on the
+fresh range n in (4e9, 1e10].
+
+Seen (not graded): kappa-law against earlier ranges. The derived law gives
+-1.277% / -0.716% / -0.428% for n <= 1e8 / n <= 1e9 / (1e9, 4e9]; the full
+exact-residue model W2b gives -1.347% / -0.746% / -0.446%, and the primes
+-1.310% / -0.738% / -0.438%. So the leading-order law is 4-5% small in
+magnitude, a gap shrinking roughly like 1/ln N (not derived).
+
+kappa = sqrt(8/3)(S_even + S_oe/2 + S_oo/2) = -1.871 +- 0.002 (series to R = 1e6;
+kappa271.py).
+
+Fresh range (4e9, 1e10]: W0 ~ 1.767e8 (se 0.0075%).
+  kappa-law: N/W0 - 1 = kappa sum sqrt(m)/ln(m^3) / W0 = -0.327%.
+
+P1 (law, with the observed 4-5% excess): N/W0 - 1 in [-0.36%, -0.32%].
+P2 (exact-residue model): |z| < 3 against W2b (m + exact primes <= 100),
+   centred dispersion.
+P3 (m alone still short): z < -3 against W1.
+P4 (lemma): #{m | a_n}/N^{3/4} within 1e-3 of (2/3)sqrt(8/3) = 1.08866 at
+   N = 1e9 and 4e9, and the count including m/2-forced within 1e-3 of
+   sqrt(8/3) = 1.63299.

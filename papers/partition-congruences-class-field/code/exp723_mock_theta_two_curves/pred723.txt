@@ -1,0 +1,22 @@
+Exp 723 pre-registration. Written after a scratch exploration on N < 4000 and before any L-value with
+N > 4000 was computed.
+
+Objects.
+- alpha(n): coefficients of Ramanujan's mock theta f(q) mod 19 (lib mockf); N = 24n - 1.
+- E1 = 57.2.a.b: y^2 + y = x^3 + x^2 + 20x - 32;  E2 = 57.2.a.c: y^2 + xy + y = x^3 - 2x - 1
+  (a_p equal to LMFDB's traces for p <= 1000, p != 3, 19; found by a coefficient search). a_p for p <= 10^6 from lib ecap.
+- r_i(N) = L(E_i x chi_{-N}, 1) sqrt(N) by lib twistl.central_twist (conductor 57; root number +1 for both curves:
+  w(E_i) = -(w3 w19) = +1 and chi_{-N}(-57) = (-1)(+1)(-N|19) = +1 in this class).
+- Omega_1 = 18.534450853452878, Omega_2 = 3.008091922074319 (smallest nonzero values on N < 4000).
+- b_i(N) = round(sqrt(r_i / Omega_i)).
+Graded N: squarefree, N = 23 mod 24, 19 does not divide N, (-N | 19) = -1, 4000 < N, up to the first N where a_n for
+n <= 10^6 no longer suffice for either curve.
+
+Exploration (N < 4000, 73 values, recorded in the note): r_i/Omega_i perfect squares; N alpha^2 = (13 b1 + s 12 b2)^2
+mod 19 with a sign s = +-1 for all 73 (constants searched over all 19^2 pairs; the next best pair fits 35 of 73).
+
+P1 (squares). For every graded N and i = 1, 2: |r_i/Omega_i - b_i^2| < 10^-4.
+P2 (two-curve identity). For every graded N there is s in {+1, -1} with N * alpha(n)^2 = (13 b1(N) + 12 s b2(N))^2 mod 19.
+P3 (control). With the constants refit on the fresh N alone (all 19^2 pairs), the best pair is (13, 12) up to the
+   symmetries (c1, c2) -> (-c1, c2), (c1, -c2), (-c1, -c2), and no pair outside that orbit fits more than 75% of the N.
+Pass: P1, P2 iff no exception; P3 as stated.

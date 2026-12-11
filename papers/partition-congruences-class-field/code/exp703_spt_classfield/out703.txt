@@ -1,0 +1,43 @@
+# primelab commit a579bdcf4ec5aa9d702a2dda52c2a4c78dd9fbdc
+# cls703: spt(n) mod l, squarefree N = 24n - 1, n in (6000000, 8000000]; Z = l * zero share
+l= 5 e=-1 l||h, 2,3 split  count     5040 zeros     5040 Z 5.0000 se 0.0000
+l= 5 e=-1 l||h, other      count   138510 zeros    27747 Z 1.0016 se 0.0054
+l= 5 e=-1 l^2|h            count    37338 zeros     8725 Z 1.1684 se 0.0109
+l= 5 e=-1 l!|h             count   579006 zeros   116101 Z 1.0026 se 0.0026
+l= 5 e=+1 l||h, 2,3 split  count     5122 zeros     5122 Z 5.0000 se 0.0000
+l= 5 e=+1 l||h, other      count   137638 zeros    27556 Z 1.0010 se 0.0054
+l= 5 e=+1 l^2|h            count    37526 zeros     8807 Z 1.1735 se 0.0109
+l= 5 e=+1 l!|h             count   579637 zeros   115974 Z 1.0004 se 0.0026
+l= 7 e=-1 l||h, 2,3 split  count     1836 zeros     1836 Z 7.0000 se 0.0000
+l= 7 e=-1 l||h, other      count   108721 zeros    15562 Z 1.0020 se 0.0074
+l= 7 e=-1 l^2|h            count    18802 zeros     2931 Z 1.0912 se 0.0185
+l= 7 e=-1 l!|h             count   668537 zeros    95963 Z 1.0048 se 0.0030
+l= 7 e=+1 l||h, 2,3 split  count     1960 zeros     1960 Z 7.0000 se 0.0000
+l= 7 e=+1 l||h, other      count   108868 zeros    15464 Z 0.9943 se 0.0074
+l= 7 e=+1 l^2|h            count    18754 zeros     2967 Z 1.1074 se 0.0187
+l= 7 e=+1 l!|h             count   668318 zeros    95155 Z 0.9967 se 0.0030
+l=11 e=-1 l||h, 2,3 split  count      450 zeros       37 Z 0.9044 se 0.1424
+l=11 e=-1 l||h, other      count    75194 zeros     6767 Z 0.9899 se 0.0115
+l=11 e=-1 l^2|h            count     7449 zeros      694 Z 1.0248 se 0.0370
+l=11 e=-1 l!|h             count   752804 zeros    68556 Z 1.0017 se 0.0036
+l=11 e=+1 l||h, 2,3 split  count      470 zeros      470 Z 11.0000 se 0.0000
+l=11 e=+1 l||h, other      count    74921 zeros     6796 Z 0.9978 se 0.0115
+l=11 e=+1 l^2|h            count     7513 zeros      746 Z 1.0922 se 0.0380
+l=11 e=+1 l!|h             count   752999 zeros    68181 Z 0.9960 se 0.0036
+l=13 e=-1 l||h, 2,3 split  count      247 zeros      247 Z 13.0000 se 0.0000
+l=13 e=-1 l||h, other      count    64244 zeros     4888 Z 0.9891 se 0.0136
+l=13 e=-1 l^2|h            count     5353 zeros      423 Z 1.0273 se 0.0479
+l=13 e=-1 l!|h             count   776897 zeros    60072 Z 1.0052 se 0.0039
+l=13 e=+1 l||h, 2,3 split  count      273 zeros      273 Z 13.0000 se 0.0000
+l=13 e=+1 l||h, other      count    64267 zeros     4963 Z 1.0039 se 0.0137
+l=13 e=+1 l^2|h            count     5274 zeros      429 Z 1.0575 se 0.0489
+l=13 e=+1 l!|h             count   776970 zeros    60099 Z 1.0056 se 0.0039
+# exceptions (l = 5, 7, 13, either class, 2,3 split, spt(n) != 0): 0
+REL l= 5 e=-1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 800000 of 800000 n
+REL l= 5 e=+1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 159542 of 800000 n
+REL l= 7 e=-1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 857143 of 857143 n
+REL l= 7 e=+1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 122025 of 857143 n
+REL l=11 e=-1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 90955 of 909091 n
+REL l=11 e=+1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 82700 of 909091 n
+REL l=13 e=-1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 923077 of 923077 n
+REL l=13 e=+1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 71365 of 923077 n

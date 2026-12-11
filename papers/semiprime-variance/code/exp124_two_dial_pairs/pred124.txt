@@ -1,0 +1,38 @@
+Exp 124 — two-dial pair correlations of z^Omega.  Pre-registration, 27 Oct 2026.
+Written and committed before any measurement of Omega(n), Omega(n+h).
+
+OBJECTS
+  f_z(n) = z^Omega(n).  Windows W = [x0, x0 + B), B = 1e8, x0 in {1e8, 1e10, 1e12},
+  split into 100 sub-windows of 1e6.  Shifts h in {1, 2, 6, 30}.
+  N_h(a,b) = #{n in W : Omega(n) = a, Omega(n+h) = b}  (the only measured object).
+  A(z) = sum_n in W z^Omega(n),  B_h(w) = sum_n in W w^Omega(n+h),  P_h(z,w) = sum_n in W z^Omega(n) w^Omega(n+h).
+
+PREDICTION RULE (heuristic: local p-adic factors + independence of the rest)
+  P_h(z,w) ~ S_{z,w}(h) * A(z) * B_h(w) / B,
+  S_{z,w}(h) = prod_p r_p,  r_p = 1 - (z-1)(w-1)/(p-1)^2 for p not dividing h,
+  r_p for p | h from the exact local law (sing124.py).  Valid for |z|, |w| < 2.
+  Already checked (algebra, before data): w = 1 gives S = 1; z = w = 0 gives the Hardy–Littlewood
+  constant for (n, n+h) both prime (to 1e-8); at z = w = -1, r_3 = 0, so S_{-1,-1}(1) = S_{-1,-1}(2) = 0.
+
+P1 (real grid).  z, w in {0.25, 0.5, 0.75, 1.25, 1.5} (25 points), h in {1,2,6,30}: R = P*B/(A*B_h).
+  At x0 = 1e12, |R / S - 1| <= 0.01 at all 100 points.
+  The median of |R/S - 1| over the 100 points is not larger at 1e12 than at 1e8.
+  Null model S = 1 (independence) is off by more than 5% at most points (sanity; S ranges 0.35 to 2.2).
+
+P2 (unit circle).  z = e^{i theta}, w = e^{i phi}, theta, phi in {±pi/4, ±pi/2} (16 points), all h:
+  at x0 = 1e12, |R/S - 1| <= 0.02 (complex modulus) at all 64 points.
+
+P3 (parity line w = -1).  Every term of the Selberg–Delange expansion of the pair main term carries
+  1/Gamma(-1-k) = 0, so P_h(z,-1) has no main term.  For z in {0.5, 1, 1.5, i, -1}:
+  over the 100 sub-windows, RMS of P_h(z,-1) / sqrt(sum |z|^{2 Omega(n)}) lies in [0.3, 3] at every height and h;
+  for the full window the same ratio is below 30.
+
+P4 (joint table from the dial).  Expanding S_{z,w}(h) = sum c_ij z^i w^j (Taylor at 0), the rule predicts
+  N_h(a,b) = sum_{i<=a, j<=b} c_ij * N_A(a-i) * N_B(b-j) / B, where N_A, N_B are the marginal counts.
+  For a, b in 1..4 and every cell with prediction >= 1000, at every height and h:
+  |N - pred| <= max(4 sqrt(pred), 0.01 pred).  The (1,1) cell is the Hardy–Littlewood prediction for prime pairs.
+
+Not pre-registered (descriptive only): how |R/S - 1| scales with x; where between w = -1 and w = -0.5
+the pair sum leaves the noise floor.
+
+THEOREM (part of the note, not a prediction): r_p = 1 - (z-1)(w-1)/(p-1)^2 for p not dividing h (two lines of algebra).

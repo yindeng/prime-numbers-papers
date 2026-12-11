@@ -1,0 +1,2 @@
+D9: M3j=2997209.9 model_sd=907.3 poisson_sd=1731.2
+D11: M3j=199312612.0 model_sd=17139.2 poisson_sd=14117.8

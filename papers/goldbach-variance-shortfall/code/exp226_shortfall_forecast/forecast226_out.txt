@@ -1,0 +1,4 @@
+# primelab commit 03f9b31c68efdc45e9139fcb0af5d129f8ff75ac
+N in [6000000, 6600000); B forecast (interpolated, weight 0.461): TOTAL 0.02563, UP 0.00908
+  TOTAL: e(N) from zeros 0.269; steady far part -0.0121; forecast D173 = B + steady = +0.0135
+  UP   : e(N) from zeros 0.292; steady far part -0.0023; forecast D173 = B + steady = +0.0068

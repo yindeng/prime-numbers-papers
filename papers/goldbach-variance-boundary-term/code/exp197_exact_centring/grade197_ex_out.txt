@@ -1,0 +1,10 @@
+# primelab commit 167dcb057616624deb26a3dea184d08d4fb8bca4
+n = 500 random even n in 1002068..1998230
+Goldbach centred D_c         +0.02032 +- 0.01187
+Goldbach uncentred D_u       +0.02234 +- 0.01151
+pairs (0,1/2] centred D_c    -0.01080 +- 0.01149
+pairs (0,1/2] uncentred D_u  -0.01142 +- 0.01131
+gap centred (G - P)          +0.03112 +- 0.01930
+gap uncentred (G - P)        +0.03377 +- 0.01865
+Goldbach: centring effect    -0.00202 +- 0.00097
+pairs: centring effect       +0.00062 +- 0.00120

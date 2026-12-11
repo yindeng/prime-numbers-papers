@@ -1,0 +1,14 @@
+Exp 499 pre-registration addendum (committed after the 1e15 and 1e16 census windows and the order-2..5 model runs,
+BEFORE the 1e17 and 1e18 windows finished; census499_1e17/1e18 still running when this was committed).
+
+Seen so far: the pre-registered order-4 model misses M1 and M2 at low L (kappa_1 0.516 vs 0.463 at L = 19.1;
+c_V -1.945 vs -1.985 at L = 21.1). The order-5 model (added after the first pre-registration, exploratory) is close
+to exp 497's c_V (within 0.010 at L = 21.1, within 0.003 at L >= 29.9) and to exp 36's kappa_1 (0.472 vs 0.466-0.468
+at L = 30-35). This addendum registers the order-5 model as a prediction for the two windows not yet seen.
+
+Order-5 model (model499_exp497L_out.txt), at L = 39.144 (1e17) and 41.447 (1e18):
+  c_V     = -1.9428, -1.9396
+  kappa_1 = 0.4716, 0.4719;  kappa_2 = 0.4757, 0.4778;  kappa_3 = 0.4944, 0.4947;  kappa_4 = 0.4962, 0.4962
+A1: in both windows |measured - model| <= 0.008 for kappa_1 and <= 0.010 for kappa_2, kappa_3, kappa_4.
+A2: in both windows |measured c_V - model| <= 0.005.
+A3 (sign of the remaining truncation): measured kappa_1 < model kappa_1 in both windows.

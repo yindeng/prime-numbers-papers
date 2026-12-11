@@ -1,0 +1,21 @@
+Exp 124 — second-round pre-registration, 27 Oct 2026.
+Written after the first round (1e8, 1e10, 1e12; out124.txt) and BEFORE computing any data at 1e14 or 1e16.
+
+WHAT THE FIRST ROUND SHOWED
+  P1a, P2, P4 failed as registered: R/S - 1 was 1-6% (real grid), up to 24% (unit circle).
+  (R/S - 1) * log x was constant to 3 digits across 1e8-1e12 at every real grid point: a definite 1/L term.
+  Post hoc, a parameter-free size-shift term explains it (corr124.py):
+    R = S_{z,w}(h) (1 + c/L),  c = -sum_p log p [ (z-1) z d_z log r_p + (w-1) w d_w log r_p ],  L = log(x0 + B/2),
+  from cofactors of size x/p^a, x/p^b having Selberg–Delange weight (1 - (z-1) a log p/L)(1 - (w-1) b log p/L).
+  In-sample with the correction: real grid max |R/R_corr - 1| = 2.4e-3, 1.6e-3, 1.4e-3; joint-table worst 1.29, 0.55, 0.42;
+  unit circle limited by noise sqrt(B) plus a 1/L^2 term (max (|d| - 4 sigma) L^2 = 19.4, 15.8, 7.7).
+
+NEW DATA: x0 = 1e14 and 1e16, same design (B = 1e8, 100 sub-windows, h in {1,2,6,30}), same code (omega124.c).
+
+Q1 (real grid, 100 points): max |R/R_corr - 1| <= 1.5e-3 at 1e14 and <= 1.2e-3 at 1e16
+   (1/L^2 scaling from 1e12 would give 1.0e-3 and 0.8e-3).  Median at 1e16 below 1.13e-4 (the 1e12 median).
+Q2 (unit circle, 64 points): |R/R_corr - 1| <= 4 sigma + 20/L^2 at every point, sigma = sqrt(B)/|P_pred|.
+   RMS of |P - P_pred|/sqrt(B) at 1e16 <= 2.7 (the 1e12 value).
+Q3 (joint table, a,b in 1..4, cells with pred >= 1000, Taylor coefficients of R_corr):
+   worst |N - pred| / max(4 sqrt(pred), 0.01 pred) <= 1 at both heights.
+Q4 (parity line): P3 of pred124.txt repeated: RMS in [0.3, 3], full-window ratio < 30.

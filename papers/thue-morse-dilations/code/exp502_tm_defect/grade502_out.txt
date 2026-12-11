@@ -1,0 +1,7 @@
+a computed: 1000; all four reconstructions agree: 1000 of 1000
+defect a (not 2^k +- 1): 51[110011,D=1,eig1_mult=2] 69[1000101,D=1,eig1_mult=2] 81[1010001,D=1,eig1_mult=2] 105[1101001,D=1,eig1_mult=2] 195[11000011,D=1,eig1_mult=2]
+E1: all multiples of 3: True
+E2: 0 defect a in (1001, 2001] >= 6: False
+E3: D <= 1 for all non-2^k+-1 a: True
+E4: d agrees with exp 498 for all 500 a <= 1001: True []
+EXPLORE eigenvalue-1 multiplicity on S among defect a: ['2']

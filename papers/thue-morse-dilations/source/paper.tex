@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\title{Thue--Morse along the dilations $a=2^k\pm1$: exact decay rates\\
+\large Draft 1 (not refereed; a proof draft)}
+\author{Yindeng Jiang}
+\date{November 30, 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+Let $t(n)=(-1)^{s_2(n)}$ be the Thue--Morse sequence and, for odd $a$, $S_a(L)=\sum_{0\le n<2^L}t(n)t(an)$.
+For $a=2^k+1$ we show that $S_a(L)$ satisfies the linear recurrence with characteristic polynomial
+$(z-1)(z^{k+1}-z+2)$, and for $a=2^k-1$ the one with $(z-1)G_k(z)$, $(z+1)G_k(z)=z^{k+1}+(-1)^k(z+2)$.
+The trinomial factors are irreducible (a theorem of Koley and Satyanarayana Reddy), and the sequence is neither
+periodic nor constant, so its exponential growth rate is exactly the largest root modulus $r_k$ of the trinomial factor.
+Hence $|S_a(L)|=r_k^{L+o(L)}$ along a subsequence and $\le r_k^{L+o(L)}$ always, with
+$k\log_2 r_k=\log_2 3-\tfrac23\log_2 3/k+O(1/k)$ (sharp in the $1/k$ term for one parity). So the correlation
+$2^{-L}S_a(L)$ decays like $N^{-1+\log_2 3/k+O(1/k^2)}$ at $N=2^L$. Along the way we record that, for every odd
+$a$, the carry automaton commutes with the reflection $c\mapsto a-1-c$, which confines its start vector to a subspace
+of dimension $(a+3)/2$. All steps are checked by exact computation ($k\le 22$ for the vector identities, $k\le 1000$ for
+irreducibility).
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/thue-morse-dilations/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{The carry automaton}
+Fix odd $a\ge3$. Reading $n$ from its least significant bit, the multiplication $n\mapsto an$ is a transducer whose state
+is the carry $c\in\{0,\dots,a-1\}$: reading bit $b$ sends $c$ to $\lfloor (ab+c)/2\rfloor$ and outputs $(ab+c)\bmod 2$.
+Recording the product of the input and output signs gives the $a\times a$ matrix $M_a$ with
+\[
+(M_a)_{c,\lfloor c/2\rfloor}\mathrel{+}=(-1)^c,\qquad (M_a)_{c,\lfloor (a+c)/2\rfloor}\mathrel{+}=(-1)^c,
+\]
+and, with $x_L=e_0M_a^L$ (row vectors) and $w_c=t(c)$,
+\[
+S_a(L)=x_L\cdot w .\tag{1}
+\]
+(Exp.~370 checked (1) against direct sums for all odd $a\le101$, $L\le24$.) Equivalently,
+$x_L(c)=\sum_{n<2^L,\ \lfloor an/2^L\rfloor=c} t(n)\,t(an\bmod 2^L)$.
+
+\begin{proposition}[Reflection]\label{prop:refl}
+Let $\sigma(c)=a-1-c$. Then $\sigma(\lfloor (a+c)/2\rfloor)=\lfloor\sigma(c)/2\rfloor$ and $(-1)^{\sigma(c)}=(-1)^c$, so
+the automaton commutes with $\sigma$ up to exchanging the two input bits. Moreover $(e_0-e_{a-1})M_a=e_0-e_{a-1}$.
+Hence $x_L\in\{x:\ x_c=x_{\sigma(c)},\ 1\le c\le a-2\}+\mathbb{R}(e_0-e_{a-1})$, a space of dimension $(a+3)/2$.
+\end{proposition}
+\begin{proof}
+For odd $a$, $\lfloor(a+c)/2\rfloor=\tfrac{a-1}2+\lceil c/2\rceil$ and $\lfloor(a-1-c)/2\rfloor=\tfrac{a-1}2-\lceil c/2\rceil$.
+From $c=0$ the two bits lead to $0$ and $\tfrac{a-1}2$; from $c=a-1$ (even) to $\tfrac{a-1}2$ and $a-1$.
+\end{proof}
+For $481$ of the $500$ odd $a\le1001$ the start vector spans this whole space (exp.~498); the exceptions are $a=2^k\pm1$
+and $a\in\{51,69,81,105,195\}$ (the only ones up to $2001$, exp.~502).
+
+\section{$a=2^k+1$}
+\begin{lemma}\label{lem:plus}
+Let $a=2^k+1$, $u_j=\sum_{0\le i<2^j}e_{i2^{k-j}}$ $(0\le j\le k)$ and
+$w_j=\sum_{i=1}^{2^{j+1}}(-1)^{i+1}e_{i2^{k-1-j}}$ $(0\le j\le k-1)$. Then
+$x_L=u_L$ for $L\le k$, $x_{k+1+j}=w_j$ for $0\le j\le k-1$, and
+\[
+x_{2k+1}=2x_{k+1}-2x_k-x_1+2x_0 .
+\]
+\end{lemma}
+\begin{proof}
+One step halves a dyadic grid in $[0,2^k)$ into $[0,2^{k-1})$ (bit $0$) and shifts it into $[2^{k-1},2^k)$ (bit $1$), which
+gives $u_j\mapsto u_{j+1}$ and $w_j\mapsto w_{j+1}$ (signs: all grid points are even). For $u_k$ (all $c<2^k$) the bit-$0$
+contributions cancel in pairs, and the bit-$1$ contributions leave $e_{2^{k-1}}-e_{2^k}=w_0$. For $w_{k-1}$ ($+1$ on odd
+$c\le2^k$, $-1$ on even $c\in[2,2^k]$) a direct count gives $-2\sum_{c=0}^{2^k}e_c+e_0+e_{2^{k-1}}$, which equals
+$-2u_k-u_1+2u_0+2w_0$ by $e_{2^k}=u_1-u_0-w_0$.
+\end{proof}
+The characteristic polynomial of the relation is $z^{2k+1}-2z^{k+1}+2z^k+z-2=(z^k-1)F_k(z)$, $F_k(z)=z^{k+1}-z+2$.
+
+\section{$a=2^k-1$}
+\begin{lemma}\label{lem:minus}
+Let $a=2^k-1$ and $\varepsilon=(-1)^{k+1}$. For $1\le L\le k$,
+\[
+x_L=e_0+\sum_{n=1}^{2^L-1}(-1)^{L+1+v_2(n)}\,e_{n2^{k-L}-1},
+\]
+and
+\[
+x_{k+1}=2x_k-x_0+\varepsilon(x_1-x_0)+2\sum_{j=1}^{k-1}(-1)^{k+j}(x_j-x_0).
+\]
+\end{lemma}
+\begin{proof}
+For $1\le n<2^L\le 2^k$, $an=n2^k-n$, so $an\bmod 2^L=2^L-n$ and $\lfloor an/2^L\rfloor=n2^{k-L}-1$; the sign is
+$t(n)t(2^L-n)=(-1)^{s(n)+L-s(n-1)}=(-1)^{L+1+v_2(n)}$. At $L=k$ every carry occurs once: $x_k=e_0+f$ with
+$f(c)=\varepsilon(-1)^{v_2(c+1)}$, and $f(2j)=\varepsilon$, $f(2j+1)=-f(j)$, $f(2^{k-1}+m)=f(m)$ $(m\le2^{k-1}-2)$,
+$f(2^{k-1}-1)=1$. One step then gives $x_{k+1}=\varepsilon\mathbf 1+x_k+\varepsilon e_{2^{k-1}-1}$. Finally
+$e_{2^{k-1}-1}=x_1-x_0$, and with $g_L=(-1)^{L+1}(x_L-x_0)$ the level-$L$ points $h_L=\sum_{n\ \mathrm{odd}}e_{n2^{k-L}-1}$
+satisfy $h_L=g_L+g_{L-1}$, so $\mathbf 1=\sum_{L\le k}h_L=g_k+2\sum_{j<k}g_j$.
+\end{proof}
+The characteristic polynomial of this relation is $(z-1)G_k(z)$ (an alternating geometric sum; checked symbolically for
+$k\le200$), and $x_0,\dots,x_k$ are independent (each $x_L$ is the first to touch the points $h_L$), so it is the minimal
+polynomial of $e_0$.
+
+\section{Irreducibility and the rate}
+\begin{theorem}[Koley--Satyanarayana Reddy, arXiv:1907.03307, Thm.~3; preprint]
+If $f=a_0+\sum_i a_{n_i}x^{n_i}\in\mathbb Z[x]$ with $|a_0|$ prime and $\sum_i|a_{n_i}|=|a_0|$, then $f$ is the product of
+its cyclotomic factors and one irreducible non-reciprocal factor.
+\end{theorem}
+Applied to $x^{n}\pm x\pm2$: the only cyclotomic factor possible is $x+1$, so $F_k$ and $G_k$ are irreducible
+(also checked directly for $k\le1000$ with \textsc{flint}; exp.~500).
+
+\begin{theorem}\label{thm:main}
+For $a=2^k\pm1$ let $P=F_k$ or $G_k$ and $r_k$ the largest modulus of a root of $P$. Then the minimal polynomial of the
+integer sequence $S_a(L)$ is divisible by $P$, and $\limsup_L |S_a(L)|^{1/L}=r_k$. Moreover $r_k\le\rho_k$, where
+$\rho_k^{k+1}=\rho_k+2$, with equality when $P$ has the real root $\pm\rho_k$ ($a=2^k+1$, $k$ even; $a=2^k-1$, $k$ odd), and
+$k\log_2\rho_k=\log_2 3-\tfrac23\log_2 3/k+O(1/k^2)<\log_2 3$.
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{lem:plus}--\ref{lem:minus} and (1), the minimal polynomial $\nu$ of $(S_a(L))_L$ divides
+$(z^k-1)F_k$, resp.\ $(z-1)G_k$; $F_k$ has no root of unity as a root. If $P\nmid\nu$ then, $P$ being irreducible,
+$\gcd(\nu,P)=1$, and $\nu\mid z^k-1$, resp.\ $\nu\mid z-1$. The first is impossible because $S_{2^k+1}(0)=1$ while
+$S_{2^k+1}(L)=\sum_{i<2^L}t(i)=0$ for $1\le L\le k$ (so $S(k)\ne S(0)$); the second because
+$S_{2^k-1}(1)=1+(-1)^{k-1}\ne1=S_{2^k-1}(0)$. So $P\mid\nu$, all roots of $P$ occur, and the growth rate is $r_k$
+(the remaining roots have modulus $1$). Any root with $|z|>1$ satisfies $|z|^{k+1}=|z\mp2|\le|z|+2$, so $|z|\le\rho_k$;
+and $\rho_k<3^{1/k}$ since otherwise $\rho_k^{k+1}\ge3\rho_k>\rho_k+2$. The expansion follows from
+$\rho_k=1+\ln3/(k+1)+O(k^{-2})$.
+\end{proof}
+
+\begin{remark}
+For the other parity the top roots are complex, at angle $\approx\pi/(k+1)$ from the real axis, and
+$k\log_2 r_k=\log_2 3+O(1/k)$ as well; numerically the two parities differ by less than $0.003$ at $k=24$ and $10^{-6}$ at
+$k=4096$ (exp.~496). For $a=2^k+1$ the relation of Lemma~\ref{lem:plus} gives the bound $k\log_2 r_k<\log_2 3$ for every $k$.
+\end{remark}
+
+\section*{Status and what a reader should check}
+Every identity above was checked by exact integer computation (Lemmas for $k\le20$ and $k\le22$, the polynomial identity for
+$k\le200$, the scalar recurrences over $\mathbb Q$ for $k\le16$, irreducibility for $k\le1000$). The arguments are ours and
+have not yet been independently verified; the irreducibility theorem is quoted from a preprint whose published version we have not
+checked. Literature on the explicit exponents for $t(n)t(an)$ was searched and the explicit rates were Not found;
+the joint Gaussian law (W.~M.~Schmidt; Steiner) and qualitative power savings (Coquet; Solinas; Dartyge--Tenenbaum) are known.
+
+\end{document}

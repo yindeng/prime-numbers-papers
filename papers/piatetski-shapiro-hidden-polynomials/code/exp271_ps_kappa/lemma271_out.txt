@@ -1,0 +1,4 @@
+N=1000000 m-forced=34424 ratio=1.08858 (pred 1.08866) | m-forced + m/2-forced=51634 ratio=1.63281 (pred 1.63299)
+N=100000000 m-forced=1088676 ratio=1.08868 (pred 1.08866) | m-forced + m/2-forced=1632990 ratio=1.63299 (pred 1.63299)
+N=1000000000 m-forced=6121911 ratio=1.08865 (pred 1.08866) | m-forced + m/2-forced=9182931 ratio=1.63298 (pred 1.63299)
+N=4000000000 m-forced=17315634 ratio=1.08866 (pred 1.08866) | m-forced + m/2-forced=25973294 ratio=1.63298 (pred 1.63299)

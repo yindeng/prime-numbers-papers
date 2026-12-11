@@ -1,0 +1,32 @@
+Experiment 256 — pre-registration (Nov 11, 2026).
+Is exp 255's post hoc mod-4 tilt real?  d4 = l(1,1) - l(3,3) (mod 4), the mean length of gaps
+between consecutive primes both = 1 minus that for both = 3.
+
+Data: FRESH ONLY. Consecutive primes p < p' with 1e12 <= p < x, x = 2e12, 5e12, 1e13 (lib consres -f 1e12).
+Main test on the full window (1e12, 1e13]. SE = sqrt(var11/N11 + var33/N33) (gaps independent within cells).
+
+What exp 255 saw (post hoc, (1e9,1e12]): d4 = +0.00105 +- 0.00037 (z = +2.87); 5/5 disjoint windows positive.
+Secondary (same sign, post hoc): mod 3 d3 = l(1,1)-l(2,2) = +0.00068 +- 0.00037; mod 12 d12 = l(1,1)-l(11,11) = +0.00235 +- 0.00079.
+
+Expected SE on the window: N11 ~ 7e10 per cell, gap sd ~ 26 -> SE(d4) ~ 1.4e-4.
+If the tilt is real at the old size, z ~ +7.
+
+Theory (my prediction):
+ - Hardy–Littlewood's local structure is invariant under the mirror (x -> -x, a -> -a), which maps 1->1 runs
+   (mod 4) to 3->3 runs. HL therefore predicts d4 = 0 (and d3 = d12 = 0).
+ - Chebyshev-type mechanism (zeros): the local relative density difference between the classes is
+   delta(t) ~ (d/dt)[pi(t;4,3) - pi(t;4,1)] * log t ~ 1/sqrt(t) ~ 1e-6 at 1e12-1e13. In a two-stream Poisson
+   model the class of the next prime is independent of the gap length, so d4 = 0 to first order; any effect
+   through densities is at most ~ delta * mean gap ~ 3e-5, i.e. < 0.25 SE.
+ - So I predict NULL: |z4| <= 3.
+
+Decision rule for the main test (d4 on (1e12, 1e13]):
+ - z4 >= 4: "REAL" — a same-sign tilt beyond HL and beyond the Chebyshev-size estimate.
+ - z4 <  2: "NOT REAL AT THE OLD SIZE" (an effect of +0.001 would give ~+7; z < 2 excludes it at > 4 sigma).
+ - otherwise (2 <= z4 < 4, or z4 <= -4): "INCONCLUSIVE / DIFFERENT".
+P2 (secondary, same rule, reported separately, not the decision): d3 and d12 on the same window.
+P3 (replication of exp 255 P1 on fresh data): |F(a) - B(-a)| <= 4 SE for all q in {3,4,5,7,8,9,11,12,15,24}
+   and every class with a != -a, on the window (1e12, 1e13].
+Sub-windows (1e12,2e12], (2e12,5e12], (5e12,1e13] are reported descriptively (not graded).
+
+Failure handling: whatever the outcome, it is reported with its numbers; a failed registered statement stays failed.

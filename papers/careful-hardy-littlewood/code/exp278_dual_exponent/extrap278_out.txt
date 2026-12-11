@@ -1,0 +1,18 @@
+b=2 c=3/2 p= 2  C(16384)=+0.21145  extrapolated C_p=+0.2124
+b=2 c=3/2 p= 3  C(16384)=-0.00000  extrapolated C_p=+0.0000
+b=2 c=3/2 p= 5  C(16384)=+0.19647  extrapolated C_p=+0.1973
+b=2 c=3/2 p= 7  C(16384)=+0.15600  extrapolated C_p=+0.1568
+b=2 c=3/2 p=11  C(16384)=+0.10322  extrapolated C_p=+0.1038
+b=2 c=3/2 p=13  C(16384)=+0.10985  extrapolated C_p=+0.1104
+b=3 c=4/3 p= 2  C(16384)=-0.00000  extrapolated C_p=+0.0000
+b=3 c=4/3 p= 3  C(16384)=+0.04826  extrapolated C_p=+0.0488
+b=3 c=4/3 p= 5  C(16384)=+0.21106  extrapolated C_p=+0.2117
+b=3 c=4/3 p= 7  C(16384)=+0.05595  extrapolated C_p=+0.0565
+b=3 c=4/3 p=11  C(16384)=+0.08829  extrapolated C_p=+0.0887
+b=3 c=4/3 p=13  C(16384)=+0.05599  extrapolated C_p=+0.0564
+b=4 c=5/4 p= 2  C(4096)=+0.09529  extrapolated C_p=+0.0962
+b=4 c=5/4 p= 3  C(4096)=+0.12890  extrapolated C_p=+0.1303
+b=4 c=5/4 p= 5  C(4096)=-0.00000  extrapolated C_p=+0.0000
+b=4 c=5/4 p= 7  C(4096)=+0.08205  extrapolated C_p=+0.0830
+b=4 c=5/4 p=11  C(4096)=+0.06136  extrapolated C_p=+0.0621
+b=4 c=5/4 p=13  C(4096)=+0.05412  extrapolated C_p=+0.0548

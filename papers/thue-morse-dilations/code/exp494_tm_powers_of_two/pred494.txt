@@ -1,0 +1,21 @@
+Exp 494 pre-registration (an open item; the experiment record). Written before any code.
+
+Object: C_a(N) = (1/N) sum_{n<N} t(n) t(an), t = Thue-Morse, a odd. Exp 370's carry
+automaton (state = carry of xa, LSB first) gives N C_a(N) at N = 2^L as e_0^T M_a^L w;
+its effective log2 growth per bit "eff" is measured from the start-reachable part
+(growth of e_0^T M^L between L/2 and L). Decay exponent gamma = eff - 1.
+Exp 370 (seen beforehand): k*eff for a = 2^k - 1 / 2^k + 1:
+  k=3 1.31/1.20, 4 1.29/1.37, 5 1.40/1.37, 6 1.40/1.43, 7 1.45/1.42, 8 1.45/1.45, 9 1.49/1.45.
+
+Conjecture: k * eff -> log2(3) = 1.585 (each block of k bits contributes a factor 3, the
+Gelfond-Newman constant of sum t(3n) ~ N^{log4 3}).
+
+Computation: eff for a = 2^k +- 1, k = 3..16, by sparse power iteration of the carry
+automaton (new code; cross-checked against exp 370's values for k <= 9), L = 200 k bits.
+
+Predictions.
+ R1: for both families, k*eff at k = 16 lies within 0.05 of log2(3) = 1.585.
+ R2: k*eff is non-decreasing in k for k = 6..16 in both families (allowing 0.01 noise).
+ R3: the two families agree within 2% in k*eff for every k >= 10.
+ R4 (sanity): the new code reproduces exp 370's eff for k = 3..9 within 0.003.
+If R1 fails with k*eff settling elsewhere (e.g. 1.5), the factor per block is not 3.

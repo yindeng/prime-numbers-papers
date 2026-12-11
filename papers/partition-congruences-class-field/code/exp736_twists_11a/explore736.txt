@@ -1,0 +1,13 @@
+# exploration: tw736.py on N <= 100,000 (4 chunks, 9,287 twists, all x = T m^2 exactly), then exp 731 disc731.py and exp 732 rmt732.py with curve label 37a (T = 2^K)
+# curve 37a file ex_all.txt
+# fit at T = 4: mu 4.270 s 3.557
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 3497 0.0000 4.381 0.0394 4.619
+4 5503 0.1150 5.149 0.1150 5.149
+16 287 0.1777 5.724 0.2621 6.042
+# curve 37a file ex_all.txt
+# fit at T = 4: N 4 log2 a 5.501
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 3497 0.0000 4.381 0.0568 4.764
+4 5503 0.1150 5.149 0.1122 5.149
+16 287 0.1777 5.724 0.2177 5.766

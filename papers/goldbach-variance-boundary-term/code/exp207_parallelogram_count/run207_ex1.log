@@ -1,0 +1,11 @@
+# primelab commit fc3f72a614174580e7f2505214364af3959a12fa (lib/ modified)
+tables 2 s
+25115 gaps (4997 with the fully random pass); diag 2.956689e+13
+50/393 chunks  D173 -0.00553  D4 -0.00560 (partial)  34 s
+100/393 chunks  D173 -0.02460  D4 -0.02474 (partial)  65 s
+150/393 chunks  D173 -0.04109  D4 -0.04130 (partial)  97 s
+200/393 chunks  D173 -0.03377  D4 -0.03405 (partial)  129 s
+250/393 chunks  D173 -0.04130  D4 -0.04165 (partial)  161 s
+300/393 chunks  D173 -0.05035  D4 -0.05076 (partial)  191 s
+350/393 chunks  D173 -0.05070  D4 -0.05119 (partial)  223 s
+393/393 chunks  D173 -0.05392  D4 -0.05447 (partial)  249 s

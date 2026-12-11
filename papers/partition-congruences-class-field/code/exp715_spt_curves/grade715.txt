@@ -1,0 +1,4 @@
+P1 Q in [29, 1000]: l=11 0 failures / 83114 N over 159 Q, l=17 0 failures / 86027 N over 159 Q, l=19 0 failures / 86585 N over 159 Q, l=29 0 failures / 75636 N over 158 Q, l=31 0 failures / 77409 N over 158 Q, l=37 0 failures / 81136 N over 158 Q: PASS
+P2 l=53,59,67 min over Q of best share: l=53 0.058, l=59 0.026, l=67 0.019: PASS
+P3 l=61 Q5:1.000/cf0 Q7:0.071/cf206878 Q11:0.081/cf83361 Q13:0.085/cf59547 Q17:0.093/cf34697 Q19:1.000/cf0 Q23:0.104/cf18913; l=71 Q5:0.017/cf426860 Q7:0.019/cf217113 Q11:0.021/cf88079 Q13:0.019/cf62970 Q17:0.025/cf36766 Q19:0.020/cf29494 Q23:0.026/cf20096; l=73 Q5:1.000/cf0 Q7:0.104/cf198419 Q11:0.116/cf79306 Q13:0.120/cf56516 Q17:0.128/cf32751 Q19:0.129/cf26171 Q23:1.000/cf0: PASS
+P4 l=41,43 min over Q of curve-lambda fit share: l=41 0.092, l=43 0.085: PASS

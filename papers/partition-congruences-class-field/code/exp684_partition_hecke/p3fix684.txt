@@ -1,0 +1,4 @@
+range n in (2000000, 40000000]
+l=5: unforced non-squarefree N 685068 on 310150 kernels (max 532 per kernel); zeros 139651, expected at z0 = 1.0366/l: 142035; z = -2.56; kernel zero share*l 1.0337
+l=7: unforced non-squarefree N 824819 on 427285 kernels (max 475 per kernel); zeros 118582, expected at z0 = 1.0173/l: 119875; z = -1.44; kernel zero share*l 1.0113
+l=13: unforced non-squarefree N 1369511 on 677407 kernels (max 501 per kernel); zeros 104389, expected at z0 = 1.0043/l: 105795; z = -1.71; kernel zero share*l 1.0016

@@ -1,0 +1,9 @@
+# R(1e12) = 37607910542.2  (exact pi(1e12) = 37607912018)
+x=10^7.5  2x/pi=32.4017 HL M2/x=27.7378 ratio M2/Wolf=0.8561 implied A=4.664  [C=-3.952: exp 36 measured]
+x=10^9.5  2x/pi=41.6426 HL M2/x=36.7268 ratio M2/Wolf=0.8820 implied A=4.916  [C=-3.937: exp 36 measured]
+x=10^12   2x/pi=53.1803 HL M2/x=48.0111 ratio M2/Wolf=0.9028 implied A=5.169  [C=-3.932: exp 36 measured]
+x=4e18    2x/pi=83.6153 HL M2/x=78.0035 ratio M2/Wolf=0.9329 implied A=5.612  [C=-3.905: local c_V(1e18) - 2 + 0.036 (offset of exp 36 at 1e12)]
+Wolf (1705.10766): A_2^(3)(4e18) = 5.624, ratio 0.9327 (Table I)
+x=1e30 implied A = 6.043 (C = -2 - ln 2pi)
+x=1e100 implied A = 7.268 (C = -2 - ln 2pi)
+x=1e1000 implied A = 9.579 (C = -2 - ln 2pi)

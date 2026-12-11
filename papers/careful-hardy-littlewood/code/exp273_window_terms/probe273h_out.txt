@@ -1,0 +1,1 @@
+q3: primes | P: -0.0988   primes not | P: -0.0058   joint: -0.1019

@@ -1,0 +1,4 @@
+Exp 273: derivation plus numerical checks; no pre-registered primality test.
+The experiment folder was created before the experiment record claimed the number (process lapse, noted in the issue).
+Targets to reproduce, from exp 272 (measured, per stretch, units of sqrt m, primes <= 100 model):
+  q = 3 windows: -0.099 +- 0.008 ; q = 2 ends: +0.033 +- 0.002.

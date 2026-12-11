@@ -1,0 +1,337 @@
+\documentclass[11pt]{amsart}
+\usepackage{xurl}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\NS}{N_S}
+\newcommand{\zS}{\zeta_S}
+\newcommand{\Zq}{\mathcal Z_q}
+\newcommand{\T}{\mathcal T}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\Var}{Var}
+
+\title[Explicit formula with branch cuts for residue-class integers]{An explicit formula with branch cuts for integers composed of primes in a residue class, and the variance of their counts in short intervals}
+\author{Yindeng Jiang}
+\date{Draft of 20 October 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $S$ be the set of primes $p\equiv1\pmod q$ and $\NS$ the set of positive integers all of whose prime factors lie in $S$. The generating Dirichlet series satisfies $\zS(s)^{\varphi(q)}=\zeta(s)\prod_{\chi\ne\chi_0}L(s,\chi)\,A_q(s)$ with $A_q$ analytic and zero-free in $\Re s>\tfrac14$ away from a real slit, so every zero of $\zeta$ and of the $L$-functions mod $q$ is a branch point of $\zS$ of order $a=1/\varphi(q)$. Assuming the generalised Riemann hypothesis we prove an explicit formula for smoothly weighted counts of $\NS$ in multiplicative windows $n\in x\,e^{\pm\delta}$: the count equals a main term plus an absolutely convergent sum, over the zeros, of integrals along the slits running leftward from each zero, plus a remainder of mean square $O(H^{1/2+\varepsilon})$, $H=\delta x$. Consequently the variance of the count over a dyadic range equals the diagonal sum of the squared slit integrals plus a weighted mixed form factor $\F$ over pairs of distinct zeros, up to the same error. The form factor is the analogue, for the union of $\varphi(q)$ zero sets with zero-dependent weights, of Montgomery's $F(\alpha)$ at $\alpha>1$. We argue that, unlike the case of $\psi(x)$, it does not vanish: near-coincident zeros of two different $L$-functions contribute a cross term of definite sign, of relative size $\nu\asymp(1-\theta)^{1+2a}$ at $H=x^\theta$, which vanishes exactly when $2a$ is an integer. Numerically, with no fitted parameter, the explicit formula reproduces sieved counts of $\NS$ to $2$–$4\%$ for $q=4,5,7$, both zero by zero (with $2\,574$–$4\,180$ zeros) and as a whole through Perron integrals along vertical lines that use no list of zeros; and the form-factor ratio $\nu$, measured from the zeros over $19$ e-folds of $x$, is $-0.02\pm0.03$, $-0.10\pm0.03$ and $-0.22\pm0.03$ at $a=\tfrac12,\tfrac14,\tfrac16$ (narrowest window), against $0$, $-0.09$, $-0.19$ from the two-zero model, with the $\psi$ control at $+0.006\pm0.023$. For sums of two squares ($a=\tfrac12$) the variance is therefore the diagonal sum with no correction, which makes the Gorodetsky--Rodgers conjecture a statement about the diagonal of exact slit integrals.
+\end{abstract}
+
+\noindent\textit{Code and data.} See \S\ref{sec:repro} and the folder \url{papers/residue-class-explicit-formula/} of \url{https://github.com/yindeng/prime-numbers-papers}.
+
+\maketitle
+
+\medskip
+\noindent\textbf{Status of this draft.} The theorems of \S\ref{sec:explicit}--\S\ref{sec:variance} are elementary and conditional on GRH; they have been checked by automated referees and by the numerics of \S\ref{sec:numerics}, and have not yet been independently verified. \S\ref{sec:nu} is a heuristic with named approximations, stated as a conjecture. All numerical claims are parameter-free and reproducible (\S\ref{sec:repro}); where two independent implementations exist their agreement is reported. No literature search beyond the references cited has been made for Theorem~\ref{thm:A} as stated; the ingredients (Landau's continuation of the prime zeta function, the Selberg--Delange method, the Goldston--Montgomery reduction) are classical, and the author would be grateful to learn of prior appearances.
+
+\section{Introduction}\label{sec:intro}
+
+Let $q\ge3$, $m=\varphi(q)$, $a=1/m$, and
+\[
+S=\{p\ \text{prime}:\ p\equiv1\pmod q\},\qquad \NS=\{n\ge1:\ p\mid n\Rightarrow p\in S\},\qquad \zS(s)=\sum_{n\in\NS}n^{-s}=\prod_{p\in S}(1-p^{-s})^{-1}.
+\]
+By Landau and Wirsing, $\#\{n\le x:n\in\NS\}\sim C_S\,x(\log x)^{a-1}$. The question addressed here is the \emph{fluctuation} of this count in short intervals: how the number of elements of $\NS$ in a window of length $H=x^\theta$ around $x$ varies with $x$, and what its variance is. The integers composed of primes in a residue class are the simplest arithmetic set whose generating function has a non-integral power of $\zeta$ --- for sums of two squares, the case $q=4$ up to a bounded Euler factor, this is the classical $(\zeta(s)L(s,\chi_{-4}))^{1/2}$ --- and their short-interval statistics are the subject of a recent conjecture of Gorodetsky and Rodgers \cite{GR} derived from the function-field limit. Our approach is the opposite one: the fluctuation is written as a sum over the zeros of $\zeta$ and of the Dirichlet $L$-functions mod $q$, exactly as $\psi(x)-x$ is, with the difference that the zeros enter as branch points of order $a$ rather than as poles, that the amplitude of each term is zero-dependent, and that the zero set is the union of $m$ families whose mutual correlations matter.
+
+\subsection*{Results}
+Lemma~\ref{lem:fact} gives $\zS^m=\zeta\prod_{\chi\ne\chi_0}L(\cdot,\chi)\cdot A_q$, with $A_q$ an Euler product over the primes outside $S$ which (Lemma~\ref{lem:A}) continues, under GRH, to an analytic zero-free function on $\Re s>\tfrac14$ slit along $(\tfrac14,\tfrac12]$. Hence $\zS$ is single-valued on the half-plane $\Re s>\tfrac14$ slit leftward from every zero $\rho$ of every factor, and near a simple zero of one factor behaves like $c_\rho(s-\rho)^a$.
+
+Theorem~\ref{thm:A} (GRH) is the explicit formula: for a smooth window $w$ supported in $[-1,1]$, $0<\delta\le\tfrac12$,
+\[
+\sum_{n\in\NS}w\Big(\frac1\delta\log\frac nx\Big)=M_w(x,\delta)+\sum_{\rho\in\Zq}\T_\rho(x,\delta)+R(x,\delta),
+\]
+where $M_w$ is the Selberg--Delange main term to all orders (an integral around the real slit), $\T_\rho$ is the integral of the jump of $\zS(s)x^s\delta\tilde w(-s\delta)$ across the slit of $\rho$, the sum converges absolutely, and $\frac1X\int_X^{2X}|R|^2dx\ll H^{1/2+\varepsilon}$, $H=\delta X$. Theorem~\ref{thm:B} (GRH) is its mean square: with $D=\sum_\rho\langle|\T_\rho|^2\rangle$ and $\F=\sum_{\rho\ne\rho'}\langle\T_\rho\overline{\T_{\rho'}}\rangle$,
+\[
+\Var=D+\F+O\big(H^{1/2+\varepsilon}+(D+\F)^{1/2}H^{1/4+\varepsilon}\big)
+\]
+uniformly in $\theta\in(0,1)$. Lemma~\ref{lem:loc} localises $\F$ to pairs of zeros within $O(1)$ of each other, so $\F$ is a form-factor sum, and Hypothesis~\ref{hyp:MF} ($\F=\nu D+o(D)$) plays the role of Montgomery's $F(\alpha)=1$. Section~\ref{sec:nu} computes what $\nu$ should be: the near-coincidence of a zero of $\Phi_1$ with a zero of $\Phi_2\ne\Phi_1$ makes their two slit integrals a joint object with a cross term $\cos2\pi a$ at coincidence, and integrating the two-zero model against the pair density gives
+\[
+\nu\approx\frac{\Gamma(-a)^2J_a\,\xi_a}{2\pi}\Big\langle\sum_{\Phi_2\ne\Phi_\rho}\Big(\frac{\ell_{\Phi_2}}{\log x}\Big)^{1+2a}\Big\rangle_\rho,\qquad J_{1/2}=0,\ J_{1/4}=-0.116,\ J_{1/6}=-0.046,
+\]
+negative for $a<\tfrac12$, of relative size $(1-\theta)^{1+2a}$, and zero when $2a\in\mathbb Z$ (Conjecture~\ref{conj:nu}). Section~\ref{sec:numerics} reports the numerical tests: the formula against sieved counts, zero by zero and by Perron integrals along vertical lines; $\nu$ measured from the zeros alone over $19$ e-folds for $q=4,5,7$ and for every class mod $5$ and mod $7$ (the non-subgroup classes have complex orders $\bar\chi(b)/m$); two independent implementations for each modulus.
+
+\subsection*{What is new, and what is not}
+The continuation of the prime zeta function and the treatment of $s=1$ as a branch point of $\zeta^z$ are classical (Landau--Walfisz; Selberg \cite{Sel}, Delange \cite{Del}, Tenenbaum \cite[II.5]{Ten}); the Goldston--Montgomery reduction of a short-interval variance to a form factor \cite{GM} and its conditional form for $\psi$ (Montgomery--Soundararajan \cite{MS}) are the model for \S\ref{sec:variance}; independence of zeros of distinct $L$-functions at restricted frequencies is Rudnick--Sarnak \cite{RS}. We have not found the explicit formula written down for $\zS$ with its $L$-functions and a mean-square error, nor the observation that the weighted mixed form factor has a non-vanishing near-coincidence term that depends on the order $a$. The numerics are, to our knowledge, the first direct test of an explicit formula with fractional-order terms against sieved data.
+
+\section{Setting and the factorisation}\label{sec:setting}
+
+For $p\nmid q$ let $f_p$ be the order of $p$ in $G=(\mathbb Z/q\mathbb Z)^\times$; for a divisor $f$ of $m$ put $n_f=\#\{b\in G:\operatorname{ord}(b)=f\}$ and $c^{(f)}_\chi=\frac1m\sum_{\operatorname{ord}(b)=f}\bar\chi(b)$, so that $\sum_\chi c^{(f)}_\chi\chi(b)=\mathbf 1[\operatorname{ord}(b)=f]$ and $c^{(f)}_{\chi_0}=n_f/m$.
+
+\begin{lemma}[factorisation]\label{lem:fact}
+For $\Re s>1$,
+\[
+\zS(s)^m=\zeta(s)\prod_{\chi\ne\chi_0}L(s,\chi)\cdot A_q(s),\qquad A_q(s)=\prod_{p\mid q}(1-p^{-s})\prod_{p\nmid q,\ f_p\ge2}(1-p^{-f_ps})^{m/f_p}.
+\]
+\end{lemma}
+\begin{proof}
+$\sum_\chi\log L(s,\chi)=\sum_{p\nmid q}\sum_k\frac{p^{-ks}}k\sum_\chi\chi(p)^k$ and $\sum_\chi\chi(p)^k=m\,\mathbf1[f_p\mid k]$. The primes with $f_p=1$ give $m\log\zS$; a prime with $f_p\ge2$ gives $\sum_{f_p\mid k}mp^{-ks}/k=-\frac m{f_p}\log(1-p^{-f_ps})$; and $L(s,\chi_0)=\zeta(s)\prod_{p\mid q}(1-p^{-s})$.
+\end{proof}
+
+Throughout, $\Zq$ is the multiset of non-trivial zeros of $\zeta$ and of $L(s,\chi)$, $\chi\ne\chi_0$ mod $q$ (an imprimitive $\chi$ contributes the zeros of its primitive $L$-function); GRH means every $\rho\in\Zq$ has $\Re\rho=\tfrac12$. $\Phi$ denotes a generic factor among $\zeta,L(\cdot,\chi)$ and $q_\Phi$ its conductor.
+
+\begin{lemma}[continuation of $A_q$]\label{lem:A}
+Assume GRH. Then $A_q$ extends to an analytic zero-free function on $\{\Re s>\tfrac14\}\setminus(\tfrac14,\tfrac12]$, and for fixed $\sigma_0>\tfrac14$, $\varepsilon>0$, $|A_q(s)|^{\pm1}\ll_{\sigma_0,\varepsilon}(|t|+2)^\varepsilon$ uniformly in $\Re s\ge\sigma_0$. Near $s=\tfrac12$, $A_q(s)=(s-\tfrac12)^{n_2/2}\times$(analytic, non-zero on the slit neighbourhood), and if $\sigma_0<\tfrac13$ there is likewise a factor $(s-\tfrac13)^{n_3/3}$. Both exponents are non-integral ($n_2$ is odd, $n_3\equiv2\bmod3$).
+\end{lemma}
+\begin{proof}
+Expand $\log A_q=\sum_{p\mid q}\log(1-p^{-s})-\sum_{f_p\ge2}\frac m{f_p}\sum_{j\ge1}\frac{p^{-jf_ps}}j$. Every term with $jf_p\ge4$ converges absolutely for $\Re s>\tfrac14$ and contributes a bounded analytic factor. The remaining terms are $j=1$, $f_p\in\{2,3\}$, and
+\[
+\sum_{f_p=f}p^{-fs}=\sum_\chi c^{(f)}_\chi\Big[\log L(fs,\chi)-\sum_{p\nmid q}\sum_{j\ge2}\frac{\chi(p)^jp^{-jfs}}j\Big],
+\]
+with the inner double sum absolutely convergent for $\Re s>1/(2f)$. Under GRH, $\log L(w,\chi)$ is analytic in $\Re w>\tfrac12$ except for the logarithmic singularity of $\log\zeta$ at $w=1$ when $\chi=\chi_0$; with $w=fs$ this is $\Re s>1/(2f)$ slit at $s=1/f$, i.e.\ within $\Re s>\tfrac14$ the slits $(\tfrac14,\tfrac12]$ ($f=2$) and $(\tfrac14,\tfrac13]$ ($f=3$). The coefficient of $\log\zeta(fs)$ in $\log A_q$ is $-\frac mfc^{(f)}_{\chi_0}=-n_f/f$, so $A_q$ carries $\zeta(fs)^{-n_f/f}\sim(f(s-\tfrac1f))^{n_f/f}$, giving the local factors. Factors $L(2s,\chi)^{-\frac m2c^{(2)}_\chi}$ with a positive exponent vanish at $\rho_\chi/2$, which lies on $\Re s=\tfrac14$ under GRH, outside the region. For the growth: under GRH, $\log L(\sigma'+it,\chi)\ll_{\sigma'}(\log|t|)^{2-2\sigma'}(\log\log|t|)^{O(1)}=o(\log|t|)$ for fixed $\sigma'>\tfrac12$ (\cite[Ch.\ XIV]{Tit} for $\zeta$; the same proof for $L$), and $\sigma'=f\sigma\ge f\sigma_0>\tfrac12$ for $f\ge2$. Zero-freeness: $A_q=\exp(\log A_q)$ on the slit region.
+\end{proof}
+
+\paragraph{Growth of $\zS$ left of the line.} For $\sigma\in[\sigma_0,\tfrac12]$ the functional equation gives $|\Phi(\sigma+it)|\asymp(q_\Phi|t|/2\pi)^{1/2-\sigma}|\Phi(1-\sigma-it)|$, and $|\Phi(1-\sigma-it)|\ll|t|^\varepsilon$ under GRH. With $F:=\zeta\prod_{\chi\ne\chi_0}L(\cdot,\chi)A_q$, for $\sigma_0\le\sigma\le2$ and $|t|\ge2$,
+\begin{equation}\label{eq:growth}
+|\zS(\sigma+it)|=|F(\sigma+it)|^{1/m}\ll_\varepsilon|t|^{\max(0,\frac12-\sigma)+\varepsilon}.
+\end{equation}
+Unconditionally, $\int_0^T|\Phi(\sigma'+it)|^2dt\ll T$ for fixed $\sigma'\in(\tfrac12,1)$ and every factor; by H\"older with exponents $m$ applied to $|F|^{2/m}$,
+\begin{equation}\label{eq:meansq}
+\int_2^T|\zS(\sigma+it)|^2dt\ll_\varepsilon T^{2-2\sigma+\varepsilon}\qquad(\sigma_0\le\sigma\le\tfrac12).
+\end{equation}
+
+\paragraph{The branch.} Fix $\sigma_0\in(\tfrac14,\tfrac12)$ and let
+\[
+\Omega=\{s:\Re s>\sigma_0\}\setminus\Big([\sigma_0,1]\cup\bigcup_{\rho\in\Zq}[\sigma_0+i\gamma,\tfrac12+i\gamma]\Big).
+\]
+$\Omega$ is open and simply connected; on it $F$ is analytic and zero-free (its zeros lie on the closed slits by GRH, its pole at $s=1$ on the real slit, and $A_q$ is zero-free by Lemma~\ref{lem:A}), so $F$ has an analytic $m$-th root on $\Omega$; $\zS$ denotes the root agreeing with the Euler product on $\Re s>1$. Along each slit both boundary values $\zS(\sigma+i\gamma\pm i0)$ exist and $|\zS|=|F|^{1/m}$ on either side, so \eqref{eq:growth}--\eqref{eq:meansq} hold up to the slits. (A zero at $s=\tfrac12$ exactly has its slit inside the real slit and is absorbed in the main term.) If $\rho\in\Zq$ is a simple zero of exactly one factor $\Phi$, then
+\begin{equation}\label{eq:local}
+\zS(s)=c_\rho(s-\rho)^a(1+O(s-\rho)),\qquad|c_\rho|=\Big|\Phi'(\rho)\prod_{\Psi\ne\Phi}\Psi(\rho)A_q(\rho)\Big|^a,
+\end{equation}
+with the power cut to the left; if $r$ points of $\Zq$ coincide at $\rho$ the order is $ra$. Nothing below needs simplicity.
+
+\begin{remark}[other classes]\label{rem:classes}
+For $S_b=\{p\equiv b\pmod q\}$ with $b$ of order $f$ in $G$, the same computation gives $\log\zeta_{S_b}=\frac1m\sum_\chi\bar\chi(b)\log L(s,\chi)+(\text{analytic in }\Re s>\tfrac12)$, so the order of $\zeta_{S_b}$ at a zero of $L(\cdot,\chi)$ is $\bar\chi(b)/m$ --- complex when $\chi(b)$ is. Everything below goes through with $\zeta_{S_b}$ defined by continuity from $\Re s=2$ on the slit plane and $a$ replaced by the complex order at each zero; the amplitude of a term of order $e^{\pm i\phi}/m$ then carries $e^{\mp\phi\arg(\cdots)/m}$, i.e.\ the count of $\NS$ reads the \emph{argument} of one $L$-function at the zeros of another. We state the theorems for $b=1$ and report the other classes numerically (\S\ref{sec:numerics}).
+\end{remark}
+
+\section{The explicit formula}\label{sec:explicit}
+
+Windows are multiplicative, as in Saffari--Vaughan and Goldston--Montgomery: for $w\in C_c^\infty(\mathbb R)$ with $\operatorname{supp}w\subset[-1,1]$, $x\ge4$ and $0<\delta\le\tfrac12$,
+\[
+\Delta_w(x,\delta)=\sum_{n\in\NS}w\Big(\frac1\delta\log\frac nx\Big),\qquad\widehat W_{x,\delta}(s)=\int_0^\infty w\Big(\frac1\delta\log\frac ux\Big)u^{s-1}du=x^s\,\delta\,\tilde w(-s\delta),\quad\tilde w(z)=\int w(v)e^{-zv}dv.
+\]
+For $n$ near $x$, $w(\delta^{-1}\log(n/x))=w((n-x)/H)(1+O(H/x))$ with $H=\delta x$: the window is a block of length $\approx H$.
+
+\begin{lemma}\label{lem:w}
+For $k\ge0$, uniformly in $\sigma\in[\sigma_0,2]$ and $0<\delta\le\tfrac12$: $|\tilde w(-s\delta)|\ll_{k,w}\min(1,(|s|\delta)^{-k})$.
+\end{lemma}
+\begin{proof}
+$|e^{s\delta v}|\le e$ on the support gives $k=0$; $k$ integrations by parts in $v$ give $\tilde w(-s\delta)=(-s\delta)^{-k}\int w^{(k)}(v)e^{s\delta v}dv$.
+\end{proof}
+
+\begin{theorem}[explicit formula with cuts]\label{thm:A}
+Assume GRH. Fix $\sigma_0\in(\tfrac14,\tfrac12)$ and $\varepsilon>0$. For $x\ge4$, $0<\delta\le\tfrac12$,
+\[
+\Delta_w(x,\delta)=M_w(x,\delta)+\sum_{\rho\in\Zq}\T_\rho(x,\delta)+R(x,\delta),
+\]
+where, with $f(s)=\zS(s)x^s\delta\tilde w(-s\delta)$ and $f_\pm$ its boundary values from above/below a slit,
+\[
+M_w=\frac1{2\pi i}\int_{\sigma_0}^1[f_-(\sigma)-f_+(\sigma)]\dd\sigma,\qquad\T_\rho=\frac1{2\pi i}\int_{\sigma_0}^{1/2}[f_-(\sigma+i\gamma)-f_+(\sigma+i\gamma)]\dd\sigma,\qquad R=\frac1{2\pi i}\int_{(\sigma_0)}f(s)\dd s,
+\]
+each slit counted once (a point of $\Zq$ of multiplicity $r$ gives one term, of order $ra$). The sum over $\rho$ converges absolutely with $\sum_\rho|\T_\rho|\ll x^{1/2+\varepsilon}$; pointwise $R\ll x^{\sigma_0}\delta^{\sigma_0-1/2-\varepsilon}$, and in mean square over a dyadic range, for $X\ge8$,
+\begin{equation}\label{eq:R2}
+\frac1X\int_X^{2X}|R(x,\delta)|^2dx\ll_{\sigma_0,\varepsilon}(\delta X)^{2\sigma_0}\delta^{-\varepsilon}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $\sum_{n\in\NS}n^{-2}<\infty$ and $u\mapsto w(\delta^{-1}\log(u/x))$ is smooth with compact support in $(0,\infty)$, Mellin inversion gives $\Delta_w=\frac1{2\pi i}\int_{(2)}\zS(s)\widehat W(s)ds$. Apply Cauchy's theorem to $f$ on the rectangle $\sigma_0\le\sigma\le2$, $|t|\le T$, cut along the slits of $\Omega$ meeting it. The positively oriented boundary traverses each slit clockwise and contributes $\int_{\sigma_0}^{1/2}(f_+-f_-)d\sigma$, the integrand being integrable across the slits ($|\zS|=|F|^{1/m}$ has only the integrable singularities $|s-\rho|^a$, $|s-1|^{-a}$, $|s-\tfrac12|^{n_2/2m}$); moving these to the other side gives $\T_\rho$ as stated, and the check $m=1$, $\Zq=\emptyset$ returns $+\operatorname{Res}_{s=1}$. Hence
+\[
+\frac1{2\pi i}\int_{2-iT}^{2+iT}f=\frac1{2\pi i}\int_{\sigma_0-iT}^{\sigma_0+iT}f+\frac1{2\pi i}\Big(\int_{\rm top}-\int_{\rm bottom}\Big)f+\sum_{\text{slits},\ |\gamma|<T}\T_\rho.
+\]
+On the horizontal edges, by \eqref{eq:growth} and Lemma~\ref{lem:w} with $k=2$, $|f|\ll T^{1/4+\varepsilon}x^2\delta(T\delta)^{-2}\to0$. On the left side, $|f(\sigma_0+it)|\ll|t|^{1/2-\sigma_0+\varepsilon}x^{\sigma_0}\delta\min(1,(|t|\delta)^{-2})$, whose integral is $\ll x^{\sigma_0}\delta^{\sigma_0-1/2-\varepsilon}$: the pointwise bound. For the slit at $\rho$ with $|\gamma|\le x$: by \eqref{eq:growth}, $|\zS(\sigma+i\gamma)|x^\sigma\ll|\gamma|^\varepsilon x^{1/2}(|\gamma|/x)^{1/2-\sigma}\le x^{1/2+\varepsilon}$ on $\sigma\le\tfrac12$, so $|\T_\rho|\ll x^{1/2+\varepsilon}\delta\min(1,(|\gamma|\delta)^{-2})$; for $|\gamma|>x$, $|\T_\rho|\ll x^{\sigma_0}|\gamma|^{1/4+\varepsilon}\delta(|\gamma|\delta)^{-2}$. Since $\#\{\rho\in\Zq:|\gamma|\le T\}\ll T\log T$, the sum of the first bounds is $\ll x^{1/2+\varepsilon}\delta\cdot\delta^{-1-\varepsilon}$ and the second is smaller; the series converges absolutely and $T\to\infty$ may be taken term by term.
+
+For \eqref{eq:R2}: $R(x)=\frac{x^{\sigma_0}\delta}{2\pi}\int_{\mathbb R}g(t)x^{it}dt$ with $g(t)=\zS(\sigma_0+it)\tilde w(-(\sigma_0+it)\delta)$ independent of $x$. With $x=e^y$, $\frac1X\int_X^{2X}|R|^2dx\le2(2X)^{2\sigma_0}\delta^2\int_{\mathbb R}\big|\frac1{2\pi}\int g(t)e^{iyt}dt\big|^2dy=\frac{(2X)^{2\sigma_0}\delta^2}{\pi}\int|g|^2$ by Plancherel, and by Lemma~\ref{lem:w} and \eqref{eq:meansq}, $\int|g|^2\ll\int_{|t|\le1/\delta}|\zS(\sigma_0+it)|^2dt+\sum_{j\ge0}2^{-2jk}\int_{|t|\le2^{j+1}/\delta}|\zS|^2\ll\delta^{-(2-2\sigma_0+\varepsilon)}$.
+\end{proof}
+
+\begin{remark}\label{rem:A}
+(i) $M_w$ is the Selberg--Delange main term with all its $x(\log x)^{a-1-j}$ corrections, plus the non-oscillating contribution of the real branch points of $A_q$ at $\tfrac12$ and $\tfrac13$, which is $O(x^{1/2}\delta)$ in the window. (ii) For an isolated simple zero, Watson's lemma applied to $\zS(\rho-u\pm i0)=c_\rho u^ae^{\pm i\pi a}(1+O(u))$ gives
+\[
+\T_\rho(x,\delta)=\frac{c_\rho x^\rho\delta\tilde w(-\rho\delta)}{\Gamma(-a)(\log x)^{a+1}}\big(1+O_\rho(1/\log x)\big),
+\]
+using $-\frac{\sin\pi a}\pi\Gamma(1+a)=1/\Gamma(-a)$; for the sharp block $w=\mathbf1_{[0,1]}$, $\delta\tilde w(-\rho\delta)\approx((1+H/x)^\rho-1)/\rho$. The $O_\rho$ is not uniform in $\rho$: its constant is governed by the distance to the nearest other point of $\Zq$, and near-coincident zeros of different factors (5--7\% of zeros within $0.05$ at heights below $1200$) are where the expansion fails; this is why the exact slit integral, not its leading term, is the object of the theorem and of the numerics. (iii) The pointwise bound $R\ll x^{1/2}H^{\sigma_0-1/2}$ is what \eqref{eq:growth} gives and would restrict a mean-square theorem to $\theta>\tfrac23$; the mean-square bound \eqref{eq:R2}, $H^{2\sigma_0}$, has no such restriction. (iv) Pushing $\sigma_0$ below $\tfrac14$ requires continuing $A_q$ past the branch points $\rho'/2$ of $\log L(2s,\chi)$ on $\Re s=\tfrac14$, each contributing its own slit integral of size $x^{1/4}$; the ladder continues to $\Re s=0$, a natural boundary. (v) $M_w$, $\T_\rho$, and hence $D,\F$ below, depend on $\sigma_0$; the dependence is absorbed in $R$, and from here on $\sigma_0=\tfrac14+\varepsilon/2$.
+\end{remark}
+
+\section{The variance: diagonal plus a weighted form factor}\label{sec:variance}
+
+For $X\ge8$, $0<\delta\le\tfrac12$, $H=\delta X$, let $\langle g\rangle=\frac1X\int_X^{2X}g(x)dx$ and
+\[
+V_w(X,\delta)=\big\langle|\Delta_w-M_w|^2\big\rangle,\qquad D=\sum_{\rho\in\Zq}\langle|\T_\rho|^2\rangle,\qquad\F=\sum_{\rho\ne\rho'\in\Zq}\langle\T_\rho\overline{\T_{\rho'}}\rangle,
+\]
+both sums absolutely convergent by Theorem~\ref{thm:A}; $\F$ is real and includes the pairs $\rho'=\bar\rho$.
+
+\begin{theorem}\label{thm:B}
+Assume GRH. For every $\varepsilon>0$, uniformly for $0<\delta\le\tfrac12$,
+\[
+V_w(X,\delta)=D+\F+O_\varepsilon\big(H^{1/2+\varepsilon}+(D+\F)^{1/2}H^{1/4+\varepsilon}\big).
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:A} with $\sigma_0=\tfrac14+\varepsilon/2$, $\Delta_w-M_w=\Sigma+R$ with $\Sigma=\sum_\rho\T_\rho$ and $\langle|R|^2\rangle\ll H^{1/2+\varepsilon}$. Then $V_w=\langle|\Sigma|^2\rangle+2\Re\langle\Sigma\bar R\rangle+\langle|R|^2\rangle$, the middle term is bounded by Cauchy--Schwarz, and $\langle|\Sigma|^2\rangle=D+\F$ by Fubini, since $\sum_\rho\sup_{[X,2X]}|\T_\rho|<\infty$.
+\end{proof}
+
+\begin{lemma}[localisation]\label{lem:loc}
+Let $B_\rho=X^{1/2+\varepsilon}\delta\min(1,(|\gamma|\delta)^{-k})$. For $\rho\ne\rho'$,
+$\ |\langle\T_\rho\overline{\T_{\rho'}}\rangle|\ll_{k,\varepsilon}B_\rho B_{\rho'}/(1+|\gamma-\gamma'|)$.
+\end{lemma}
+\begin{proof}
+Write $\T_\rho(x)=x^{i\gamma}g_\rho(x)$, $g_\rho(x)=\frac1{2\pi i}\int_{\sigma_0}^{1/2}[\zS^--\zS^+](\sigma+i\gamma)x^\sigma\delta\tilde w(-(\sigma+i\gamma)\delta)d\sigma$; $xg_\rho'$ is the same integral with an extra factor $\sigma$, so $|g_\rho|,|xg'_\rho|\ll B_\rho$ on $[X,2X]$ by the bounds in the proof of Theorem~\ref{thm:A}. One integration by parts in $\frac1X\int_X^{2X}x^{i(\gamma-\gamma')}g_\rho\bar g_{\rho'}dx$ against $x^{i(\gamma-\gamma')}$ gives the bound.
+\end{proof}
+
+Thus $\F$ is a form-factor sum: only pairs of zeros within $O(1)$ of each other matter, with the phase $X^{i(\gamma-\gamma')}$ attached. The bound alone gives $\F\ll D(\log T)^2$ with $T\asymp1/\delta$ ($\asymp\log T$ zeros of $\Zq$ per unit height); any cancellation must come from the distribution of the zeros.
+
+\begin{hypothesis}[weighted mixed form factor]\label{hyp:MF}
+Fix $\theta\in(0,1)$, $\delta=X^{\theta-1}$ (so $H=X^\theta$) and $w$. There is $\nu=\nu_q(a,\theta,w)>-1$ with $\F(X,\delta)=(\nu+o(1))D(X,\delta)$ as $X\to\infty$.
+\end{hypothesis}
+
+\begin{corollary}\label{cor:B}
+Assume GRH and Hypothesis~\ref{hyp:MF}. Then $V_w(X,X^{\theta-1})=(1+\nu+o(1))D+O_\varepsilon(H^{1/2+\varepsilon}+D^{1/2}H^{1/4+\varepsilon})$, and the error is $o(D)$ as soon as $D\gg H^{1/2+2\varepsilon}$, which by Remark~\ref{rem:A}(ii) ($D\asymp H(\log X)^{-2a-1}\langle|c_\rho|^2\rangle$) holds for every $\theta\in(0,1)$ provided the mean of $|c_\rho|^2$ over $|\gamma|\le1/\delta$ is $\gg H^{-1/2+3\varepsilon}$ --- a lower bound on mixed fractional moments $\langle|\zeta'(\rho)\prod_\chi L(\rho,\chi)|^{2a}\rangle$ at zeros that is expected (it is $\asymp(\log T)^{3a}$ on the random-matrix model) but not known.
+\end{corollary}
+
+Hypothesis~\ref{hyp:MF} with $\nu=0$ is the ``diagonal approximation''. For $\psi$ (weights $1$, one zero set) the analogous hypothesis is Montgomery's $F(\alpha)=1$ for $\alpha>1$, and $\nu=0$ is what Goldston--Montgomery and Montgomery--Soundararajan need; the next section argues that for $\zS$ it is false at fixed $\theta<1$ unless $2a\in\mathbb Z$.
+
+\section{The near-coincidence term}\label{sec:nu}
+
+This section is heuristic: each step is a named approximation, and the outcome is stated as Conjecture~\ref{conj:nu}. Decompose $\F$ by the pair of factors the two zeros belong to, and each piece into the part coming from a uniform (Poisson) distribution of the second zero around the first and the connected remainder.
+
+\paragraph{(a) The uniform part vanishes.} If $\rho'$ ranges over a set of slowly varying density $n(\gamma')$ with amplitudes uncorrelated with $\gamma'-\gamma$, then $\sum_{\rho'}\langle\T_\rho\overline{\T_{\rho'}}\rangle\approx\frac1X\int_X^{2X}[\int n(\gamma')x^{i(\gamma-\gamma')}\bar g_{\rho'}(x)d\gamma']g_\rho(x)dx$, and with $n,\bar g_{\rho'}$ slowly varying the inner integral is $\approx2\pi n(\gamma)\bar g\,\delta_{\rm Dirac}(\log x)$, supported at $x=1$, hence zero on $[X,2X]$ up to corrections of relative order $1/\log X$ from the slow variation (the finite range $|\gamma'|\lesssim1/\delta$ of the amplitudes smears the mass to width $\delta\ll\log X$).
+
+\paragraph{(b) Same-factor pairs.} For two zeros of the same $\Phi$, the connected two-point function at the frequency $\log X$ is Montgomery's form factor at $\alpha=\log X/\log T$, $T\asymp1/\delta$, i.e.\ $\alpha=1/(1-\theta)>1$, where the pair-correlation conjecture gives $F(\alpha)=1$: nothing beyond the diagonal. (The amplitude correlation --- two close zeros of $\Phi$ suppress each other's $|\Phi'|$ --- is multiplied by the GUE repulsion $\propto(\Delta\log T)^2$ and costs an extra $(1-\theta)^2$; it is dropped.)
+
+\paragraph{(c) Cross-factor pairs.} Let $\rho$ be a zero of $\Phi_1$ and $\rho'=\rho+i\Delta$ a zero of $\Phi_2\ne\Phi_1$ with $|\Delta|$ small compared with the mean spacing $2\pi/\log T$. Independence of the two zero sets in the sense of Rudnick--Sarnak \cite{RS} (proved for restricted Fourier support, conjectural at the frequency $\log X$ needed here, exactly as $F(\alpha)=1$ is) makes the unweighted connected cross term vanish; but the amplitudes are not independent of $\Delta$. Near both points $F(s)=\Theta(s-\rho)(s-\rho')(1+\cdots)$ with $\Theta=\Phi_1'(\rho)\Phi_2'(\rho')\prod_{\Psi\ne\Phi_1,\Phi_2}\Psi(\rho)A_q(\rho)$, so $\zS=\Theta^a(s-\rho)^a(s-\rho')^a$ and the two slit integrals are a joint object. In the scaled variables $(s-\rho)\log x$, $\delta_*=\Delta\log x$, with $L=\log x$,
+\[
+\T_\rho\approx\Theta^ax^\rho\delta\tilde w_\rho L^{-2a-1}K_1(\delta_*),\qquad\T_{\rho'}\approx\Theta^ax^\rho\delta\tilde w_\rho L^{-2a-1}K_2(\delta_*),
+\]
+\[
+K_1(\delta_*)=-\frac{\sin\pi a}\pi\int_0^\infty u^a(-u-i\delta_*)^ae^{-u}du,\qquad K_2(\delta_*)=-\frac{\sin\pi a}\pi e^{i\delta_*}\int_0^\infty u^a(i\delta_*-u)^ae^{-u}du
+\]
+(principal powers; $K_2$ carries the phase $x^{i\Delta}$). Checks: $K_1+K_2\to1/\Gamma(-2a)$ as $\delta_*\to0$ (a merged branch point of order $2a$); $K_1\to(-i\delta_*)^a/\Gamma(-a)$, $K_2\to e^{i\delta_*}(i\delta_*)^a/\Gamma(-a)$ as $\delta_*\to\infty$ (two isolated zeros with $|c_\rho|^2\propto|\Phi_2(\rho)|^{2a}\approx|\Phi_2'(\rho')|^{2a}\Delta^{2a}$); and at $\delta_*=0$, $K_2=e^{2\pi ia}K_1$, so the cross term is $\cos2\pi a$ times the pair's diagonal: $-1$ at $a=\tfrac12$ (a double zero of $\zS^2$ has weight $1/\Gamma(-1)=0$), $0$ at $\tfrac14$, $+\tfrac12$ at $\tfrac16$. $\Re[K_1\bar K_2]$ is even in $\delta_*$.
+
+Over the dyadic window $\delta_*$ changes by $\Delta\log2\ll1$, so $\langle\T_\rho\overline{\T_{\rho'}}\rangle\approx|\Theta|^{2a}x\delta^2|\tilde w_\rho|^2L^{-4a-2}K_1\bar K_2$ does not average out; what averages the sum is the integration over the position of $\rho'$, with density $n_{\Phi_2}$ per unit $\Delta$. Each unordered pair appears in $\F$ once from each end with $\Re\langle\cdot\rangle$, so the cross-factor contribution per zero $\rho$ is
+\[
+x\delta^2|\tilde w_\rho|^2L^{-4a-3}\sum_{\Phi_2\ne\Phi_1}n_{\Phi_2}|\Theta_{\rho,\Phi_2}|^{2a}J_a,\qquad J_a:=\int_{-\infty}^\infty\Re[K_1(\delta_*)\overline{K_2(\delta_*)}]d\delta_*,
+\]
+the integral in the Abel sense ($e^{-\eta|\delta_*|}$, $\eta\to0$): it is the distributional Fourier transform of the $|\Delta|^{2a}$-type singularity of the weighted pair density at $\Delta=0$, and is the leading term when the frequency $\log x$ is large compared with the scale $\log T$ on which the pair density varies, i.e.\ a leading order in $1-\theta$ --- not an asymptotic in $x$ at fixed $\theta$. Dividing by the diagonal term $|c_\rho|^2x\delta^2|\tilde w_\rho|^2L^{-2a-2}/\Gamma(-a)^2$ and writing $\Xi_{\rho,\Phi_2}=|\Phi_2'(\rho')|^{2a}/|\Phi_2(\rho)|^{2a}$:
+\begin{equation}\label{eq:nu}
+\nu_q\approx\frac{\Gamma(-a)^2J_a}{L^{1+2a}}\Big\langle\sum_{\Phi_2\ne\Phi_\rho}n_{\Phi_2}(\gamma)\Xi_{\rho,\Phi_2}\Big\rangle_\rho,
+\end{equation}
+the average over $\rho$ weighted by each zero's share of $D$. With $n_\Phi=\ell_\Phi/2\pi$, $\ell_\Phi=\log(q_\Phi|\gamma|/2\pi)$, and the random-matrix ratio of means $\langle|\Phi'(\rho')|^{2a}\rangle/\langle|\Phi|^{2a}\rangle\approx\xi_a\ell_\Phi^{2a}$, $\xi_a=\Gamma(1+a)^2/(\Gamma(1+2a)\Gamma(2+2a))$ (Keating--Snaith, Hughes--Keating--O'Connell leading orders; $\xi_1=\tfrac1{12}$ is Gonek's constant),
+\begin{equation}\label{eq:nubox}
+\nu_q\approx\frac{\Gamma(-a)^2J_a\xi_a}{2\pi}\Big\langle\sum_{\Phi_2\ne\Phi_\rho}\Big(\frac{\ell_{\Phi_2}}{\log x}\Big)^{1+2a}\Big\rangle_\rho\asymp\Gamma(-a)^2J_a\xi_a\frac{m-1}{2\pi}(1-\theta)^{1+2a}.
+\end{equation}
+
+\begin{table}[h]\centering
+\begin{tabular}{cccc}\toprule
+$a$ & $J_a$ & $\Gamma(-a)^2J_a$ & $\xi_a$\\\midrule
+$\tfrac12$ & $0$ (regulated values $-0.52\eta$) & $0$ & $0.393$\\
+$\tfrac14$ & $-0.1161$ & $-2.79$ & $0.697$\\
+$\tfrac16$ & $-0.0460$ & $-2.11$ & $0.809$\\\bottomrule
+\end{tabular}
+\caption{The two-zero constant (Gauss--Kronrod in $u$, trapezoid in $\delta_*$ to $1500$, Abel regulators $\eta=0.16$--$0.02$ extrapolated; the three limiting checks pass to $10^{-5}$).}\label{tab:J}
+\end{table}
+
+$J_{1/2}=0$ says that two near-coincident half-zeros make an ordinary zero of $\zS^2$, invisible on the integer side, and that the deficit this creates in the diagonal is exactly compensated by the cross term; at $a<\tfrac12$ the merged order $2a$ is not an integer, the pair does contribute, but less than the diagonal counts it, so $\nu<0$.
+
+\begin{conjecture}\label{conj:nu}
+Hypothesis~\ref{hyp:MF} holds with $\nu_q(a,\theta,w)$ given to leading order in $1-\theta$ by \eqref{eq:nu}; in particular $\nu=0$ when $2a\in\mathbb Z$, $\nu<0$ for $0<a<\tfrac12$, $|\nu|\asymp(1-\theta)^{1+2a}$, and $\nu$ decreases (becomes more negative) as $a$ decreases from $\tfrac12$ to $\tfrac16$.
+\end{conjecture}
+
+The inputs are rough --- $\xi_a$ is a leading order and a ratio of means replaces a mean of a ratio; the two-zero model is used out to $|\Delta|\sim$ mean spacing --- so \eqref{eq:nubox} should be read as $\pm30\%$ of itself. The sign, the vanishing at $a=\tfrac12$ and the growth as $a$ decreases do not depend on any of that. Two consequences are testable: at fixed $x$ the ratio $V/D$ varies with $\theta$ as $1+c(1-\theta)^{1+2a}$; and $\nu$ can be measured from the zeros without the random-matrix input by evaluating the exact slit integrals for the actual close pairs, since by (a)--(b) the cross-factor pairs within $O(1)$ should be all of $\F$. That is what \S\ref{sec:numerics} does.
+
+\section{Numerical results}\label{sec:numerics}
+
+All numbers below are parameter-free: the zeros, the slit integrals, the main terms and the sieved counts are computed independently and compared. The moduli are $q=4$ ($a=\tfrac12$; sums of two squares up to the Euler factor at $2$), $q=5$ ($a=\tfrac14$) and $q=7$ ($a=\tfrac16$). Windows are Gaussian, $w(u)=e^{-u^2/2}$ scaled by $\delta$, at heights $X=2.5\cdot10^7$--$8\cdot10^8$ and widths $\delta=0.0035$--$0.028$; the counts come from a sieve of $\NS$ to $10^9$. (A Gaussian is not compactly supported; its tail $e^{-(7)^2/2}$ is far below every error quoted, and the Mellin transform is $\sqrt{2\pi}\delta e^{\delta^2s^2/2}$.) The explicit formula was implemented four times by independent sessions sharing no code (zero scans by a phase-rotated Hardy $Z$, Euler--Maclaurin Hurwitz zeta, branch tracking of $\log\zS$ along each slit, cut quadrature); where they overlap they agree to the third decimal in $\nu$.
+
+\subsection{The formula against the sieve, zero by zero}
+With the complete zero set to height $800$ ($2\,574$ zeros for $q=5$; $4\,180$ for $q=7$; $1\,158$ for $q=4$), exact slit integrals to $\sigma_0=0.26$--$0.28$ and the analytic continuation of each cut past $\tfrac14$ (Remark~\ref{rem:A}(iv); a coherent correction of $3$--$10\%$ to each amplitude that grows with the zero height), the zero sum reproduces the measured count fluctuation point by point:
+
+\begin{table}[h]\centering
+\begin{tabular}{llccc}\toprule
+$q$ & windows & correlation & slope & measured/full\\\midrule
+5 & 15 ($X\le4\cdot10^8$, $\delta=0.007$--$0.028$) & $0.995$--$1.000$ & $0.96$--$1.02$ & $0.98$--$1.04$ (13 of 15)\\
+4 & 18 ($X\le8\cdot10^8$) & $0.986$--$0.999$ & & $0.95$--$1.07$ (16 of 18)\\
+7 & 6 ($X=10^8,4\cdot10^8$, $\delta=0.0035$--$0.014$) & $0.998$--$0.9998$ & $1.00$--$1.02$ & $1.00$--$1.04$\\
+$\psi$ (control) & the same windows & $0.9999$ & $0.99$--$1.02$ & \\\bottomrule
+\end{tabular}
+\caption{Explicit formula versus sieved counts. ``Full'' = main term + all slit integrals; the residual is $2$--$10\%$ of the signal, the precision of the $\psi$ explicit formula on the same windows.}
+\end{table}
+
+The leading term of Remark~\ref{rem:A}(ii) alone is short by a factor $1.5$--$1.75$ at every order; the exact slit integral is needed, and near-coincident pairs of zeros of different factors (which the expansion treats as isolated) are where it matters most. Sharp blocks of length $2^{20}$ at $x=10^8$ are reproduced block by block with correlation $0.88$ (48 blocks) once the zero sum is complete to the height the block requires; a single dyadic window's ratio $V/D$ scatters by $\pm0.3$ for $\psi$ as for $\NS$, so one-height ratios carry no information on $\nu$ --- the quantities to compare are correlation and slope, and $\nu$ must be measured over many scales.
+
+\subsection{The formula as a whole, by Perron integrals}
+An independent check that uses no list of zeros: for $c<1$, exactly,
+\[
+\Delta_w(x)=H_c(x)+L(c;x)+Z_c(x),\qquad L(c;x)=\frac1\pi\Re\int_0^\infty\zS(c+it)x^{c+it}\hat w(c+it)dt,
+\]
+with $H_c$ the Hankel integral around the real slit $[c,1]$ and $Z_c$ the sum of all slit integrals of zeros between $\Re s=c$ and $1$ (the $\T_\rho$ of Theorem~\ref{thm:A} with $\sigma_0=c$). Computing $\zS$ on vertical lines (from $\log L(ms,\chi^j)$ continued horizontally from $\Re s=1.2$, with nodes at every zero height where $\zS$ jumps by $e^{\pm2\pi i/4}$) and $H_c$ directly, $Z_c$ is \emph{measured} as the remainder. For $q=5$, $\delta=0.014$, 48 heights to $9\cdot10^8$: $Z_{0.8}$ and $Z_{0.6}$ (which must vanish) are $1.0$ and $0.9$ rms against a fluctuation of $69$ rms; and
+\begin{center}
+\begin{tabular}{lcccc}\toprule
+$c$ & $0.45$ & $0.30$ & $0.26$ & $0.20$\\\midrule
+rms $Z_c/$rms fluctuation & $0.47$ & $0.95$ & $0.98$ & $0.99$\\
+slope fluctuation$/Z_c$ & $2.12$ & $1.048$ & $1.022$ & $1.007$\\
+correlation & $0.997$ & $1.000$ & $1.000$ & $1.000$\\\bottomrule
+\end{tabular}
+\end{center}
+Half of every zero's amplitude comes from the part of its cut between $\Re s=0.3$ and $0.45$; the continuation past $\tfrac14$ is $3\%$ at this width; the lines at $0.26$ and $0.20$ are tame ($|\zS|\le e^{2.3}$), as Lemma~\ref{lem:A} says they should be.
+
+\subsection{The form factor $\nu$ from the zeros}
+By Lemma~\ref{lem:loc} and (a)--(b) of \S\ref{sec:nu}, $\F$ can be evaluated from the zeros alone: with the exact $\T_\rho$ in hand, $\sum_{\rho\ne\rho'}2\Re\langle\T_\rho\overline{\T_{\rho'}}\rangle$ over pairs within $|\gamma-\gamma'|\le1$ is a finite computation, and its ratio to $D$ can be followed over any range of $x$ (the $x$-dependence of each $\T_\rho$ being explicit) --- here $\log x\in[13.8,32.8)$, $19$ e-folds, far beyond any sieve, normalised per $x$ and averaged over e-folds (standard errors treat e-folds as independent; the $\psi$ control shows this is roughly right).
+
+\begin{table}[h]\centering
+\begin{tabular}{llcccc}\toprule
+system & $a$ & $\delta=0.0035$ & $0.007$ & $0.014$ & model \eqref{eq:nubox}, actual weights\\\midrule
+$\psi$ (control) & & $+0.006\pm0.023$ & & & $0$\\
+$p\equiv1\ (4)$ & $\tfrac12$ & $-0.019\pm0.026$ & $-0.021\pm0.042$ & $-0.018\pm0.056$ & $0$\\
+\quad replication & & $-0.022\pm0.026$ & $-0.023\pm0.044$ & $-0.022\pm0.059$ & \\
+$p\equiv1\ (5)$ & $\tfrac14$ & $-0.104\pm0.029$ & $-0.068\pm0.037$ & $-0.045\pm0.062$ & $-0.087,\ -0.069,\ -0.052$\\
+\quad second code & & $-0.107\pm0.028$ & $-0.071\pm0.037$ & $-0.047\pm0.063$ & \\
+$p\equiv1\ (7)$ & $\tfrac16$ & $-0.221\pm0.032$ & $-0.173\pm0.043$ & $-0.110\pm0.050$ & $-0.185,\ -0.152,\ -0.122$\\
+\quad replication & & $-0.231\pm0.031$ & $-0.184\pm0.043$ & $-0.126\pm0.051$ & \\\bottomrule
+\end{tabular}
+\caption{$\nu=\F/D$ from the zeros to height $800$, $19$ e-folds. Same-factor pairs contribute $+0.015\pm0.017$ ($q=5$), $+0.001\pm0.010$ ($q=7$): nothing, as (b) says; all of $\nu$ is in cross-factor pairs, and for $q=7$ all $15$ pairs of $L$-functions are negative.}\label{tab:nu}
+\end{table}
+
+The ordering $\nu=0,\ -0.11,\ -0.22$ at $a=\tfrac12,\tfrac14,\tfrac16$ is Conjecture~\ref{conj:nu}'s; the $q=5$--$q=4$ difference is $-0.085\pm0.039$ and $\nu_7/\nu_5=2.07$ in one pipeline against $2.10$ from \eqref{eq:nubox}; the model's normalisation is low by $\approx1.2$ at the narrowest window at both $q=5$ and $q=7$ (a common factor, pointing at the ratio-of-means step or the regularisation rather than at the two-cut geometry); and the decrease of $|\nu|$ with $\delta$ (i.e.\ with $\theta$) has the predicted direction. Split by scaled separation $|\gamma-\gamma'|\log x$, the measured pair sum shows the oscillating two-zero integrand $\Re[K_1\bar K_2]$: for $q=5$ the bins $(0,\tfrac12],(\tfrac12,1],(1,2],(2,4],(4,8]$ carry $-0.002,-0.010,-0.077,-0.204,+0.328$ (in units where the total cross term is $-0.12$), nothing at coincidence ($\cos2\pi a=0$), the defect at $\delta_*\approx1$--$4$ and the compensating lobe beyond; for $q=7$ the same lobes twice as deep, $+0.043,+0.010,-0.111,-0.439,+0.573$, with the innermost bin positive ($\cos\tfrac\pi3$); for $q=4$ the closest pairs contribute $-0.0103\pm0.0005$ (the coincidence limit $-1$) and are cancelled by the next lobe, with zero Abel sum. A pair of zeros $2.6\cdot10^{-6}$ apart at $q=7$ has slit amplitudes in ratio exactly $e^{i\pi/3}$. The regularised integral $J_a$ is the right object: a sharp cutoff at $|\gamma-\gamma'|=0.2$ over-counts by $2\times$.
+
+\subsection{Other classes}
+For non-subgroup classes (Remark~\ref{rem:classes}) the orders are complex; the formula holds with the branch fixed by continuity, block by block at $x=10^8$ with correlation $0.88$ ($p\equiv2,4\pmod5$) and against Gaussian windows at the $0.3\%$ level ($p\equiv3\pmod7$, orders $e^{-2\pi ik/6}/6$, slope $0.998$--$1.003$). Their $\nu$ is consistent with $0$: $+0.02\pm0.03$, $+0.04$--$0.06\pm0.04$, $+0.02\pm0.03$ for $p\equiv2,3,4\pmod5$ and $+0.03\pm0.04$ for $p\equiv3\pmod7$, because the pair types $(a_1,a_2)$ now come with both signs of $\cos\pi(a_1+a_2)$ and cancel to a few percent --- the two-zero model extended to arbitrary complex orders predicts $-0.02$ to $-0.03$. Two side classes mod $7$ ($p\equiv2,6$) sit at $+0.09$--$0.10\pm0.04$ against a model value near $0$; this is not understood. The complex-order amplitudes are heavy-tailed (the top $10\%$ of zeros carry two thirds of $D$) and $p\equiv2\pmod5$ is $14\times$ rougher than $p\equiv1$: thinner or more structured classes make rougher integers, as $a(\log x)^{-2a}$ per unit prime density.
+
+\section{Remarks and open problems}\label{sec:open}
+
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Sharp blocks.} Theorems~\ref{thm:A}--\ref{thm:B} are for smooth multiplicative windows. Passing to the sharp block $\#\{x<n\le x+H\}$ by Saffari--Vaughan needs the variance at a smaller scale at the edges and is not written; empirically the smooth windows are where the formula is tested at $2$--$4\%$ and sharp blocks are limited by the height to which the zeros are known ($x/H$ times a constant).
+\item \emph{The remainder.} The error $H^{1/2+\varepsilon}$ comes from stopping the continuation at $\Re s=\tfrac14$; each further step to the left (the quarter-poles of $A_q$ at $\rho'/2$, then $\rho'/3$, \dots) would add a family of slit integrals of size $x^{1/4},x^{1/6},\dots$ and improve the exponent, down to the natural boundary at $0$.
+\item \emph{The lower bound.} Corollary~\ref{cor:B} needs $D\gg H^{1/2+\varepsilon}$, a lower bound on mixed fractional moments $\langle|\zeta'(\rho)\prod L(\rho,\chi)|^{2a}\rangle$ at zeros. On the random-matrix model the weight per zero grows like $(\log T)^{3a}$ (Hughes--Keating--O'Connell's $k(k+2)$ at $k=a$, plus $a$ for each independent $L$-factor); at heights below $3000$ the measured growth is $(\log T)^{1.1\pm0.3}$ for $q=4$, slower than the asymptotic $\tfrac32$.
+\item \emph{Sums of two squares.} For $b(n)$ the indicator of sums of two squares, $\sum b(n)n^{-s}=(\zeta(s)L(s,\chi_{-4}))^{1/2}(1-2^{-s})^{-1}\prod_{p\equiv3(4)}(1-p^{-2s})^{-1/2}$: the same order-$\tfrac12$ branch points as $q=4$ with a different analytic factor. Theorem~\ref{thm:B} applies verbatim, and the measured $\nu=-0.02\pm0.03$ at $a=\tfrac12$ (predicted $0$) says the variance is the diagonal sum of exact slit integrals with no correction. The Gorodetsky--Rodgers conjecture \cite{GR}, $V\sim KG(1-\theta)H/\sqrt{\log X}$ with $G$ a probability under the $z$-measure, is therefore the statement $D_b(H)/(KH/\sqrt{\log X})\to G(1-\theta)$ --- a conjectural identity between a sum over zeros weighted by $|\zeta'(\rho)L(\rho,\chi_{-4})|$ and a $z$-measure probability, whose log power is reproduced iff $\sum_{\gamma\le T}|\zeta'(\rho)L(\rho,\chi_{-4})|\asymp T(\log T)^{5/2}$, which would make $G(s)\asymp s^{5/2}$ as $s\to0$. Three data points at $X=10^8$ ($\theta\approx0.69$--$0.77$) give $V/\text{mean}\approx0.01$--$0.03$, a hundred times smoother than Poisson, with a local exponent between $1.8$ and $3.4$. We have not evaluated $G$.
+\item \emph{A theorem for $\nu$?} Conjecture~\ref{conj:nu} rests on (a) a Poisson decomposition exact only to $O(1/\log X)$, (b) $F(\alpha)=1$ for $\alpha>1$ for each factor and Rudnick--Sarnak independence at frequency $\log X$, and (c) a two-zero model with random-matrix amplitudes. The numerics replace (c) by the actual zeros and find the model low by $\approx20\%$ at the narrowest window at two moduli; an amplitude-weighted version with the actual per-zero weights overshoots instead, so the irreducible part is the relative phase of the smooth factors at the two zeros, which only the exact calculation carries. What is proved is only Theorem~\ref{thm:B}'s reduction: any theorem on $V$ at fixed $\theta<1$ is a theorem on the weighted pair correlation of zeros of different $L$-functions at frequency $\log X$.
+\end{enumerate}
+
+\section{Reproduction}\label{sec:repro}
+The computations were made in the author's research notebook (experiments 56--57, 63--64, 66, 68--69, 71, 76--77 and 79). The code of experiment~79, the Perron-line computation for $p\equiv1\pmod5$ (sieve, slit tables, zero scan and analysis), is in \url{code/exp79_perron_lines_residue_class/} of this paper's folder of the repository. The code of the other experiments, including \texttt{twozero.py}, which produces the two-zero constants of Table~\ref{tab:J}, is available from the author. Each computation regenerates its sieve in seconds, its zero scans in minutes and its slit tables in one to two hours on two cores.
+
+\begin{thebibliography}{99}
+\bibitem{Del} H. Delange, Sur des formules de Atle Selberg, \emph{Acta Arith.} 19 (1971), 105--146.
+\bibitem{GM} D. A. Goldston and H. L. Montgomery, Pair correlation of zeros and primes in short intervals, in \emph{Analytic Number Theory and Diophantine Problems}, Birkh\"auser, 1987, 183--203.
+\bibitem{GR} O. Gorodetsky and B. Rodgers, The variance of the number of sums of two squares in $\mathbb F_q[T]$ in short intervals, \emph{Amer. J. Math.} 143 (2021), arXiv:1810.06002.
+\bibitem{HKO} C. P. Hughes, J. P. Keating and N. O'Connell, Random matrix theory and the derivative of the Riemann zeta function, \emph{Proc. R. Soc. Lond. A} 456 (2000), 2611--2627.
+\bibitem{MS} H. L. Montgomery and K. Soundararajan, Primes in short intervals, \emph{Comm. Math. Phys.} 252 (2004), 589--617.
+\bibitem{RS} Z. Rudnick and P. Sarnak, Zeros of principal $L$-functions and random matrix theory, \emph{Duke Math. J.} 81 (1996), 269--322.
+\bibitem{Sel} A. Selberg, Note on a paper by L. G. Sathe, \emph{J. Indian Math. Soc.} 18 (1954), 83--87.
+\bibitem{Ten} G. Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, 3rd ed., AMS, 2015.
+\bibitem{Tit} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed. (D. R. Heath-Brown), Oxford, 1986.
+\end{thebibliography}
+
+\end{document}

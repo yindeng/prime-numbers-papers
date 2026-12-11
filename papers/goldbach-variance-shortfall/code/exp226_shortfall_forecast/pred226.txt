@@ -1,0 +1,19 @@
+Exp 226 predictions, registered before any count at N in [6e6, 6.6e6) (a height never counted).
+
+The forecast uses no prime count at this height (forecast226.py -> forecast226_out.txt):
+- B, HL's 4-point crossed-link term (z = 13), interpolated in ln N between exp 211's reductions at 2-4e6 and 1-2e7:
+  TOTAL 0.02563, UP 0.00908.
+- the steady long-range part (exp 225's closed form, primelab.windowvar.steady; window (N/2, N) for TOTAL and
+  (N/2, 0.7N] for UP), with e(N) from 3000 zeta zeros: TOTAL -0.0121 (e = 0.269), UP -0.0023 (e = 0.292).
+- shortfall forecast D173 = B + steady: TOTAL +0.0135, UP +0.0068.
+- error band: 2 x the sd of D173 - B - steady over the five measured heights (explore226_out.txt): TOTAL 0.0222, UP 0.0096.
+  (That sd contains per-N noise, the lag-level far scatter and the near term, none of which the formula predicts.)
+Power, stated in advance: the band is wider than the steady part itself, so a pass confirms the shortfall to its noise
+but does not by itself separate "B + long-range" from "B alone"; P4 is the weak directional check.
+
+Then: python3 run226.py 6e6 4 (checkpointed, ~5-6 h) and python3 grade226.py.
+
+P1 (decision): UP (p >= 0.3N), all d: |measured D173 - 0.0068| <= 0.0096. Expected: pass.
+P2: TOTAL, all d: |measured D173 - 0.0135| <= 0.0222. Expected: pass.
+P3: measured B within 1% of the forecast in TOTAL and UP. Expected: pass.
+P4 (weak, directional): TOTAL measured D173 - measured B < 0. Expected: pass (about 85% under the five-height scatter).

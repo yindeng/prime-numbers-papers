@@ -1,0 +1,97 @@
+A1  sum lambda(n) Omega(n): measured vs Selberg-Delange (4 terms) vs leading term zeta(2) x/log^2 x
+    x=1e+08: measured +7.318880e+05  pred +7.033448e+05  (diff +2.854e+04, tol 9.09e+04, +4.0582%)  leading 4.8477e+05 (+33.8% off)  L(x) = -3884
+    x=1e+09: measured +5.381234e+06  pred +5.290022e+06  (diff +9.121e+04, tol 3.14e+05, +1.7242%)  leading 3.8303e+06 (+28.8% off)  L(x) = -25216
+    x=1e+10: measured +4.165587e+07  pred +4.124872e+07  (diff +4.071e+05, tol 1.15e+06, +0.9871%)  leading 3.1025e+07 (+25.5% off)  L(x) = -116026
+    x=1e+11: measured +3.337090e+08  pred +3.307545e+08  (diff +2.955e+06, tol 4.72e+06, +0.8933%)  leading 2.5641e+08 (+23.2% off)  L(x) = -342224
+A1 -> PASS
+A2  |S - SD| / sqrt(x) at x = 1e10, 1e11
+    x=1e+10: 0.0001:1.16  0.0003:1.16  0.001:1.16  0.003:1.16  0.01:1.16  0.03:1.18  0.1:1.35  0.3:2.49  1:9.23
+    x=1e+11: 0.0001:1.08  0.0003:1.08  0.001:1.08  0.003:1.08  0.01:1.09  0.03:1.14  0.1:1.60  0.3:4.02  1:16.61
+A2 failures 4 of 18 (<= 2) -> FAIL
+A3  crossover: |S-SD|/|SD| for eps >= 10 eps*;  |S-L|/sqrt x for eps <= eps*/3
+    x=1e+08 eps=0.0001 (parity side) |S-L|/sqrt x = 0.007
+    x=1e+08 eps=0.0003 (parity side) |S-L|/sqrt x = 0.022
+    x=1e+08 eps=0.001 (parity side) |S-L|/sqrt x = 0.073
+    x=1e+08 eps=0.003 (parity side) |S-L|/sqrt x = 0.220
+    x=1e+08 eps=0.1 (bias side) |S-SD|/|SD| = 0.079
+    x=1e+08 eps=0.3 (bias side) |S-SD|/|SD| = 0.053
+    x=1e+08 eps=1 (bias side) |S-SD|/|SD| = 0.017
+    x=1e+09 eps=0.0001 (parity side) |S-L|/sqrt x = 0.017
+    x=1e+09 eps=0.0003 (parity side) |S-L|/sqrt x = 0.051
+    x=1e+09 eps=0.001 (parity side) |S-L|/sqrt x = 0.170
+    x=1e+09 eps=0.1 (bias side) |S-SD|/|SD| = 0.056
+    x=1e+09 eps=0.3 (bias side) |S-SD|/|SD| = 0.030
+    x=1e+09 eps=1 (bias side) |S-SD|/|SD| = 0.010
+    x=1e+10 eps=0.0001 (parity side) |S-L|/sqrt x = 0.042
+    x=1e+10 eps=0.0003 (parity side) |S-L|/sqrt x = 0.125
+    x=1e+10 eps=0.03 (bias side) |S-SD|/|SD| = 0.095
+    x=1e+10 eps=0.1 (bias side) |S-SD|/|SD| = 0.032
+    x=1e+10 eps=0.3 (bias side) |S-SD|/|SD| = 0.017
+    x=1e+10 eps=1 (bias side) |S-SD|/|SD| = 0.007
+    x=1e+11 eps=0.0001 (parity side) |S-L|/sqrt x = 0.106
+    x=1e+11 eps=0.01 (bias side) |S-SD|/|SD| = 0.104
+    x=1e+11 eps=0.03 (bias side) |S-SD|/|SD| = 0.036
+    x=1e+11 eps=0.1 (bias side) |S-SD|/|SD| = 0.015
+    x=1e+11 eps=0.3 (bias side) |S-SD|/|SD| = 0.011
+    x=1e+11 eps=1 (bias side) |S-SD|/|SD| = 0.004
+A3 (a) 15 cells -> PASS;  (b) 10 cells -> PASS
+B1  memory cells: eps window h: measured Re M, sigma, predicted
+    eps=0.100 W3 h=1: -4.439e-05 +- 2.2e-05  pred -5.597e-08  z=-2.03
+    eps=0.100 W3 h=2: +5.867e-05 +- 1.8e-05  pred -7.313e-08  z=+3.22  FAIL
+    eps=0.100 W3 h=3: -2.722e-05 +- 3.4e-05  pred -3.654e-07  z=-0.80
+    eps=0.100 W3 h=6: -5.370e-06 +- 3.3e-05  pred +2.070e-07  z=-0.17
+    eps=0.250 W3 h=1: -3.124e-05 +- 2.0e-05  pred -4.432e-07  z=-1.53
+    eps=0.250 W3 h=2: +7.319e-05 +- 1.9e-05  pred -5.480e-07  z=+3.82  FAIL
+    eps=0.250 W3 h=3: -2.438e-05 +- 2.7e-05  pred -2.762e-06  z=-0.79
+    eps=0.250 W3 h=6: -3.372e-06 +- 3.2e-05  pred +1.573e-06  z=-0.15
+    eps=0.500 W3 h=1: -1.631e-06 +- 1.9e-05  pred -3.729e-06  z=+0.11
+    eps=0.500 W3 h=2: +8.226e-05 +- 2.2e-05  pred -3.829e-06  z=+3.96  FAIL
+    eps=0.500 W3 h=3: -2.730e-05 +- 2.4e-05  pred -1.993e-05  z=-0.31
+    eps=0.500 W3 h=6: +1.372e-05 +- 3.2e-05  pred +1.159e-05  z=+0.07
+    eps=0.750 W3 h=1: +7.728e-06 +- 2.0e-05  pred -2.294e-05  z=+1.51
+    eps=0.750 W3 h=2: +3.708e-05 +- 1.8e-05  pred -1.780e-05  z=+3.04
+    eps=0.750 W3 h=3: -9.920e-05 +- 3.1e-05  pred -9.819e-05  z=-0.03
+    eps=0.750 W3 h=6: +8.350e-05 +- 3.3e-05  pred +5.895e-05  z=+0.74
+    eps=1.000 W3 h=1: -1.121e-04 +- 2.4e-05  pred -1.243e-04  z=+0.51
+    eps=1.000 W3 h=2: -5.533e-05 +- 1.6e-05  pred -6.779e-05  z=+0.80
+    eps=1.000 W3 h=3: -3.990e-04 +- 2.8e-05  pred -4.101e-04  z=+0.40
+    eps=1.000 W3 h=6: +3.052e-04 +- 3.1e-05  pred +2.572e-04  z=+1.54
+    eps=1.250 W3 h=1: -6.267e-04 +- 2.2e-05  pred -6.020e-04  z=-1.10
+    eps=1.250 W3 h=2: -2.307e-04 +- 1.4e-05  pred -2.151e-04  z=-1.11
+    eps=1.250 W3 h=3: -1.475e-03 +- 2.4e-05  pred -1.502e-03  z=+1.17
+    eps=1.250 W3 h=6: +1.045e-03 +- 2.7e-05  pred +9.952e-04  z=+1.81
+    eps=1.571 W3 h=1: -3.780e-03 +- 1.6e-05  pred -3.766e-03  z=-0.87
+    eps=1.571 W3 h=2: -6.924e-04 +- 1.4e-05  pred -6.763e-04  z=-1.13
+    eps=1.571 W3 h=3: -6.505e-03 +- 2.2e-05  pred -6.532e-03  z=+1.22
+    eps=1.571 W3 h=6: +4.745e-03 +- 2.6e-05  pred +4.715e-03  z=+1.15
+    eps=0.100 W4 h=1: -8.070e-06 +- 4.5e-05  pred -2.957e-08  z=-0.18
+    eps=0.100 W4 h=2: +2.556e-06 +- 3.5e-05  pred -3.713e-08  z=+0.07
+    eps=0.100 W4 h=3: +5.974e-05 +- 2.8e-05  pred -1.886e-07  z=+2.11
+    eps=0.100 W4 h=6: +3.913e-06 +- 3.1e-05  pred +1.089e-07  z=+0.12
+    eps=0.250 W4 h=1: -1.240e-05 +- 3.7e-05  pred -2.366e-07  z=-0.33
+    eps=0.250 W4 h=2: -6.496e-06 +- 3.1e-05  pred -2.816e-07  z=-0.20
+    eps=0.250 W4 h=3: +4.911e-05 +- 2.3e-05  pred -1.443e-06  z=+2.17
+    eps=0.250 W4 h=6: +6.272e-06 +- 2.4e-05  pred +8.379e-07  z=+0.23
+    eps=0.500 W4 h=1: -2.698e-07 +- 2.2e-05  pred -2.066e-06  z=+0.08
+    eps=0.500 W4 h=2: -8.428e-06 +- 2.5e-05  pred -2.052e-06  z=-0.26
+    eps=0.500 W4 h=3: -1.380e-06 +- 2.5e-05  pred -1.086e-05  z=+0.38
+    eps=0.500 W4 h=6: +7.282e-06 +- 1.7e-05  pred +6.422e-06  z=+0.05
+    eps=0.750 W4 h=1: +1.913e-06 +- 2.2e-05  pred -1.346e-05  z=+0.70
+    eps=0.750 W4 h=2: +2.157e-06 +- 2.2e-05  pred -1.017e-05  z=+0.55
+    eps=0.750 W4 h=3: -8.984e-05 +- 2.8e-05  pred -5.697e-05  z=-1.18
+    eps=0.750 W4 h=6: +1.356e-05 +- 1.8e-05  pred +3.474e-05  z=-1.19
+    eps=1.000 W4 h=1: -7.431e-05 +- 2.4e-05  pred -7.840e-05  z=+0.17
+    eps=1.000 W4 h=2: -2.809e-05 +- 1.9e-05  pred -4.182e-05  z=+0.71
+    eps=1.000 W4 h=3: -2.911e-04 +- 2.7e-05  pred -2.568e-04  z=-1.26
+    eps=1.000 W4 h=6: +1.344e-04 +- 2.0e-05  pred +1.632e-04  z=-1.42
+    eps=1.250 W4 h=1: -4.101e-04 +- 2.3e-05  pred -4.102e-04  z=+0.00
+    eps=1.250 W4 h=2: -1.219e-04 +- 2.1e-05  pred -1.441e-04  z=+1.06
+    eps=1.250 W4 h=3: -1.040e-03 +- 1.7e-05  pred -1.021e-03  z=-1.13
+    eps=1.250 W4 h=6: +6.655e-04 +- 2.1e-05  pred +6.834e-04  z=-0.86
+    eps=1.571 W4 h=1: -2.841e-03 +- 2.0e-05  pred -2.834e-03  z=-0.37
+    eps=1.571 W4 h=2: -4.721e-04 +- 2.4e-05  pred -5.032e-04  z=+1.30
+    eps=1.571 W4 h=3: -4.887e-03 +- 1.4e-05  pred -4.918e-03  z=+2.12
+    eps=1.571 W4 h=6: +3.574e-03 +- 2.4e-05  pred +3.574e-03  z=-0.02
+B1 failures 3 of 56 (<= 4) -> PASS
+B2 eps <= 0.5: max |Re M|/sigma = 3.79 (<= 3.5), rms = 1.55 in [0.5, 1.6] -> FAIL
+B3 17 cells: weighted mean ratio 0.999 in [0.9, 1.1]; pi/2 cells 0.998 vs eps in {1, 1.25} 1.007 (|diff| <= 0.15) -> PASS

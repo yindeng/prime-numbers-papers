@@ -1,0 +1,30 @@
+Exp 231 — pre-registration (committed before the function-field run, the large-x finite-sum run and the covariance
+measurement). Values: pred231_values.txt (from law231.py and coef231.json, committed with this file).
+
+THEORY (done before registration; derivations in the note).
+ V*_{z,w}(theta) (primelab.zmeasure.Vstar) has Taylor coefficients v_ab at (0,0) (coef231.json: 2-D DFT, r = 0.4,
+ N = 16, check r = 0.5, N = 12). Extracting z^k w^k from D_zw(x) V*_{z,w}:
+   V_k(x, theta) = sum_{j<k} l^j/j! [z^(k-1-j) w^(k-1-j)](h(zw) V*) / sum_{j<k} l^j/j! h_{k-1-j}  + O(1/log x),
+   l = log log x, h(u) = prod_p (1-u/p)^-1 (1-1/p)^u / Gamma(1+u), h_1 = B_1 (Meissel–Mertens).
+   k = 1: V_1 = 1 - theta.   k = 2: V_2 = 1 - theta + v_11(theta) / (l + B_1).
+   Cov(N_1, N_2) / Y = v_01(theta) / log x,  and v_01 = -H(theta) = theta ln theta + (1-theta) ln(1-theta)
+   (derived term by term from the V* series; matches the DFT to 1e-10 at 19 theta).
+   v_11 = explicit one-dimensional series (derived; matches the DFT to 1e-12); no closed form found (PSLQ, 3 bases).
+ Function field (large q, degree n): V_k^FF = sum_i c_i v_{k-i,k-i} / c_k, c_i = |s(n,i)|/n!; k = 2: 1 - theta + v_11/H_{n-1}.
+
+P1 (function field, exact; ff231.c, Rodgers Thm 3.1 with a = 1_{cycles = k}; Parseval checked to 18 digits at n = 30).
+   theta = (h+1)/n; d_k(n) = V_k^FF exact - V_k^law(n) (values in pred231_values.txt).
+   (a) k = 1: d_1 = -1/n exactly.
+   (b) k = 2, 3 at theta = 0.2 and 0.3: |d_k(200)| < 0.02, and n d_k(n) changes by less than 25% from n = 100 to 200.
+   (c) theta = 0.5, k = 2: |d_2(100)| < 0.02.
+   (d) sign: V_2^FF(200, theta = 0.3) < 1 - theta (exp 27's "uncorrelated channels" form 1 - theta(1 + ln theta / l)
+       puts it above).
+P2 (integers, theory vs theory): D_k(x) = V_k^229-pure(x, theta) - V_k^law(x), with V^229-pure = 1 - m_k - S_k/m_k from
+   primelab.zkext (S(10Y) + tail, beta = 1, L = log x), theta = 0.2 at x = 1e9, 1e12, 1e15, 1e20, 1e25, 1e30, 1e35, 1e40
+   and theta = 0.25 at 1e9 .. 1e30.  Prediction (k = 1, 2): |D(1e40)| < 0.015 and |D(1e40)| <= 0.65 |D(1e20)|
+   (theta = 0.2); |D(1e30)| <= 0.8 |D(1e15)| (theta = 0.25). k = 3, 4 reported.
+P3 (covariance, data from exp 229's counts, set A; regeneration in exp 229's note): c = -Cov(N_1, N_2) log x / Y
+   (both detrended as primelab.winvar, L = log of the window midpoint height) at theta = 0.2 (four heights) and 0.3:
+   |c - H(theta)| < 0.08 in every cell, and at theta = 0.2 c < 0.60 (i.e. not exp 27's ln 2 = 0.693) in every cell.
+P4 (descriptive): V_k^law at exp 229's set A / set B cells against exp 229's measured V_k; differences expected
+   O(1/log x) (|diff| <~ 0.04).

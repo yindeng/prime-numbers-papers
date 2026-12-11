@@ -1,0 +1,23 @@
+Exp 370 -- Thue-Morse along dilations: E[t(n) t(an)]
+Pre-registered Nov 25, 2026, before any search or code. Seen before registering: exp 369's values at
+N = 2e7 (a = 3, 5, 7, 9, 15, 25: |C| <= 3.3e-4; a = 11: +0.00358; a = 2^k: 1).
+
+t(n) = (-1)^{s_2(n)}. C_a(N) = (1/N) sum_{n<N} t(n) t(an), a odd.
+Theory: s_2(n) + s_2(an) mod 2 is computed by an automaton reading n's bits from the least significant
+end with state = carry c in [0, a-1]: bit b, carry c -> out = (a b + c) mod 2, c' = (a b + c) div 2, sign
+(-1)^{b + out}; the final carry contributes (-1)^{s_2(c)}. So C_a(2^L) = 2^{-L} u^T M_a^L v exactly, and
+C_a(N) ~ N^{log2(rho_a) - 1}, rho_a = spectral radius of the signed a x a matrix M_a. Coin-like: rho = sqrt2.
+
+Literature (graded Found / Partly / Not found):
+L1  Newman's phenomenon (t on multiples of 3 has a positive power-law bias, exponent log3/log4). Expect FOUND.
+L2  Gelfond / rarified sums: t (and s_q mod m) in residue classes mod odd q, power-law exponents from
+    transfer matrices (Gelfond 1968; Drmota-Skalba; Coquet).                        Expect FOUND.
+L3  Correlations of s_2(n) with s_2(an), i.e. E[t(n)t(an)], with exact exponents for all odd a.
+                                                                                    Expect PARTLY / NOT FOUND.
+Theory and numerics:
+T1  The automaton formula equals the direct count exactly at N = 2^L, L <= 24, for every odd a <= 101.
+T2  a = 11 has rho_11 > sqrt2 (decay slower than coin), explaining the exp 369 value; a = 3 has rho_3 < sqrt2.
+T3  At a fresh non-dyadic height N = 1e9, the direct count for a = 11 agrees with the automaton (digit DP
+    with the bound N) exactly, and |C_11(1e9)| > 10 sigma (coin sigma = 1/sqrt N).
+T4  Exploratory (no pattern predicted): the set of odd a <= 1001 with rho_a > sqrt2, its density, and any
+    binary-expansion pattern; reported, not graded.

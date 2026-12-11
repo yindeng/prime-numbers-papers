@@ -1,0 +1,16 @@
+# z = 1000
+total: M1=159808201.6  predicted=161505564.3  (predicted/M1-1=+1.062%)  sd_stat=12057.6  sd_model=7333.2  obs=161534287  obs/M1-1=+1.080%  z(pred)=+2.04  z(M1)=+143.8
+g=6: M1=31680712.8  predicted=31662565.0  (predicted/M1-1=-0.057%)  sd_stat=5373.0  sd_model=1941.1  obs=31660151  obs/M1-1=-0.065%  z(pred)=-0.42  z(M1)=-3.8
+g=12: M1=24904675.6  predicted=25296839.8  (predicted/M1-1=+1.575%)  sd_stat=4798.9  sd_model=2009.7  obs=25295781  obs/M1-1=+1.570%  z(pred)=-0.20  z(M1)=+82.1
+g=18: M1=19944936.8  predicted=20104038.4  (predicted/M1-1=+0.798%)  sd_stat=4279.7  sd_model=3037.3  obs=20111365  obs/M1-1=+0.834%  z(pred)=+1.40  z(M1)=+39.0
+g=24: M1=15227363.2  predicted=15487327.5  (predicted/M1-1=+1.707%)  sd_stat=3754.7  sd_model=2435.4  obs=15485649  obs/M1-1=+1.696%  z(pred)=-0.38  z(M1)=+69.3
+g=30: M1=22915803.4  predicted=23307056.7  (predicted/M1-1=+1.707%)  sd_stat=4491.2  sd_model=3533.9  obs=23312808  obs/M1-1=+1.732%  z(pred)=+1.01  z(M1)=+89.0
+g=36: M1=8859365.5  predicted=8657627.3  (predicted/M1-1=-2.277%)  sd_stat=2812.8  sd_model=1899.3  obs=8659531  obs/M1-1=-2.256%  z(pred)=+0.56  z(M1)=-70.3
+g=42: M1=9883667.2  predicted=10161584.4  (predicted/M1-1=+2.812%)  sd_stat=3001.7  sd_model=1897.3  obs=10162214  obs/M1-1=+2.818%  z(pred)=+0.18  z(M1)=+93.9
+g=48: M1=5151564.2  predicted=5187453.8  (predicted/M1-1=+0.697%)  sd_stat=2174.2  sd_model=2058.4  obs=5189364  obs/M1-1=+0.734%  z(pred)=+0.64  z(M1)=+17.4
+g=54: M1=3951155.5  predicted=4089052.7  (predicted/M1-1=+3.490%)  sd_stat=1927.7  sd_model=1463.2  obs=4093051  obs/M1-1=+3.591%  z(pred)=+1.65  z(M1)=+74.8
+g=60: M1=5882791.4  predicted=5991572.8  (predicted/M1-1=+1.849%)  sd_stat=2277.1  sd_model=1443.3  obs=5994981  obs/M1-1=+1.907%  z(pred)=+1.26  z(M1)=+49.7
+P1 total |z|=2.04 <= 3: PASS
+P2 per-gap max |z|=1.65 <= 3: PASS
+P3 obs/M1-1=+1.080% in [+0.8,+1.4]: PASS
+P4 signs (gaps with |pred|>0.5%): PASS

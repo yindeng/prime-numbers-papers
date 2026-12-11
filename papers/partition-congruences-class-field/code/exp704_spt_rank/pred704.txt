@@ -1,0 +1,28 @@
+Exp 704 pre-registration: spt(n) mod l and exp 701's general-rank class-field condition.
+Written Dec 5, 2026, before the registered run.
+
+Condition (exp 701, general form): N = 24n - 1 squarefree, K = Q(sqrt(-N)), l | h(K), r = l-rank of Cl(K), s = rank of
+the image of the classes above 2 and 3 in Cl/Cl^l (lib binforms.split_rank). "Forced" means s < r: some unramified
+Z/l-extension of K has 2 and 3 split completely. For l || h this is exp 701/703's test (both classes l-th powers).
+e = ((1 - 24n)/l).
+
+Seen before this file: everything in exp 703 (n <= 8e6, l = 5..29; l^2 | h cells Z = 1.17 / 1.11 unexplained there).
+calib704.txt: cls704.py on exp 703's range n in (6e6, 8e6], l = 5..31 (spt from lib sptmod). There:
+- forced cells, e = +1: all zero for l = 5, 7, 11, 13, 17, 19, 23, any rank (incl. l^2 | h: 1303+276+2, 337+52, 64+3,
+  22+3, 5, 4+1); l = 29, 31 not (0/9, 1/10).
+- forced cells, e = -1: all zero for l = 5, 7, 13; not for 11, 17, 19, 23, 29, 31 (about 1/l of them).
+- l^2 | h, not forced: Z 1.004 / 1.003 (l = 5, r = 1, e = -1 / +1), 0.981 / 0.984 (l = 7).
+- split_rank agrees with the l-th power test in every l || h case; no class group failed to generate.
+h(-N) for the fresh range (exp 701's pc701, n in (8e6, 1.2e7]) was started before this file; spt(n) for n > 8e6 not
+computed.
+
+Registered run (after lib/ is committed): sptmod 12000000 B 5,7,11,13,17,19,23,29,31;
+python3 cls704.py D B 8000000 12000000 5,7,11,13,17,19,23,29,31 > out704.txt, D = exp 701's `./pc701 8000000 12000000 dump`.
+
+P0: split_rank agrees with the l-th power test in all l || h cases, and no 'fail' cell.
+P1: e = +1, l = 5, 7, 11, 13, 17, 19, 23, forced (any rank): spt(n) = 0 mod l in every case.
+P2: e = -1, l = 5, 7, 13, forced (any rank): spt(n) = 0 mod l in every case.
+P3: l^2 | h, not forced (r = 1 and r >= 2 pooled), each class e = -1, +1: Z in [0.97, 1.03] for l = 5 and
+    [0.95, 1.05] for l = 7 (i.e. exp 703's l^2 | h excess is entirely the forced cases).
+P4: e = +1, l = 29 and 31, forced (pooled): zero share < 0.5.
+P5: e = -1, l = 11, 17, 19, 23, forced (pooled): zero share < 0.5.

@@ -1,0 +1,13 @@
+# primelab commit 1591ef13ddfd22cf0d8a46dc8d9e8b350485825e
+3000 zeros to 3533.3
+  N=500000: E from primes -3.4, from zeros -4.5   (sqrt(N/2) = 500)
+  N=1000000: E from primes -526.7, from zeros -513.5   (sqrt(N/2) = 707)
+  N=2000002: E from primes +527.4, from zeros +537.4   (sqrt(N/2) = 1000)
+  N=3000000: E from primes -134.9, from zeros -211.7   (sqrt(N/2) = 1225)
+  N=4000000: E from primes -624.2, from zeros -650.0   (sqrt(N/2) = 1414)
+  long-run mean of e = E^2/(N/2): 0.1855 (3000 zeros) + tail ~0.0020  -> 0.1875
+  band [500000, 550000): mean e from primes 0.118, from zeros 0.115
+  band [1000000, 1100000): mean e from primes 0.298, from zeros 0.296
+  band [2000000, 2200000): mean e from primes 0.297, from zeros 0.295
+  band [3000000, 3300000): mean e from primes 0.301, from zeros 0.297
+  band [4000000, 4400000): mean e from primes 0.200, from zeros 0.197

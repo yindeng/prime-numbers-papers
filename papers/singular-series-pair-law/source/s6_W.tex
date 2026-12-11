@@ -1,0 +1,351 @@
+% s6_W.tex -- the region W and the proof of the theorem (condensed from main4.tex + main5.tex).
+\providecommand{\mwB}{\mathcal{B}}
+\providecommand{\mwlam}{\lambda}
+
+\section{The region $\ezW$}\label{mw:sec}
+
+\subsection{Boxes}
+
+By \eqref{mn:quad}, $\Sigma_W=\sum_{d_1\mid\delta}a(d_1)\sum_{\xi}\beta(\xi)E(c;Q)$, the inner sum over the
+$\xi=(u,v,e_2,e_3)\in\mnQ$ with $t(d_1,\xi)\in\ezW$, that is
+\begin{equation}\label{mw:W}
+  H/\rsLm<Q=d_1uve_2e_3\le H\rsLp,\qquad e_2e_3>\rsZz,\quad uve_3>\rsZz,\quad uve_2>\rsZz .
+\end{equation}
+A \emph{box} is a quadruple $\mwB=(U,V,E_2,E_3)$ of powers of $2$; $\xi\in\mwB$ means $U\le u<2U$,
+$V\le v<2V$, $E_2\le e_2<2E_2$, $E_3\le e_3<2E_3$.  We count boxes for each $d_1\mid\delta$ separately: for fixed
+$d_1$, only boxes with $H/(16d_1\rsLm)<UVE_2E_3\le H\rsLp/d_1$ meet \eqref{mw:W}; three of the sides can be chosen in
+$\ll\rsLo$ ways each and the fourth then lies in a window of ratio $16\rsLm\rsLp$, independent of $d_1$ and $\delta$, so
+there are $\ll\rsLo^{3}\ln\rsLo$ such boxes, with an absolute implied constant.  Since $d_1\le\delta$, every such box has
+$H/(16\delta\rsLm)<UVE_2E_3\le H\rsLp$.  Write
+\[
+  \Sigma_W=\sum_{d_1\mid\delta}a(d_1)\sum_{\mwB}T_{\mwB}(d_1),
+\]
+$T_{\mwB}(d_1)$ being the part of the inner sum with $\xi\in\mwB$, the boxes being those that meet \eqref{mw:W} for this
+$d_1$.  Recall from
+\eqref{mn:params} and \eqref{mw:params} that $\rsLm=\rsLo^{5}$, $\rsLp=\rsLo^{13}$, $J=\lfloor\rsLo^{20}\rfloor$,
+$\rsZz=\rsLo^{60}$, $\mwlam=\rsLo^{40}$ and $M_0=\mwlam$.  For dyadic $Z\ge1$ and real $k\ge1$, by
+Lemma~\ref{ez:lem:weights} and Lemma~\ref{ez:lem:major} (applied to $W_k$),
+\begin{equation}\label{mw:dy}
+  \sum_{\substack{Z\le z<2Z\\ z\in\rsEp}}|b(z)|\,k^{\omega(z)}\le\frac1Z\sum_{z<2Z}W_k(z)\ll_k(\ln6Z)^{k-1};
+  \qquad\text{in particular}\quad\sum_{\substack{Z\le z<2Z\\ z\in\rsEp}}|b(z)|\ll1 .
+\end{equation}
+
+\subsection{The common reduction}
+
+Fix a box $\mwB$ and one of its four variables, the \emph{inner variable}; the other three are the
+\emph{modulus variables}.  Suppose first that the inner variable is $e_2$.  For fixed $d_1$ and
+$(u,v,e_3)$ in the box, pairwise coprime, with $q=uve_3>\rsZz$, the conditions \eqref{mw:W} (an interval
+condition on $Q$ and two lower bounds on $e_2$) and the dyadic range confine $e_2$ to an interval
+$[Z_1,Z_2)\subset[E_2,2E_2)$, and
+\begin{equation}\label{mw:TB}
+  T_{\mwB}(d_1)=\sum_{(u,v,e_3)}b(u)b(v)b(e_3)\,\Xi(d_1,u,v,e_3),\qquad
+  \Xi=\sum_{\substack{e_2\in\rsEp,\ (e_2,q)=1\\ Z_1\le e_2<Z_2}}b(e_2)E(c;Q).
+\end{equation}
+When the inner variable is $u$, the same holds with $\Xi_u=\sum_u b(u)E(c;Q)$ over $u\in\rsEp$,
+$(u,ve_2e_3)=1$, in an interval $[Z_1,Z_2)\subset[U,2U)$, and $(v,e_2,e_3)$ as outer variables.  The cases $e_3$ and
+$v$ are symmetric (Proposition~\ref{mi:prop:e2} with $e_2,e_3$ exchanged, Proposition~\ref{mi:prop:u} with $u,v$ exchanged),
+and we do not mention them again.  If the interval is empty, $\Xi=0$.
+
+\begin{lemma}\label{mw:lem:Xi}
+Let $H\ge\max(3,\delta)$, and let the inner variable be $e_2$, with $E_2\ge M_0$, or $u$, with $U\ge M_0$.
+\begin{enumerate}
+\item[\textup{(i)}] $|\Xi|\ll1$.
+\item[\textup{(ii)}] Let $\sigma\ge0$ be such that $|\Theta|\le\mnG_j\,\sigma$ for all $0<|j|\le J$, all $m\le M_0$ prime to
+  the modulus, $N_1=E_2/m$ \textup{(}resp.\ $N_1=U/m$\textup{)} and all intervals $\mathcal N\subset[N_1,2N_1)$,
+  where $\Theta$ is the sum of Proposition~\ref{mi:prop:e2} with $\tilde q=d_1qm$ \textup{(}resp.\ the sum
+  $\Theta_u$ of Proposition~\ref{mi:prop:u} with $\tilde q=d_1ve_2e_3m$\textup{)}.  Then
+  \[
+    |\Xi|\ll\rsLp\,\sigma+M_0^{-1/3}+\rsLp/J .
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $|E(c;Q)|\le1$ by Lemma~\ref{rs:lem:E}, and the sum of $|b(e_2)|$ over $[E_2,2E_2)$ is $\ll1$ by \eqref{mw:dy}.
+
+(ii) Inner variable $e_2$.  By \eqref{mi:tail} and Lemma~\ref{mn:lem:phase}\textup{(i)},
+\[
+  E(c;Q)=\sum_{0<|j|\le J}g_j(Q)\,\rsexp\Bigl(\frac{j\delta}Q\Bigr)\rsexp\Bigl(\frac{ja_2\overline{e_2}}q\Bigr)+\theta\,\frac{2Q}{\pi^2HJ},
+  \qquad|\theta|\le1;
+\]
+since $Q\le H\rsLp$, the last term contributes $\ll\rsLp/J$ to $\Xi$.  By
+Lemma~\ref{mn:lem:k}\textup{(ii)} with $o=q$ (the phase being extended to $e_2=nm$ as there),
+\[
+  \sum_{e_2}b(e_2)g_j(Q)\rsexp\Bigl(\frac{j\delta}Q\Bigr)\rsexp\Bigl(\frac{ja_2\overline{e_2}}q\Bigr)
+  =\sum_{(m,q)=1}\mnk(m)\,\Theta_{j,m},
+\]
+where $\Theta_{j,m}$ is the sum $\Theta$ of Proposition~\ref{mi:prop:e2} over
+$\mathcal N=[Z_1/m,Z_2/m)\subset[N_1,2N_1)$, $N_1=E_2/m$, $\tilde q=d_1qm$.  For $m\le M_0$ we have $N_1\ge1$ and
+$Q_1=\tilde qN_1=d_1qE_2\in[Q/2,Q]$, so $Q_1\le H\rsLp$; hence
+$|\Theta_{j,m}|\le\mnG_j(Q_1)\sigma$, and $\sum_{0<|j|\le J}\mnG_j(Q_1)\le8+\rsLp+2\ln J+\frac4\pi(1+\ln J)\ll\rsLp$ by
+Lemma~\ref{mi:lem:g}\textup{(iv)} and $\delta\le H$, while $\sum_m|\mnk(m)|\ll1$ by Lemma~\ref{mn:lem:k}\textup{(i)}.  For $m>M_0$ we
+bound trivially: by Lemma~\ref{mi:lem:g}\textup{(i),(ii)},
+$\sum_{0<|j|\le J}|\Theta_{j,m}|\le\sum_{n\in\mathcal N}\frac1n\sum_{j\ne0}\mu_j\le2\sum_{n\in\mathcal N}\frac1n\le4$
+(the interval $\mathcal N\subset[N_1,2N_1)$ contains at most one integer if $N_1<1$), and
+$\sum_{m>M_0}|\mnk(m)|\ll M_0^{-1/3}$ by Lemma~\ref{mn:lem:k}\textup{(i)}.
+
+Inner variable $u$.  The same argument applies word for word with Lemma~\ref{mn:lem:phase}\textup{(iii)}
+(there is no twist $\rsexp(\pm j\delta/Q)$), Lemma~\ref{mn:lem:k}\textup{(ii)} with $o=ve_2e_3$, and the sum
+$\Theta_u$ of Proposition~\ref{mi:prop:u}, which carries no condition on $Q_1$; the bound
+$\sum_j\mnG_j(Q_1)\ll\rsLp$ only needs $Q_1\le Q\le H\rsLp$ and $\delta\le H$.
+\end{proof}
+
+\subsection{Nearly prime integers}
+
+Call an integer $z\ge1$ \emph{$Y$-divisible} if it has a divisor $f$ with $Y\le f\le z/Y$, and
+\emph{$Y$-nearly prime} otherwise.
+
+\begin{lemma}\label{mw:lem:np}
+Let $Y\ge2$ and $Z\ge Y^3$ be real.  Then
+\[
+  \sum_{\substack{Z\le z<2Z,\ z\in\rsEp\\ z\ Y\text{-nearly prime}}}|b(z)|\ll\frac{\ln Y}{\ln Z}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $z$ be as in the sum and $p_1<\dots<p_k$ its prime factors ($z$ is squarefree and $z\ge Y^3$).  If
+$p_k<Y$, let $i$ be least with $P_i=p_1\cdots p_i\ge Y$; then $P_i<Y\cdot Y\le z/Y$, a divisor in the
+forbidden range.  So $p_k\ge Y$, hence $p_k>z/Y$, and $z=m'p$ with $p=p_k$ prime and $m'<Y$.  By
+Lemma~\ref{ez:lem:weights} and multiplicativity, $|b(z)|=|b(m')||b_p|\le5W_1(m')/(m'p)$.  For fixed $m'$ the
+prime $p$ lies in $[P,2P)$ with $P=Z/m'\ge Z^{2/3}$, and by Chebyshev's bound
+$\sum_{P\le p<2P}1/p\le\pi(2P)/P\ll1/\ln P\ll1/\ln Z$.  Summing over $m'<Y$ with Lemma~\ref{ez:lem:major}
+($k=1$) gives $\ll\frac1{\ln Z}\sum_{m'<Y}W_1(m')/m'\ll\ln(3Y)/\ln Z$.
+\end{proof}
+
+The next lemma isolates the combinatorial step of case \textup{(c)} below.  Fix reals $E\ge1$ and $\mwlam\ge2$, put
+$Y=\mwlam^{16}$, and let $u,v,e_3$ be pairwise coprime odd squarefree integers, each of dyadic size $Z\in\{U,V,E_3\}$
+with $Z<\mwlam^2E$.  Call $z\in\{u,v,e_3\}$ \emph{large} if $Z>E/\mwlam^{12}$ and \emph{small} otherwise, and assume that
+every large variable is $\ge Y^3$.  Call the triple \emph{exceptional} if at least two of its large variables are
+$Y$-nearly prime, and \emph{covered} otherwise.
+
+\begin{lemma}[Covering]\label{mw:lem:cover}
+Let $t\in\{0,1,2,3\}$ be the number of large variables of a covered triple, and $q=uve_3$.  There are
+$z_0\in\{u,v,e_3\}$ and pairwise coprime integers $q_1,\dots,q_l$ with $q=q_0q_1\cdots q_l$, $q_0=z_0$, such that
+\begin{enumerate}
+\item[\textup{(i)}] $z_0$ is large if $t\ge1$, and $z_0=\max(u,v,e_3)$ if $t=0$;
+\item[\textup{(ii)}] $l=2$ if $t=0$ and $l=t+1$ if $t\ge1$; in particular $l\in\{2,3,4\}$;
+\item[\textup{(iii)}] each $q_i$, $1\le i\le l$, is either a small variable, and then $q_i<2E/\mwlam^{12}$, or one of the
+  two factors $f$, $z/f$ of a large variable $z\ne z_0$ with $Y\le f\le z/Y$, and then $Y\le q_i<2E/\mwlam^{14}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $t=0$ let $z_0$ be the largest variable and $q_1,q_2$ the other two, which are small.  If $t\ge1$, at most one
+large variable is $Y$-nearly prime, because the triple is covered; let $z_0$ be that variable if there is one, and
+any large variable otherwise.  Then each of the $t-1$ large variables $z\ne z_0$ is $Y$-divisible, so $z=f\cdot(z/f)$
+with $Y\le f\le z/Y$; take both factors, and each of the $3-t$ small variables, as the $q_i$.  This gives
+$l=2(t-1)+(3-t)=t+1$.  The $q_i$ are pairwise coprime and coprime to $q_0$ because $q$ is squarefree.  A small
+variable of dyadic size $Z\le E/\mwlam^{12}$ is $<2E/\mwlam^{12}$, and a factor of a large $z<2\mwlam^2E$ is at
+most $z/Y<2E/\mwlam^{14}$.
+\end{proof}
+
+In particular, a triple that is not covered by Lemma~\ref{mw:lem:cover} has at least two large variables, both
+$Y$-nearly prime; that is the only case in which no differencing bound is available.
+
+\subsection{The bound for a box}
+
+\begin{proposition}\label{mw:prop:box}
+Let $H\ge H_0(\delta)$ and $d_1\mid\delta$.  Every box $\mwB$ meeting \eqref{mw:W} for $d_1$ satisfies $|T_{\mwB}(d_1)|\ll\rsLo^{-5}+X_{\mwB}$, where
+$X_{\mwB}=0$ unless at least two of the three sides $U,V,E_3$ \textup{(}if $E_2\ge E_3$; otherwise $U,V,E_2$\textup{)} lie
+in $(E_{\max}/\mwlam^{12},\mwlam^{2}E_{\max})$, $E_{\max}=\max(E_2,E_3)$, in which case $X_{\mwB}\ll(\ln\rsLo)^{2}/\rsLo^{2}$.
+For each $d_1$ there are $\ll\rsLo(\ln\rsLo)^{3}$ boxes with $X_{\mwB}\ne0$; in this count and in the bound for $X_{\mwB}$ the
+implied constants are absolute.
+\end{proposition}
+
+\begin{proof}
+Throughout, $m\le M_0=\mwlam$, and $\sigma$ denotes a bound as in Lemma~\ref{mw:lem:Xi}\textup{(ii)}.  We use
+repeatedly that $(j,q)\le|j|\le J$ for every modulus $q$, that $1+\ln q\le3\rsLo$ for $q\le Q\le H\rsLp$, and that
+$2^{\omega(uve_3)}=2^{\omega(u)}2^{\omega(v)}2^{\omega(e_3)}$, so that by \eqref{mw:dy} with $k=2$
+\begin{equation}\label{mw:sum2}
+  \sum_{(u,v,e_3)\in\mwB}|b(u)b(v)b(e_3)|\,2^{\omega(uve_3)}\ll\rsLo^{3},
+\end{equation}
+and likewise for any three of the four variables.
+
+\emph{Case (a): $U\ge\mwlam^2(E_2E_3)^{1/2}$} (or the same with $V$; symmetric).  Take $u$ as inner variable; $U\ge\mwlam^2\ge M_0$.
+With $r=e_2e_3$ we have $r>\rsZz$ by \eqref{mw:W} and $r^{1/2}<2(E_2E_3)^{1/2}\le2U/\mwlam^2$, so
+Proposition~\ref{mi:prop:u}\textup{(i)} with $N_1=U/m$ gives
+\[
+  \sigma=\frac Jr+\frac{2^{\omega(rv)+1}r^{1/2}(1+\ln rv)\,m}{U}\le\rsLo^{-40}+12\cdot2^{\omega(rv)}\rsLo\,\mwlam^{-1}.
+\]
+By Lemma~\ref{mw:lem:Xi}\textup{(ii)}, \eqref{mw:TB} and \eqref{mw:sum2} (for the variables $v,e_2,e_3$),
+\[
+  |T_{\mwB}(d_1)|\ll\rsLp\rsLo^{-40}+\rsLp\rsLo\,\mwlam^{-1}\rsLo^{3}+M_0^{-1/3}+\rsLp/J\ll\rsLo^{-7}.
+\]
+
+In the remaining cases $U,V<\mwlam^2(E_2E_3)^{1/2}$, and by symmetry we assume $E_2=E_{\max}\ge E_3$, so that
+\begin{equation}\label{mw:UV}
+  U,\ V<\mwlam^2(E_2E_3)^{1/2}\le\mwlam^2E_2,\qquad E_3\le E_2 .
+\end{equation}
+The inner variable is $e_2$ and the modulus is $q=uve_3>\rsZz$ (by \eqref{mw:W}); $N_1=E_2/m$.
+
+\emph{Case (b): $E_2\ge\mwlam^2(UVE_3)^{1/2}$.}  Then $E_2\ge\mwlam^2\ge M_0$, and since $q<8UVE_3$,
+Proposition~\ref{mi:prop:e2}\textup{(ii)} gives
+\begin{align*}
+  \sigma&=\frac Jq+\frac{2^{\omega(q)+1}J^{1/2}q^{1/2}(1+\ln q)\,m}{E_2}
+  \le\rsLo^{-40}+2^{\omega(q)+1}\rsLo^{10}\cdot\frac{3(UVE_3)^{1/2}}{E_2}\cdot3\rsLo\,\mwlam\\
+  &\le\rsLo^{-40}+18\cdot2^{\omega(q)}\rsLo^{11}\mwlam^{-1},
+\end{align*}
+and as in case (a), $|T_{\mwB}(d_1)|\ll\rsLp\rsLo^{-40}+\rsLp\rsLo^{11}\mwlam^{-1}\rsLo^{3}+M_0^{-1/3}+\rsLp/J\ll\rsLo^{-7}$.
+
+\emph{Case (c): $E_2<\mwlam^2(UVE_3)^{1/2}$ and \eqref{mw:UV}.}  We first collect the consequences of the two
+failures together with $H/(16\delta\rsLm)<UVE_2E_3$.  By \eqref{mw:UV},
+$H/(16\delta\rsLm)<UVE_2E_3<\mwlam^4E_2^4$, so
+\begin{equation}\label{mw:E2big}
+  E_2\ge H^{1/5}\qquad(H\ge H_0(\delta));
+\end{equation}
+in particular $E_2\ge M_0$.  Every modulus variable $z\in\{u,v,e_3\}$, of dyadic size $Z\in\{U,V,E_3\}$, satisfies
+$Z<\mwlam^2E_2$ by \eqref{mw:UV}, so $z<2\mwlam^2E_2$.  Finally, from $E_2<\mwlam^2(UVE_3)^{1/2}$ and
+$UVE_3>H/(16\delta\rsLm E_2)$,
+\begin{equation}\label{mw:qbig}
+  (UVE_3)^3>\frac{E_2^2}{\mwlam^4}\cdot\frac{H^2}{(16\delta\rsLm)^2E_2^2},\qquad\text{so}\qquad
+  q\ge UVE_3>\frac{H^{2/3}}{\mwlam^{4/3}(16\delta\rsLm)^{2/3}}\ge\frac{H^{2/3}}{\delta^{2/3}\rsLo^{60}} .
+\end{equation}
+For the last inequality: by \eqref{mn:params} and \eqref{mw:params}, $\mwlam^{4/3}(16\delta\rsLm)^{2/3}
+=\rsLo^{160/3}\cdot16^{2/3}\delta^{2/3}\rsLo^{10/3}=16^{2/3}\delta^{2/3}\rsLo^{170/3}$, which is at most $\delta^{2/3}\rsLo^{60}$
+as soon as $\rsLo^{10/3}\ge16^{2/3}$, i.e.\ $\rsLo\ge16^{1/5}$.
+
+Call a modulus variable $z$ of dyadic size $Z$ \emph{large} if $Z>E_2/\mwlam^{12}$ and \emph{small} otherwise.
+A large variable has $E_2/\mwlam^{12}<Z<\mwlam^2E_2$, and by \eqref{mw:E2big} $Z>H^{1/5}\mwlam^{-12}>H^{1/6}$.
+Put $Y=\mwlam^{16}$.  The triple $(u,v,e_3)$ is \emph{exceptional} if at least two of its large variables are
+$Y$-nearly prime, and \emph{covered} otherwise.
+
+\emph{Covered triples.}  The hypotheses of Lemma~\ref{mw:lem:cover} hold with $E=E_2$: every modulus variable
+has $Z<\mwlam^2E_2$, and large variables are $>H^{1/6}\ge Y^3$.  Following that lemma: if there is a large variable,
+choose a large $z_0$ such that every other large variable
+is $Y$-divisible (possible since the triple is covered); if there is none, let $z_0$ be the largest of $u,v,e_3$.
+Put $q_0=z_0$, write each other large variable as $z=f\cdot(z/f)$ with $Y\le f\le z/Y$, and let $q_1,\dots,q_l$ be
+these factors $f$, $z/f$ together with the small variables, so that $q=q_0q_1\cdots q_l$ with $l\in\{2,3,4\}$
+(two small variables; one small and one large; two large), the $q_i$ pairwise coprime because $q$ is squarefree.
+We check the hypotheses of Proposition~\ref{mi:prop:e2}\textup{(iv)} and estimate its terms, for $m\le M_0$,
+$N_1=E_2/m\ge E_2/\mwlam$.  A small variable is $<2E_2/\mwlam^{12}$, so its
+$K_i=\lfloor N_1/q_i\rfloor\ge\lfloor\mwlam^{11}/2\rfloor\ge\mwlam^{10}$.  Both factors $f$, $z/f$ of a
+$Y$-divisible $z<2\mwlam^2E_2$ are at most $z/Y<2E_2/\mwlam^{14}$, so their $K_i\ge\lfloor\mwlam^{13}/2\rfloor\ge\mwlam^{10}$.
+Thus $\sum_{i=1}^{l}K_{l-i+1}^{-2^{-i}}\le l\,\mwlam^{-10/16}\le4\rsLo^{-25}$.  Next, $q_0<2\mwlam^2E_2$ gives
+$q_0^{1/2}/N_1\le\sqrt2\,\mwlam^{2}E_2^{-1/2}\le H^{-1/11}$ by \eqref{mw:E2big}; and $q_0\ge H^{1/5}\mwlam^{-12}$,
+because either $z_0$ is large, so $q_0>E_2/\mwlam^{12}\ge H^{1/5}\mwlam^{-12}$, or there is no large variable and
+$q_0=z_0\ge(UVE_3)^{1/3}\ge H^{2/9}\delta^{-2/9}\rsLo^{-20}\ge H^{1/5}$ by \eqref{mw:qbig} and $H\ge H_0(\delta)$ \textup{(}it suffices that
+$\delta\le H^{1/10}\rsLo^{-90}$\textup{)}.  Hence $q_0^{-1/2}\le\mwlam^6H^{-1/10}\le H^{-1/11}$.
+With $(j,q_0)^{1/2}\le J^{1/2}\le\rsLo^{10}$ and $1+\ln q_0\le3\rsLo$, the bracket in
+Proposition~\ref{mi:prop:e2}\textup{(iv)} is at most $c_l^{\omega(q_0)}\cdot6\rsLo^{11}H^{-1/11}$, where
+$6\rsLo^{11}H^{-1/11}\le1$, so its power $2^{-l}\ge1/16$ is at most its power $1/16$; and
+$c_l^{2^{-l}}\le2$ for $l\in\{2,3,4\}$ ($c_2^{1/4}=2$, $c_3^{1/8}=2^{11/16}$, $c_4^{1/16}=2^{7/16}$).  Therefore, for $0<|j|\le J$,
+\[
+  |\Theta|\le2\mnG_j\Bigl\{4\rsLo^{-25}+2^{\omega(z_0)}\bigl[6\rsLo^{11}H^{-1/11}\bigr]^{1/16}\Bigr\}
+  \le\mnG_j\bigl(8\rsLo^{-25}+2^{\omega(z_0)+1}H^{-1/200}\bigr),
+\]
+so $\sigma=8\rsLo^{-25}+2^{\omega(z_0)+1}H^{-1/200}$ is admissible and Lemma~\ref{mw:lem:Xi}\textup{(ii)} gives
+\[
+  |\Xi(d_1,u,v,e_3)|\ll\rsLp\rsLo^{-25}+\rsLp2^{\omega(z_0)}H^{-1/200}+\mwlam^{-1/3}+\rsLp/J
+  \ll\rsLo^{-7}+\rsLp\,2^{\omega(uve_3)}H^{-1/200}.
+\]
+By \eqref{mw:TB}, \eqref{mw:dy} and \eqref{mw:sum2}, the covered triples contribute to $T_{\mwB}(d_1)$ at most
+$\ll\rsLo^{-7}+\rsLp\rsLo^{3}H^{-1/200}\ll\rsLo^{-7}$.
+
+\emph{Exceptional triples.}  Here we use $|\Xi|\ll1$ (Lemma~\ref{mw:lem:Xi}\textup{(i)}).  An exceptional triple
+has two large variables $z_1,z_2$, of dyadic sizes $Z',Z''>H^{1/6}\ge Y^3$, which are $Y$-nearly prime; by
+Lemma~\ref{mw:lem:np} for each of them and \eqref{mw:dy} for the third variable, their total weight is
+\[
+  \sum_{\substack{(u,v,e_3)\in\mwB\\ z_1,z_2\ Y\text{-nearly prime}}}|b(u)b(v)b(e_3)|\ll\Bigl(\frac{16\ln\mwlam}{\ln H^{1/6}}\Bigr)^{2}\ll\frac{(\ln\rsLo)^2}{\rsLo^{2}} ,
+\]
+and there are at most three choices of the pair $\{z_1,z_2\}$.  So the exceptional triples contribute
+$X_{\mwB}\ll(\ln\rsLo)^2/\rsLo^2$, and only if two of the sides $U,V,E_3$ lie in $(E_2/\mwlam^{12},\mwlam^2E_2)$,
+as claimed.  Altogether $|T_{\mwB}(d_1)|\ll\rsLo^{-7}+X_{\mwB}$ in case (c).
+
+\emph{The count.}  For fixed $d_1$, a box with $X_{\mwB}\ne0$ is determined by $E_{\max}$ ($\ll\rsLo$ choices), the two large sides,
+each a power of $2$ in a window of ratio $\mwlam^{14}$ ($\ll\ln\mwlam\ll\ln\rsLo$ choices each), the fourth side,
+which lies in a window of ratio $16\rsLm\rsLp$ by the condition $H/(16d_1\rsLm)<UVE_2E_3\le H\rsLp/d_1$ ($\ll\ln\rsLo$ choices), and
+the assignment of roles ($\ll1$ choices).  This gives $\ll\rsLo(\ln\rsLo)^3$ boxes.
+\end{proof}
+
+\emph{What is counted, for each fixed $d_1$.}  Fix $d_1\mid\delta$.  The boxes counted are the quadruples
+$\mwB=(U,V,E_2,E_3)$ of powers of $2$ that contain some $\xi$ satisfying \eqref{mw:W} for this $d_1$; all of them have
+$H/(16d_1\rsLm)<UVE_2E_3\le H\rsLp/d_1$, a window of ratio $16\rsLm\rsLp$ that does not depend on $d_1$, which is why the
+counts $\ll\rsLo^3\ln\rsLo$ \textup{(}all boxes\textup{)} and $\ll\rsLo(\ln\rsLo)^3$ \textup{(}boxes with $X_\mwB\ne0$\textup{)} have absolute
+constants.  The bound $X_\mwB\ll(\ln\rsLo)^2/\rsLo^2$ does not involve $d_1$ either: it is the trivial bound
+$|\Xi(d_1,u,v,e_3)|\ll1$ of Lemma~\ref{mw:lem:Xi}\textup{(i)}, uniform in $d_1$, times the weight
+$\sum|b(u)b(v)b(e_3)|$ of the exceptional triples in $\mwB$, which depends only on the box.  The only use of the
+weaker condition $UVE_2E_3>H/(16\delta\rsLm)$, valid for every $d_1$, is in \eqref{mw:E2big} and \eqref{mw:qbig}.  The
+divisor $d_1$ enters the final bound only through the sum $\sum_{d_1\mid\delta}|a(d_1)|\le c_\delta$.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{3pt}
+\newcommand{\RR}{\raggedright\arraybackslash}
+\begin{tabular}{>{\RR}p{0.15\textwidth}>{\RR}p{0.17\textwidth}>{\RR}p{0.22\textwidth}>{\RR}p{0.22\textwidth}>{\RR}p{0.14\textwidth}}
+Case & Inner variable; modulus & Input; ranges & Saving $\sigma$; result & Large-$H$ conditions used\\\hline
+(a) $U\ge\mwlam^2(E_2E_3)^{1/2}$ \textup{(}or $V$\textup{)}
+ & $u$; $r=e_2e_3>\rsZz$ \textup{(}phase modulo $r$, coprimality modulo $rv$\textup{)}
+ & Prop.~\ref{mi:prop:u}\textup{(i)} \textup{(}Weil, via Lemma~\ref{lem:K0}\textup{)}; $N_1=U/m\ge\mwlam(E_2E_3)^{1/2}$, $m\le M_0$; no differencing
+ & $\sigma\le\rsLo^{-40}+12\cdot2^{\omega(rv)}\rsLo\mwlam^{-1}$; $|T_\mwB|\ll\rsLo^{-7}$, the binding term being $\rsLp/J$
+ & (H1) only\\
+(b) $E_2\ge\mwlam^2(UVE_3)^{1/2}$, \eqref{mw:UV}
+ & $e_2$; $q=uve_3>\rsZz$
+ & Prop.~\ref{mi:prop:e2}\textup{(ii)} \textup{(}Weil\textup{)}; $N_1=E_2/m\ge\mwlam(UVE_3)^{1/2}$; no differencing
+ & $\sigma\le\rsLo^{-40}+18\cdot2^{\omega(q)}\rsLo^{11}\mwlam^{-1}$; $|T_\mwB|\ll\rsLo^{-7}$
+ & (H1) only\\
+(c) covered: $E_2<\mwlam^2(UVE_3)^{1/2}$, \eqref{mw:UV}
+ & $e_2$; $q=q_0q_1\cdots q_l$, $q_0=z_0$, $l\in\{2,3,4\}$ \textup{(}Lemma~\ref{mw:lem:cover}\textup{)}
+ & Prop.~\ref{mi:prop:e2}\textup{(iv)} \textup{(}Lemma~\ref{lem:K}\textup{)}; $N_1\ge E_2/\mwlam$, $E_2\ge H^{1/5}$; $K_i\ge\mwlam^{10}$; $H^{1/5}\mwlam^{-12}\le q_0<2\mwlam^2E_2$, so $q_0^{1/2}/N_1,\,q_0^{-1/2}\le H^{-1/11}$
+ & $\sigma=8\rsLo^{-25}+2^{\omega(z_0)+1}H^{-1/200}$; contribution $\ll\rsLo^{-7}$
+ & (H1), (H5), (H6), (H7)\\
+(c) exceptional
+ & none \textup{(}trivial bound $|\Xi|\ll1$\textup{)}
+ & Lemma~\ref{mw:lem:np} for the two nearly prime large variables, $Z>H^{1/6}\ge Y^3$
+ & weight $\ll(\ln\rsLo)^2/\rsLo^2$ per box; $\ll\rsLo(\ln\rsLo)^3$ such boxes per $d_1$
+ & (H1), (H5), (H7)
+\end{tabular}
+\caption{Parameter audit for Proposition~\ref{mw:prop:box}.  Here $m\le M_0=\mwlam$, $Y=\mwlam^{16}$, and the
+conditions (H1)--(H7) are those of Section~\ref{mw:sec:H0}.  In every row the saving is obtained before the sum over
+the three outer variables, which costs at most $\rsLo^3$ by \eqref{mw:sum2}.}
+\label{mw:tab:audit}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{mn:thm}}
+
+Fix $d_1\mid\delta$.  By Proposition~\ref{mw:prop:box}, the $\ll\rsLo^{3}\ln\rsLo$ boxes meeting \eqref{mw:W} for $d_1$ contribute to
+$\sum_{\mwB}T_{\mwB}(d_1)$ at most $\ll\rsLo^{3}\ln\rsLo\cdot\rsLo^{-5}$ through the terms $\rsLo^{-5}$, and the $\ll\rsLo(\ln\rsLo)^{3}$
+boxes with $X_{\mwB}\ne0$ at most $\ll\rsLo(\ln\rsLo)^{3}\cdot(\ln\rsLo)^{2}\rsLo^{-2}$ through the terms $X_{\mwB}$, the latter with an
+absolute implied constant.  Summing over $d_1\mid\delta$ with the weights $|a(d_1)|$, whose sum is at most $c_\delta\ll\ln\ln3\delta$
+\textup{(}Section~\ref{ez:sec}\textup{)}, gives $|\Sigma_W|\ll(\ln\rsLo)^{5}/\rsLo$.  With Proposition~\ref{m3:prop}, \eqref{mn:four}, $|C|\le3$
+(Lemma~\ref{ez:lem:weights}) and Lemma~\ref{mn:lem:trunc} with $y=H^2$,
+\[
+  |R(H)|\ll\frac{(\ln\rsLo)^{5}}{\rsLo}+\rsLo^{-3/2}+\frac{\rsLo^{12}}{H}\ll\frac{(\ln\ln H)^{5}}{\ln H}
+  \qquad(H\ge H_0(\delta)).\qed
+\]
+
+\subsection{The threshold $H_0(\delta)$}\label{mw:sec:H0}
+
+The conditions ``$H\ge H_0(\delta)$'' in Sections~\ref{mn:sec} and \ref{mw:sec} stand for the following, with
+$\rsLo=\ln H$ and the parameters \eqref{mn:params}, \eqref{mw:params}.  Below $H_0(\delta)$ the theorem is trivial, so
+any $H_0(\delta)$ for which they all hold will do.
+\begin{enumerate}
+\item[(H1)] $H\ge\max(3,\delta)$: Lemmas~\ref{ez:lem:bars}\textup{(iii)}, \ref{mn:lem:trunc}, \ref{mw:lem:Xi}, and
+  the bounds $\sum_j\Gamma_j\ll\rsLp$ via Lemma~\ref{mi:lem:g}\textup{(iv)}.
+\item[(H2)] $\delta\rsZz^2\rsLm=\delta\rsLo^{125}\le H$: Proposition~\ref{ez:prop:final}, used in \eqref{mn:four}.
+\item[(H3)] $\delta\rsLm\rsZz=\delta\rsLo^{65}\le H^{1/2}$: in the proof of Proposition~\ref{m3:prop}, so that
+  $N_1\ge Z_1/m\ge1$ for $m\le M_1$ \textup{(}$\Sigma_\pm$\textup{)} and $X\ge H^{1/4}$ \textup{(}$\Sigma_0$\textup{)}.
+\item[(H4)] $\delta\le H^{2/3}\rsLo^{-230}$: the last inequalities for $\Sigma_\pm$ and $\Sigma_0$ in that proof, which
+  carry the factors $\delta H^{-2/3}$ and $\delta^{1/2}H^{-1/3}$, and the term $\delta\rsLo^{73}/H$ of \eqref{ez:Errbound}.
+\item[(H5)] $16\delta\rsLo^{165}\le H^{1/5}$: inequality \eqref{mw:E2big}, since by \eqref{mw:UV}
+  $E_2^4>H/(16\delta\rsLm\mwlam^4)$.
+\item[(H6)] $\delta\le H^{1/10}\rsLo^{-90}$: the lower bound $q_0\ge H^{1/5}$ from \eqref{mw:qbig} in case \textup{(c)}
+  when there is no large variable.
+\item[(H7)] absolute conditions on $\rsLo$ alone: $\rsLo\ge16^{1/5}$ \textup{(}for \eqref{mw:qbig}\textup{)},
+  $\rsLo^{480}<H^{1/30}$ \textup{(}so $H^{1/5}\mwlam^{-12}>H^{1/6}$\textup{)}, $\rsLo^{1920}\le H^{1/6}$ \textup{(}so $H^{1/6}\ge Y^3$\textup{)},
+  $\mwlam^6H^{-1/10}\le H^{-1/11}$, $\sqrt2\,\mwlam^2H^{-1/10}\le H^{-1/11}$, $6\rsLo^{11}H^{-1/11}\le1$ and
+  $2\,[6\rsLo^{11}H^{-1/11}]^{1/16}\le2H^{-1/200}$ in case \textup{(c)}, $\rsZz,\rsLp\le H$, and the absorption of fixed
+  powers of $\rsLo$ in the final $\ll$'s.  The most demanding is $\mwlam^6\le H^{1/110}$, which holds for
+  $\rsLo\ge3.4\cdot10^5$; the others need $\rsLo\ge1.8\cdot10^5$ or less.
+\end{enumerate}
+For fixed $\delta$, (H1)--(H6) hold for all large $H$, and (H6) implies (H2)--(H5) once $\rsLo$ is large.  So for fixed
+$\delta$ one may take $H_0(\delta)=\exp(\max(L^*,L^*_\delta))$, with $L^*\approx3.4\cdot10^5$ from (H7) and $L^*_\delta$ the least
+$\rsLo$ beyond which $\delta\le H^{1/10}\rsLo^{-90}$.
+
+\emph{Which constants are absolute.}  Once (H1)--(H7) hold, the following have absolute implied constants: all of
+Section~\ref{lk:sec}; Lemma~\ref{mw:lem:np}; Lemma~\ref{mw:lem:Xi}\textup{(i)}; the bound for $X_\mwB$ and both box counts
+in Proposition~\ref{mw:prop:box}.  The following depend on $\delta$: the sum $\sum_{d_1\mid\delta}|a(d_1)|\le c_\delta\ll\ln\ln3\delta$;
+the constant of Lemma~\ref{mn:lem:k}\textup{(i)}, through the factors $1+q^{-2/3}$ for the primes $q\mid2\delta$ in its proof
+\textup{(}so it is $\delta^{o(1)}$\textup{)}; and the polynomial factors $\delta$, $\delta^{1/2}$ named in (H4).  Whether every other
+implied constant in Sections~\ref{rs:sec}--\ref{mw:sec} is uniform in $\delta$ has not been checked line by line; see
+Remark~\ref{pp:rem:unif}.

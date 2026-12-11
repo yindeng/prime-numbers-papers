@@ -1,0 +1,15 @@
+Exp 724 pre-registration. Written after the exploration in explore724.txt (n in [10^5, 2*10^6],
+20,000 samples, seed 1) and before any alpha(n) mod 11 with n > 2*10^6 was computed in this experiment.
+
+Objects: alpha(n) mod 11 (lib mockf, n <= 2*10^7); N = 24n - 1, squarefree, 11 does not divide N, (-N | 11) = -1
+(exp 705's non-square class). s(N) = 2-isogeny Selmer bound of the twist of 66a by -N (sel724.py).
+Z(group) = 11 * (share of alpha(n) = 0 mod 11 in the group); exp 705's statistic.
+Run: python3 sel724.py a11.bin 2000001 20000000 40000 724   (exp 705's fresh range; 40,000 samples, seed 724).
+
+Exploration: Z(s = 0) = 0.84, Z(s = 2) = 1.38, Z(s = 4) = 2.2; inside each omega(N) = 2, 3, 4, Z(s >= 2) > Z(s = 0).
+
+P1. Z(s = 0) < 1 and Z(s >= 2) > 1, each more than 3 standard errors from 1 (binomial se = 11*sqrt(z(1-z)/n), z = share).
+P2. For each omega(N) = 2, 3, 4: Z(s >= 2) > Z(s = 0) (3 of 3).
+P3. Z(s >= 2) - Z(s = 0) >= 0.25.
+P4. s(N) is even for every sampled N (root number +1 for all these twists; a parity check of the code).
+Pass/fail per P as stated.

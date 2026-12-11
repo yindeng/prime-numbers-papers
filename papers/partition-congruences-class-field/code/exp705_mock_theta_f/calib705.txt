@@ -1,0 +1,139 @@
+# om705: alpha(n) mod l, n in (200000, 2000000]; Z = l * zero share; omega capped at 5
+l= 5 e=-1 sqf    omega=1 count   159764 zeros   32334 Z 1.0119 se 0.0050
+l= 5 e=-1 sqf    omega=2 count   302577 zeros   61983 Z 1.0243 se 0.0037
+l= 5 e=-1 sqf    omega=3 count   180307 zeros   37736 Z 1.0464 se 0.0048
+l= 5 e=-1 sqf    omega=4 count    38745 zeros    8785 Z 1.1337 se 0.0106
+l= 5 e=-1 sqf    omega=5 count     2534 zeros     717 Z 1.4148 se 0.0447
+l= 5 e=-1 nonsqf omega=1 count        2 zeros       1 Z 2.5000 se 1.7678
+l= 5 e=-1 nonsqf omega=2 count    13656 zeros    5606 Z 2.0526 se 0.0210
+l= 5 e=-1 nonsqf omega=3 count    17555 zeros    7606 Z 2.1663 se 0.0187
+l= 5 e=-1 nonsqf omega=4 count     4690 zeros    2216 Z 2.3625 se 0.0364
+l= 5 e=-1 nonsqf omega=5 count      170 zeros      87 Z 2.5588 se 0.1917
+l= 5 e=+1 sqf    omega=1 count   159392 zeros   31769 Z 0.9966 se 0.0050
+l= 5 e=+1 sqf    omega=2 count   303447 zeros   60439 Z 0.9959 se 0.0036
+l= 5 e=+1 sqf    omega=3 count   179710 zeros   35895 Z 0.9987 se 0.0047
+l= 5 e=+1 sqf    omega=4 count    38917 zeros    7674 Z 0.9859 se 0.0101
+l= 5 e=+1 sqf    omega=5 count     2474 zeros     512 Z 1.0348 se 0.0407
+l= 5 e=+1 nonsqf omega=1 count        4 zeros       0 Z 0.0000 se 0.0000
+l= 5 e=+1 nonsqf omega=2 count    13537 zeros    2635 Z 0.9733 se 0.0170
+l= 5 e=+1 nonsqf omega=3 count    17563 zeros    3495 Z 0.9950 se 0.0151
+l= 5 e=+1 nonsqf omega=4 count     4765 zeros     991 Z 1.0399 se 0.0294
+l= 5 e=+1 nonsqf omega=5 count      191 zeros      33 Z 0.8639 se 0.1368
+l= 7 e=-1 sqf    omega=1 count   159467 zeros   22977 Z 1.0086 se 0.0062
+l= 7 e=-1 sqf    omega=2 count   312763 zeros   44750 Z 1.0016 se 0.0044
+l= 7 e=-1 sqf    omega=3 count   195849 zeros   29304 Z 1.0474 se 0.0056
+l= 7 e=-1 sqf    omega=4 count    46490 zeros    8513 Z 1.2818 se 0.0126
+l= 7 e=-1 sqf    omega=5 count     3539 zeros     957 Z 1.8929 se 0.0523
+l= 7 e=-1 nonsqf omega=1 count        5 zeros       0 Z 0.0000 se 0.0000
+l= 7 e=-1 nonsqf omega=2 count    18764 zeros    3174 Z 1.1841 se 0.0192
+l= 7 e=-1 nonsqf omega=3 count    26008 zeros    4561 Z 1.2276 se 0.0165
+l= 7 e=-1 nonsqf omega=4 count     8103 zeros    1797 Z 1.5524 se 0.0323
+l= 7 e=-1 nonsqf omega=5 count      440 zeros     160 Z 2.5455 se 0.1605
+l= 7 e=+1 sqf    omega=1 count   159689 zeros   22728 Z 0.9963 se 0.0061
+l= 7 e=+1 sqf    omega=2 count   312267 zeros   45017 Z 1.0091 se 0.0044
+l= 7 e=+1 sqf    omega=3 count   196388 zeros   27745 Z 0.9889 se 0.0055
+l= 7 e=+1 sqf    omega=4 count    46245 zeros    6561 Z 0.9931 se 0.0114
+l= 7 e=+1 sqf    omega=5 count     3557 zeros     508 Z 0.9997 se 0.0411
+l= 7 e=+1 nonsqf omega=2 count    18652 zeros    2712 Z 1.0178 se 0.0181
+l= 7 e=+1 nonsqf omega=3 count    26015 zeros    3674 Z 0.9886 se 0.0151
+l= 7 e=+1 nonsqf omega=4 count     8165 zeros    1116 Z 0.9568 se 0.0266
+l= 7 e=+1 nonsqf omega=5 count      450 zeros      66 Z 1.0267 se 0.1167
+l=11 e=-1 sqf    omega=1 count   159418 zeros   13819 Z 0.9535 se 0.0078
+l=11 e=-1 sqf    omega=2 count   321553 zeros   30764 Z 1.0524 se 0.0057
+l=11 e=-1 sqf    omega=3 count   211728 zeros   22834 Z 1.1863 se 0.0074
+l=11 e=-1 sqf    omega=4 count    54644 zeros    6749 Z 1.3586 se 0.0155
+l=11 e=-1 sqf    omega=5 count     4950 zeros     705 Z 1.5667 se 0.0546
+l=11 e=-1 nonsqf omega=1 count        3 zeros       0 Z 0.0000 se 0.0000
+l=11 e=-1 nonsqf omega=2 count    21892 zeros    3427 Z 1.7220 se 0.0270
+l=11 e=-1 nonsqf omega=3 count    31881 zeros    6130 Z 2.1151 se 0.0243
+l=11 e=-1 nonsqf omega=4 count    11277 zeros    2415 Z 2.3557 se 0.0425
+l=11 e=-1 nonsqf omega=5 count      836 zeros     169 Z 2.2237 se 0.1528
+l=11 e=+1 sqf    omega=1 count   159738 zeros   14613 Z 1.0063 se 0.0079
+l=11 e=+1 sqf    omega=2 count   321224 zeros   29182 Z 0.9993 se 0.0056
+l=11 e=+1 sqf    omega=3 count   211872 zeros   19509 Z 1.0129 se 0.0069
+l=11 e=+1 sqf    omega=4 count    54629 zeros    4890 Z 0.9846 se 0.0134
+l=11 e=+1 sqf    omega=5 count     4890 zeros     439 Z 0.9875 se 0.0450
+l=11 e=+1 nonsqf omega=1 count        3 zeros       0 Z 0.0000 se 0.0000
+l=11 e=+1 nonsqf omega=2 count    21570 zeros    1932 Z 0.9853 se 0.0214
+l=11 e=+1 nonsqf omega=3 count    32024 zeros    2905 Z 0.9978 se 0.0177
+l=11 e=+1 nonsqf omega=4 count    11380 zeros    1035 Z 1.0004 se 0.0296
+l=11 e=+1 nonsqf omega=5 count      852 zeros      67 Z 0.8650 se 0.1014
+l=13 e=-1 sqf    omega=1 count   159569 zeros   12393 Z 1.0097 se 0.0087
+l=13 e=-1 sqf    omega=2 count   323854 zeros   24941 Z 1.0012 se 0.0061
+l=13 e=-1 sqf    omega=3 count   216173 zeros   17015 Z 1.0232 se 0.0075
+l=13 e=-1 sqf    omega=4 count    57124 zeros    4589 Z 1.0443 se 0.0148
+l=13 e=-1 sqf    omega=5 count     5373 zeros     443 Z 1.0718 se 0.0488
+l=13 e=-1 nonsqf omega=1 count        2 zeros       0 Z 0.0000 se 0.0000
+l=13 e=-1 nonsqf omega=2 count    22329 zeros    1493 Z 0.8692 se 0.0217
+l=13 e=-1 nonsqf omega=3 count    33205 zeros    3251 Z 1.2728 se 0.0212
+l=13 e=-1 nonsqf omega=4 count    12179 zeros    1617 Z 1.7260 se 0.0400
+l=13 e=-1 nonsqf omega=5 count      961 zeros     174 Z 2.3538 se 0.1615
+l=13 e=+1 sqf    omega=1 count   159587 zeros   12302 Z 1.0021 se 0.0087
+l=13 e=+1 sqf    omega=2 count   323727 zeros   24951 Z 1.0020 se 0.0061
+l=13 e=+1 sqf    omega=3 count   216474 zeros   16628 Z 0.9986 se 0.0074
+l=13 e=+1 sqf    omega=4 count    56849 zeros    4441 Z 1.0155 se 0.0146
+l=13 e=+1 sqf    omega=5 count     5461 zeros     415 Z 0.9879 se 0.0466
+l=13 e=+1 nonsqf omega=1 count        4 zeros       0 Z 0.0000 se 0.0000
+l=13 e=+1 nonsqf omega=2 count    22277 zeros    1785 Z 1.0417 se 0.0236
+l=13 e=+1 nonsqf omega=3 count    33284 zeros    2545 Z 0.9940 se 0.0189
+l=13 e=+1 nonsqf omega=4 count    12132 zeros     914 Z 0.9794 se 0.0312
+l=13 e=+1 nonsqf omega=5 count      975 zeros      73 Z 0.9733 se 0.1096
+l=17 e=-1 sqf    omega=1 count   159693 zeros    9463 Z 1.0074 se 0.0100
+l=17 e=-1 sqf    omega=2 count   326834 zeros   19469 Z 1.0127 se 0.0070
+l=17 e=-1 sqf    omega=3 count   222148 zeros   13312 Z 1.0187 se 0.0086
+l=17 e=-1 sqf    omega=4 count    60358 zeros    3684 Z 1.0376 se 0.0166
+l=17 e=-1 sqf    omega=5 count     6064 zeros     399 Z 1.1186 se 0.0541
+l=17 e=-1 nonsqf omega=1 count        2 zeros       0 Z 0.0000 se 0.0000
+l=17 e=-1 nonsqf omega=2 count    23024 zeros    1384 Z 1.0219 se 0.0266
+l=17 e=-1 nonsqf omega=3 count    34629 zeros    2522 Z 1.2381 se 0.0237
+l=17 e=-1 nonsqf omega=4 count    13180 zeros    1077 Z 1.3892 se 0.0406
+l=17 e=-1 nonsqf omega=5 count     1127 zeros      89 Z 1.3425 se 0.1366
+l=17 e=+1 sqf    omega=1 count   159463 zeros    9336 Z 0.9953 se 0.0100
+l=17 e=+1 sqf    omega=2 count   327175 zeros   19309 Z 1.0033 se 0.0070
+l=17 e=+1 sqf    omega=3 count   222205 zeros   13160 Z 1.0068 se 0.0085
+l=17 e=+1 sqf    omega=4 count    60238 zeros    3487 Z 0.9841 se 0.0162
+l=17 e=+1 sqf    omega=5 count     6065 zeros     387 Z 1.0847 se 0.0534
+l=17 e=+1 nonsqf omega=1 count        4 zeros       0 Z 0.0000 se 0.0000
+l=17 e=+1 nonsqf omega=2 count    22811 zeros    1425 Z 1.0620 se 0.0272
+l=17 e=+1 nonsqf omega=3 count    34757 zeros    2038 Z 0.9968 se 0.0214
+l=17 e=+1 nonsqf omega=4 count    13189 zeros     758 Z 0.9770 se 0.0345
+l=17 e=+1 nonsqf omega=5 count     1152 zeros      58 Z 0.8559 se 0.1095
+l=19 e=-1 sqf    omega=1 count   159402 zeros    8331 Z 0.9930 se 0.0106
+l=19 e=-1 sqf    omega=2 count   328412 zeros   17541 Z 1.0148 se 0.0075
+l=19 e=-1 sqf    omega=3 count   223934 zeros   12385 Z 1.0508 se 0.0092
+l=19 e=-1 sqf    omega=4 count    61625 zeros    3565 Z 1.0991 se 0.0179
+l=19 e=-1 sqf    omega=5 count     6286 zeros     406 Z 1.2272 se 0.0589
+l=19 e=-1 nonsqf omega=1 count        6 zeros       0 Z 0.0000 se 0.0000
+l=19 e=-1 nonsqf omega=2 count    23234 zeros    1260 Z 1.0304 se 0.0282
+l=19 e=-1 nonsqf omega=3 count    35081 zeros    2134 Z 1.1558 se 0.0242
+l=19 e=-1 nonsqf omega=4 count    13430 zeros    1120 Z 1.5845 se 0.0453
+l=19 e=-1 nonsqf omega=5 count     1222 zeros     106 Z 1.6481 se 0.1530
+l=19 e=+1 sqf    omega=1 count   159754 zeros    8537 Z 1.0153 se 0.0107
+l=19 e=+1 sqf    omega=2 count   327776 zeros   17268 Z 1.0010 se 0.0074
+l=19 e=+1 sqf    omega=3 count   224560 zeros   11946 Z 1.0107 se 0.0090
+l=19 e=+1 sqf    omega=4 count    61335 zeros    3281 Z 1.0164 se 0.0173
+l=19 e=+1 sqf    omega=5 count     6297 zeros     348 Z 1.0500 se 0.0547
+l=19 e=+1 nonsqf omega=2 count    22937 zeros    1189 Z 0.9849 se 0.0278
+l=19 e=+1 nonsqf omega=3 count    35210 zeros    1821 Z 0.9826 se 0.0224
+l=19 e=+1 nonsqf omega=4 count    13580 zeros     723 Z 1.0116 se 0.0366
+l=19 e=+1 nonsqf omega=5 count     1183 zeros      64 Z 1.0279 se 0.1250
+l=23 e=-1 sqf    omega=1 count   159545 zeros    6854 Z 0.9881 se 0.0117
+l=23 e=-1 sqf    omega=2 count   329809 zeros   14458 Z 1.0083 se 0.0082
+l=23 e=-1 sqf    omega=3 count   227189 zeros   10011 Z 1.0135 se 0.0099
+l=23 e=-1 sqf    omega=4 count    63267 zeros    2893 Z 1.0517 se 0.0191
+l=23 e=-1 sqf    omega=5 count     6682 zeros     321 Z 1.1049 se 0.0602
+l=23 e=-1 nonsqf omega=1 count        2 zeros       0 Z 0.0000 se 0.0000
+l=23 e=-1 nonsqf omega=2 count    23315 zeros    2804 Z 2.7661 se 0.0490
+l=23 e=-1 nonsqf omega=3 count    35888 zeros    4199 Z 2.6911 se 0.0390
+l=23 e=-1 nonsqf omega=4 count    13924 zeros    1552 Z 2.5636 se 0.0613
+l=23 e=-1 nonsqf omega=5 count     1248 zeros     137 Z 2.5248 se 0.2035
+l=23 e=+1 sqf    omega=1 count   159611 zeros    7083 Z 1.0207 se 0.0119
+l=23 e=+1 sqf    omega=2 count   329778 zeros   14517 Z 1.0125 se 0.0082
+l=23 e=+1 sqf    omega=3 count   227405 zeros    9847 Z 0.9959 se 0.0098
+l=23 e=+1 sqf    omega=4 count    63103 zeros    2790 Z 1.0169 se 0.0188
+l=23 e=+1 sqf    omega=5 count     6664 zeros     290 Z 1.0009 se 0.0575
+l=23 e=+1 nonsqf omega=1 count        3 zeros       0 Z 0.0000 se 0.0000
+l=23 e=+1 nonsqf omega=2 count    23141 zeros     987 Z 0.9810 se 0.0306
+l=23 e=+1 nonsqf omega=3 count    35794 zeros    1621 Z 1.0416 se 0.0253
+l=23 e=+1 nonsqf omega=4 count    14071 zeros     603 Z 0.9856 se 0.0393
+l=23 e=+1 nonsqf omega=5 count     1300 zeros      55 Z 0.9731 se 0.1284

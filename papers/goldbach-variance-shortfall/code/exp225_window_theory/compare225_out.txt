@@ -1,0 +1,15 @@
+# primelab commit 1591ef13ddfd22cf0d8a46dc8d9e8b350485825e
+log(2/pi) - gamma = -1.0288; 2 - pi^2/6 = 0.3551
+N1 | e(N) zeros | far_steady | far exact (exp 223) | exact - steady | B | B + far_steady | D173 measured | measured - (B + far_steady)
+    500000 | 0.115 | -0.0155 | -0.0252 | -0.0097 | +0.0259 | +0.0104 | +0.0056 | -0.0048
+   1000000 | 0.296 | -0.0161 | -0.0143 | +0.0018 | +0.0260 | +0.0099 | +0.0226 | +0.0127
+   2000000 | 0.295 | -0.0145 | -0.0249 | -0.0104 | +0.0259 | +0.0115 | +0.0038 | -0.0077
+   3000000 | 0.298 | -0.0137 | -0.0148 | -0.0012 | +0.0259 | +0.0122 | +0.0227 | +0.0105
+   4000000 | 0.199 | -0.0121 | -0.0080 | +0.0041 | +0.0258 | +0.0136 | +0.0310 | +0.0174
+  mean over 5 heights: exact far - steady -0.0031 (sd 0.0066); measured D173 - (B + steady) +0.0056 (sd 0.0111)
+Forecast (no counting): far_steady with e from zeros, and its long-run mean (e = 0.1875):
+  N1 = 1e+07: far_steady -0.0122 (e = 0.376); long-run mean -0.0106
+  N1 = 3e+07: far_steady -0.0108 (e = 0.392); long-run mean -0.0092
+  N1 = 1e+08: far_steady -0.0080 (e = 0.194); long-run mean -0.0080
+  N1 = 1e+09: far_steady -0.0072 (e = 0.385); long-run mean -0.0062
+  N1 = 1e+12: far_steady n/a; long-run mean -0.0034

@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{conjecture}[proposition]{Conjecture}\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Sing}{\mathfrak S}
+\emergencystretch=2em
+\title{Prime factors of shifted primes at finite height:\\ an extra-factor law and a second-order term in Pomerance's density\\
+\large Draft 1 (not refereed; heuristic and numerical)}
+\author{Yindeng Jiang}
+\date{November 9, 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+For a fixed shift $a\neq0$ and primes $p$, we study the number of prime factors of $p+a$ and the size of its largest prime factor
+at heights we can compute ($10^{9}$--$10^{18}$). Everything follows from one object: the Hardy--Littlewood probability that $m-a$ is
+prime, given the factorisation of $m$. Its Dirichlet series differs from that of random integers by a local factor $T_a(s,w)$. Three
+consequences, each checked against complete counts with predictions registered before the data:
+(i) $\Omega(p+2)$ is distributed as $\Omega$ of a random odd number of the same size plus independent Bernoulli$(1/(\ell-1)^2)$ ``extra''
+prime factors, each costing $\log\ell$ of the size; this predicts the mean shift $\sum_\ell(\ell-1)^{-2}-\sum_\ell\log\ell/(\ell-1)^2/\log x$ to $10^{-4}$;
+(ii) the share of $p$ with $P^+(p+a)>p^c$ is
+\[
+\delta_a(c)=\log\frac1c+\frac{K_a}{\log x}+O\Bigl(\frac1{\log^2x}\Bigr)\qquad(\tfrac12\le c\lesssim0.85),\qquad
+K_a=\gamma-\sum_{\ell}\frac{\log\ell}{(\ell-1)^2}+\sum_{\ell\mid a}\frac{\ell\log\ell}{(\ell-1)^2},
+\]
+the first term being Pomerance's conjecture and $\sum_\ell\log\ell/(\ell-1)^2=1.2269688\ldots$; the constant is negative for $a=\pm1$
+($-0.650$) and reaches $+2.44$ for $a=210$, and seven shifts at three heights follow it with nothing fitted;
+(iii) the mean of $\Omega(p+a)$ splits exactly into a part reachable by Bombieri--Vinogradov and the share $\delta_a(\frac12)$, whose proven range is
+$[\frac12,1]$ and whose measured value is $\log2+0.7365/\log x$ to within $0.002/\log x$ ($a=2$). At order $1/\log x$ the share depends on
+prime-pair counts with fixed small cofactors, the twin-prime count among them, so we do not expect the $K_a$ term to follow from
+Elliott--Halberstam.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/shifted-prime-factors/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{Introduction}
+
+\paragraph{What is known.} Let $\Omega$, $\omega$ count prime factors with and without multiplicity and $P^+(n)$ be the largest prime factor.
+For shifted primes $p+a$ the normal order of $\omega$ is $\log\log p$ (Erd\H{o}s~\cite{E35}), the Erd\H{o}s--Kac law holds (Halberstam~\cite{H56}),
+and Hardy--Ramanujan type upper bounds hold for each $k$ (Timofeev~\cite{T95}, uniformly Ford~\cite{F21}); the matching lower bound is ``not known for
+any $k$'' \cite{F21}: $k=1$ is the twin-prime problem. For the largest prime factor, Pomerance~\cite{P80} conjectured that
+$\#\{p\le x:P^+(p+a)>x^c\}\sim(1-\rho(1/c))\pi(x)$, the random-integer law ($=\log(1/c)$ for $c\ge\frac12$); it follows from the
+Elliott--Halberstam conjecture (EH)~\cite{W18,Wu20}. Unconditionally the share at $c=\frac12$ is at least $\frac12$ (Goldfeld~\cite{G69}),
+at least $1-c$ for $\frac14\le c\le\frac12$ \cite{LMP15}, only ``infinitely often'' above $c\approx0.68$ \cite{BH98,Li25}, and at most
+$3.5\log(1/c)$ for $c\ge0.75$ \cite{DW25}. A literature search (see Section~\ref{sec:limits}) found no numerical tabulation of either
+distribution and no second-order term.
+
+\paragraph{What we add.} A single heuristic, the Hardy--Littlewood (HL) chance that $m-a$ is prime given the factorisation of $m$,
+summed over all $m$, predicts every count we measured: the law of $\Omega(p+2)$ and $\omega(p+2)$ for every $k$ to $10^{11}$
+(73 cells) and in windows at $10^{12}$--$10^{18}$ (102 cells), and the law of $P^+(p+a)$ for seven shifts (136 cells), never off by more
+than $2.2$ standard deviations. Writing the same weight as a Dirichlet series gives closed forms for the structure behind these
+counts (Sections~\ref{sec:omega}--\ref{sec:lpf}). All statements about primes are conjectures; the evidence is the data.
+
+\paragraph{Method of testing.} Counts come from a segmented sieve over $p$ and $p+a$ (program \url{lib/primelab/shiftlaw}), in windows
+$p\in(x_0,x_0+2\cdot10^9]$ ($5$--$7\cdot10^7$ primes each) or cumulatively to $10^{11}$. For each test the model values and the
+predictions were written down before the data run; the registration files \cite[exps.~232, 235--237]{nb} record the tolerances.
+
+\section{The Hardy--Littlewood weight and its local factors}\label{sec:weight}
+
+For a prime $\ell$ and $m$ uniform in $\mathbb Z_\ell$ with $n=m-a$, the chance that $\ell\nmid n$ given whether $\ell\mid m$, divided by
+$1-1/\ell$, is
+\[
+\beta_\ell(0)=\begin{cases}\frac{\ell(\ell-2)}{(\ell-1)^2},&\ell\nmid a,\\ \frac{\ell}{\ell-1},&\ell\mid a,\end{cases}\qquad
+\beta_\ell(1)=\begin{cases}\frac{\ell}{\ell-1},&\ell\nmid a,\\ 0,&\ell\mid a,\end{cases}
+\]
+for $\ell\nmid m$ and $\ell\mid m$ respectively. The HL weight of $m$ is $W_a(m)=\prod_\ell\beta_\ell(\mathbf 1_{\ell\mid m})$:
+\[
+W_a(m)=\Sing_a\prod_{\ell\mid m,\ \ell\nmid a,\ \ell>2}\frac{\ell-1}{\ell-2},\qquad
+\Sing_a=2C_2\prod_{\ell\mid a,\ \ell>2}\frac{\ell-1}{\ell-2},
+\]
+when $m\equiv1+a\bmod2$ and no odd prime dividing $a$ divides $m$, and zero otherwise, $C_2=\prod_{\ell>2}(1-(\ell-1)^{-2})$. The model is: $n=m-a$ is prime with probability $W_a(m)/\log n$.
+For $k=1$ ($m$ prime) and $a=2$ it is the twin-prime conjecture summed over the primes $m$.
+Its Dirichlet series with a dial $w$ on $\Omega$, $\sum_mW_a(m)w^{\Omega(m)}m^{-s}$, divided by $\prod_\ell(1-w\ell^{-s})^{-1}$ (the
+same series for all integers), has local factors
+\[
+R_\ell(s,w)=\frac{\beta_\ell(0)+\beta_\ell(1)\,w\ell^{-s}/(1-w\ell^{-s})}{(1-w\ell^{-s})^{-1}}=\beta_\ell(0)\,(1-w\ell^{-s})+\beta_\ell(1)\,w\ell^{-s}.
+\]
+For $\ell\nmid a$ odd this is $(1-c_\ell)\bigl(1+\frac{w\ell^{-s}}{\ell-2}\bigr)$ with $c_\ell=(\ell-1)^{-2}$, and at $s=1$
+\begin{equation}\label{eq:T}
+R_\ell(1,w)=1-c_\ell+c_\ell w .
+\end{equation}
+Three numbers come out of $R_\ell$: its $w$-dependence at $s=1$ (the law of $\Omega$, Section~\ref{sec:omega}), and its
+$s$-derivative at $s=1$, $w=1$:
+\begin{equation}\label{eq:Rprime}
+\partial_sR_\ell(1,1)=\bigl(\beta_\ell(0)-\beta_\ell(1)\bigr)\frac{\log\ell}{\ell}=\begin{cases}-\log\ell/(\ell-1)^2,&\ell\nmid a,\\ +\log\ell/(\ell-1),&\ell\mid a,\end{cases}
+\end{equation}
+which drives the size corrections in Sections~\ref{sec:omega} and~\ref{sec:lpf}.
+
+\section{The number of prime factors of $p+2$}\label{sec:omega}
+
+\paragraph{Every $k$.} Let $P_k(x)=\#\{p\le x:\Omega(p+2)=k\}$ and
+\[M_k(x)=\sum_{5\le m\le x+2,\ m\ \rm odd,\ \Omega(m)=k}\frac{W_2(m)}{\log(m-2)}.\]
+To $10^{11}$, $|P_k-M_k|\le1.5\sqrt{M_k}$ in all 73 cells ($k\le20$, $\Omega$ and $\omega$, $x=10^9,10^{10},10^{11}$); the
+$\chi^2$ per cell is $0.3$--$0.6$, sub-Poisson as expected for prime counts \cite[exp.~232]{nb}. At $10^{11}$ the counts run from
+$224\,376\,048$ ($k=1$, the twin primes) to $12$ ($k=20$). The Erd\H{o}s--Kac normal law over-predicts $k=1$ by $95\%$ at
+these heights ($\log\log10^{11}=3.23$).
+
+\paragraph{The extra-factor law.} By \eqref{eq:T}, at leading order the generating function of $\Omega(p+2)$ is that of a random odd
+number of the same size times $T(w)=\prod_{\ell>2}(1-c_\ell+c_\ell w)$, the probability generating function of a sum of independent
+Bernoulli$(c_\ell)$ variables:
+\begin{conjecture}[extra-factor law]\label{conj:extra}
+At fixed size $x$, $\Omega(p+2)\overset{d}{\approx}\Omega(\text{random odd } m\approx x)+\sum_{\ell>2}B_\ell$, $B_\ell\sim\mathrm{Bernoulli}((\ell-1)^{-2})$ independent,
+to leading order; each extra factor $\ell$ divides the cofactor's size by $\ell$. In particular
+\[
+\mathbb E\,\Omega(p+2)-\mathbb E\,\Omega(m)=\sum_{\ell>2}\frac1{(\ell-1)^2}-\frac{1}{\log x}\sum_{\ell>2}\frac{\log\ell}{(\ell-1)^2}+O\Bigl(\frac1{\log^2x}\Bigr)
+=0.375065-\frac{0.533822}{\log x}+\dots
+\]
+\end{conjecture}
+The kernel is $t_0=C_2=0.6602$, $t_1=0.3060$, $t_2=0.0325$, $t_3=0.0013$. The size term is \eqref{eq:Rprime} at $w=1$: an extra
+factor $\ell$ lowers the cofactor's $\log\log$ by $\log\ell/\log x$.
+
+\begin{table}[ht]\centering\footnotesize
+\begin{tabular}{lcccc}\toprule
+window $p\in(x_0,x_0+2\cdot10^9]$ & $10^{12}$ & $10^{14}$ & $10^{16}$ & $10^{18}$\\\midrule
+mean shift, data & 0.35587 & 0.35860 & 0.36065 & 0.36226\\
+mean shift, Conj.~\ref{conj:extra} & 0.35575 & 0.35851 & 0.36058 & 0.36219\\
+variance shift, data / law & 0.2570 / 0.2553 & 0.2648 / 0.2628 & 0.2696 / 0.2684 & 0.2736 / 0.2728\\
+skewness of $\Omega(p+2)$ & $+0.627$ & $+0.614$ & $+0.602$ & $+0.592$\\
+HL model: cells, max $|z|$ & 24, 2.02 & 25, 1.64 & 26, 1.74 & 26, 0.89\\\bottomrule
+\end{tabular}
+\caption{The law of $\Omega(p+2)$ at fixed size \cite[exp.~235]{nb}. ``Shift'' is relative to random odd numbers of the same size.
+The variance law is $\sum c_\ell(1-c_\ell)-(3\sum c_\ell\log\ell-2\sum c_\ell^2\log\ell)/\log x$ (approximate derivation).}\label{tab:omega}
+\end{table}
+
+Without the size cost, the convolution of the odd-number law with $(t_j)$ is within $1\%$ for $k\le5$ ($80$--$87\%$ of the primes) and
+overshoots the tail by $6\%$ ($10^{12}$) to $3\%$ ($10^{18}$) at $k=8$; the exact sum $M_k$ has no such error. The ratio of the law of
+$\Omega(p+2)$ to that of random odd numbers runs from $T(0)=C_2$ at $k=1$ to a plateau near $1.85$, with limit
+$T(3)=\prod_{\ell>2}(1+2/(\ell-1)^2)=1.909$ as $k\to\infty$ (the pole of both generating functions at $w=3$: powers of $3$).
+The skewness falls like $1/\sqrt{\log\log x}$: the bell curve's poor fit is the odd integers' own slow convergence.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{../code/exp235_fixed_size_shape/shape235.png}
+\caption{Left: share of primes $p$ near $10^{18}$ with $\Omega(p+2)=k$, against random odd numbers and the Erd\H{o}s--Kac curve.
+Right: the ratio to random odd numbers at four heights, and the extra-factor convolution without the size cost.}\label{fig:shape}
+\end{figure}
+
+\section{Large prime factors of $p+a$}\label{sec:lpf}
+
+Let $\delta_a(c;x)$ be the share of primes $p$ in a window near $x$ with $P^+(p+a)>p^c$.
+
+\paragraph{The second-order term.} For $c>\frac12$, $p+a=m\ell$ with $\ell$ prime and $m<x^{1-c}$, so in the HL model
+\[
+\delta_a(c;x)=\sum_{m<x^{1-c}}\frac{W_a(m)}{m\log(x/m)}\,(1+O(x^{-c})).
+\]
+The integral version of this sum is exactly $\log(1/c)$. Partial summation against $\sum_{m\le y}W_a(m)/m=\log y+K_a+o(1)$ leaves
+$K_a/\log x$ with an error $O(1/\log^2x)$ that does not depend on $c$ as long as $x^{1-c}$ is large. The constant is that of the
+Dirichlet series $\sum W_a(m)m^{-s}=\zeta(s)\prod_\ell R_\ell(s,1)$ at $s=1$, i.e. $\gamma+\sum_\ell\partial_sR_\ell(1,1)$; by \eqref{eq:Rprime}:
+\begin{conjecture}[second-order term]\label{conj:K}
+For fixed $a\ne0$ and fixed $c\in[\frac12,c_0]$, $c_0<1$,
+\[
+\delta_a(c;x)=\log\frac1c+\frac{K_a}{\log x}+O_{a,c_0}\Bigl(\frac1{\log^2x}\Bigr),\qquad
+K_a=\gamma+\sum_{\ell\mid a}\frac{\log\ell}{\ell-1}-\sum_{\ell\nmid a}\frac{\log\ell}{(\ell-1)^2}.
+\]
+Equivalently $K_a=\gamma-A+\sum_{\ell\mid a}\ell\log\ell/(\ell-1)^2$, $A=\sum_\ell\log\ell/(\ell-1)^2=1.2269688\ldots$ (OEIS A345308).
+\end{conjecture}
+For random integers in a window the same computation gives $\gamma$; for random odd (even) integers, $\gamma+\log2$ ($\gamma-\log2$).
+$K_{\pm1}=\gamma-A=-0.6498$: \emph{at finite height $p\pm1$ has fewer large prime factors than Pomerance's law}, by $0.016$ at
+$c=\frac12$ near $10^{18}$. Note that $\sum_{n\le x}\Lambda(n)/\varphi(n)=\log x-\gamma+A+o(1)$, so $K_{\pm1}$ is minus the constant of that sum.
+The convention matters: for the cumulative count with threshold $x^c$ the constant changes.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrr}\toprule
+$a$ & $K_a$ & $10^{12}$ & $10^{15}$ & $10^{18}$\\\midrule
+$-1$ & $-0.6498$ & $-0.6710$ & $-0.6677$ & $-0.6643$\\
+$+1$ & $-0.6498$ & $-0.6719$ & $-0.6656$ & $-0.6654$\\
+$+2$ & $+0.7365$ & $+0.7327$ & $+0.7317$ & $+0.7344$\\
+$+4$ & $+0.7365$ & $+0.7329$ & $+0.7334$ & $+0.7346$\\
+$+6$ & $+1.5605$ & $+1.5435$ & $+1.5441$ & $+1.5493$\\
+$+30$ & $+2.0634$ & $+2.0278$ & $+2.0332$ & $+2.0439$\\
+$+210$ & $+2.4418$ & $+2.3932$ & $+2.4028$ & $+2.4090$\\\bottomrule
+\end{tabular}
+\caption{$(\delta_a(c)-\log(1/c))\log x_0$ averaged over $c=0.5,0.6,0.7,0.8$, windows $p\in(x_0,x_0+2\cdot10^9]$ \cite[exp.~237]{nb};
+statistical error $0.0013$--$0.0028$ per cutoff. The HL model matches all 84 cells (max $|z|=2.2$); pairs of shifts with the same
+prime divisors agree. The gap to $K_a$ times $\log x$ is constant in height ($\approx-1.35$ for $a=210$, $-0.6$ for $a=\pm1$), i.e. a
+$1/\log^2x$ term (observed, not derived).}\label{tab:K}
+\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{../code/exp236_large_factor/large236.png}\\[4pt]
+\includegraphics[width=0.75\textwidth]{../code/exp237_shift_constant/shift237.png}
+\caption{Top left: $\delta_2(c)$ near $10^{12}$ and $10^{18}$ with Pomerance's law and the region still allowed by theorems.
+Top right: $(\delta_2-\log(1/c))\log x$ is flat in $c$ at $K_2$ for four heights. Bottom: $K_a$ against data for seven shifts.}\label{fig:lpf}
+\end{figure}
+
+\paragraph{The mean of $\Omega(p+a)$.} Since $p+a$ has at most one prime factor above $\sqrt{p+a}$, and it is simple,
+\[
+\Omega(p+a)=\sum_{\ell\le\sqrt p}v_\ell(p+a)+\mathbf 1[P^+(p+a)>\sqrt p]\quad(\text{up to }p\text{ with a prime factor in }(\sqrt p,\sqrt{p+a}]).
+\]
+The mean of the first sum is $\sum_{\ell\le\sqrt x}\mathbb E\,v_\ell(p+a)$, within the range of Bombieri--Vinogradov, so the only
+conjectural constant in the mean of $\Omega(p+a)$ (or $\omega$) is $\delta_a(\frac12)$. For $a=2$ at $10^{18}$: mean $4.15183$ $=$
+$3.44098$ (provable part) $+$ $0.71085$; the measured share is $0.71086\pm0.00007$, against $\log2+K_2/\log x=0.71092$. Theorems allow
+$[\frac12,1]$.
+
+\section{What could be proved}\label{sec:proof}
+
+All of the above is heuristic. We sketch where the line between provable and unprovable seems to lie. This section is the least
+checked part of the draft.
+
+Write $T(x)=\#\{p\le x:P^+(p+a)>x^c\}=\sum_{x^c<\ell}\pi(x;\ell,-a)$ ($c>\frac12$). Split at $\ell=x^\theta$, $c<\theta<1$.
+\begin{itemize}
+\item For $\ell\le x^\theta$, EH at level $\theta$ gives $\pi(x;\ell,-a)=\pi(x)/(\ell-1)$ on average with error $O_A(x/\log^Ax)$, and by Mertens
+$\sum_{x^c<\ell\le x^\theta}1/(\ell-1)=\log(\theta/c)+O(e^{-c'\sqrt{\log x}})$. \emph{This range contributes no $1/\log x$ term at all.}
+\item For $\ell>x^\theta$, write $p+a=m\ell$ with $m<x^{1-\theta}$: the contribution is $\sum_{m<x^{1-\theta}}N_m(x)$ with
+$N_m(x)=\#\{p\le x:m\mid p+a,\ (p+a)/m\text{ prime},\ (p+a)/m>x^\theta\}$, a prime-pair count for the pair of linear forms
+$(n,(n+a)/m)$ restricted to $n>mx^\theta-a$ (the restriction removes $O(mx^\theta)$ values of $n$, and its effect on $\sum_mN_m$ is part of
+the bookkeeping at order $\pi(x)/\log x$; it is included in the HL computation below).
+\end{itemize}
+Letting $\theta\to1$ recovers the leading term from EH (as in \cite{W18,Wu20}). But the $1/\log x$ term comes entirely from the second
+range, for every $\theta<1$, and is dominated by small $m$: in the HL model $\sum_{m}N_m$ contributes $\log(1/\theta)\pi(x)$ plus
+a constant times $\pi(x)/\log x$, and that constant is built from the constant of $\sum_m W_a(m)/m$ (it is $K_a$ in the window version
+of Section~\ref{sec:lpf}; for the cumulative count with threshold $x^c$ we expect a shift that does not depend on $a$, but have not computed it), a weighted sum of HL
+constants for fixed small cofactors. Its
+first term, $m=1$, is the count of prime pairs $(p,p+a)$ itself ($W_a(1)=\Sing_a$; for $a=2$ the twin primes contribute $1.32$ to
+$K_2=0.74$, and the cofactors $m\ge3$ the remaining $-0.58$).
+
+So, heuristically, the second-order term of Pomerance's density is a weighted average of prime-pair counts with fixed small cofactors,
+and the twin-prime count is one of its terms. EH is not known to control such counts individually (the parity problem), and we do not
+see how to get $K_a$ from EH; we expect it to be no easier than prime-pair asymptotics on average over small cofactors. On the other hand,
+nothing in the argument needs individual pair counts at order $1$: an averaged statement over $m$ with weights $1/m$ would do,
+and we have not checked whether known results on prime pairs averaged over the modulus (Bombieri--Friedlander--Iwaniec type, or
+Lavrik-type averages) could reach it. This is the main question we would put to a specialist.
+
+\section{Limits}\label{sec:limits}
+\begin{itemize}
+\item Every statement about primes rests on the HL heuristic; the data are complete counts but finite ($x\le10^{18}$, windows of $2\cdot10^9$).
+The registered tests and their tolerances are in \cite[exps.~232, 235--237]{nb}.
+\item Conjecture~\ref{conj:extra} was measured for $a=2$ only. For $\ell\mid a$ odd the local factor $(1-w/\ell)/(1-1/\ell)$ is not a probability
+generating function, so the ``extra factor'' reading needs modification there.
+\item Conjecture~\ref{conj:K} is stated for $\frac12\le c\le c_0<1$; near $c=1$ the small-cofactor atoms ($m=1,3,5,\dots$) make the share
+oscillate on the scale $1/\log x$. The range $c<\frac12$ (Dickman) was measured, matches the HL model, and was not analysed.
+\item The $1/\log^2x$ terms (mean shift, $K'_a$) were observed, not derived. The variance law in Table~\ref{tab:omega} uses an approximate
+derivative.
+\item Literature: three searches by AI agents (about 65 queries in all). Nothing found on second-order terms or on numerics; the
+full texts of \cite{W18,Wu20} were not read (unavailable to the agents), so a secondary term stated there cannot be excluded.
+The integer analogue of $K$ ($\gamma$ for a local window, $-(1-\gamma)$ cumulatively) is consistent with Hildebrand--Tenenbaum \cite{HT93}
+and Saias.
+\end{itemize}
+
+\begin{thebibliography}{99}\small
+\bibitem{BH98} R.~C.~Baker, G.~Harman, Shifted primes without large prime factors, Acta Arith.~83 (1998) 331--361.
+\bibitem{DW25} Y.~Ding, Z.~Wang, Note on shifted primes with large prime factors, arXiv:2510.04026 (2025).
+\bibitem{E35} P.~Erd\H{o}s, On the normal number of prime factors of $p-1$ and some related problems concerning Euler's $\varphi$-function, Quart.~J.~Math.~6 (1935) 205--213.
+\bibitem{F21} K.~Ford, A Hardy--Ramanujan type inequality for shifted primes and sifted sets, Lith.~Math.~J.~61 (2021); arXiv:2101.03440.
+\bibitem{G69} M.~Goldfeld, On the number of primes $p$ for which $p+a$ has a large prime factor, Mathematika 16 (1969) 23--27.
+\bibitem{H56} H.~Halberstam, On the distribution of additive number-theoretic functions I--III, J.~London Math.~Soc.~30, 31 (1955--56).
+\bibitem{HT93} A.~Hildebrand, G.~Tenenbaum, Integers without large prime factors, J.~Th\'eor.~Nombres Bordeaux 5 (1993) 411--484.
+\bibitem{LMP15} F.~Luca, R.~Menares, A.~Pizarro-Madariaga, On shifted primes with large prime factors and their products, Bull.~Belg.~Math.~Soc.~22 (2015) 39--47.
+\bibitem{Li25} R.~Li, arXiv:2508.18285 (2025).
+\bibitem{nb} Code and data for this paper: \url{papers/shifted-prime-factors/} in \url{https://github.com/yindeng/prime-numbers-papers}; computation $N$ (``exp.~$N$'') is in \texttt{code/exp$N$\_*}, with its registration file \texttt{pred$N$.txt}.
+\bibitem{P80} C.~Pomerance, Popular values of Euler's function, Mathematika 27 (1980) 84--89.
+\bibitem{T95} N.~M.~Timofeev, The Hardy--Ramanujan and Hal\'asz inequalities for shifted primes, Mat.~Zametki 57 (1995) 747--764.
+\bibitem{W18} Z.~Wang, Q.~J.~Math.~69 (2018) 995--1013.
+\bibitem{Wu20} J.~Wu, J.~Number Theory 206 (2020) 282--295.
+\end{thebibliography}
+\end{document}

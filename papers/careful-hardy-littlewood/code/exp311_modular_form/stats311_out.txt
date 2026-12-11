@@ -1,0 +1,14 @@
+# primelab commit e01761d58e344f1decf95f32c8fd676ff9f09756
+A1 a: envelope slope 0.262 (in [-1, 0.45]) -> PASS;  |S(N)|/sqrt N = 0.003
+A1 lambda: envelope slope 0.501 (in [0.35, 0.65]) -> PASS;  |S(N)|/sqrt N = 1.003
+A2 a: z(h) h=1..20 = -0.09 +0.08 -0.01 -0.08 -0.14 -0.03 +0.11 -0.10 -0.22 -0.07 +0.12 -0.09 -0.16 -0.13 +0.01 -0.11 -0.16 -0.00 -0.11 -0.10;  max 0.22, rms 0.11 -> FAIL
+A2 lambda: z(h) h=1..20 = -0.20 +0.90 -0.94 +0.75 -0.23 -1.57 +1.26 +0.26 -0.30 -2.31 -0.69 -0.97 -0.31 +0.88 +0.32 -1.26 -1.50 -0.61 -1.02 -1.37;  max 2.31, rms 1.04 -> PASS
+A3 a: z(k,h) = +0.52 -0.98 +0.57 +0.35 -0.58 -0.62 -0.25 -0.20 +0.93 -0.92 +0.67 -0.59;  max 0.98, rms 0.65 -> PASS
+A3 lambda: z(k,h) = -2.34 -1.79 -0.53 -0.33 -0.20 +1.16 -0.44 +0.48 -0.39 -0.12 -0.60 -0.06;  max 2.34, rms 0.97 -> PASS
+A4 sum over primes p <= N of a(p): Z = +0.223 (|Z| <= 4) -> PASS;  number of primes 564163, mean a(p)^2 = 0.9996 (Sato-Tate: 1)
+A5(i) y=10: mean(g_s) 0.17085  limit 0.17085  ratio 1.0000 (within 5%) -> ok
+A5(i) y=100: mean(g_s) 0.09989  limit 0.09987  ratio 1.0003 (within 10%) -> ok
+A5(ii) y=N^0.500: mean(g_s) +0.05599 mean(g_l) +0.33995 product +1.903e-02; mean(a) -1.096e-06 ratio -0.0001 -> ok
+A5(ii) y=N^0.333: mean(g_s) +0.08770 mean(g_l) +0.07005 product +6.144e-03; mean(a) -1.096e-06 ratio -0.0002 -> ok
+A5 -> PASS
+A6 squares: sum_{m<=sqrt N} a(m^2) = -0.455, Z_sq = -0.015 (|Z| <= 4) -> PASS;  lambda: sum lambda(m^2) = 2896 = sqrt N exactly

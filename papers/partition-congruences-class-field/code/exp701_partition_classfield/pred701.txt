@@ -1,0 +1,23 @@
+Exp 701 pre-registration: forced zeros of p(n) mod l from 2 and 3 splitting in the unramified l-extension.
+Written Dec 5, 2026, before the registered run.
+
+Rule (found in exploration on exp 699's range n in (2e5, 2e6], scratch, and seen again in calib701.txt for n <= 2e5):
+N = 24n - 1 squarefree, K = Q(sqrt(-N)), l in {5, 7, 13}, ((1 - 24n)/l) = -1 and l || h(-N). If the classes of the
+primes above 2 and of the primes above 3 are both l-th powers in Cl(K) (equivalently, 2 and 3 split completely in the
+unramified cyclic degree-l extension of K), then p(n) = 0 mod l. Otherwise p(n) mod l is uniform.
+Exploration counts (n in (2e5, 2e6]): 3903 / 1292 / 139 cases, all zero (l = 5 / 7 / 13); other l || h cases: zero
+share 0.200 / 0.143 / 0.077. Square class: no effect (0.195 / 0.153 / 0.036 on the split cases).
+Seen also: exp 700's aggregate tables for n in (2e6, 6e6] (no split). Not seen: anything for n > 6e6.
+
+Code: pc701.c (exp 700's pc700 with l = 5, 7, 11, 13, dump mode), cls701.py (form composition, Cohen Alg. 5.4.7);
+check701.txt (sympy, group-law checks); calib701.txt (n <= 2e5).
+
+Registered run: ./pc701 6000000 8000000 dump > DUMP; python3 cls701.py DUMP > out701.txt (fresh n in (6e6, 8e6]).
+
+P1 (exact rule): l = 5, 7, 13, e = -1, l || h, 2 and 3 split: p(n) = 0 mod l in every case (no exception).
+P2 (uniform otherwise): l = 5, 7, 13, e = -1, l || h, not both split: Z in [0.97, 1.03] (5), [0.96, 1.04] (7),
+   [0.94, 1.06] (13).
+P3 (square class control): l = 5, e = +1, l || h, 2 and 3 split: Z in [0.7, 1.3].
+P4 (l = 11 control, not an eigenform case): l = 11, e = -1, l || h, 2 and 3 split: zero share < 0.5.
+
+Not registered: the l^2 | h cases (non-cyclic l-parts need a rank computation), and the limit of the forced fraction.

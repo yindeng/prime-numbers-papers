@@ -1,0 +1,94 @@
+% appendix_numerics.tex -- what was checked numerically, and how (added in the revision of October 31, 2026).
+
+\section{Numerical checks}\label{nc:sec}
+
+This appendix records the computations behind the statements about numerical checks in the abstract,
+the introduction and Remark~\ref{md:rem:num}.  They were made to find errors.  They do not prove anything,
+and they cannot test the analytic inequalities of Sections~\ref{mn:sec} and \ref{mw:sec} in the range where the
+theorem has content: by Section~\ref{mw:sec:H0} that range starts near $\ln H\approx3.4\cdot10^5$, far beyond any
+computation.  The scripts are in this paper's folder of the repository, under \url{code/exp09_pair_law/} unless
+stated otherwise; paths below are relative to it.
+
+\subsection*{Identities, tested exactly or to rounding error}
+
+\begin{enumerate}
+\item \emph{Identity $(**)$ \textup{(}Proposition~\ref{rs:prop:star}\textup{)}.}  \texttt{ident\_star.py} evaluates both
+  sides in double precision for $\delta\in\{1,3,5,15\}$, odd primes up to $11$ or $13$ and
+  $H\in\{37.5,50,123.5,400,1000\}$; \url{tests/test_easy.py} checks the identity and the decomposition of
+  Proposition~\ref{ez:prop:final} in exact rational arithmetic for truncations $y\in\{19,23,29\}$ and several
+  $(\delta,H,\rsLm,\rsLp,\rsZz)$, together with the facts (E1)--(E4) about $E(x;n)$ and the explicit inequalities of
+  Section~\ref{ez:sec} at those parameters.
+\item \emph{Phase and freeing a variable.}  \url{tests/test_phase.py} checks Lemma~\ref{mn:lem:phase},
+  Lemma~\ref{m3:lem:mean} and Lemma~\ref{mn:lem:k}\textup{(ii)} on random admissible moduli; \url{tests/test_xi.py}
+  checks the chain of Lemma~\ref{mw:lem:Xi} \textup{(}Poisson summation, phase, freed variable\textup{)} end to end.
+\item \emph{Appendix~\ref{md:sec}.}  \url{tests/models/test_local.py} checks Lemma~\ref{md:lem:local},
+  Corollary~\ref{md:cor:red} and the identity $R_D(H)=2R(H/2)-2(\mathrm{Ev}-\mathrm{Od})$ of Corollary~\ref{mn:cor}
+  in exact arithmetic \textup{(}21 values of $d$, all primes up to $113$, all residues; integral and non-integral
+  $H$\textup{)}.
+\end{enumerate}
+
+\subsection*{Inequalities, tested at small parameters}
+
+\url{tests/test_lemmaK.py}, with exact sums computed in C \textup{(}\url{tests/ksum.c}\textup{)}, tests every
+inequality of Section~\ref{lk:sec}: Lemma~\ref{lem:local} and the degeneracy criterion on random shift families,
+Lemma~\ref{lem:K0} for all odd squarefree $q\le451$ and all intervals and for random $q\le10^6$,
+Lemma~\ref{lem:diff} with all differenced families computed exactly, the bound for the fully differenced sums in
+the proof of Lemma~\ref{lem:K}, Lemma~\ref{lem:K} itself for all odd squarefree $q\le300$ and for random $q\le10^6$
+with two to four prime factors, and Corollary~\ref{cor:bv}.  The output,
+\url{tests/results.txt}, reports for each inequality the largest ratio of the left side to the right side; all
+are at most $1$.  The worst case of Lemma~\ref{lem:K0}, ratio $1$, is $q=1$.  These tests run at moduli where
+Lemma~\ref{lem:K} is weaker than the trivial bound, so they test the algebra of the proof, not its saving.
+
+\subsection*{Constants}
+
+The values in Remark~\ref{md:rem:num} were computed from the closed forms of Proposition~\ref{md:prop:poly},
+with Euler products and prime sums taken to $10^8$ and the tails estimated by integrals.
+\url{tests/models/test_coeffs.py} compares the closed forms with a numerical evaluation of the residue
+\eqref{md:Qdef} on a small circle, an independent code path.  An independent recomputation \textup{(}by an AI-model referee\textup{)} evaluated the same closed forms with explicit primes
+up to $1000$ and tails from the prime zeta function and its derivatives, in $30$-digit arithmetic, and agreed with
+every printed digit.  Neither of these computations has a rigorous error bound.
+
+\emph{Certified values} \textup{(}revision of October 31, 2026\textup{)}.  The script
+\url{numerics/\allowbreak certified_\allowbreak constants.py}, which sits next to the sources of this manuscript, evaluates the closed forms of Proposition~\ref{md:prop:poly} in ball arithmetic \textup{(}Arb, through python-flint\textup{)}, so that each
+result is an interval guaranteed to contain the true value.  Euler factors and prime sums over $p\le N=1000$ are
+evaluated in ball arithmetic.  Each tail over $p>N$ is a function $g(p)$ that is expanded in $x=1/p$ as $\sum_{k\ge2}c_kx^k$, with exact
+rational $c_k$ and $|c_k|\le r^k$, $r\in\{2,3\}$.  The first $K=45$ terms are evaluated exactly through
+$\sum_{p>N}(\ln p)^jp^{-k}$, $j\in\{0,1,2\}$, which M\"obius inversion expresses through $\log\zeta$ and its first two
+derivatives at $nk$ with the factors $p\le N$ removed; Arb computes $\zeta$, $\zeta'$, $\zeta''$, $\gamma$ and the
+Stieltjes constant $\gamma_1$ with rigorous error.  The remainders of the M\"obius series and of the $x$-expansion are
+bounded explicitly \textup{(}by $2N^{2-s}/(s-2)$ and by $r^{K+1}N^{1-K}/((K-1)(1-r/N))$\textup{)}, and the bounds are added to
+the radii.  Results for the twin pattern $d=2$:
+\begin{gather*}
+  \mathfrak S(D)=1.32032363169373914\ldots,\qquad c_D=2.68545557677235651\ldots,\\
+  K_D=2.93767435896315680\ldots,\qquad K_0=0.55938849332481518\ldots,
+\end{gather*}
+each with a certified radius below $10^{-18}$; the file \texttt{certified\_constants.txt} gives all the entries of
+Remark~\ref{md:rem:num} as balls.  Every entry of that table is the correct rounding of its certified ball.  The
+script also evaluates $\zeta''(0)$ directly and confirms the closed form used in \eqref{md:zexp} to $10^{-19}$, and
+rerunning it with $N=300$, $K=90$ gives overlapping balls.
+
+\subsection*{The remainder itself}
+
+\url{tests/models/test_model.py} sums the cusp models directly for $d\in\{2,6,10\}$, all three cusps, and $18$
+values of $H\le4\cdot10^6$, integral and not, and compares with $w_H(x)+Q_x(\ln H)$ \textup{(}Theorem~\ref{md:thm:model}\textup{)};
+The same referee repeated this with its own code, with agreement to about $10^{-3}$.  The figures for $R_D$ in the introduction come from
+experiment~7 \textup{(}code and outputs in \url{code/exp07_proof_attempt/}\textup{)}.  There
+\texttt{ssumf.c} sieves $s_D(h)$ and each model for every $h\le2^{30}$ in double precision, accumulating logarithms with
+\texttt{log1p}, and \texttt{analysis.py} forms $F_D$, the model sums and $R_D$ at $161$ values of $H$ from $2^{10}$ to $2^{30}$,
+with nothing fitted.  For twin primes the root mean square of $R_D$ over these values is $0.123$ for
+$2^{14}\le H\le2^{18}$, $0.0074$ for $2^{22}\le H\le2^{26}$ and $0.0019$ for $2^{26}\le H\le2^{30}$, where $|R_D|\le0.004$
+\textup{(}\texttt{results\_30.json}\textup{)}; at $H\approx10^5$ it is about $-0.05$.  The other pairs $d=4,6,10,30$ behave
+alike, with root mean square $0.0004$--$0.0036$ in the last band.  An earlier summary, ``amplitude falling from about
+$0.07$ to about $0.003$ by $H=3\cdot10^7$'', quoted in the version of October 29, overstates the decay at that height:
+there $R_D$ is still about $0.007$--$0.01$.  In the 52-page version $F_D(H)-Q_D(\ln H)-2R(H/2)$ was found to stay within
+$6.4\cdot10^{-4}$ for $2\cdot10^6\le H\le4.6\cdot10^7$ \textup{(}$d=2$\textup{)}.  These figures have no rigorous error control;
+a later sieve of the same kind of sums \textup{(}an unpublished computation of the author\textup{)} found that double precision drifts by
+about $10^{-15}$ per term and switched to 80-bit arithmetic.  They are illustrations of the size of $R_D$, not evidence for the rate.
+
+\subsection*{What was not tested}
+
+The analytic inequalities of Sections~\ref{mn:sec}--\ref{mw:sec} as $H\to\infty$, and the Titchmarsh citations in
+Appendix~\ref{md:sec}.  Lemma~\ref{lem:weil} was checked against the published text of Moreno--Moreno's Theorem~2: the
+hypothesis, the case split and the bound agree.  Bombieri's Theorem~5 was checked only as quoted in two independent
+places \textup{(}Moreno--Moreno's appendix, and arXiv:2511.08788, Theorem~2.5\textup{)}, not in the paper itself.  The proof
+has been read only by AI-model referees, which share blind spots with the author; it has not yet been independently verified.

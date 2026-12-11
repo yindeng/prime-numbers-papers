@@ -1,0 +1,50 @@
+
+=== 1e6(calib)  (out752_1e6.txt, n=27782, overall Var/sig2=0.932) ===
+   h      n  Var/sig2  mean f null(1-f)
+   1  14878     0.511   0.936     0.064
+   2   5492     0.573   0.500     0.500
+   3   1617     1.693   0.327     0.673
+   4   2328     1.410   0.249     0.751
+   5    467     2.294   0.201     0.799
+   6    902     1.876   0.166     0.834
+   7    334     1.738   0.145     0.855
+   8    124     2.240   0.127     0.873
+  h>=3 pooled: n=7412, Var/sig2=1.860
+  h=1 split: short-l 0.550  long-l 0.466
+
+=== 1e7(test)  (out752_1e7.txt, n=30739, overall Var/sig2=0.993) ===
+   h      n  Var/sig2  mean f null(1-f)
+   1  15862     0.520   0.937     0.063
+   2   5908     0.588   0.500     0.500
+   3   1899     2.037   0.330     0.670
+   4   2574     1.263   0.249     0.751
+   5    541     2.020   0.199     0.801
+   6    983     1.968   0.165     0.835
+   7    388     1.501   0.145     0.855
+   8     88     5.147   0.126     0.874
+  h>=3 pooled: n=8969, Var/sig2=1.968
+  h=1 split: short-l 0.570  long-l 0.469
+
+=== 1e8(test)  (out752_1e8.txt, n=27029, overall Var/sig2=1.003) ===
+   h      n  Var/sig2  mean f null(1-f)
+   1  13760     0.517   0.938     0.062
+   2   5187     0.586   0.500     0.500
+   3   1633     1.873   0.332     0.668
+   4   2282     1.302   0.250     0.750
+   5    530     2.515   0.199     0.801
+   6    836     1.652   0.166     0.834
+   7    379     1.904   0.144     0.856
+  h>=3 pooled: n=8082, Var/sig2=2.014
+  h=1 split: short-l 0.561  long-l 0.473
+
+# GRADES (tests on 1e7 and 1e8)
+P1 1e7(test): h1=0.520 h2=0.588 h3=2.037 h>=3=1.968 -> ok
+P1 1e8(test): h1=0.517 h2=0.586 h3=1.873 h>=3=2.014 -> ok
+P1 overall: PASS
+P2 1e7(test): h1 Var/sig2=0.520 vs sampling null (1-f)=0.063 -> ok (rejected null)
+P2 1e8(test): h1 Var/sig2=0.517 vs sampling null (1-f)=0.062 -> ok (rejected null)
+P2 overall: PASS
+P3: h=1 across decades = [np.float64(0.511), np.float64(0.52), np.float64(0.517)] (spread 0.010<=0.10): True; h>=3>=1.2 all: True -> PASS
+P4 1e7(test): h=1 short-l 0.570 vs long-l 0.469 -> ok
+P4 1e8(test): h=1 short-l 0.561 vs long-l 0.473 -> ok
+P4 overall: PASS

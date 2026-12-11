@@ -1,0 +1,15 @@
+# counts from primelab commit 751a1cf869b9f81a51a90432390b6d5073b7f6c9
+
+3e6 pairs   : V_meas = 0.2754 +- 0.0056  V_pred = 0.2797  ratio 0.9844  z = -0.78  [P1 pass]
+3e6 goldbach: V_meas = 0.4848 +- 0.0105  V_pred = 0.5388  ratio 0.8998  z = -5.13  [P2 interval pass]
+3e7 pairs   : V_meas = 0.2993 +- 0.0106  V_pred = 0.3069  ratio 0.9750  z = -0.72  [P1 pass]
+3e7 goldbach: V_meas = 0.5378 +- 0.0164  V_pred = 0.5990  ratio 0.8978  z = -3.73  [P2 interval pass]
+1e8 pairs   : V_meas = 0.3273 +- 0.0107  V_pred = 0.3207  ratio 1.0206  z = +0.62  [P1 pass]
+1e8 goldbach: V_meas = 0.5564 +- 0.0253  V_pred = 0.6281  ratio 0.8859  z = -2.84  [P2 interval pass]
+
+P1 (pairs within 3 se): 3/3   P2 (Goldbach ratio in [0.85, 0.97], increasing): 0.8998, 0.8978, 0.8859 -> FAIL
+split g_low: <E^2> measured 7.9211e+07  predicted 8.4486e+07  ratio 0.9376
+split g_high: <E^2> measured 9.0951e+07  predicted 1.0100e+08  ratio 0.9005
+split p_low: <E^2> measured 8.7768e+07  predicted 8.9429e+07  ratio 0.9814
+split p_high: <E^2> measured 1.1874e+08  predicted 1.1766e+08  ratio 1.0092
+P3 (Goldbach-high ratio below Goldbach-low and pair-high by > 0.05): FAIL

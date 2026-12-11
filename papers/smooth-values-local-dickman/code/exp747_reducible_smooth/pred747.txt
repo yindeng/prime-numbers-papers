@@ -1,0 +1,36 @@
+Exp 747 pre-registration. Written after checking the model against a numpy brute force at
+n in [1e6, 1.1e6] and before run747.sh is run on the fresh range.
+
+Question: how often is n^2 - 1 = (n-1)(n+1) y-smooth (all prime factors <= n^a)? Equivalently, how often are n-1 and
+n+1 both y-smooth: a consecutive pair at gap 2. The remaining untested case of the exp 743-746 line (743's limits note
+no reducible polynomial was tested).
+
+Model (cr747.c, adapted from exp 746 cs746.c; no fit): odd primes divide at most one of n-1, n+1 (they differ by 2),
+so the odd-prime local factor is 1 + W_p(x) + W_p(y) with c_p = (1-1/p)/(1-2/p), exactly as in exp 746. The 2-part is
+different: for n even both factors are odd (atom at (0,0), mass 1/2); for n odd both are even consecutive evens, one
+with v_2 = 1 and the other v_2 = e >= 2 with P = 2^-(e-1), ordering 50/50 (atoms (1,e),(e,1), mass 2^-(e+1)).
+P(both y-smooth) = 4 C_2 x the 2D density at (ln n, ln n). The constant 4 C_2 = 2.6406472 is the twin-type singular
+series; the model's own normalization (raw-density plateau at a > 1, column 7) gives 2.6408 independently, confirming
+it with no data fit. Primes <= 1e4 convolved exactly in 2D, larger ones by two 1D recursions minus the first-order
+cross term. Marginals: plain integer model. y = (sqrt(1e9*1.1e9))^a fixed per level.
+
+Brute-force check at n in [1e6, 1.1e6] (100,001 values): model (plateau-normalized) vs observed joint share z =
++0.42, +0.62, -0.38, -0.22, +0.14, -0.16, +0.56, -0.86 at a = 0.3 ... 1.0. Data sieve ps747.c reproduces the numpy
+counts exactly.
+
+Fresh range: n in [1e9, 1.1e9] (100,000,001 values; ps747.c). Model predictions (model747_g0.005.txt, grid 0.005;
+grid check model747_g0.0025.txt; both before the sieve):
+  a 0.30  y   508.404  joint 3.3284269e-04  marginal 2.0674435e-02  R 0.778703   rho(2/a) 2.522488e-06
+  a 0.40  y   4057.69  joint 1.2579422e-02  marginal 1.1564959e-01  R 0.940530   rho(2/a) 3.547247e-04
+  a 0.50  y   32385.3  joint 7.6493005e-02  marginal 2.7964193e-01  R 0.978176   rho(2/a) 4.910926e-03
+  a 0.60  y    258475  joint 2.1139804e-01  marginal 4.6163251e-01  R 0.991992   rho(2/a) 2.365189e-02
+  a 0.70  y 2.06294e+06  joint 3.7738757e-01  marginal 6.1570251e-01  R 0.995510   rho(2/a) 6.538574e-02
+  a 0.80  y 1.64648e+07  joint 5.5963302e-01  marginal 7.4919055e-01  R 0.997054   rho(2/a) 1.303196e-01
+  a 0.90  y 1.31409e+08  joint 7.5030176e-01  marginal 8.6698784e-01  R 0.998183   rho(2/a) 2.122395e-01
+  a 1.00  y 1.04881e+09  joint 9.5076830e-01  marginal 9.7459409e-01  R 1.000984   rho(2/a) 3.068528e-01
+
+Predictions (grade747.py; sigma^2 = binomial^2 + (grid 0.005 vs 0.0025 difference)^2):
+  P1: the joint share P(n^2-1 y-smooth) is within |z| <= 3 of the model at all 8 levels a = 0.3 ... 1.0.
+  P2: the correlation ratio R = P(both)/(P(n-1)P(n+1)) is within |z| <= 3 of the model at all 8 levels.
+  P3: the model R is closer to the observed R than independence (R = 1) at all 8 levels.
+Plain rho(2/a) (treating n^2-1 as a random integer of size n^2) is reported, not graded.

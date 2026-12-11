@@ -1,0 +1,16 @@
+Exp 227, third registration, written after pool227_out.txt, the seven high windows and the modulus identity
+were in hand, before any run below.
+
+Runs. (1) The far and near terms at [1e8, 1.02e8) with farlite227.py (window FFTs; the library routine exceeds memory).
+(2) Full counts (run227.py, 3 workers) and 2-point terms (terms227.py) at three fresh 10% bands N1 = 2200000, 2420000,
+2662000 (the "extra" bands of pred227.txt; disjoint from all 18 counted bands; their near windows overlap the others' less
+than the low bands overlap each other), then pool227.py over 21 bands.
+
+P8 (exp 225's registered P2, far term alone at 1e8): far within 0.0132 of -0.0080. Note before running: over the seven
+    windows 1e7-6e7 the far term alone averages 0.006 below the closed form with swings of +-0.03, so this is expected to
+    pass only about 60% of the time; it is run because it was registered.
+P9 (TOTAL, 1e8): far + near within 0.012 of the closed form (the statement P6 supported). Expected: pass (~65%).
+P10 (the UP remainder): pooled over 21 bands, R_UP >= 2 se_jk (it is +0.0020, 2.3 se, over 18). Expected: pass if the
+    UP excess over HL's B is real; a drop below 2 se with three more bands would say it is noise.
+P11 (descriptive, no grade): R_UP over the three new bands alone, and D173 - B at 2.2-2.9e6 against the steady term
+    (the three bands at 3-6.6e6 showed no cancellation; these three sit between).

@@ -1,0 +1,5 @@
+# primelab commit ac0d5aeddfb40b9ded0b55b2e0b99b903de37176
+y=13700 pi(y)=1620 k=1622 excess=2 span=13698 greedy=1615 B=61 s=-6830 admissible(numpy)=True admissible(python)=True
+  log10 S = 1411.5   first occurrence (S x/ln^k x = 1): log10 x* = 5203.9   [105s]
+y=14000 pi(y)=1652 k=1657 excess=5 span=13998 greedy=1651 B=61 s=-7028 admissible(numpy)=True admissible(python)=True
+  log10 S = 1444.5   first occurrence (S x/ln^k x = 1): log10 x* = 5331.0   [99s]

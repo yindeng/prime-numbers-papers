@@ -1,0 +1,24 @@
+## 1e12  (N = 72381054 primes)
+P1 pass: 13 cutoffs, max|z| 1.30, z = +0.88 +0.55 +0.69 +0.77 +0.10 -0.72 -0.23 -0.00 -0.73 -1.08 -0.34 -1.30 -1.15
+P2 pass: (delta - log(1/c)) log x at c = .5,.6,.7,.8: 0.7326 0.7326 0.7324 0.7332  (K = 0.736541; stat err ~ 0.0015)
+P3 pass: (base - data) log x: 0.5281 0.5289 0.5293 0.5322  (0.534)
+P4 pass: mean Omega(p+2) 3.75516 = provable A 3.03555 + open part 0.71961; measured delta(1/2) 0.71966 +- 0.00005 (diff -0.00005)
+   bounds: delta(1/2) 0.7197 vs proven >= 0.5 (Goldfeld), conjectured log 2 = 0.6931; delta(0.8) 0.2497 vs proven <= 0.7810 (Ding-Wang)
+## 1e14  (N = 62036118 primes)
+P1 pass: 13 cutoffs, max|z| 2.20, z = +0.32 -0.69 +0.71 +0.97 +1.26 +0.93 +0.50 +1.02 +1.15 +1.80 +2.20 +1.69 +1.07
+P2 pass: (delta - log(1/c)) log x at c = .5,.6,.7,.8: 0.7344 0.7358 0.7340 0.7337  (K = 0.736541; stat err ~ 0.0018)
+P3 pass: (base - data) log x: 0.5284 0.5272 0.5289 0.5273  (0.534)
+P4 pass: mean Omega(p+2) 3.90553 = provable A 3.18967 + open part 0.71586; measured delta(1/2) 0.71593 +- 0.00006 (diff -0.00007)
+   bounds: delta(1/2) 0.7159 vs proven >= 0.5 (Goldfeld), conjectured log 2 = 0.6931; delta(0.8) 0.2459 vs proven <= 0.7810 (Ding-Wang)
+## 1e16  (N = 54290341 primes)
+P1 pass: 13 cutoffs, max|z| 1.92, z = -1.92 -0.51 +0.07 +0.82 +1.45 +1.06 +0.78 +0.29 +1.11 +0.27 -0.03 -0.48 -1.39
+P2 pass: (delta - log(1/c)) log x at c = .5,.6,.7,.8: 0.7338 0.7374 0.7352 0.7353  (K = 0.736541; stat err ~ 0.0023)
+P3 pass: (base - data) log x: 0.5300 0.5266 0.5286 0.5280  (0.534)
+P4 pass: mean Omega(p+2) 4.03624 = provable A 3.32320 + open part 0.71304; measured delta(1/2) 0.71306 +- 0.00006 (diff -0.00003)
+   bounds: delta(1/2) 0.7131 vs proven >= 0.5 (Goldfeld), conjectured log 2 = 0.6931; delta(0.8) 0.2431 vs proven <= 0.7810 (Ding-Wang)
+## 1e18  (N = 48254877 primes)
+P1 pass: 13 cutoffs, max|z| 1.52, z = +1.52 -0.15 +0.15 -0.45 +0.11 +0.93 +0.55 +0.03 -0.58 -0.46 -1.01 -0.95 +0.18
+P2 pass: (delta - log(1/c)) log x at c = .5,.6,.7,.8: 0.7340 0.7340 0.7358 0.7338  (K = 0.736541; stat err ~ 0.0027)
+P3 pass: (base - data) log x: 0.5304 0.5307 0.5288 0.5317  (0.534)
+P4 pass: mean Omega(p+2) 4.15183 = provable A 3.44098 + open part 0.71085; measured delta(1/2) 0.71086 +- 0.00007 (diff -0.00001)
+   bounds: delta(1/2) 0.7109 vs proven >= 0.5 (Goldfeld), conjectured log 2 = 0.6931; delta(0.8) 0.2408 vs proven <= 0.7810 (Ding-Wang)

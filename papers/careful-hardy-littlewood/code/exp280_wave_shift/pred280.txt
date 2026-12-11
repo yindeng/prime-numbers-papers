@@ -1,0 +1,40 @@
+Exp 280 pre-registration, stage 1. Written after the design run to X = 1e8 (decades up to (1e7,1e8],
+no primality test of p + w) and BEFORE any design or count beyond 1e8.
+
+Seen already (not graded): design to 1e8 -- residue tables (p mod l, w mod l):
+  A (sin p):   chi5/12 = 41, 71, 91, 15 and chi71/621 = 15831, 118099, 216353, 17556 for decades 1e4..1e7;
+               chi3, chi7 at null level.
+  B (golden):  all chi at null level (chi71 362-523).
+  cond - plain in units of its null spread sqrt(vres): A +1.1 (1e6), +0.9 (1e7); B +1.0 (1e5), -0.2, -0.5.
+
+Theory. sin p is nearly periodic with period 710 = 2*5*71 because 2*pi ~ 710/113; the phase error grows like eps*p with
+eps = |1/(2 pi) - 113/710| ~ 1.35e-8 (one drift cycle per ~7.4e7). The (p mod 71, w) and (p mod 5, w) correlations
+are proportional to the average of e(eps p) over the range, so they collapse once eps*p >> 1: amplitude ~ 0.16 for
+(1e7,1e8], ~0.013 for (1e8,1e9], ~0.0013 for (1e9,1e10]; chi excess ~ n * amplitude^2.
+No other good approximation of 2*pi with a small squarefree denominator matters (44 = 4*11 and 333 = 9*37 are not
+squarefree, so the prime sums of e(a p/q) vanish to leading order; the next, 103993, is too large). Primes 3 and 7 do
+not divide 710.
+
+Predictions on residue tables, graded on decades (1e8,1e9] and (1e9,1e10]; null bound = dof + 4 sqrt(2 dof):
+P1 (A, structured primes): chi71 in (1e8,1e9] between 900 and 4000; in (1e9,1e10] below 1300.
+    chi5 below its null bound (32) in both decades.
+P2 (A and B, primes that cannot see the wave): chi3 < 10 and chi7 < 53 in both decades for A and B;
+    for B also chi5 < 32 and chi71 < 762.
+
+Stage 2 (prime counts) will be registered after the design to 1e10 and before any primality test of p + w.
+
+==== Stage 2 (prime counts). Written after design280_1e10.txt (mode 0: no primality test of p + w) and BEFORE the
+count run (mode 1). Stage-1 grading, already visible in the design: P1 and P2 pass (A chi71 = 1844 and 514; chi5 6.0
+and 4.8; chi3, chi7 null; B all null).
+
+Design, decades 1e5..1e9 (cond - plain, in units of sd_plain = sqrt(sum q(1-q)) of the plain model):
+  A: -0.65, +0.76, +0.55, -0.54, +0.04     B: +0.75, -0.14, -0.30, +0.11, +0.25
+In units of the null spread of cond - plain (residue sampling under independence, sqrt(vres)), A is within 1.1 and
+B within 1.0. So the wave's residue correlation, although huge in the mod-71 tables, moves the HL expectation by less
+than its own sampling noise: it cannot be seen in the prime count at these heights.
+
+P3 (the residue-conditional model fits): z_cond = (obs - cond)/sqrt(vcond) has |z| <= 3 in every decade 1e5..1e9,
+    for A and for B; and the sum of the five z_cond^2 is below 20 for each sequence.
+P4 (plain HL also fits: the wave does not visibly break HL): z_plain = (obs - plain)/sqrt(vplain) has |z| <= 3 in every
+    decade 1e5..1e9, for A and for B.
+Not graded: whether obs - plain follows the sign of cond - plain in A's decades (power below 1 sigma).

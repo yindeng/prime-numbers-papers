@@ -1,0 +1,11 @@
+Exp 276. Record of what was predicted when.
+
+Not formally pre-registered: no prediction file was committed before counting.
+In the session, the window predictions with q <= 6 and band cutoff k <= 300 were
+computed and stated BEFORE the exact counts were run:
+  C_2 = +0.2076, C_3 = 0, C_5 = +0.1946, C_7 = +0.1554, C_13 = +0.1113;
+  C_11 = +0.1040 was computed in the same command as the counts.
+After the counts, two numerical-convergence refinements were made. They are
+convergence fixes, not fits:
+  - band cutoff 3e5 for q = 1 and 3e3 for q = 2..8 (predict276.txt);
+  - the stationary-phase series (sp276.c).

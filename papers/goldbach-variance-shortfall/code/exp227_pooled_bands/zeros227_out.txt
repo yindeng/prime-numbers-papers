@@ -1,0 +1,5 @@
+# primelab commit dd41dcbf020b8b876e38b07de059130d21c6a7e6
+41 N; E from 3000 zeros: corr(E_zeros, E_primes) far +0.995, near +0.995
+  lag: measured = +0.963 x derived(zeros) -0.0021 (r = +0.971); measured - derived: mean -0.0021, sd 0.0025 (sd of measured 0.0105)
+  near: measured = +0.988 x derived(zeros) +0.0038 (r = +0.991); measured - derived: mean +0.0038, sd 0.0008 (sd of measured 0.0060)
+  lag + near: r = +0.935; measured - derived(zeros): mean +0.0017, sd 0.0027 (sd of measured 0.0076)

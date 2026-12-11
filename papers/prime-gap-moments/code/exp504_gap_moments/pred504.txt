@@ -1,0 +1,24 @@
+Exp 504 pre-registration. Written after: the derivation and its check (limit504_out.txt), the lib move
+(gapmodel, gapcov option p; commit e9654ef8), the development census at 1e9-1e15 (devcensus504_out.txt) and the model
+at those heights and at the fresh heights (model504_out.txt, model504_fresh_out.txt). Written BEFORE any census of the
+fresh windows [2e16, 2e16+1e11), [2e17, 2e17+1e11), [2e18, 2e18+1e11) (no earlier experiment used these windows).
+
+Derivation (HEURISTIC): g^k = sum over the g integers m of the gap of (d+1)^k - d^k, so
+E_p[g^k] = L [1 + sum_{h>=1} ((h+1)^k - 2h^k + (h-1)^k) P_0(h)]. Two HL factorial cumulants give, for every k >= 2,
+  E g^k = k! L^k [1 - ((k-1)/(2L)) (ln L + e_k)],   e_k -> ln 2pi + H_{k-1} - 1 = 1.8379, 2.3379, 2.6712, 2.9212 (k=2..5)
+(k = 2 is exp 497). limit504 confirms: e_k at L = 1e6 is 1.83775, 2.33767, 2.67093, 2.92085.
+Integrated: sum_{p_n<=x} g_n^k = k! x ln^{k-1} x - ((k-1) k!/2) x ln^{k-2} x (ln ln x + ...) + ..., a secondary term
+for the Heath-Brown / Oliveira e Silva conjecture M_k ~ k! x ln^{k-1} x at every k.
+
+Measured e_k = (1 - E g^k/(k! L^k)) 2L/(k-1) - ln L, L = mean gap. Development (1e9..1e15) vs order-5 model:
+e3 data - model = +0.010, +0.004, +0.010, +0.007, +0.003, +0.004, +0.0005; e4: +0.009, +0.005, +0.012, +0.009, +0.004,
++0.005, -0.002. e3 and e4 rise with L (toward 2.338, 2.671); e2 falls (toward 1.838).
+
+Order-5 model predictions (model504_fresh_out.txt):
+  2e16 (L=37.535): e2 1.9452, e3 2.2379, e4 2.3054
+  2e17 (L=39.838): e2 1.9418, e3 2.2427, e4 2.3209
+  2e18 (L=42.141): e2 1.9387, e3 2.2470, e4 2.3350
+P1 (primary): in each fresh window |e3 - model| <= max(2.5 se, 0.006) and |e4 - model| <= max(2.5 se, 0.008).
+P2: |e2 - model| <= max(2.5 se, 0.004) in each fresh window.
+P3: e3 and e4 at 2e18 exceed their 1e15 development values (2.2313, 2.2810) by more than 2 x the combined se.
+P4: a constant fitted to the development e4 at L >= 25 (five points) misses each fresh e4 by more than 3 se.

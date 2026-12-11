@@ -1,0 +1,1 @@
+registered run: ./pk644 100000000000, 4 cores, 88 s wall. calibration ./pk644 1000000000, 11 s. zeros: zeros644.py 3000 (mpmath zetazero, dps 20), about 25 min single core.

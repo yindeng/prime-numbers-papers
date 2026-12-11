@@ -1,0 +1,12 @@
+n values 100000001
+a 0.25: y 179.959 | joint obs 1012 (1.012000e-05) model 1.003778e-05 grid 1.1e-08 z +0.26 | R obs 0.46258 model 0.45907 z +0.24 | marginal obs 0.004677 model 0.004676
+a 0.3: y 508.404 | joint obs 30080 (3.008000e-04) model 3.003600e-04 grid 2.0e-07 z +0.25 | R obs 0.70353 model 0.70271 z +0.20 | marginal obs 0.020677 model 0.020674
+a 0.35: y 1436.3 | joint obs 262672 (2.626720e-03) model 2.630612e-03 grid 1.4e-06 z -0.73 | R obs 0.82935 model 0.83077 z -0.87 | marginal obs 0.056278 model 0.056272
+a 0.4: y 4057.69 | joint obs 1210180 (1.210180e-02) model 1.210470e-02 grid 5.6e-06 z -0.24 | R obs 0.90464 model 0.90504 z -0.48 | marginal obs 0.115661 model 0.115650
+a 0.5: y 32385.3 | joint obs 7491183 (7.491183e-02) model 7.490718e-02 grid 2.8e-05 z +0.12 | R obs 0.95779 model 0.95790 z -0.30 | marginal obs 0.279666 model 0.279642
+a 0.6: y 258475 | joint obs 20983638 (2.098364e-01) model 2.098036e-01 grid 6.0e-05 z +0.45 | R obs 0.98451 model 0.98451 z +0.01 | marginal obs 0.461668 model 0.461633
+a 0.7: y 2.06294e+06 | joint obs 37582461 (3.758246e-01) model 3.757943e-01 grid 5.7e-05 z +0.41 | R obs 0.99131 model 0.99131 z +0.05 | marginal obs 0.615726 model 0.615703
+a 0.8: y 1.64648e+07 | joint obs 55804486 (5.580449e-01) model 5.580256e-01 grid 9.0e-05 z +0.19 | R obs 0.99416 model 0.99419 z -0.29 | marginal obs 0.749214 model 0.749191
+P1: joint shares, max |z| 0.73 -> PASS
+P2: correlation ratio R, max |z| 0.87 -> PASS
+P3: model R closer than independence (R = 1) in 8/8 cells -> PASS

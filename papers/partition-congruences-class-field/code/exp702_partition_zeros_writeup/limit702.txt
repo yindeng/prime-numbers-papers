@@ -1,0 +1,3 @@
+l = 5: P(l | h) = 0.2397, P(rank 1) = 0.2376, P(rank 2) = 0.00206; forced share F = 0.00998; squarefree Z limit = 1.0399; among l || h-like rank-1 cases 1/l^2 = 0.0400
+l = 7: P(l | h) = 0.1632, P(rank 1) = 0.1627, P(rank 2) = 0.00049; forced share F = 0.00340; squarefree Z limit = 1.0204; among l || h-like rank-1 cases 1/l^2 = 0.0204
+l = 13: P(l | h) = 0.0828, P(rank 1) = 0.0828, P(rank 2) = 0.00004; forced share F = 0.00049; squarefree Z limit = 1.0059; among l || h-like rank-1 cases 1/l^2 = 0.0059

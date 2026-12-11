@@ -1,0 +1,25 @@
+Exp 741 pre-registration. Written before any twist value of these two curves was examined mod l; the
+only values computed so far are norm741.py's normalisation (N < 400; it prints OMEGA, k, count and max deviation, no
+values): curve 35 OMEGA 2.205044276102 (k = 1, 24 values, max dev 8e-14); curve 38 OMEGA 2.355962421378 (k = 1, 35
+values, max dev 5e-13); primelab b6b28be6.
+
+Theory being tested. Vatsal, Canonical periods and congruence formulae (Duke Math. J. 98, 1999), Theorem 3.3, read as:
+for a semistable E with a rational point of order l, good ordinary at l, the algebraic part of L(E x chi_D, 1)
+(odd chi_D) is congruent mod l to (constant) x prod_{B nonsplit} (1 - chi(B)/B) x prod_{B split} (1 - chi(B)) x
+L(0, chi_D)^2 (the square inferred from the functional equation; the PDF text is ambiguous). At a bad prime, a_B = 1
+(split) or a_B = -1 = B mod l (nonsplit, B = -1 mod l), so the product is non-zero mod l exactly when chi(B) = -a_B at
+every bad prime (the twist is nonsplit at all of them): class g. Otherwise (class u) the product is 0 mod l.
+
+Curves (tw741.py), family N = 3 mod 4 squarefree, prime to conductor and l, root number +1, N in (3, 150,000]:
+  35: y^2 - 2xy + y = x^3, l = 3; a5 = -1, a7 = 1. Class g: chi(5) = +1, chi(7) = -1. Class u: chi(5) = -1, chi(7) = +1
+      (twist split at both I1 primes; this model's twist Tamagawa numbers are all 1 there, so exp 738's wording, read
+      on this model, would predict a gate in class u too).
+  38: y^2 - xy - 2y = x^3 - 2x^2, l = 5; a2 = 1 (I5), a19 = -1 (I1). Class g: chi(2) = -1, chi(19) = +1. Class u:
+      chi(2) = +1, chi(19) = -1.
+x = L(E x chi_{-N}, 1) sqrt(N) / OMEGA (integers). h = h(-N) from exp 737's h737.c; u(N) = h for N > 3, 1/3 at N = 3.
+
+P1. Curve 35, class u: 3 | x for every twist.
+P2. Curve 35, class g: x = c h^2 mod 3 for one fixed c != 0 mod 3, for every twist (so 3 | x iff 3 | h).
+P3. Curve 38, class u: 5 | x for every twist.
+P4. Curve 38, class g: x = c u(N)^2 mod 5 for one fixed c != 0 mod 5, for every twist including N = 3 (where u = 1/3).
+Each P passes only with zero exceptions. Anything else is post hoc.

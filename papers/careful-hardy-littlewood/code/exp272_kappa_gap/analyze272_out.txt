@@ -1,0 +1,78 @@
+== diag272_m3e4.txt  (sum sqrt m = 3989433)
+  class 0: measured -1.24040  | theory-with-measured-counts -1.24614 | kappa-series -1.26593
+      r=0: count/sum sqrt m = 1.6330  mean w = 0.0000  E(r) = 0.0000
+      r=1: count/sum sqrt m = 0.6764  mean w = 1.6731  E(r) = 1.6659
+      r=2: count/sum sqrt m = 0.5190  mean w = 0.5591  E(r) = 0.5553
+      r=3: count/sum sqrt m = 0.4375  mean w = 1.6637  E(r) = 1.6659
+      r=4: count/sum sqrt m = 0.3855  mean w = 0.5577  E(r) = 0.5553
+      r=5: count/sum sqrt m = 0.3485  mean w = 1.2698  E(r) = 1.2693
+      r=6: count/sum sqrt m = 0.3205  mean w = 0.5535  E(r) = 0.5553
+  class 1: measured -0.71916  | theory-with-measured-counts -0.70889 | kappa-series -0.70330
+      r=0: count/sum sqrt m = 0.8165  mean w = 0.0000  E(r) = 0.0000
+      r=1: count/sum sqrt m = 0.3382  mean w = 1.1089  E(r) = 1.1106
+      r=2: count/sum sqrt m = 0.2595  mean w = 1.1105  E(r) = 1.1106
+      r=3: count/sum sqrt m = 0.2188  mean w = 1.1116  E(r) = 1.1106
+      r=4: count/sum sqrt m = 0.1927  mean w = 1.1074  E(r) = 1.1106
+      r=5: count/sum sqrt m = 0.1743  mean w = 0.8459  E(r) = 0.8462
+      r=6: count/sum sqrt m = 0.1602  mean w = 1.1089  E(r) = 1.1106
+  class 2: measured +0.01052  | theory-with-measured-counts +0.01213 | kappa-series +0.09833
+      r=0: count/sum sqrt m = 0.5774  mean w = 1.1111  E(r) = 1.1106
+      r=1: count/sum sqrt m = 0.4226  mean w = 1.1119  E(r) = 1.1106
+      r=2: count/sum sqrt m = 0.2910  mean w = 1.1130  E(r) = 1.1106
+      r=3: count/sum sqrt m = 0.2365  mean w = 0.8446  E(r) = 0.8462
+      r=4: count/sum sqrt m = 0.2045  mean w = 0.9311  E(r) = 0.9298
+      r=5: count/sum sqrt m = 0.1828  mean w = 1.1110  E(r) = 1.1106
+      r=6: count/sum sqrt m = 0.1668  mean w = 1.0019  E(r) = 1.0006
+  TOTAL measured -1.94904  theory-with-measured-counts -1.94290  kappa -1.87100
+== diag272_m1e5.txt  (sum sqrt m = 3240056)
+  class 0: measured -1.23129  | theory-with-measured-counts -1.23036 | kappa-series -1.26593
+      r=0: count/sum sqrt m = 1.6330  mean w = 0.0000  E(r) = 0.0000
+      r=1: count/sum sqrt m = 0.6764  mean w = 1.6617  E(r) = 1.6659
+      r=2: count/sum sqrt m = 0.5190  mean w = 0.5567  E(r) = 0.5553
+      r=3: count/sum sqrt m = 0.4376  mean w = 1.6607  E(r) = 1.6659
+      r=4: count/sum sqrt m = 0.3855  mean w = 0.5554  E(r) = 0.5553
+      r=5: count/sum sqrt m = 0.3485  mean w = 1.2679  E(r) = 1.2693
+      r=6: count/sum sqrt m = 0.3205  mean w = 0.5589  E(r) = 0.5553
+  class 1: measured -0.72065  | theory-with-measured-counts -0.71387 | kappa-series -0.70330
+      r=0: count/sum sqrt m = 0.8165  mean w = 0.0000  E(r) = 0.0000
+      r=1: count/sum sqrt m = 0.3382  mean w = 1.1140  E(r) = 1.1106
+      r=2: count/sum sqrt m = 0.2595  mean w = 1.1067  E(r) = 1.1106
+      r=3: count/sum sqrt m = 0.2188  mean w = 1.1066  E(r) = 1.1106
+      r=4: count/sum sqrt m = 0.1927  mean w = 1.1137  E(r) = 1.1106
+      r=5: count/sum sqrt m = 0.1743  mean w = 0.8470  E(r) = 0.8462
+      r=6: count/sum sqrt m = 0.1602  mean w = 1.1052  E(r) = 1.1106
+  class 2: measured +0.01183  | theory-with-measured-counts +0.01806 | kappa-series +0.09833
+      r=0: count/sum sqrt m = 0.5773  mean w = 1.1117  E(r) = 1.1106
+      r=1: count/sum sqrt m = 0.4227  mean w = 1.1077  E(r) = 1.1106
+      r=2: count/sum sqrt m = 0.2910  mean w = 1.1104  E(r) = 1.1106
+      r=3: count/sum sqrt m = 0.2365  mean w = 0.8493  E(r) = 0.8462
+      r=4: count/sum sqrt m = 0.2045  mean w = 0.9326  E(r) = 0.9298
+      r=5: count/sum sqrt m = 0.1828  mean w = 1.1113  E(r) = 1.1106
+      r=6: count/sum sqrt m = 0.1668  mean w = 1.0037  E(r) = 1.0006
+  TOTAL measured -1.94011  theory-with-measured-counts -1.92617  kappa -1.87100
+== diag272_m3e5.txt  (sum sqrt m = 2198175)
+  class 0: measured -1.20303  | theory-with-measured-counts -1.22713 | kappa-series -1.26593
+      r=0: count/sum sqrt m = 1.6330  mean w = 0.0000  E(r) = 0.0000
+      r=1: count/sum sqrt m = 0.6764  mean w = 1.6640  E(r) = 1.6659
+      r=2: count/sum sqrt m = 0.5190  mean w = 0.5539  E(r) = 0.5553
+      r=3: count/sum sqrt m = 0.4376  mean w = 1.6697  E(r) = 1.6659
+      r=4: count/sum sqrt m = 0.3856  mean w = 0.5582  E(r) = 0.5553
+      r=5: count/sum sqrt m = 0.3484  mean w = 1.2713  E(r) = 1.2693
+      r=6: count/sum sqrt m = 0.3205  mean w = 0.5585  E(r) = 0.5553
+  class 1: measured -0.70424  | theory-with-measured-counts -0.72073 | kappa-series -0.70330
+      r=0: count/sum sqrt m = 0.8165  mean w = 0.0000  E(r) = 0.0000
+      r=1: count/sum sqrt m = 0.3382  mean w = 1.1118  E(r) = 1.1106
+      r=2: count/sum sqrt m = 0.2595  mean w = 1.1088  E(r) = 1.1106
+      r=3: count/sum sqrt m = 0.2188  mean w = 1.1071  E(r) = 1.1106
+      r=4: count/sum sqrt m = 0.1927  mean w = 1.1165  E(r) = 1.1106
+      r=5: count/sum sqrt m = 0.1743  mean w = 0.8513  E(r) = 0.8462
+      r=6: count/sum sqrt m = 0.1602  mean w = 1.1057  E(r) = 1.1106
+  class 2: measured +0.00536  | theory-with-measured-counts +0.01575 | kappa-series +0.09833
+      r=0: count/sum sqrt m = 0.5773  mean w = 1.1110  E(r) = 1.1106
+      r=1: count/sum sqrt m = 0.4227  mean w = 1.1082  E(r) = 1.1106
+      r=2: count/sum sqrt m = 0.2910  mean w = 1.1080  E(r) = 1.1106
+      r=3: count/sum sqrt m = 0.2365  mean w = 0.8478  E(r) = 0.8462
+      r=4: count/sum sqrt m = 0.2045  mean w = 0.9343  E(r) = 0.9298
+      r=5: count/sum sqrt m = 0.1828  mean w = 1.1101  E(r) = 1.1106
+      r=6: count/sum sqrt m = 0.1668  mean w = 0.9959  E(r) = 1.0006
+  TOTAL measured -1.90191  theory-with-measured-counts -1.93211  kappa -1.87100

@@ -1,0 +1,26 @@
+# l^v || h, v >= 2, e = -1: j = least j with (x2, x3)^(l^j) trivial (x = l-component of the classes above 2, 3)
+l= 5 v=2 j=0: count     19 zero share 1.000
+l= 5 v=2 j=1: count   2191 zero share 0.641
+l= 5 v=2 j=2: count  27698 zero share 0.202
+l= 5 v=3 j=1: count      6 zero share 1.000
+l= 5 v=3 j=2: count    431 zero share 0.652
+l= 5 v=3 j=3: count   5508 zero share 0.195
+l= 5 v=4 j=2: count      2 zero share 1.000
+l= 5 v=4 j=3: count     72 zero share 0.611
+l= 5 v=4 j=4: count   1165 zero share 0.199
+l= 5 v=5 j=3: count      3 zero share 1.000
+l= 5 v=5 j=4: count     27 zero share 0.630
+l= 5 v=5 j=5: count    211 zero share 0.213
+l= 5 v=6 j=6: count      5 zero share 0.200
+l= 7 v=2 j=1: count    555 zero share 0.589
+l= 7 v=2 j=2: count  15640 zero share 0.141
+l= 7 v=3 j=1: count      2 zero share 1.000
+l= 7 v=3 j=2: count     92 zero share 0.576
+l= 7 v=3 j=3: count   2170 zero share 0.132
+l= 7 v=4 j=3: count     10 zero share 0.700
+l= 7 v=4 j=4: count    328 zero share 0.159
+l= 7 v=5 j=5: count      5 zero share 0.000
+l=13 v=2 j=1: count     45 zero share 0.356
+l=13 v=2 j=2: count   4988 zero share 0.077
+l=13 v=3 j=2: count      4 zero share 0.000
+l=13 v=3 j=3: count    316 zero share 0.066

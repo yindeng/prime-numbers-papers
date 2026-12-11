@@ -1,0 +1,8 @@
+# primelab commit 8d0a020315300138803c01fe1336fc7f9e513b48
+dz z=0.5: K=1.16766  A(1e3..1e7)=0.5058..0.6062  C_z = 0.8507 (quad fit), 0.7903 (linear fit);  Gamma(z^2)/(Gamma(z)^2 Gamma(1+kappa)) = 1.2732
+dz z=0.75: K=1.06033  A(1e3..1e7)=0.1474..0.1896  C_z = 0.2588 (quad fit), 0.2322 (linear fit);  Gamma(z^2)/(Gamma(z)^2 Gamma(1+kappa)) = 1.0888
+dz z=1.25: K=1.10065  A(1e3..1e7)=0.1374..0.1798  C_z = 0.2578 (quad fit), 0.2304 (linear fit);  Gamma(z^2)/(Gamma(z)^2 Gamma(1+kappa)) = 1.1194
+dz z=2.0: K=9.86960  A(1e3..1e7)=0.5878..0.5995  C_z = 6.0071 (quad fit), 6.0014 (linear fit);  Gamma(z^2)/(Gamma(z)^2 Gamma(1+kappa)) = 6.0000
+zO z=0.5: K=1.02221  A(1e3..1e7)=0.6553..0.7591  C_z = 0.9031 (quad fit), 0.8509 (linear fit);  Gamma(z^2)/(Gamma(z)^2 Gamma(1+kappa)) = 1.2732
+zO z=0.75: K=0.99237  A(1e3..1e7)=0.2165..0.2596  C_z = 0.3118 (quad fit), 0.2874 (linear fit);  Gamma(z^2)/(Gamma(z)^2 Gamma(1+kappa)) = 1.0888
+zO z=1.25: K=0.83302  A(1e3..1e7)=0.4193..0.5000  C_z = 0.4699 (quad fit), 0.4671 (linear fit);  Gamma(z^2)/(Gamma(z)^2 Gamma(1+kappa)) = 1.1194

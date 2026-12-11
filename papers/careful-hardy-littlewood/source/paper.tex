@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem*{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\title{Careful Hardy--Littlewood: a random-model formulation, three conditions,\\ and a set of numerical test cases (draft 5.1)}
+\author{Yindeng Jiang}
+\date{November 15, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We state the Hardy--Littlewood (HL) heuristic for primes in a general set $S$ of integers as the claim that primes in $S$ are counted correctly by the Cram\'er--Granville model, which knows only divisibility by primes up to a slowly growing cutoff $z$. The familiar product of local factors is a special case that requires the residues of $S$ modulo different primes to be independent. We isolate three conditions under which the claim can be expected: $S$ is not built from primality, $S$ has no divisibility structure beyond the cutoff, and $S$ does not correlate with the Liouville function. We collect numerical tests: shifts of $p$ by $\pi(p)$, by a wave, by the prime gap, by digit reversal and by functions of $p-1$, and the Piatetski-Shapiro sequence $\lfloor n^{3/2}\rfloor$. In each test the plain product formula fails or succeeds as the conditions predict, and the random-model count is right once the conditions are respected. We relate the formulation to results that prove special cases (Green--Tao--Ziegler for linear forms, Maynard for restricted digits) and to the parity barrier. Nothing here is claimed to be new; the formulation is in the spirit of the Cram\'er--Granville model and of the pseudorandom/structured decomposition.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/careful-hardy-littlewood/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{The random model and the conjecture}
+
+Let $P(z)=\prod_{p\le z}p$ and $\Theta_z=\prod_{p\le z}(1-1/p)^{-1}$. The Cram\'er--Granville weight is
+\[
+\Lambda_z(n)=\frac{\Theta_z}{e^{\gamma}\omega(u)}\,\mathbf 1\big[(n,P(z))=1\big],\qquad u=\frac{\log n}{\log z},
+\]
+where $\omega$ is Buchstab's function. The factor $e^{\gamma}\omega(u)$ makes the weight average to $1$ over integers near $n$; it tends to $1$ as $u\to\infty$ but matters at $u\approx 3$ (experiment~283 measured $-0.5\%$ at $n\approx10^9$, $z=1000$). Write $\Lambda$ for the von Mangoldt function.
+
+\begin{conjecture}[careful HL, informal]\label{conj}
+Let $S\subset[1,N]$ satisfy conditions (C1)--(C3) below with a cutoff $z=z(N)\to\infty$ slowly. Then
+\[
+\sum_{n\in S}\Lambda(n)=\big(1+o(1)\big)\sum_{n\in S}\Lambda_z(n).
+\]
+\end{conjecture}
+
+When $S$ is the set of values of a polynomial, the right-hand side factors over primes by the Chinese remainder theorem and the conjecture becomes Bateman--Horn. In general it does not factor. The local information is the \emph{joint} distribution of $S$ modulo $P(z)$, and the product of per-prime factors can be wrong by a fixed percentage (experiment~283: $2.2\%$).
+
+\section{Three conditions}
+
+\paragraph{(C1) $S$ is not built from primality.} If membership in $S$ depends on the primality of nearby integers, the conjecture must be applied to the joint event inside the model. Example: for $p$ prime and $g$ the gap to the next prime, treating $g$ as an outside shift overcounts primes $p+g-2$ by a factor $2.2$ (these are exactly the twin primes), and overcounts primes $p+2g$ by a factor $2$. Conditioning inside the random model on the empty gap predicts the count of primes $p+2g$ to within $0.02\%$ on a fresh range (experiments~281--282). Selberg's set of integers with an even number of prime factors is the extreme case of a set built from primality: it contains no primes.
+
+\paragraph{(C2) No divisibility structure beyond the cutoff (level of distribution).} For squarefree $d$ coprime to $P(z)$ and up to a suitable level $D$, write $\#\{n\in S:d\mid n\}=g(d)|S|+r_d$. The condition is that $g$ is multiplicative, that the tail correction $\prod_{z<q}\frac{1-g(q)}{1-1/q}$ tends to $1$ as $z\to\infty$, and that $\sum_{d\le D}|r_d|$ is small (the usual sieve axioms). The model then needs only the primes $\le z$; for polynomial values (e.g.\ $S=\{m^2+1\}$, where primes $q\equiv3\pmod 4$ never divide) the tail product converges and Bateman--Horn is recovered. The sequence $a_n=\lfloor n^{3/2}\rfloor$ violates this condition: near $n=m^2+t$ with $t$ even and small, $a_n=m(m^2+3t/2)$, so a whole stretch of $a_n$ is divisible by the composite $m$, a modulus growing like $N^{1/3}$, far more often than any multiplicative density allows. Divisibility counts acquire a secondary term $C_pN^{3/4}$ given by the stationary points of the van der Corput B-process (experiments~276--279). The plain heuristic overcounts primes by $0.74\%$ at $N=10^9$. A model that adds the primes of $m$ and of $\mathrm{round}(q\sqrt n)$ to the small primes fits to $0.01\%$ (experiments~269--274).
+
+\paragraph{(C3) No correlation with the Liouville function.} By Selberg's example, (C2) alone cannot suffice: the even set has perfect divisibility statistics and no primes. The parity information lives in the signed remainders $\tfrac12\lambda(d)L(x/d)$, not in any smooth secondary term. A natural condition is that $\sum_{n\in S,\,d\mid n}\lambda(n)$ is small for $d$ up to the level of (C2). For $\lfloor n^{3/2}\rfloor$ only part of this has been tested: the unrestricted sum ($d=1$) $\sum_{n\le N}\lambda(a_n)$ is a random walk up to $10^9$, also on the window and the exact subset where the factorisation is forced (experiment~284). The sums restricted to $d\mid a_n$ for $d>1$, which (C3) requires, have not been measured.
+
+\begin{remark}
+Quantitative versions of (C2)--(C3), the growth of $z$, and the admissible error are not specified here. Maier's theorem shows that $z$ cannot be fixed. Granville's refined model and the $W$-trick of Green and Tao are the two standard ways to choose it.
+\end{remark}
+
+\section{Numerical test cases}
+
+\begin{center}\small
+\begin{tabular}{p{3.6cm}p{3.4cm}p{3.6cm}p{3.6cm}}
+\toprule
+set $S$ & condition at issue & plain product formula & random model / careful HL\\
+\midrule
+$p+\pi(p)$ (exp 277) & none & exact ($z=-0.02$) & exact\\
+$p+w(p)$, $w=2\,\mathrm{round}(5\sin p)\ne0$ (280) & none (transient structure from $2\pi\approx710/113$) & exact & exact\\
+$p+2g$, $g$ = gap (281--282) & C1 & $2\times$ too high; triple rule $-1.1\%$ & $+0.02\%$ ($z=+2.0$)\\
+$p+\mathrm{rev}(p)$ (283) & joint digit locks & $-2.2\%$ vs joint & $\approx0.07\%$ (11 digits)$^\ast$\\
+$p+2P^+(p-1)$, $p+\tau(p-1)$ (285) & coupling via $p=1+qk$ & $+2.9\%$, $+1.1\%$ & within $1.2\sigma$\\
+$\lfloor n^{3/2}\rfloor$ (269--276, 284) & C2 (growing $m$); C3 only $d=1$ tested & $+0.74\%$ & $0.01\%$ with primes of $m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent$^\ast$ After two post-hoc corrections (size weighting, Buchstab normalisation); for 9-digit $p$ a residual of $-0.7\%$ is unexplained.
+
+\section{A two-part form: divisibility plus a parity principle}
+
+Conditions (C1) and (C3) can be merged into one statement about parity (experiments~293--301). Write $\Omega(n)$ for the number of prime factors of $n$ counted with multiplicity and $\lambda(n)=(-1)^{\Omega(n)}$.
+
+\paragraph{Parity principle (P).} \emph{Let $f_1,\dots,f_k$ (the conditioning values, $f_1(n)=n$) and $f$ (the target) be shifts, linear forms or polynomials with no multiplicative relation among them: no product $f\cdot\prod_i f_i^{e_i}$ ($e_i\in\mathbb Z$) is a constant times a square of a rational function. Then knowing $\Omega(f_1(n)),\dots,\Omega(f_k(n))$ tells nothing about $\lambda(f(n))$.} With $k=1$ the condition reads $f\neq c\,n^ag^2$. For $k\ge2$ it must involve the whole pattern: for example, $\Omega(n+1)$ and $\Omega((n+1)(n+2))$ together determine $\Omega(n+2)$ exactly. (Corrected after review.) Residues need no mention: $\lambda$ is equidistributed in every residue class, so all local factors of the Hardy--Littlewood prediction come from the divisibility side. Careful HL is then
+\[
+\text{divisibility bookkeeping (a computation, (C2))}\;+\;\text{(P) (the one conjecture)}.
+\]
+(P) is a repackaging of known conjectures, not a new one. Its dense cases are Elliott's conjecture (via $1_{\Omega=k}=\int_0^1 e(\theta(\Omega-k))\,d\theta$). Its prime cases are the Hardy--Littlewood--Chowla conjecture of Lichtman and Ter\"av\"ainen. The polynomial cases are Chowla's conjecture for polynomials. Deriving HL from (P) requires uniformity in the coefficients of the linear forms and a log-power saving, as Tao and Ter\"av\"ainen point out.
+
+\paragraph{Numerical status.} Each prediction below was registered before its data:
+
+\begin{center}\small
+\begin{tabular}{p{4.1cm}p{5.6cm}p{3.6cm}}
+\toprule
+form of (P) & test & result\\
+\midrule
+shifts (293, 294) & $\mathrm{Cov}(\Omega(n),\Omega(n+h))$ follows the two-dial law (exp~124); $\lambda$ has no memory at 200 lags; the dial $z=e(1/q)$ has memory $\propto|1/\Gamma(z)|^2(\log x)^{2\mathrm{Re}\,z-2}$, with no main term only at $z=-1$ & to $10^{13}$; 42/42 cells\\
+linear forms $dn+h$ (298) & $\lambda(n)\lambda(dn+h)$ and $\lambda(dn+h)\mid\Omega(n)$, $d$ from $2$ to $10^8$ & at noise; no growth with $d$\\
+polynomials (299) & ten admissible $f$ (degree $\le3$, products); exceptions $n^3$, $n(n+1)^2$, $2n^2$ & at noise; exceptions exact\\
+several conditions (300) & $\lambda(n+2)\mid(\Omega(n),\Omega(n+1))$, three counts & at noise (426 cells)\\
+non-polynomial $f$ (301) & $\mathrm{rev}(n)$, $n+\mathrm{rev}(n)$, Beatty maps & see below\\
+other multiplicative $g$ (302) & non-pretentious completely multiplicative $\pm1$ functions; a pretentious one; coins & first behave as $\lambda$; pretentious fails residues; coins fail exceptions\\
+echo variance (302) & $\mathrm{Var}\,S_a=N_a+2P_a$ from exact pair echoes, no $\lambda$ input (Beatty, $\lfloor n^{3/2}\rfloor$, $n^2+1$) & fits 10 fresh windows; low power in $[X,2X]$\\
+single echoes (303) & bias $D_a$ of $\sum_{\Omega(n)=a}\lambda(\lfloor n^{3/2}\rfloor)$ from squares & $Z=3.20$ (pred.\ $3.22$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Where (P) needs care.} All failures found act at the $\sqrt N$ scale, never at the $o(N)$ scale of (P) itself.
+\begin{itemize}
+\item \textbf{Exact links on thin sets.} On palindrome-type $n$, $\lambda(\mathrm{rev}(n))=\lambda(n)$. This gives an exactly predictable $\sqrt N$-scale bias ($+4.4\sigma$ at $10^9$, removed by the correction).
+\item \textbf{Approximate multiplicativity on positive-density sets.} For Beatty maps, $\lfloor dn\alpha\rfloor=d\lfloor n\alpha\rfloor$ on a share $1/d$ of $n$. This inflates conditioned fluctuations (about $2\times$ for $\alpha=\sqrt2$; post hoc).
+\item \textbf{Global $\sqrt x$-scale structure.} Pólya's drift $\sqrt x/\zeta(\tfrac12)$ splits unevenly by $\Omega(n)$ of the neighbour. The factor classes of the neighbour cancel each other less than random splits of the same $\lambda$ path. With a single path these effects are near the noise floor, and square classes do not explain them at computable cutoffs (experiments~295--297; several earlier readings were corrected).
+\end{itemize}
+
+\paragraph{The parity principle with echoes.} The failures above have one source, which also covers the exception clause. Say that $f$ has an \emph{echo} at $n$ when $f(n)$ is, up to a constant and a square, an exact product of powers of numbers determined by the factorization of $n$ (such as $n$, a root $m$ when $n=m^k$, or a cofactor $k$ when $n=dk$), or of $f$ at another argument $n'$ in a multiplicative relation with $n$. At an echo, $\lambda(f(n))$ is fixed by how $n$ factors, or tied to $\lambda(f(n'))$.
+
+\emph{Proposed statement (heuristic).} Let $f$ be computed from $n$ without factoring, with $\lambda(f(n))$ blind to the residues of $n$ (this excludes $n+\mathrm{rev}(n)$, exp~301). Knowing how $n$ factors tells nothing about $\lambda(f(n))$ except through the echoes of $f$, whose effect is computable without $\lambda$:
+
+\begin{center}\small
+\begin{tabular}{p{3.4cm}p{4.1cm}p{3.1cm}p{2.4cm}}
+\toprule
+echoes on & example & effect & tests\\
+\midrule
+all $n$ & $f=c\,n^ag^2$ & exact dependence & 299\\
+a positive share, in pairs & Beatty: $\lfloor dk\alpha\rfloor=d\lfloor k\alpha\rfloor$ if $\{k\alpha\}<1/d$ & $\sqrt N$-scale variance & 301, 302\\
+a thin set of single $n$ & squares: $\lfloor (m^2)^{3/2}\rfloor=m^3$; palindromes for $\mathrm{rev}$ & $\sqrt N$-scale bias, possibly by class & 301, 303\\
+no $n$ & $n+h$, $n^2+1$ & none (a fair coin) & 293--303\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent For $\lfloor n^{3/2}\rfloor$ on $n=m^2$, $\lambda(m^3)=(-1)^{\Omega(n)/2}$, so the bias alternates in sign with $\Omega(n)\bmod 4$. Its total over all $n$ is only $\sum_{m\le\sqrt N}\lambda(m)\approx N^{1/4}$, which is why exp~284 saw nothing, but split by $\Omega(n)$ it is of order $\sqrt N$ and was detected as predicted (exp~303, about $3.2\sigma$ once the squares' fixed part is removed from the noise variance). Pretentiousness gives the other boundary: the statement holds for every non-pretentious completely multiplicative $\pm1$ function in place of $\lambda$, while a function pretending to a character fails residue-blindness (exp~302). Apart from the echoes there is one global constraint, which is not an echo: Pólya's drift $\sum_{n\le x}\lambda(n)\approx\sqrt x/\zeta(\tfrac12)$ comes from the zeros of $\zeta$ and fixes the total; its split by the factor class of the neighbour is coin-like class by class, but the classes cancel each other less than random splits do (experiments~295--297, near the noise floor).
+
+The statement is not precise. ``Computed without factoring'' is not defined ($f(n)=2^n$ is computable and has an echo at every $n$), and the notion of an echo for general $f$ is given only by examples. For shifts and polynomials it reduces to (P) above, where it restates Elliott, Hardy--Littlewood--Chowla and Chowla for polynomials. For other $f$ it is a heuristic, supported by the tests in the table.
+
+\paragraph{The precise form for prime counts.} For an actual prime count the two parts must be quantitative (experiment~304; sources read in part). Write $X$ for the size of the values.
+\begin{itemize}
+\item \textbf{(D) Divisibility up to almost the full size:} the number of values divisible by $d$ is known, with a small total error, for every $d\le X^{\nu}$ and every $\nu<1$. Under (D), Bombieri's asymptotic sieve determines every weighted count that gives equal weight to odd and even numbers of prime factors. Everything the sieve cannot see is then one number $\delta_x\in[0,2]$ (Tao's notes on the asymptotic sieve).
+\item \textbf{(P$^*$) Parity on the rough values:} among values with no prime factor below $X^{\alpha}$, the sum of $\lambda$ agrees with the random model's value. That value is not zero, because the rough values include all the primes: for the integers with $\alpha=1/3$ it is $(\log 2-1)X/\log X$. For twin primes, Tao states the reduction under (D) as ``a sort of Chowla conjecture restricted to almost primes''. The single-sequence form is our derivation, not checked in print.
+\end{itemize}
+(P$^*$) is the conditional form of (P) for prime patterns. It is the unconditioned form for ``$f(n)$ is prime for infinitely many $n$'', where only the parity of the value matters, given which small primes divide it.
+
+\emph{Linear vs non-linear.} (D) holds trivially for a single linear form. For twin primes (the setting of Tao's notes) the needed input is the Elliott--Halberstam conjecture, a divisibility statement. Longer patterns need stronger distribution hypotheses for correlations of several prime weights (generalized Elliott--Halberstam type), which are also divisibility statements but go beyond EH. For an irreducible polynomial of degree $k\ge2$, full level is not available. The class $d\mid f(n)$, $n\le N$, has about $N/d$ members, so counting roots modulo each $d$ separately gives only $d\approx X^{1/k}$. Averaged results go somewhat further (for example for well-factorable moduli), but no full-level result or conjecture of EH strength is in hand. Below full level the split is not known to work. Ford showed that parity random inside each divisibility class (Hooley's M\"obius condition, up to $x^{\alpha}$), together with divisibility up to a fixed $x^{\nu}$, does not determine the prime count when $\alpha+\nu<1$; the case $\alpha+\nu>1$ is open. The proven route (Friedlander--Iwaniec) uses a bilinear (Type II) estimate. So the separation ``divisibility + parity'' is clean, conditionally on distribution hypotheses of EH type, for linear forms and their patterns. For irreducible polynomials of degree at least $2$ it is not available with current knowledge. In this sense primes $n^2+1$ are harder than twin primes; this is a statement about the available divisibility input, not a proven barrier.
+
+\section{Dials on parity}
+
+Experiments~305--311 embed $\lambda$ in continuous families of completely multiplicative functions and ask where its cancellation comes from. All predictions were registered before the data; the failures are listed at the end of the section. Unless stated otherwise the main-term formulas below are Selberg--Delange (a theorem) for a fixed value at the primes, and derivations from the Dirichlet series (heuristic) otherwise.
+
+\paragraph{The $z$-dial.} For $f(n)=z^{\Omega(n)}$, $\sum_{n\le x}f(n)\approx H(z)\,x(\log x)^{z-1}/\Gamma(z)$. On the unit circle $1/\Gamma$ vanishes only at $z=-1$, so parity is the unique point whose main term vanishes, at every order in $1/\log x$. Nearby, for $z=-e^{i\varepsilon}$, the main term grows linearly in $\varepsilon$; its coefficient is the main term of $\sum\lambda(n)\Omega(n)\approx\zeta(2)x/\log^2x$ (with large secondary terms: the measured value at $10^{11}$ is $23\%$ above the leading term and within $0.9\%$ of four terms). The sum crosses over from parity-like to bias-dominated at $\varepsilon_*\approx0.7\sqrt x/|\partial_\varepsilon\mathrm{SD}|$, about $7\cdot10^{-4}$ at $10^{11}$ (experiment~305). The slope of the parity zero carries memory that parity itself does not: the factor-weighted neighbour parity $\mathbb E[1_{\Omega(n)=k}\lambda(n+h)\Omega(n+h)]$ follows the derivative of exp~124's two-dial law in $48/48$ cells, and a memoryless slope is rejected (experiment~306). In the fugacity picture, the polynomial $P_x(z)=\sum_kN_k(x)z^k$ has exactly two zeros in $|z|\le1.5$ at the heights tested, near $-1/\pi(x)$ and near $-1+L(x)/\sum_{n\le x}\lambda(n)\Omega(n)$ (first-order Newton estimates from $z=0$ and $z=-1$; e.g.\ at $x=10^8$ the root is $-1.005340$ against the estimate $-1.005307$). Since $P_x(-1)=L(x)$ and $P_x$ is decreasing there, the latter root lies inside the unit disc exactly when $L(x)>0$ (e.g.\ in 136 stretches between $906150257$ and $906488079$). This gives elementary, nearly tautological restatements of RH and P\'olya's conjecture; no Lee--Yang theorem applies. The fugacity itself is Julia's two-variable zeta of the primon gas, and $\lambda$ is identified there with the bosonic particle-number parity $(-1)^{N_B}$ by Spector (1998).
+
+\paragraph{Cutoff dials: where the zero is born.} Split $\lambda=\lambda_{\le y}\lambda_{>y}$ by the size of the prime factors (experiment~307). The small-prime half (what a sieve sees) has a genuine main term for every fixed $u>1$ ($y=x^{1/u}$) and fixed $K>1$ ($y=x/K$): at the top end its mean times $\log x$ is $B(K)+D(K)/\log x$, with $B(K)=2\sum_{m\le K}\lambda(m)(1/m-1/K)$ and $D(K)$ an explicit second-order sum, which matches the data to within about $0.01$ for $K\le100$ at $x=10^9$--$10^{11}$ (to three decimals for $K\le10$); it equals $\lambda$ exactly once $(y,x]$ contains no prime. The large-prime half is Granville--Soundararajan's extremal $\rho_-(u)$ ($u\rho_-'(u)=-2\rho_-(u-1)$; minimum $-0.657$). At six cutoffs the two halves' means multiply to $250$--$2000$ times $\lambda$'s mean. The parity zero lives in the correlation between the halves (through the size constraint), not in either half, which is Selberg's parity obstruction seen as a measurement.
+
+\paragraph{Density and rotations: which values at the primes cancel.} Flipping the sign on a set of primes of density $\theta$ gives a mean $\approx H\,(\log x)^{-2\theta}/\Gamma(1-2\theta)$, confirmed across $\theta$, with a second zero at $\theta=\tfrac12$ ($1/\Gamma(0)=0$) (experiment~308). A character-type half cancels to logarithmic size; structureless halves ($\{p\sqrt2\},\{p\sqrt3\}<\tfrac12$) cancel at square-root rate like $\lambda$. For $f(p)=-e^{i\varepsilon(p)}$ only the rotation at the large primes matters: rotating $p\le1000$ keeps square-root cancellation, rotating $p>1000$ gives the full bias, and even the pretentious $\varepsilon(p)=c/\log p$ keeps a main term of order $x/\log^3x$ at the predicted phase (experiment~309). Large rotations need not bias: the smooth twist $\lambda(n)n^{i}$ and scattered phases $f(p)=-e^{2\pi i\{p\sqrt2\}}$ cancel at square-root rate, while a symmetric $\pm1$ rotation (average $-\cos1$) shows the predicted bias (experiment~310). Summary: if $f(p)$ has average $\kappa=z_{\rm eff}$ over primes in the regular sense $\sum_{p\le x}f(p)\log p=\kappa x+O(x(\log x)^{-A})$ (modulo $n^{it}$), then $\sum_{n\le x}f(n)=x\sum_{j\le J}\tilde c_j(\log x)^{\kappa-j-1}/\Gamma(\kappa-j)+O(\cdot)$. This is Granville and Koukoulopoulos's Theorem~1 (the Selberg--Delange method in Tenenbaum's form under analytic hypotheses). Every displayed term vanishes for $\kappa\in\{0,-1,-2,\dots\}$, a direct consequence they do not single out. The theorem allows any $A>0$, with $J$ the largest integer below $A$ and a remainder $O(x(\log x)^{k-1-A})$ for $|f|\le\tau_k$; so a slow approach such as $\varepsilon(p)=c/\log p$ satisfies the hypothesis only with $A=1$, the displayed terms vanish, and the remainder is large enough to contain the measured $x/\log^3x$ bias. Cancellation to every logarithmic order needs the hypothesis for every $A$. The experiments test this known theorem; they add no new mathematics.
+
+\paragraph{An automorphic comparison.} For $a(n)=\tau(n)/n^{11/2}$, the coefficients of $\Delta$ (traces of $SU(2)$ elements, Sato--Tate distributed), the one- and two-point cancellation are theorems. Numerically (to $2^{23}$) $a$ is rigid rather than random: partial sums grow like $x^{0.26}$ (the typical size $x^{1/4}$ of Hafner and Ivi\'c's mean square; their bound is $x^{1/3}$) against $\lambda$'s $x^{0.50}$, and neighbour sums $\sum a(n)a(n+h)$ hardly grow (fitted exponent $0.09$) against $\lambda$'s $0.56$. The proved bound is $x^{2/3+\varepsilon}$ (Good; Jutila), and with smooth weights the expected size is an oscillating multiple of $x^{1/2}$ from the spectral terms (Blomer--Harcos; Goldfeld--Hinkle--Hoffstein). So the near-boundedness up to $2^{23}$ is consistent with the theory but not explained by it; it would need small spectral coefficients in this range. Conditioned on $\Omega(n)$, $a(n+h)$ looks random again, and the cutoff coupling holds as for $\lambda$ (experiment~311).
+
+\paragraph{Reading.} The one-point zero of $\lambda$ is shared by every unimodular multiplicative function whose large-prime average is regularly $-1$ or $0$. What distinguishes $\lambda$ in experiments~293--311 is its two-point and conditional behaviour (no memory, echoes, the coupling of small and large prime factors), and the random-looking (rather than automorphic) nature of its cancellation. The latter is consistent with the parity barrier: the provable cases cancel through a rigid structure that $\lambda$ lacks.
+
+\emph{Registered failures in this section} (all explained post hoc, none affecting the qualitative picture): experiment~305 (tolerances omitted series truncation; one $3.8\sigma$ correlation fluctuation not replicated), 307 (top-end terms under-budgeted at $u=1.5$; leading curve inaccurate near its jump at $u=2$), 309 (leading-order size for slowly varying rotations $1.5$--$1.8\times$ too small; a remainder constant under-budgeted), 311 ($\tau$'s neighbour correlations ten times quieter than the registered random-like range).
+
+\section{What is proved}
+
+\begin{itemize}
+\item \textbf{Linear forms.} Green, Tao and Ziegler: after the $W$-trick, $\Lambda$ minus its Cram\'er model has small Gowers norms, so the conjecture holds for systems of linear forms of finite complexity. The obstructions this rules out (nilsequences) are the ``structure beyond the cutoff'' relevant to linear patterns.
+\item \textbf{Restricted digits.} Maynard proved asymptotics for primes with a missing decimal digit, with a singular series built from the joint digit structure; this is the rigorous relative of the $p+\mathrm{rev}(p)$ test.
+\item \textbf{Piatetski-Shapiro.} The leading term for primes in $\lfloor n^c\rfloor$ is known for $c$ up to about $1.18$; the secondary terms of (C2) at $c=3/2$ are not within reach.
+\item \textbf{Sieve with bilinear input.} Bombieri's asymptotic sieve and the Friedlander--Iwaniec and Heath-Brown theorems convert divisibility information plus bilinear (Type II) estimates into prime counts. Without the bilinear input, fixed-level divisibility and M\"obius-in-progressions information is not enough (Ford). This is the rigorous form of ``(C2) plus a parity-breaking input (C3)''.
+\end{itemize}
+Gaps (C1) are out of reach: the conjecture for $p+g-2$ is the twin prime conjecture.
+
+\section{Open directions}
+
+\begin{enumerate}
+\item Prove the divisibility statement behind (C2) for $\lfloor n^{1+1/b}\rfloor$: $\#\{n\le N:d\mid\lfloor n^c\rfloor\}=N/d+C_dN^{c/2}+O(N^{c/2-\delta})$ with $C_d$ the stationary-phase series and its zero rule (experiments~276, 278, 279).
+\item Quantify (C2)--(C3) and the growth of $z$, in a form that can be tested numerically and compared with Granville's model.
+\item Resolve the $9$-digit residual of experiment~283.
+\item Settle the $\sqrt N$-scale structure of $\lambda$ by factor class of the neighbour (independent long windows, or a theory), and test the echo picture with more power: the Beatty variance from ranges starting at $1$, and single echoes of $\lfloor n^{1+1/b}\rfloor$ on perfect $b$-th powers. Make ``echo'' precise for a natural class of $f$.
+\item Dials: next-order theory for slowly varying rotations (experiment~309); prove or find in print the $z_{\rm eff}$ rule with its regularity condition; check the shifted-convolution literature against the near-bounded neighbour sums of $\tau$.
+\end{enumerate}
+
+\section*{References (checked against zbMATH, DOIs and arXiv)}
+\small
+K.~Alladi, Asymptotic estimates of sums involving the Moebius function I, II, J.\ Number Theory 14 (1982) 86--98; Trans.\ AMS 272 (1982) 87--105.
+P.~T.~Bateman and R.~A.~Horn, A heuristic asymptotic formula concerning the distribution of prime numbers, Math.\ Comp.\ 16 (1962) 363--367.
+V.~Blomer and G.~Harcos, The spectral decomposition of shifted convolution sums, arXiv math/0703246.
+E.~Bombieri, The asymptotic sieve, Rend.\ Accad.\ Naz.\ XL (5) 1--2 (1975/76) 243--269.
+S.~Chowla, The Riemann Hypothesis and Hilbert's Tenth Problem, Gordon and Breach, 1965.
+H.~Delange, Sur des formules dues \`a Atle Selberg, Bull.\ Sci.\ Math.\ (2) 83 (1959) 101--111; Sur des formules de Atle Selberg, Acta Arith.\ 19 (1971) 105--146.
+P.~D.~T.~A.~Elliott, On the correlation of multiplicative and the sum of additive arithmetic functions, Mem.\ AMS 112 (1994), no.\ 538.
+K.~Ford, On Bombieri's asymptotic sieve, Trans.\ AMS 357 (2005) 1663--1674.
+J.~Friedlander and H.~Iwaniec, Asymptotic sieve for primes, Ann.\ of Math.\ 148 (1998) 1041--1065; The polynomial $X^2+Y^4$ captures its primes, ibid.\ 945--1040.
+P.~X.~Gallagher, On the distribution of primes in short intervals, Mathematika 23 (1976) 4--9; corrigendum 28 (1981) 86.
+D.~Goldfeld, T.~Hinkle and J.~Hoffstein, arXiv 2311.06587 (shifted convolution sums, survey of bounds and spectral expansion).
+A.~Good, On various means involving the Fourier coefficients of cusp forms, Math.\ Z.\ 183 (1983) 95--129.
+A.~Granville, Harald Cram\'er and the distribution of prime numbers, Scand.\ Actuar.\ J.\ 1995, 12--28; The anatomy of integers and permutations (survey, author's web page); with J.~Granville, Prime Suspects, Princeton, 2019.
+A.~Granville and D.~Koukoulopoulos, Beyond the LSD method for the partial sums of multiplicative functions, Ramanujan J.\ (2019); arXiv 1710.01389.
+A.~Granville and K.~Soundararajan, The spectrum of multiplicative functions, Ann.\ of Math.\ 153 (2001) 407--470.
+B.~Green and T.~Tao, Linear equations in primes, Ann.\ of Math.\ 171 (2010) 1753--1850; with T.~Ziegler, An inverse theorem for the Gowers $U^{s+1}[N]$-norm, Ann.\ of Math.\ 176 (2012) 1231--1372.
+J.~L.~Hafner and A.~Ivi\'c, On sums of Fourier coefficients of cusp forms, Enseign.\ Math.\ (2) (1989).
+D.~R.~Heath-Brown, Primes represented by $x^3+2y^3$, Acta Math.\ 186 (2001) 1--84.
+B.~Julia, Statistical theory of numbers, in Number Theory and Physics (Les Houches 1989), Springer Proc.\ Phys.\ 47 (1990) 276--293.
+R.~J.~Lemke Oliver and K.~Soundararajan, Unexpected biases in the distribution of consecutive primes, PNAS 113 (2016) E4446--E4454.
+J.~D.~Lichtman and J.~Ter\"av\"ainen, On the Hardy--Littlewood--Chowla conjecture on average, Forum Math.\ Sigma 10 (2022) e57.
+H.~Maier, Primes in short intervals, Michigan Math.\ J.\ 32 (1985) 221--225.
+K.~Matom\"aki, M.~Radziwi\l\l\ and T.~Tao, An averaged form of Chowla's conjecture, Algebra Number Theory 9 (2015) 2167--2196.
+J.~Maynard, Primes with restricted digits, Invent.\ Math.\ 217 (2019) 127--218.
+I.~I.~Piatetski-Shapiro, On the distribution of prime numbers in sequences of the form $[f(n)]$, Mat.\ Sb.\ 33(75) (1953) 559--566.
+P.~Sarnak, Three lectures on the M\"obius function, randomness and dynamics (IAS notes); M\"obius randomness and dynamics, Not.\ S.\ Afr.\ Math.\ Soc.\ 43 (2012) 89--97.
+A.~Selberg, Note on a paper by L.~G.~Sathe, J.\ Indian Math.\ Soc.\ 18 (1954) 83--87.
+D.~Spector, Supersymmetry and the M\"obius inversion function, Comm.\ Math.\ Phys.\ 127 (1990) 239--252; Duality, partial supersymmetry, and arithmetic number theory, J.\ Math.\ Phys.\ 39 (1998) 1919--1927.
+T.~Tao, Notes on the Bombieri asymptotic sieve, blog post, 17 July 2016.
+T.~Tao and J.~Ter\"av\"ainen, Odd order cases of the logarithmically averaged Chowla conjecture, J.\ Th\'eor.\ Nombres Bordeaux 30 (2018) 997--1015.
+G.~Tenenbaum, Introduction to Analytic and Probabilistic Number Theory, ch.\ II.5 (cited via Granville--Koukoulopoulos; not read directly).
+\end{document}

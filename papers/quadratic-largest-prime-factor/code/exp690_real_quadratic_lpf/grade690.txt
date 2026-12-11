@@ -1,0 +1,6 @@
+P1: z vs BH [-0.03, -0.9, -0.16, -1.04] -> PASS
+P2 m2_T1: a-bin chi2 4.4, cofactor z -0.19, chi2/m 0.449
+P2 nm1_T1: a-bin chi2 2.7, cofactor z -0.35, chi2/m 0.512
+P2: PASS
+P3: z vs S2 [-0.41, -1.23, 0.8, 0.25]; signed z vs S1 [10.89, 9.74, 6.9, 5.97], pooled 16.75 -> PASS
+P4: K_hat 2.08862 +- 0.00181: -0.93 SE from 2.0903; 255, 142, 170 SE from the others -> PASS

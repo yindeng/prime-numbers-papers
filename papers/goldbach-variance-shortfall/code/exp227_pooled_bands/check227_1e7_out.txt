@@ -1,0 +1,8 @@
+# primelab commit 22166babb6d05374eb610747c317fa5bd15a9bc1
+(2) e(N) band mean, window (N/2, N): primes 0.3776, zeros 0.3757
+    N=10000000: E from primes -2431.7, from zeros -2352.9
+    N=10500000: E from primes -1360.9, from zeros -1292.1
+    N=10999998: E from primes -668.2, from zeros -500.2
+(3) HL piece in D4 units: exact -0.00900 (Sbar 4.0000), closed form -0.00897; 16 s
+(1) block 0, S= 5: TOTAL far +0.01154 near -0.00649; UP far -0.00006 near -0.00365 (block-0 diag units); 194 s
+(1) block 0, S=40: TOTAL far +0.01239 near -0.00674; UP far +0.00008 near -0.00370 (block-0 diag units); 1461 s

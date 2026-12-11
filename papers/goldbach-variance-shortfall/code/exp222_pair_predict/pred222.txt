@@ -1,0 +1,26 @@
+Exp 222 predictions, registered before the full count at N in [4e6, 4.4e6).
+
+Source: python3 pair222.py 4e6 200 (provenance a36fdf3, 606 s) -> pair222_4000000.npz. Prime pairs only: the far window's
+weighted pair-correlation error with the near pair at its HL mean (exp 221, section 3).
+Exploration before registering (pair222.py 1e6 100 explore1e6 vs exp 220's measured D4 at [1e6, 1.1e6)):
+bins 0-7 agree within 0.0018 (TOTAL), 0.0011 (LOW), 0.0011 (UP); bin 8 is off by 0.008 (TOTAL and LOW), and so are the
+all-d sums.
+
+Predicted D4 by d/N1 bin (0,.001] (.001,.002] (.002,.005] (.005,.01] (.01,.02] (.02,.05] (.05,.1] (.1,.2] (.2,.55]:
+  TOTAL -0.0062 -0.0005 -0.0149 +0.0009 +0.0052 +0.0072 +0.0224 -0.0090 -0.0132   all d -0.0080
+  LOW   -0.0059 -0.0011 -0.0115 -0.0002 +0.0009 +0.0114 +0.0221 -0.0124 -0.0126   all d -0.0093
+  UP    -0.0003 +0.0006 -0.0034 +0.0011 +0.0043 -0.0041 +0.0003 +0.0034 -0.0006   all d +0.0013
+For scale: exp 221's calibrated per-bin noise at these bins is 0.005-0.03, so a prediction matching to 0.003 bin by bin
+is not a statement about noise but about what D4 is.
+
+Then: python3 run222.py 4e6 4 (full 4-point count, ~3 h) and python3 grade222.py.
+
+P1 (decision): in bins 0-7 of TOTAL, LOW and UP (24 cells), measured D4 within 0.003 of the prediction in >= 22 cells,
+   and the correlation of measured with predicted over the 24 cells >= 0.9.
+   Expected: pass.
+P2: bin 8 (TOTAL, LOW) and the all-d sums (TOTAL, LOW, UP) within 0.01 of the prediction.
+   Expected: pass. The 1e6 exploration was off by 0.008 there, so this is weak.
+
+Amendment (Nov 6, before any full-count result): a container restart killed the first full count; run222.py now
+checkpoints by 16 gap chunks via the new primelab.pcblocks.gap_subset_blocks (same sum as all_gaps_blocks, tested).
+Predictions and rules unchanged.

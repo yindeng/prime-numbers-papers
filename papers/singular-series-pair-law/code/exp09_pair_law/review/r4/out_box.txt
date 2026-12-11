@@ -1,0 +1,10 @@
+toy near box: u=1, v,e3,e2 in [256,512), H = 4.19e+07
+  T_B = -0.000082 ;  sum|beta||E| = 0.014147 ;  sum|beta| = 0.159926 ;  |T_B|/sum|beta||E| = 0.0058
+  both prime:   1806 outer pairs, weight 0.01367,  sum w*Xi = -0.000003,  sum w*|Xi| = 0.000173,  sum w*trivial = 0.001092,  ratio sum w|Xi| / sum w*trivial = 0.1583, signed/trivial = -0.0025
+  one prime :   5246 outer pairs, weight 0.19415,  sum w*Xi = -0.000004,  sum w*|Xi| = 0.001164,  sum w*trivial = 0.007077,  ratio sum w|Xi| / sum w*trivial = 0.1645, signed/trivial = -0.0006
+  none prime:   2408 outer pairs, weight 0.24815,  sum w*Xi = +0.000017,  sum w*|Xi| = 0.000972,  sum w*trivial = 0.005978,  ratio sum w|Xi| / sum w*trivial = 0.1625, signed/trivial = +0.0029
+toy near box: u=1, v,e3,e2 in [512,1024), H = 3.36e+08
+  T_B = -0.000021 ;  sum|beta||E| = 0.013354 ;  sum|beta| = 0.153745 ;  |T_B|/sum|beta||E| = 0.0016
+  both prime:   5550 outer pairs, weight 0.01025,  sum w*Xi = -0.000002,  sum w*|Xi| = 0.000087,  sum w*trivial = 0.000792,  ratio sum w|Xi| / sum w*trivial = 0.1096, signed/trivial = -0.0024
+  one prime :  19650 outer pairs, weight 0.16345,  sum w*Xi = +0.000008,  sum w*|Xi| = 0.000710,  sum w*trivial = 0.006115,  ratio sum w|Xi| / sum w*trivial = 0.1161, signed/trivial = +0.0014
+  none prime:  11824 outer pairs, weight 0.26498,  sum w*Xi = +0.000001,  sum w*|Xi| = 0.000737,  sum w*trivial = 0.006446,  ratio sum w|Xi| / sum w*trivial = 0.1143, signed/trivial = +0.0001

@@ -1,0 +1,31 @@
+Exp 236 — registered predictions. Committed before the data run. The data modes have not been run on
+these windows; the library test counted p only in (1e12 - 7, 1e12 + 3e4] and (from exp 235) below 3e10 + 3e7.
+
+delta(c) = share of odd primes p in the window with P+(p+2) > p^c (u = log P+(p+2)/log p > c; p+2 prime counts as u > 1).
+Windows: p in (x0, x0 + 2e9], x0 = 1e12, 1e14, 1e16, 1e18 (as exp 235). Model = per-integer HL (exps 232, 235);
+base = random odd numbers of the same size. Model-only runs: model236_h*.txt at lib commit 845621d; table pred236_values.txt.
+
+Theory found before data:
+ (i) Pomerance (1980): delta(c) -> 1 - rho(1/c) = log(1/c) for c >= 1/2 (the random-integer law).
+ (ii) Second-order term. For 1/2 <= c <= ~0.85, p+2 = m * l with m < x^(1-c) odd and l prime, so
+      delta(c) = sum_{m odd < x^(1-c)} 2 C2 h(m) / (m log(x/m)) = log(1/c) + K / log x + O(1/log^2 x),
+      K = (constant of sum_{m odd <= y} 2 C2 h(m)/m - log y) = gamma + log 2 - sum_{l>=3} log l / (l-1)^2
+        = 0.577216 + 0.693147 - 0.533822 = 0.736541.
+      The offset does not depend on c. For random odd numbers h = 1/C2 and K_odd = gamma + log 2 = 1.270363
+      (direct sums give 1.262-1.265 at these heights). The difference 0.5338 is exp 235's size-bite constant.
+      Model: (delta - log(1/c)) * log x0 = 0.732, 0.733, 0.734, 0.734 at c = 1/2, flat in c up to c = 0.85.
+ (iii) Mean of Omega(p+2) = A(x) + delta(1/2), with A(x) = sum_{odd l <= sqrt x} l/(l-1)^2 (Bombieri–Vinogradov
+      range, provable) and delta(1/2) the open part (proved only to lie in [1/2, 1]).
+
+P1 (model). For each c in {0.30, 0.40, 0.50, 0.55, ..., 0.95, 0.99}, |delta_data - delta_model| <= 4 sigma,
+   sigma = sqrt(delta_model (1 - delta_model) / N), at every height.
+
+P2 (second-order law). For c in {0.5, 0.6, 0.7, 0.8}: (delta_data(c) - log(1/c)) * log x0 = 0.7365 +- 0.03 at every height.
+
+P3 (p+2 against random odd numbers). (delta_base(c) - delta_data(c)) * log x0 = 0.534 +- 0.05 for c in {0.5, 0.6, 0.7, 0.8}
+   (base computed exactly; deviation from 0.534 at these heights in the model: 0.529-0.531).
+
+P4 (the open part of the mean). Data mean of Omega(p+2) - A(x0) = delta_data(1/2) within 0.002 at every height.
+
+Descriptive (not graded): delta(1/2) against Goldfeld's proven lower bound 1/2; delta(c) for c >= 0.75 against Ding–Wang's
+proven upper bound -3.5 log c; the twin atom (u > 1) share 2C2-type ~ 1.3/log x.

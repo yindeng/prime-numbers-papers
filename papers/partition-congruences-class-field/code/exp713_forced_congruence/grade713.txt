@@ -1,0 +1,4 @@
+P1 forced e=-1, relation A, l = 17, 19, 23, n in (1.6e7, 2.2e7]: l=17 363/363, l=19 266/266, l=23 132/132: PASS
+P2 forced e=-1, relation A, l = 29, 31: l=29 1/56, l=31 1/40: PASS
+P3 free e=-1, relation A pooled share, l = 17, 19, 23: 0.0522 (< 0.15): PASS
+P4 l = 11 forced e=-1, n <= 2.2e7, relation A: 5407/5407: PASS

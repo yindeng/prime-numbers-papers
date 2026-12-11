@@ -1,0 +1,4 @@
+37a 4 per-class fit mu s 5.26 3.87
+37a 16 per-class fit mu s 5.544 3.524
+66a 4 per-class fit mu s 5.106 3.846
+66a 16 per-class fit mu s 5.36 3.48

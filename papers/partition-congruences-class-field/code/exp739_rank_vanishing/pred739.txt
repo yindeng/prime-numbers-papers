@@ -1,0 +1,16 @@
+Exp 739 pre-registration. Written after exploring exp 738's committed fresh data (14a N in (30,000,
+100,000], 26b N in (1,500, 60,000]) and before this run.
+
+Objects: rank-0-family twists of 14a (l = 3) and 26b (l = 7) by chi_{-N} as in exp 738 (tw738.py unchanged), classes
+by chi_{-N}(2): gated = 14a chi(2) = +1, 26b chi(2) = -1 (x = c h(-N)^2 mod l); ungated = the other class. r = l-rank of
+Cl(Q(sqrt(-N))) (rank739.py). Vanishing = x = 0. Fresh: 14a N in (100,000, 300,000]; 26b N in (60,000, 200,000].
+
+Exploration (exp 738 data), vanishing share at r = 0 / 1 / 2:
+  14a gated 0 (1,913) / 0.236 (1,159) / 0.613 (31); 14a ungated 0.105 (1,902) / 0.152 (1,171) / 0.36 (25)
+  26b gated 0 (2,341) / 0.348 (405); 26b ungated 0.0654 (2,341) / 0.0739 (406)
+
+P1. Gated classes (both curves): no vanishing at r = 0.
+P2. 14a gated: vanishing share at r = 2 exceeds that at r = 1 by more than 2 standard errors.
+P3. 14a ungated: vanishing share ratio r = 1 / r = 0 lies in [1.2, 1.9], and the r = 2 share exceeds the r = 1 share.
+P4. 26b ungated: vanishing share ratio r = 1 / r = 0 lies in [0.8, 1.5].
+Pass/fail per P as stated. Anything else is post hoc.

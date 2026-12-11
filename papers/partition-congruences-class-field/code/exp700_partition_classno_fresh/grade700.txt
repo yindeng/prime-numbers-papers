@@ -1,0 +1,8 @@
+P1 l=7 e=-1: Z(7|h) 1.0936, Z(7!|h) 0.9999, difference +17.28 SE; need >= 3 SE and Z(7|h) >= 1.06: PASS
+P2 l=13 e=-1: Z(13|h) 1.0537, Z(13!|h) 0.9992, difference +5.51 SE; need >= 2 SE: PASS
+P3 l=5 e=-1: Z(5|h) 1.1378 >= 1.10, Z(5!|h) 1.0003 in [0.98,1.02]: PASS
+   P4 l=5 e=+1: Z(l|h) 0.9993 - Z(l!|h) 0.9994: -0.03 SE
+   P4 l=7 e=+1: Z(l|h) 1.0023 - Z(l!|h) 0.9987: +0.68 SE
+   P4 l=13 e=+1: Z(l|h) 1.0000 - Z(l!|h) 1.0040: -0.42 SE
+P4 square class within 3 SE: PASS
+P5 Z(7|h) 1.0936 >= 1.064 and Z(5|h) 1.1378 >= 1.111: PASS

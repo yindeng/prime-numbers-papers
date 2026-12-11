@@ -1,0 +1,309 @@
+% s2_setup.tex -- condensed from setup.tex.  Section body (no preamble).
+\providecommand{\rsZ}{\mathbf{Z}}
+\providecommand{\rsR}{\mathbf{R}}
+\providecommand{\rsE}{\mathcal{E}}
+\providecommand{\rsEp}{\mathcal{E}'}
+\providecommand{\rsT}{\mathcal{T}}
+\providecommand{\rsP}{\mathcal{P}}
+\providecommand{\rsndiv}{\not\mid}
+\providecommand{\rsind}[1]{\mathbf{1}_{#1}}
+\providecommand{\rsAb}{\overline{A}}
+\providecommand{\rsgb}{\overline{g}}
+\providecommand{\rsat}{\widetilde{a}}
+\providecommand{\rsbt}{\widetilde{b}}
+\providecommand{\rsed}{e_1^{\mathrm{d}}}
+\providecommand{\rses}{e_1^{*}}
+\providecommand{\rsfr}[1]{\{#1\}}
+\providecommand{\rsexp}{\operatorname{e}}
+\providecommand{\rssinc}{\operatorname{sinc}}
+\providecommand{\rsLm}{L_{-}}
+\providecommand{\rsLp}{L_{+}}
+\providecommand{\rsZz}{Z_{0}}
+\providecommand{\rsLo}{L_{0}}
+
+\section{The reduced setting and the exact identity}\label{rs:sec}
+
+\subsection{Definitions}\label{rs:defs}
+
+Throughout, $\delta\ge1$ is a fixed integer, $H\ge1$ and $y\ge3$ are real, and the letter $p$ always
+denotes an \emph{odd} prime.  Let $\rsP=\rsP_y$ be the set of odd primes $p\le y$,
+$w(h)=(1-|h|/H)_{+}$ for $h\in\rsR$, $\Delta=\{0,\delta,-\delta\}$, $\rsfr{t}=t-\lfloor t\rfloor$,
+$\rsexp(t)=e^{2\pi it}$, $\rssinc u=(\sin u)/u$, $\rssinc0=1$.  No relation between $y$, $H$ and $\delta$ is
+needed in this section; in the application $y=H^{2}$.
+
+\paragraph{Local weights.}
+For an odd prime $p$ put
+\begin{equation}\label{rs:local}
+\begin{aligned}
+  p\rsndiv\delta:&\qquad G_p=\frac{p(p-4)}{(p-2)^{2}},\qquad a_p=\frac{2}{p-4},\qquad b_p=\frac{1}{p-4},\\
+  p\mid\delta:&\qquad G_p=\frac{p(p-2)}{(p-1)^{2}},\qquad a_p=\frac{1}{p-2},\qquad b_p=0 ,
+\end{aligned}
+\end{equation}
+so $G_3=-3$, $a_3=-2$, $b_3=-1$ if $3\rsndiv\delta$, all other $a_p,b_p$ are $\ge0$, and $G_p\in(0,1)$
+for $p\ge5$.  The local factor is
+\begin{equation}\label{rs:gp}
+  g_p(h)=G_p\Bigl(1+a_p\rsind{p\mid h}+b_p\bigl(\rsind{p\mid h-\delta}+\rsind{p\mid h+\delta}\bigr)\Bigr)
+  \qquad(h\in\rsZ).
+\end{equation}
+If $p\rsndiv\delta$ the classes $0,\pm\delta$ modulo $p$ are distinct, so at most one indicator is non-zero and
+\begin{equation}\label{rs:gvalues}
+  g_p(h)=\begin{cases}
+     G_p(1+a_p)=p/(p-2), & h\equiv 0 \pmod p,\\
+     G_p(1+b_p)=p(p-3)/(p-2)^{2}, & h\equiv\pm\delta \pmod p,\\
+     G_p, &\text{otherwise,}
+  \end{cases}
+  \qquad(p\rsndiv\delta),
+\end{equation}
+while for $p\mid\delta$, $g_p(h)=G_p(1+a_p)=p/(p-1)$ if $p\mid h$ and $g_p(h)=G_p$ otherwise.  In both cases a
+direct computation gives
+\begin{equation}\label{rs:localmean}
+  \sum_{c \bmod p} g_p(c)=G_p\,(p+a_p+2b_p)=p .
+\end{equation}
+
+\paragraph{Truncated singular series, models, remainder.}
+For $h\in\rsZ$ and $x\in\Delta$ let
+\begin{gather}
+  s(h)=\prod_{p\in\rsP} g_p(h),\qquad
+  \rsgb_p(x)=\frac{p-g_p(x)}{p-1},\qquad
+  M_{x,p}(h)=\begin{cases} g_p(x), & p\mid h-x,\\ \rsgb_p(x), & p\rsndiv h-x,\end{cases}\notag\\
+  M_x(h)=\prod_{p\in\rsP}M_{x,p}(h),\qquad
+  \rho(h)=s(h)-1-\sum_{x\in\Delta}\bigl(M_x(h)-1\bigr),\notag\\
+  R^{(y)}(H)=\sum_{h\in\rsZ}w(h)\rho(h)=\sum_{|h|<H}w(h)\rho(h).\label{rs:R}
+\end{gather}
+Note $s(x)=M_x(x)$ for $x\in\Delta$, and $g_p(-\delta)=g_p(\delta)$, $\rsgb_p(-\delta)=\rsgb_p(\delta)$.
+
+\paragraph{Moduli and triples.}
+Let $\rsE=\rsE_y$ be the set of squarefree $e\ge1$ all of whose prime factors lie in $\rsP$ (so $1\in\rsE$,
+every $e\in\rsE$ is odd), and $\rsEp=\{e\in\rsE:(e,\delta)=1\}$.  For $e\in\rsE$ put
+$a(e)=\prod_{p\mid e}a_p$, $b(e)=\prod_{p\mid e}b_p$, and $C=\prod_{p\in\rsP}G_p$; so $b(e)=0$ unless
+$e\in\rsEp$.  The set of triples is
+\[
+  \rsT=\bigl\{(e_1,e_2,e_3):\ e_1\in\rsE,\ e_2,e_3\in\rsEp,\ e_1,e_2,e_3\text{ pairwise coprime}\bigr\},
+\]
+and for $t=(e_1,e_2,e_3)\in\rsT$ we write $Q=Q(t)=e_1e_2e_3$, $\alpha(t)=a(e_1)b(e_2)b(e_3)$,
+$\rsed=\gcd(e_1,\delta)$, $\rses=e_1/\rsed$, and let $c=c(t)$ be the residue class modulo $Q$ with $c\equiv0\ (e_1)$, $c\equiv\delta\ (e_2)$,
+$c\equiv-\delta\ (e_3)$.  The four numbers $\rsed,\rses,e_2,e_3$ are pairwise coprime with product $Q$,
+$\rsed\mid\delta$, and $\rses e_2e_3$ is coprime to $2\delta$.  Put
+\begin{equation}\label{rs:moduli}
+\begin{aligned}
+  n_0&=e_1, & r_0&=e_2e_3, & x_0&=0,\\
+  n_+&=\rsed e_2, & r_+&=\rses e_3, & x_+&=\delta,\\
+  n_-&=\rsed e_3, & r_-&=\rses e_2, & x_-&=-\delta,
+\end{aligned}
+\end{equation}
+so that $n_\bullet r_\bullet=Q$ and $(n_\bullet,r_\bullet)=1$ for $\bullet\in\{0,+,-\}$.
+
+\paragraph{Counting function and class averages.}
+For an integer $n\ge1$ and $x\in\rsR$ let $N(x;n)=\sum_{k\in\rsZ}w(x+kn)$ and $E(x;n)=N(x;n)-H/n$; for
+$x\in\rsZ$, $N(x;n)=\sum_{h\equiv x\,(n)}w(h)$ depends only on $x$ modulo $n$.  For $t\in\rsT$ define
+\begin{equation}\label{rs:A}
+  A_\bullet=A_\bullet(t)=\frac{1}{\varphi(r_\bullet)}\sum_{f\mid r_\bullet}\mu(f)\,E(x_\bullet;n_\bullet f)
+  \qquad(\bullet\in\{0,+,-\}).
+\end{equation}
+
+\subsection{Expansions and the exact identity}
+
+\begin{proposition}[Indicator expansions]\label{rs:prop:exp}
+\textup{(i)} For every $h\in\rsZ$,
+\begin{equation}\label{rs:sexp}
+  s(h)=C\sum_{\substack{e_1\in\rsE,\ e_2,e_3\in\rsEp\\ e_1\mid h,\ e_2\mid h-\delta,\ e_3\mid h+\delta}}
+        a(e_1)b(e_2)b(e_3)
+      =C\sum_{\substack{t\in\rsT\\ h\equiv c(t)\,(Q(t))}}\alpha(t);
+\end{equation}
+every triple in the first sum lies in $\rsT$, and $t\in\rsT$ satisfies the three divisibility conditions
+if and only if $h\equiv c(t)\pmod{Q(t)}$.
+
+\textup{(ii)} For $e\in\rsE$ let
+\begin{equation}\label{rs:mdef}
+  m_0(e)=\prod_{p\mid e}\bigl(g_p(0)-\rsgb_p(0)\bigr)\prod_{\substack{p\in\rsP\\ p\rsndiv e}}\rsgb_p(0),
+  \qquad
+  m_1(e)=\prod_{p\mid e}\bigl(g_p(\delta)-\rsgb_p(\delta)\bigr)\prod_{\substack{p\in\rsP\\ p\rsndiv e}}\rsgb_p(\delta).
+\end{equation}
+Then for every $h\in\rsZ$
+\begin{equation}\label{rs:Mexp}
+  M_0(h)=\sum_{\substack{e\in\rsE\\ e\mid h}}m_0(e),\qquad
+  M_{\delta}(h)=\sum_{\substack{e\in\rsE\\ e\mid h-\delta}}m_1(e),\qquad
+  M_{-\delta}(h)=\sum_{\substack{e\in\rsE\\ e\mid h+\delta}}m_1(e).
+\end{equation}
+
+\textup{(iii)} \textup{(Mean one.)}
+\begin{equation}\label{rs:meanone}
+  C\sum_{t\in\rsT}\frac{\alpha(t)}{Q(t)}=1,\qquad \sum_{e\in\rsE}\frac{m_0(e)}{e}=1,\qquad
+  \sum_{e\in\rsE}\frac{m_1(e)}{e}=1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+(i) If $e_1\mid h$, $e_2\mid h-\delta$, $e_3\mid h+\delta$ with $e_2,e_3\in\rsEp$, a common prime of $e_1$ and
+$e_2$ (or $e_3$) divides $\delta$, and a common odd prime of $e_2,e_3$ divides $2\delta$, hence $\delta$;
+so the triple is pairwise coprime, and for $t\in\rsT$ the three conditions are equivalent to
+$h\equiv c(t)\pmod Q$ by the Chinese remainder theorem.  Expanding
+$s(h)=C\prod_{p\in\rsP}(1+a_p\rsind{p\mid h}+b_p\rsind{p\mid h-\delta}+b_p\rsind{p\mid h+\delta})$, with
+$e_1,e_2,e_3$ the products of the primes at which the second, third, fourth summand is chosen, gives
+$s(h)=C\sum a(e_1)b(e_2)b(e_3)\rsind{e_1\mid h}\rsind{e_2\mid h-\delta}\rsind{e_3\mid h+\delta}$ over
+pairwise coprime triples in $\rsE^3$; since $b(e)=0$ for $e\notin\rsEp$ this is \eqref{rs:sexp}.
+(ii) Expand $\prod_{p\in\rsP}M_{x,p}(h)=\prod_p\bigl(\rsgb_p(x)+(g_p(x)-\rsgb_p(x))\rsind{p\mid h-x}\bigr)$
+likewise, and use $g_p(\pm\delta)=g_p(\delta)$, $\rsgb_p(\pm\delta)=\rsgb_p(\delta)$.
+(iii) The $t\in\rsT$ correspond to the assignments of each $p\in\rsP$ to ``none'', to $e_1$, or (if
+$p\rsndiv\delta$) to $e_2$ or $e_3$; by \eqref{rs:localmean},
+$C\sum_t\alpha(t)/Q(t)=\prod_pG_p(1+\frac{a_p}p+\frac{2b_p}p)=\prod_p\frac1p\sum_{c\bmod p}g_p(c)=1$.
+Likewise $\sum_em_x(e)/e=\prod_p\bigl(\rsgb_p(x)+\frac{g_p(x)-\rsgb_p(x)}{p}\bigr)
+=\prod_p\frac{(p-1)\rsgb_p(x)+g_p(x)}{p}=1$ by the definition of $\rsgb_p$.
+\end{proof}
+
+\begin{lemma}[Model coefficients]\label{rs:lem:m}
+For $p\in\rsP$ put $\rsat_p=a_p/(p-1)$ and $\rsbt_p=b_p/(p-1)$ \textup{(}so $\rsbt_p=0$ for $p\mid\delta$\textup{)}.
+Then
+\begin{equation}\label{rs:gb0}
+  \rsgb_p(0)=G_p(1+2\rsbt_p)\ \ (p\in\rsP),\qquad
+  \rsgb_p(\delta)=G_p(1+\rsat_p+\rsbt_p)\ \ (p\rsndiv\delta),\qquad
+  \rsgb_p(\delta)=G_p\ \ (p\mid\delta),
+\end{equation}
+so that $g_p(0)-\rsgb_p(0)=G_p(a_p-2\rsbt_p)$, and $g_p(\delta)-\rsgb_p(\delta)$ equals
+$G_p(b_p-\rsat_p-\rsbt_p)$ for $p\rsndiv\delta$ and $G_pa_p$ for $p\mid\delta$.  Consequently, for every $e\in\rsE$,
+\begin{align}
+  m_0(e)&=C\prod_{p\mid e}\bigl(a_p-2\rsbt_p\bigr)\prod_{\substack{p\in\rsP\\ p\rsndiv e}}\bigl(1+2\rsbt_p\bigr),\label{rs:m0}\\
+  m_1(e)&=C\prod_{\substack{p\mid e\\ p\rsndiv\delta}}\bigl(b_p-\rsat_p-\rsbt_p\bigr)\prod_{\substack{p\mid e\\ p\mid\delta}}a_p
+          \prod_{\substack{p\in\rsP\\ p\rsndiv e\delta}}\bigl(1+\rsat_p+\rsbt_p\bigr).\label{rs:m1}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By \eqref{rs:localmean}, $(p-1)\rsgb_p(x)=\sum_{c\not\equiv x\,(p)}g_p(c)$.  For $p\rsndiv\delta$, by
+\eqref{rs:gvalues} the classes $c\not\equiv0$ are $\pm\delta$ (value $G_p(1+b_p)$) and $p-3$ classes of value
+$G_p$, so $(p-1)\rsgb_p(0)=G_p(p-1+2b_p)$; the classes $c\not\equiv\delta$ are $0$, $-\delta$ and $p-3$ others,
+so $(p-1)\rsgb_p(\delta)=G_p(p-1+a_p+b_p)$.  For $p\mid\delta$ all $x\in\Delta$ are $\equiv0$, $g_p(x)=G_p(1+a_p)$
+and the other $p-1$ classes have value $G_p$.  This gives \eqref{rs:gb0}; subtract from $g_p(0)=G_p(1+a_p)$,
+$g_p(\delta)=G_p(1+b_p)$ for the differences, and insert into \eqref{rs:mdef}, collecting the $G_p$ into $C$,
+for \eqref{rs:m0}, \eqref{rs:m1}.
+\end{proof}
+
+\begin{proposition}[Identity $(**)$]\label{rs:prop:star}
+\textup{(i)} With $c=c(t)$, $Q=Q(t)$ and $\bullet\in\{0,+,-\}$,
+\begin{equation}\label{rs:classavg}
+  \sum_{h\in\rsZ}w(h)s(h)=H+C\sum_{t\in\rsT}\alpha(t)E(c;Q),\qquad
+  \sum_{h\in\rsZ}w(h)M_{x_\bullet}(h)=H+C\sum_{t\in\rsT}\alpha(t)A_\bullet(t).
+\end{equation}
+\textup{(ii)} Consequently
+\begin{equation}\label{rs:star}\tag{$**$}
+  R^{(y)}(H)=2(1-C)\,E(0;1)+C\sum_{\substack{t\in\rsT\\ Q(t)>1}}\alpha(t)\Bigl[E(c;Q)-A_0(t)-A_+(t)-A_-(t)\Bigr],
+\end{equation}
+where $E(0;1)=\rsfr{H}(1-\rsfr{H})/H\in[0,1/(4H)]$.
+\end{proposition}
+
+\begin{proof}
+(i) By \eqref{rs:sexp}, $\sum_hw(h)s(h)=C\sum_t\alpha(t)N(c;Q)=H\cdot C\sum_t\alpha(t)Q^{-1}+C\sum_t\alpha(t)E(c;Q)$,
+and the first term is $H$ by \eqref{rs:meanone}.  In the same way \eqref{rs:Mexp} and
+\eqref{rs:meanone} give $\sum_hw(h)M_0(h)=H+\sum_{e}m_0(e)E(0;e)$ and
+$\sum_hw(h)M_{\pm\delta}(h)=H+\sum_{e}m_1(e)E(\pm\delta;e)$, so it remains to show that $\sum_{e}m_0(e)E(0;e)=C\sum_{t}\alpha(t)A_0(t)$ and
+$\sum_{e}m_1(e)E(\pm\delta;e)=C\sum_{t}\alpha(t)A_\pm(t)$.
+Write \eqref{rs:m0} as
+$m_0(e)/C=\prod_{p\mid e}(a_p-\rsbt_p-\rsbt_p)\prod_{p\in\rsP,\,p\rsndiv e}(1+\rsbt_p+\rsbt_p)$ and expand,
+keeping the two copies of $\rsbt_p$ apart: a term is a choice of one summand for every $p\in\rsP$.  Let
+$e_1$ be the product of the $p$ (all dividing $e$) at which $a_p$ is chosen, $e_2$ (resp.\ $e_3$) the product
+of the $p$ at which the first (resp.\ second) copy of $\pm\rsbt_p$ is chosen, and $f$ the product of the
+$p\mid e$ at which a sign $-$ is chosen.  Then $t=(e_1,e_2,e_3)$ is pairwise coprime, $e=e_1f$,
+$f\mid e_2e_3=r_0$, and the term equals $a(e_1)\mu(f)\prod_{p\mid e_2e_3}\rsbt_p=\alpha(t)\mu(f)/\varphi(r_0)$,
+which vanishes unless $t\in\rsT$; conversely $t\in\rsT$ and $f\mid r_0$ determine $e=n_0f$ and the choice.  Hence
+$\sum_em_0(e)E(0;e)=C\sum_{t}\alpha(t)\varphi(r_0)^{-1}\sum_{f\mid r_0}\mu(f)E(0;n_0f)=C\sum_t\alpha(t)A_0(t)$.
+Expand \eqref{rs:m1} in the same way: let $\rsed$ be the product of the $p\mid(e,\delta)$ (at which $a_p$ is
+chosen), $e_2$ the product of the $p\mid e$, $p\rsndiv\delta$, at which $b_p$ is chosen, $\rses$ (resp.\ $e_3$)
+the product of the $p\rsndiv\delta$ at which $\pm\rsat_p$ (resp.\ $\pm\rsbt_p$) is chosen, $f$ the product of
+the $p\mid e$ at which a sign $-$ is chosen, and $e_1=\rsed\rses$.  Then $t=(e_1,e_2,e_3)\in\rsT$ with
+$\gcd(e_1,\delta)=\rsed$, $e=\rsed e_2f=n_+f$, $f\mid\rses e_3=r_+$, and the term equals
+$a(\rsed)b(e_2)\mu(f)\prod_{p\mid\rses}\rsat_p\prod_{p\mid e_3}\rsbt_p=\alpha(t)\mu(f)/\varphi(r_+)$;
+conversely $t$ and $f\mid r_+$ determine $e$ and the choice, so
+$\sum_em_1(e)E(\delta;e)=C\sum_t\alpha(t)A_+(t)$.  For $M_{-\delta}$ let the primes at which $b_p$ is chosen
+form $e_3$ and those with $\pm\rsbt_p$ form $e_2$; then $e=n_-f$, $f\mid r_-$, and the term is
+$\alpha(t)\mu(f)/\varphi(r_-)$.
+
+(ii) Since $\rho=s+2-M_0-M_\delta-M_{-\delta}$ and $\sum_hw(h)=N(0;1)=H+E(0;1)$, (i) gives
+$R^{(y)}(H)=2E(0;1)+C\sum_{t\in\rsT}\alpha[E(c;Q)-A_0-A_+-A_-]$.  The triple $(1,1,1)$ has $\alpha=1$, $Q=1$
+and $E(c;1)=A_0=A_+=A_-=E(0;1)$, so it contributes $-2CE(0;1)$, which gives \eqref{rs:star}.  Finally, with
+$K=\lfloor H\rfloor$, $\theta=\rsfr H$, $N(0;1)=\sum_{|h|\le K}(1-|h|/H)=2K+1-K(K+1)/H$, and
+$HE(0;1)=(2K+1)(K+\theta)-K(K+1)-(K+\theta)^2=\theta(1-\theta)\in[0,\frac14]$.
+\end{proof}
+
+\subsection{The function $E(x;n)$ and the class averages}
+
+For real $m>0$ put $\varepsilon(m)=\rsfr{H/m}\bigl(1-\rsfr{H/m}\bigr)\,m/H$ if $0<m\le H$ and
+$\varepsilon(m)=1-H/m$ if $m\ge H$ (both expressions vanish at $m=H$); thus $0\le\varepsilon(m)<1$.
+
+\begin{lemma}[Facts about $E(x;n)$]\label{rs:lem:E}
+Let $H\ge1$ be real, $n\ge1$ an integer and $x\in\rsR$.
+\begin{enumerate}
+\item[\textup{(E0)}] For every real $m>0$, $\sum_{k\in\rsZ}w(km)=H/m+\varepsilon(m)$; in particular
+  $E(0;n)=\varepsilon(n)$.
+\item[\textup{(E1)}] $|E(x;n)|\le E(0;n)=\varepsilon(n)\le\min\bigl(1,\,n/(4H)\bigr)$.
+\item[\textup{(E2)}] If $n\ge H$ then $N(0;n)=1$ and $0\le N(x;n)\le1$.  For all $n\ge1$,
+  $\sum_{k\ge1}w(kn)\le H/(2n)$ and $\sum_{k\ne0}w(x+kn)\le(2H+|x|)/n$, the latter sum being $0$ if
+  $n\ge H+|x|$.
+\item[\textup{(E3)}] \textup{(Poisson.)}
+  \[
+     E(x;n)=\frac{H}{n}\sum_{j\ne0}\rssinc^{2}\Bigl(\frac{\pi Hj}{n}\Bigr)\rsexp\Bigl(\frac{jx}{n}\Bigr),\qquad
+     0\le\frac{H}{n}\rssinc^{2}\Bigl(\frac{\pi Hj}{n}\Bigr)\le\min\Bigl(\frac{H}{n},\frac{n}{\pi^{2}Hj^{2}}\Bigr),
+  \]
+  the series converging absolutely, and for every integer $J\ge1$ the tail $|j|>J$ has modulus at most
+  $2n/(\pi^{2}HJ)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $f(t)=\sum_{k\in\rsZ}w(t+kn)$ ($t\in\rsR$), so $N(x;n)=f(x)$; $f$ is continuous, $n$-periodic and even.
+(E0) With $H'=H/m$: if $H'\le1$ the sum is $1=H'+(1-H')$; if $H'\ge1$, $K=\lfloor H'\rfloor$, $\theta=\rsfr{H'}$,
+it is $2K+1-K(K+1)/H'=H'+\theta(1-\theta)/H'$ as at the end of the proof of Proposition~\ref{rs:prop:star}.
+(E1) On $[0,n]$ each $w(t+kn)$ is convex (its argument keeps its sign), so $f$ is convex there and
+$f\le\max(f(0),f(n))=f(0)$, i.e.\ $E(x;n)\le E(0;n)$; also $f(n-t)=f(t)$, so convexity gives
+$f(t)\ge f(n/2)=\sum_jw(jn/2)-\sum_jw(jn)=\frac Hn+\varepsilon(\frac n2)-\varepsilon(n)$ by (E0), whence
+$E(x;n)\ge-\varepsilon(n)$.  Finally $\varepsilon(n)\le n/(4H)$: for $n\le H$ as $\theta(1-\theta)\le\frac14$,
+for $n>H$ as $1-H/n\le n/(4H)\iff(n-2H)^2\ge0$.
+(E2) If $n\ge H$ then $N(0;n)=H/n+\varepsilon(n)=1$ and $0\le f(x)\le f(0)=1$ by (E1).  In general
+$\sum_{k\ge1}w(kn)=\frac12(N(0;n)-1)=\frac12(H/n+\varepsilon(n)-1)\le H/(2n)$; if $n\ge H+|x|$ then
+$|x+kn|\ge H$ for $k\ne0$; if $n<H+|x|$ then $\sum_{k\ne0}w(x+kn)\le N(x;n)\le H/n+1<(2H+|x|)/n$.
+(E3) Integrating by parts, $\widehat w(\xi)=\int w(u)\rsexp(-\xi u)\,du=\frac{\sin^2(\pi\xi H)}{\pi^2\xi^2H}
+=H\rssinc^2(\pi H\xi)$ ($\xi\ne0$), $\widehat w(0)=H$.  The $j$-th Fourier coefficient of $f$ is
+$\frac1n\widehat w(j/n)=\frac Hn\rssinc^2(\pi Hj/n)\in[0,\min(H/n,\,n/(\pi^2Hj^2))]$ since
+$\rssinc^2u\le\min(1,u^{-2})$; the Fourier series converges absolutely and uniformly, hence to the continuous
+function $f$, and removing the term $j=0$ ($=H/n$) gives the formula.  The tail is at most
+$\sum_{|j|>J}\frac{n}{\pi^2Hj^2}\le\frac{2n}{\pi^2HJ}$.
+\end{proof}
+
+\begin{lemma}[Class averages]\label{rs:lem:avg}
+Let $t\in\rsT$ and $\bullet\in\{0,+,-\}$, with $n_\bullet,r_\bullet,x_\bullet$ as in \eqref{rs:moduli}, and put
+\begin{equation}\label{rs:Abar}
+  \rsAb_\bullet=\rsAb_\bullet(t)=\frac{1}{\varphi(r_\bullet)}
+  \sum_{\substack{h\equiv x_\bullet\,(n_\bullet)\\ (h-x_\bullet,\,r_\bullet)=1}}w(h)\ \ge0 .
+\end{equation}
+\begin{enumerate}
+\item[\textup{(i)}] $A_\bullet=\rsAb_\bullet-H/Q$; consequently
+\begin{equation}\label{rs:bracketN}
+  E(c;Q)-A_0-A_+-A_-=N(c;Q)-\rsAb_0-\rsAb_+-\rsAb_-+\frac{2H}{Q}.
+\end{equation}
+\item[\textup{(ii)}] $\rsAb_\bullet$ and $A_\bullet$ are the means of $N(c';Q)$ and $E(c';Q)$ over the
+  $\varphi(r_\bullet)$ classes $c'$ modulo $Q$ with $c'\equiv x_\bullet\ (n_\bullet)$, $(c'-x_\bullet,r_\bullet)=1$;
+  the class $c(t)$ is one of them.
+\item[\textup{(iii)}] $x_\bullet\equiv c(t)\pmod Q$ if and only if $r_\bullet=1$, and then
+  $A_\bullet=E(c;Q)$, $\rsAb_\bullet=N(c;Q)$.
+\item[\textup{(iv)}] If two of $r_0,r_+,r_-$ equal $1$ then $Q=\rsed$ divides $\delta$; this cannot happen
+  when $Q>\delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $(n_\bullet,r_\bullet)=1$, for $f\mid r_\bullet$ the conditions $n_\bullet\mid h-x_\bullet$ and
+$f\mid h-x_\bullet$ together mean $n_\bullet f\mid h-x_\bullet$, so
+$\sum_{f\mid r_\bullet}\mu(f)N(x_\bullet;n_\bullet f)
+  =\sum_{h\equiv x_\bullet\,(n_\bullet)}w(h)\sum_{f\mid(h-x_\bullet,\,r_\bullet)}\mu(f)
+  =\varphi(r_\bullet)\rsAb_\bullet$,
+while $\sum_{f\mid r_\bullet}\mu(f)\frac{H}{n_\bullet f}=\varphi(r_\bullet)\frac HQ$; divide by
+$\varphi(r_\bullet)$, and use $E(c;Q)=N(c;Q)-H/Q$ for \eqref{rs:bracketN}.
+(ii) The $h$ in \eqref{rs:Abar} are those in one of the $\varphi(r_\bullet)$ classes $c'$ described
+(Chinese remainder theorem).  For $c=c(t)$: if $\bullet=0$, $c\equiv\pm\delta$ modulo $e_2,e_3$ are units
+since $(e_2e_3,\delta)=1$; if $\bullet=+$, $c\equiv0\equiv\delta\ (\rsed)$ as $\rsed\mid\delta$, while
+$c-\delta\equiv-\delta\ (\rses)$ and $c-\delta\equiv-2\delta\ (e_3)$ are units since $(\rses e_3,2\delta)=1$;
+$\bullet=-$ is symmetric.
+(iii) $0\equiv c\ (Q)$ iff $e_2,e_3\mid\delta$ iff $e_2=e_3=1$ iff $r_0=1$; $\delta\equiv c\ (Q)$ iff
+$e_1\mid\delta$ and $e_3\mid2\delta$ iff $\rses=e_3=1$ iff $r_+=1$; similarly for $-\delta$.  If $r_\bullet=1$
+then $n_\bullet=Q$ and \eqref{rs:A} reads $A_\bullet=E(x_\bullet;Q)=E(c;Q)$, and $\rsAb_\bullet=N(c;Q)$ by (i).
+(iv) If two $r_\bullet$ equal $1$ then $\rses=e_2=e_3=1$ and $Q=\rsed\mid\delta$.
+\end{proof}

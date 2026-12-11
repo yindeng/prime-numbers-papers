@@ -1,0 +1,13 @@
+# # primelab commit f968dde22ad0833ce31d5370451c5d135f074064
+# python-flint 0.9.0
+PROGRESS k=100 (0s)
+PROGRESS k=200 (1s)
+PROGRESS k=300 (4s)
+PROGRESS k=400 (9s)
+PROGRESS k=500 (18s)
+PROGRESS k=600 (31s)
+PROGRESS k=700 (51s)
+PROGRESS k=800 (80s)
+PROGRESS k=900 (116s)
+PROGRESS k=1000 (160s)
+SUMMARY k=2..1000 F reducible at []; G reducible at []

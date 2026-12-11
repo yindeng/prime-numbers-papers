@@ -1,0 +1,6 @@
+Post hoc: the zero of P_x near -1 across Polya's counterexample range (L(x) > 0 first at x = 906150257)
+  x=906150256: L(x)=+0  zero near -1: -1.0 (imag 0.0)  |z| = 1
+  x=906150257: L(x)=+1  zero near -1: -0.999999801442377 (imag 0.0)  |z| < 1
+  x=906316571: L(x)=+829  zero near -1: -0.999835563001296 (imag 0.0)  |z| < 1
+  x=906488079: L(x)=+1  zero near -1: -0.99999980148073 (imag 0.0)  |z| < 1
+  x=906488080: L(x)=+0  zero near -1: -1.0 (imag 0.0)  |z| = 1

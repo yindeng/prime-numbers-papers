@@ -1,0 +1,26 @@
+## (1) log-normal on cond737.txt
+# curve 37a file cond737.txt
+# fit at T = 4: mu 1.288 s 2.900
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 1773 0.0000 1.788 0.1285 2.127
+4 3175 0.3288 3.162 0.3288 3.162
+16 285 0.6351 4.611 0.5971 4.599
+## (2a) log-normal on out737.txt
+# curve 37a file out737.txt
+# fit at T = 4: mu 5.722 s 3.943
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 7695 0.0000 5.783 0.0252 5.978
+4 14188 0.0736 6.373 0.0736 6.373
+16 1335 0.1356 6.820 0.1728 7.066
+## (2b) random-matrix on out737.txt
+# curve 37a file out737.txt
+# fit at T = 4: N 7 log2 a 7.413
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 7695 0.0000 5.783 0.0374 6.076
+4 14188 0.0736 6.373 0.0740 6.373
+16 1335 0.1356 6.820 0.1451 6.852
+## (3) 37a control, out732_37a.txt (N = 3 mod 4): ell, divisible-by-ell h?, twists, vanishing share
+3 True 3981 0.0653
+3 False 5890 0.0620
+5 True 2286 0.0643
+5 False 7585 0.0630

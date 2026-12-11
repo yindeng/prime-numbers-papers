@@ -1,0 +1,49 @@
+Exp 252 pre-registration. Written Nov 11, 2026, before any model value
+or census count below has been computed. The Oliveira e Silva (OeS) cumulative counts
+to 4e18 WERE seen in exp 251 (obs/naive-Cramer 0.93, 0.73, 0.44, 0.25, 0.13, 0.074,
+0.039, 0.030 at t = 100..1300); predictions on D1 are therefore about the models only.
+
+DEFINITIONS
+- For a prime p with L = ln p, N_t = #primes among p+1..p+t-1; gap >= t  <=>  N_t = 0.
+- S2(k) = HL singular series of {0,k} (0 for odd k); S3(k,k') of {0,k,k'}. Exact
+  local factors for primes l <= B (B >= t_max), tail product over l > B computed to
+  relative accuracy 1e-9 or better.
+- Factorial-cumulant expansion, a_k = S2(k)/L, b_kk' = S3(k,k')/L^2:
+    M1: ln P = -sum_k a_k
+    M2: ln P = -sum_k a_k + (1/2)[ sum_{k!=k'} (b_kk' - a_k a_k') - sum_k a_k^2 ]
+- Cramer: naive exp(-t/L); parity (1-2/L)^(#even k in 2..t-2).
+- Sieve(z), odd z in {3,5,7,11,13,17,19}: odd n coprime to P(z) = prod_{l<=z} l, the
+  start p a uniform survivor, survivors prime independently with prob theta_z/L,
+  theta_z = prod_{l<=z} l/(l-1); P = mean over residues r of (1-theta_z/L)^{s_r(t)},
+  s_r(t) = #survivors among r+1..r+t-1.
+- Model counts: sum over primes of P(gap >= t | L = ln p), primes weighted by 1/ln u
+  (D1: u from 1e6 to 4e18; D2: per sub-window of 1e10, summed).
+
+DATA
+- D1: OeS t0.txt.gz, cumulative N(gap >= t), p < 4e18 (exp 251).
+- D2: new census, gaps starting at primes p in [x, x+1e11), x = 1e11, 1e12, 1e13, 1e14,
+  full histogram in 10 sub-windows of 1e10.
+- Cells: t = even integer nearest beta * (ln x)^2 (D1: ln 4e18), beta in
+  {0.1,...,0.7}; also t in {10,20,40} for P0. Graded only if obs >= 30.
+  Statistical error of ln(obs/model): 1/sqrt(obs) (Poisson).
+- R1 = obs/M1, R2 = obs/M2, Rc = obs/parity-Cramer.
+
+PREDICTIONS
+P0 (instrument check): |ln R2| <= 0.05 for t = 10, 20, 40 at all four D2 heights.
+P1 (direction, by height): on D2, Rc < 1 in every graded cell with beta >= 0.2, and
+   Rc decreases with beta at each height.
+P2 (first order is not enough): R1 < 0.8 in every graded cell with beta >= 0.3 (D1 and D2).
+P3 (MAIN, decision): second-order HL predicts the deficit to within a factor 1.5:
+   |ln R2| <= 0.405 for D1 at t = 200, 400, 600, 800, 1000 (all), and in >= 80% of the
+   graded D2 cells with beta >= 0.2.
+   Rough expectation from asymptotics (sum of connected triple series ~ -t ln t):
+   R2 about 1.0-1.5 at beta ~ 0.55 on D1. Risk: the expansion parameter
+   (kappa_2/2 ~ 2-3 at beta ~ 0.5) is not small, so third order may matter and P3 may fail.
+P4 (second order improves on first): |ln R2| < |ln R1| in every graded cell with beta >= 0.2.
+P5 (fixed-z sieve models carry a hidden parameter): on D1 at t = 1000, Sieve(19)/Sieve(3)
+   lies outside [1/1.5, 1.5]. No prediction for which z fits best (reported only).
+
+DECISION
+- P3 pass: "second-order HL accounts for the long-gap deficit at accessible heights".
+- P3 fail with P4 pass: "HL cumulants converge in the right direction but need higher order".
+- P4 fail: "the cumulant expansion is not useful at this scale".

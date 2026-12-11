@@ -1,0 +1,13 @@
+twists 23220; P1 exceptions 0 -> PASS
+T 1: n 7695 share5|h 0.2304 (diff from T=1 +0.0000, 2se 0.0136) vanish|5|h 0/1773 = 0.0000 vanish all 0.0000
+T 4: n 14188 share5|h 0.2238 (diff from T=1 -0.0066, 2se 0.0119) vanish|5|h 1044/3175 = 0.3288 vanish all 0.0736
+T 16: n 1335 share5|h 0.2135 (diff from T=1 -0.0169, 2se 0.0244) vanish|5|h 181/285 = 0.6351 vanish all 0.1356
+pooled share 0.2254; P2 PASS
+# curve 37a file cond737.txt
+# fit at T = 4: N 5 log2 a 2.483
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 1773 0.0000 1.788 0.1736 2.330
+4 3175 0.3288 3.162 0.3245 3.162
+16 285 0.6351 4.611 0.5555 4.395
+P3: model 0.5555 observed 0.6351 diff -0.0796 -> FAIL
+P4: ratio 1.843 +- 0.139 -> PASS

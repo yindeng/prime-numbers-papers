@@ -1,0 +1,5 @@
+Grading of pred284.txt (liou284_32.txt, liou284_sqrt2.txt):
+P1 (3/2: |S| <= 4 sqrt N at 1e6..1e9): |S|/sqrtN = 1.266, 0.290, 0.262, 1.246 -> PASS
+P2 (|S(1e9)|/N^{3/4} <= 0.02): 0.0070 -> PASS (divisibility term constants were 0.1-0.2)
+P3 (windows |S_w| <= 4 sqrt(n_w)): 1.381, 1.092, 0.723, 0.295 -> PASS
+P4 (control sqrt2: |S| <= 4 sqrt N): 1.354, 0.812, 0.552, 0.200 -> PASS

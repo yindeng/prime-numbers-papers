@@ -1,0 +1,9 @@
+l=11 N fresh 335 Omega 47.0139802643 denominators [1] kappa 4 (from N=23) P1 ok P2 failures 0 P3 zeros 41 with a!=0 0
+l=17 N fresh 278 Omega 31.7914194722 denominators [1] kappa 1 (from N=23) P1 ok P2 failures 0 P3 zeros 40 with a!=0 0
+l=19 N fresh 209 Omega 27.7735256008 denominators [1] kappa 9 (from N=23) P1 ok P2 failures 0 P3 zeros 19 with a!=0 0
+l=29 N fresh 220 Omega 52.2016220119 denominators [1] kappa 22 (from N=47) P1 ok P2 failures 0 P3 zeros 33 with a!=0 0
+l=31 N fresh 213 Omega 44.6773223980 denominators [1] kappa 5 (from N=47) P1 ok P2 failures 0 P3 zeros 26 with a!=0 0
+l=37 N fresh 197 Omega 27.4108087666 denominators [1] kappa 4 (from N=23) P1 ok P2 failures 0 P3 zeros 17 with a!=0 0
+P1 PASS
+P2 PASS
+P3 PASS

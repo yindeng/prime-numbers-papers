@@ -1,0 +1,62 @@
+# # primelab commit c921c1c41615905575f630193a5857032d79f4b8
+S1S2 k=2 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=0 expected 0
+S1S2 k=3 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=2 expected 2
+S1S2 k=4 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=0 expected 0
+S1S2 k=5 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=2 expected 2
+S1S2 k=6 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=0 expected 0
+S1S2 k=7 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=2 expected 2
+S1S2 k=8 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=0 expected 0
+S1S2 k=9 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=2 expected 2
+S1S2 k=10 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=0 expected 0
+S1S2 k=11 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=2 expected 2
+S1S2 k=12 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=0 expected 0
+S1S2 k=13 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=2 expected 2
+S1S2 k=14 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=0 expected 0
+S1S2 k=15 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=2 expected 2
+S1S2 k=16 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=0 expected 0
+S1S2 k=17 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=2 expected 2
+S1S2 k=18 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=0 expected 0
+S1S2 k=19 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=2 expected 2
+S1S2 k=20 S_{2^k+1}(1..k)=all zero: True  S_{2^k-1}(1)=0 expected 0
+S3 k=2 a=5 deg nu=4 deg mu=4 nu divides mu: True quotient=1 F divides nu: True
+S3 k=2 a=3 deg nu=3 deg mu=3 nu divides mu: True quotient=1 F divides nu: True
+S3 k=3 a=9 deg nu=5 deg mu=5 nu divides mu: True quotient=1 F divides nu: True
+S3 k=3 a=7 deg nu=3 deg mu=4 nu divides mu: True quotient=z - 1 F divides nu: True
+S3 k=4 a=17 deg nu=6 deg mu=6 nu divides mu: True quotient=1 F divides nu: True
+S3 k=4 a=15 deg nu=5 deg mu=5 nu divides mu: True quotient=1 F divides nu: True
+S3 k=5 a=33 deg nu=7 deg mu=7 nu divides mu: True quotient=1 F divides nu: True
+S3 k=5 a=31 deg nu=5 deg mu=6 nu divides mu: True quotient=z - 1 F divides nu: True
+S3 k=6 a=65 deg nu=8 deg mu=8 nu divides mu: True quotient=1 F divides nu: True
+S3 k=6 a=63 deg nu=7 deg mu=7 nu divides mu: True quotient=1 F divides nu: True
+S3 k=7 a=129 deg nu=9 deg mu=9 nu divides mu: True quotient=1 F divides nu: True
+S3 k=7 a=127 deg nu=7 deg mu=8 nu divides mu: True quotient=z - 1 F divides nu: True
+S3 k=8 a=257 deg nu=10 deg mu=10 nu divides mu: True quotient=1 F divides nu: True
+S3 k=8 a=255 deg nu=9 deg mu=9 nu divides mu: True quotient=1 F divides nu: True
+S3 k=9 a=513 deg nu=11 deg mu=11 nu divides mu: True quotient=1 F divides nu: True
+S3 k=9 a=511 deg nu=9 deg mu=10 nu divides mu: True quotient=z - 1 F divides nu: True
+S3 k=10 a=1025 deg nu=12 deg mu=12 nu divides mu: True quotient=1 F divides nu: True
+S3 k=10 a=1023 deg nu=11 deg mu=11 nu divides mu: True quotient=1 F divides nu: True
+S3 k=11 a=2049 deg nu=13 deg mu=13 nu divides mu: True quotient=1 F divides nu: True
+S3 k=11 a=2047 deg nu=11 deg mu=12 nu divides mu: True quotient=z - 1 F divides nu: True
+S3 k=12 a=4097 deg nu=14 deg mu=14 nu divides mu: True quotient=1 F divides nu: True
+S3 k=12 a=4095 deg nu=13 deg mu=13 nu divides mu: True quotient=1 F divides nu: True
+S3 k=13 a=8193 deg nu=15 deg mu=15 nu divides mu: True quotient=1 F divides nu: True
+S3 k=13 a=8191 deg nu=13 deg mu=14 nu divides mu: True quotient=z - 1 F divides nu: True
+S3 k=14 a=16385 deg nu=16 deg mu=16 nu divides mu: True quotient=1 F divides nu: True
+S3 k=14 a=16383 deg nu=15 deg mu=15 nu divides mu: True quotient=1 F divides nu: True
+S3 k=15 a=32769 deg nu=17 deg mu=17 nu divides mu: True quotient=1 F divides nu: True
+S3 k=15 a=32767 deg nu=15 deg mu=16 nu divides mu: True quotient=z - 1 F divides nu: True
+S3 k=16 a=65537 deg nu=18 deg mu=18 nu divides mu: True quotient=1 F divides nu: True
+S3 k=16 a=65535 deg nu=17 deg mu=17 nu divides mu: True quotient=1 F divides nu: True
+S4 k=3 a=9 r_k=1.318581 max_{L in [35k,40k]} |S(L)|^(1/L)=1.299443 rel diff=-0.0145
+S4 k=3 a=7 r_k=1.353210 max_{L in [35k,40k]} |S(L)|^(1/L)=1.354496 rel diff=0.0010
+S4 k=4 a=17 r_k=1.267168 max_{L in [35k,40k]} |S(L)|^(1/L)=1.244889 rel diff=-0.0176
+S4 k=4 a=15 r_k=1.251971 max_{L in [35k,40k]} |S(L)|^(1/L)=1.249720 rel diff=-0.0018
+S4 k=5 a=33 r_k=1.206899 max_{L in [35k,40k]} |S(L)|^(1/L)=1.193390 rel diff=-0.0112
+S4 k=5 a=31 r_k=1.214862 max_{L in [35k,40k]} |S(L)|^(1/L)=1.215790 rel diff=0.0008
+S4 k=6 a=65 r_k=1.179694 max_{L in [35k,40k]} |S(L)|^(1/L)=1.164635 rel diff=-0.0128
+S4 k=6 a=63 r_k=1.175014 max_{L in [35k,40k]} |S(L)|^(1/L)=1.173681 rel diff=-0.0011
+S4 k=7 a=129 r_k=1.151443 max_{L in [35k,40k]} |S(L)|^(1/L)=1.140972 rel diff=-0.0091
+S4 k=7 a=127 r_k=1.154423 max_{L in [35k,40k]} |S(L)|^(1/L)=1.155229 rel diff=0.0007
+S4 k=8 a=257 r_k=1.135386 max_{L in [35k,40k]} |S(L)|^(1/L)=1.124144 rel diff=-0.0099
+S4 k=8 a=255 r_k=1.133373 max_{L in [35k,40k]} |S(L)|^(1/L)=1.132425 rel diff=-0.0008

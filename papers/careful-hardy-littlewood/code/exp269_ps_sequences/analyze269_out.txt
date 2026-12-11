@@ -1,0 +1,33 @@
+# primelab commit 71f6a1eb88968a36f5c0c4bad16dda6834c3c3c3
+c=3/2: blocks=100 guard recomputes=0
+  primes       N= 33,649,268  HL=  33,899,490.3 (-0.7381%, z=-9.24, phi=21.62)  mloc=  33,686,290.2 (-0.1099%, z=-5.75)
+               separate noise estimate: z_HL centred=-24.09 (phi=3.18), detrended=-48.47 (phi=0.79); z_mloc centred=-7.00 (phi=0.83)
+  pairs a,a+2  N=  1,511,244  HL=   1,522,360.0 (-0.7302%, z=-6.48, phi=1.94)  mloc=   1,508,904.2 (+0.1551%, z=+1.98)
+               separate noise estimate: z_HL centred=-8.46 (phi=1.13), detrended=-9.60 (phi=0.88); z_mloc centred=+2.01 (phi=0.90)
+    n<1e8                primes/HL-1 = -1.3103%   primes/mloc-1 = -0.1909%
+    n in [4.5e8,5.5e8)   primes/HL-1 = -0.6937%   primes/mloc-1 = -0.1450%
+    n>=9e8               primes/HL-1 = -0.4786%   primes/mloc-1 = -0.0112%
+c=4/3: blocks=100 guard recomputes=0
+  primes       N= 38,105,057  HL=  38,136,926.5 (-0.0836%, z=-4.58, phi=1.27)  mloc=  38,108,365.2 (-0.0087%, z=-0.57)
+               separate noise estimate: z_HL centred=-5.13 (phi=1.01), detrended=-5.17 (phi=1.00); z_mloc centred=-0.56 (phi=0.90)
+  pairs a,a+2  N=  1,925,147  HL=   1,926,736.4 (-0.0825%, z=-0.99, phi=1.34)  mloc=   1,924,760.0 (+0.0201%, z=+0.24)
+               separate noise estimate: z_HL centred=-0.99 (phi=1.34), detrended=-0.99 (phi=1.35); z_mloc centred=+0.24 (phi=1.32)
+    n<1e8                primes/HL-1 = -0.0847%   primes/mloc-1 = +0.0752%
+    n in [4.5e8,5.5e8)   primes/HL-1 = -0.0759%   primes/mloc-1 = -0.0118%
+    n>=9e8               primes/HL-1 = -0.1654%   primes/mloc-1 = -0.1101%
+c=sqrt2: blocks=100 guard recomputes=20003533
+  primes       N= 35,943,747  HL=  35,955,839.2 (-0.0336%, z=-2.11, phi=0.91)  mloc=  35,955,839.2 (-0.0336%, z=-2.11)
+               separate noise estimate: z_HL centred=-2.15 (phi=0.88), detrended=-2.14 (phi=0.89); z_mloc centred=-2.15 (phi=0.88)
+  pairs a,a+2  N=  1,712,320  HL=   1,712,654.8 (-0.0196%, z=-0.27, phi=0.91)  mloc=   1,712,654.8 (-0.0196%, z=-0.27)
+               separate noise estimate: z_HL centred=-0.27 (phi=0.92), detrended=-0.27 (phi=0.93); z_mloc centred=-0.27 (phi=0.92)
+    n<1e8                primes/HL-1 = -0.0267%   primes/mloc-1 = -0.0267%
+    n in [4.5e8,5.5e8)   primes/HL-1 = -0.0688%   primes/mloc-1 = -0.0688%
+    n>=9e8               primes/HL-1 = -0.0654%   primes/mloc-1 = -0.0654%
+c=pi/2: blocks=100 guard recomputes=19998317
+  primes       N= 32,365,496  HL=  32,371,628.8 (-0.0189%, z=-1.20, phi=0.81)  mloc=  32,371,628.8 (-0.0189%, z=-1.20)
+               separate noise estimate: z_HL centred=-1.20 (phi=0.81), detrended=-1.19 (phi=0.81); z_mloc centred=-1.20 (phi=0.81)
+  pairs a,a+2  N=  1,388,472  HL=   1,388,226.0 (+0.0177%, z=+0.20, phi=1.09)  mloc=   1,388,226.0 (+0.0177%, z=+0.20)
+               separate noise estimate: z_HL centred=+0.20 (phi=1.10), detrended=+0.20 (phi=1.10); z_mloc centred=+0.20 (phi=1.10)
+    n<1e8                primes/HL-1 = -0.0033%   primes/mloc-1 = -0.0033%
+    n in [4.5e8,5.5e8)   primes/HL-1 = -0.0338%   primes/mloc-1 = -0.0338%
+    n>=9e8               primes/HL-1 = +0.0391%   primes/mloc-1 = +0.0391%

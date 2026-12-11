@@ -1,0 +1,78 @@
+# primelab commit eef0ba051b38c638b86ada5590c098d237dd226b
+# spt717: e = -1 part of spt mod l; words [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,), (29,), (31,), (37,), (41,), (43,)]
+l=53 predicted rank 5 = newspace 2 + Eisenstein 1 + weight-56 level-6 2
+l=53 rank 5 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,)]
+l=53 Q=5 rows 5208 failures 0 charpoly [1, 2, 24, 47, 22, 10] predicted [1, 2, 24, 47, 22, 10]
+l=53 Q=7 rows 2657 failures 0 charpoly [1, 50, 48, 16, 38, 12] predicted [1, 50, 48, 16, 38, 12]
+l=59 predicted rank 6 = newspace 3 + Eisenstein 1 + weight-62 level-6 2
+l=59 rank 6 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,)]
+l=59 Q=5 rows 3046 failures 0 charpoly [1, 4, 53, 33, 12, 20, 43] predicted [1, 4, 53, 33, 12, 20, 43]
+l=59 Q=7 rows 1554 failures 0 charpoly [1, 29, 31, 51, 24, 53, 46] predicted [1, 29, 31, 51, 24, 53, 46]
+l=61 predicted rank 5 = newspace 2 + Eisenstein 1 + weight-64 level-6 2
+l=61 rank 5 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,)]
+l=61 Q=5 rows 5208 failures 0 charpoly [1, 16, 45, 37, 59, 52] predicted [1, 16, 45, 37, 59, 52]
+l=61 Q=7 rows 2657 failures 0 charpoly [1, 4, 2, 1, 23, 21] predicted [1, 4, 2, 1, 23, 21]
+l=67 predicted rank 6 = newspace 3 + Eisenstein 1 + weight-70 level-6 2
+l=67 rank 6 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,)]
+l=67 Q=5 rows 3046 failures 0 charpoly [1, 59, 33, 9, 46, 14, 26] predicted [1, 59, 33, 9, 46, 14, 26]
+l=67 Q=7 rows 1554 failures 0 charpoly [1, 34, 39, 31, 49, 30, 25] predicted [1, 34, 39, 31, 49, 30, 25]
+l=71 predicted rank 7 = newspace 4 + Eisenstein 1 + weight-74 level-6 2
+l=71 rank 7 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,)]
+l=71 Q=5 rows 2438 failures 0 charpoly [1, 61, 27, 53, 55, 48, 46, 38] predicted [1, 61, 27, 53, 55, 48, 46, 38]
+l=71 Q=7 rows 1244 failures 0 charpoly [1, 17, 13, 56, 54, 33, 56, 41] predicted [1, 17, 13, 56, 54, 33, 56, 41]
+l=73 predicted rank 6 = newspace 2 + Eisenstein 1 + weight-76 level-6 3
+l=73 rank 6 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (19,)]
+l=73 Q=5 rows 2438 failures 0 charpoly [1, 31, 63, 60, 61, 0, 0] predicted [1, 31, 63, 60, 61, 0, 0]
+l=73 Q=7 rows 1244 failures 0 charpoly [1, 44, 35, 2, 49, 18, 56] predicted [1, 44, 35, 2, 49, 18, 56]
+l=79 predicted rank 7 = newspace 3 + Eisenstein 1 + weight-82 level-6 3
+l=79 rank 7 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (23,)]
+l=79 Q=5 rows 1664 failures 0 charpoly [1, 4, 32, 67, 77, 72, 29, 57] predicted [1, 4, 32, 67, 77, 72, 29, 57]
+l=79 Q=7 rows 849 failures 0 charpoly [1, 14, 51, 5, 51, 13, 62, 31] predicted [1, 14, 51, 5, 51, 13, 62, 31]
+l=83 predicted rank 8 = newspace 4 + Eisenstein 1 + weight-86 level-6 3
+l=83 rank 8 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,)]
+l=83 Q=5 rows 1664 failures 0 charpoly [1, 37, 71, 69, 16, 27, 73, 42, 4] predicted [1, 37, 71, 69, 16, 27, 73, 42, 4]
+l=83 Q=7 rows 849 failures 0 charpoly [1, 40, 25, 32, 33, 6, 75, 44, 69] predicted None
+l=89 predicted rank 8 = newspace 4 + Eisenstein 1 + weight-92 level-6 3
+l=89 rank 8 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,)]
+l=89 Q=5 rows 1664 failures 0 charpoly [1, 74, 86, 26, 2, 21, 40, 26, 37] predicted [1, 74, 86, 26, 2, 21, 40, 26, 37]
+l=89 Q=7 rows 849 failures 0 charpoly [1, 45, 36, 26, 4, 50, 5, 36, 71] predicted None
+l=97 predicted rank 8 = newspace 3 + Eisenstein 1 + weight-100 level-6 4
+l=97 rank 8 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (29,)]
+l=97 Q=5 rows 1047 failures 0 charpoly [1, 2, 77, 91, 74, 5, 24, 45, 35] predicted [1, 2, 77, 91, 74, 5, 24, 45, 35]
+l=97 Q=7 rows 534 failures 0 charpoly [1, 72, 31, 54, 47, 35, 0, 0, 0] predicted None
+l=101 predicted rank 8 = newspace 3 + Eisenstein 1 + weight-104 level-6 4
+l=101 rank 8 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,)]
+l=101 Q=5 rows 1664 failures 0 charpoly [1, 45, 20, 14, 62, 57, 32, 39, 40] predicted [1, 45, 20, 14, 62, 57, 32, 39, 40]
+l=101 Q=7 rows 849 failures 0 charpoly [1, 23, 41, 80, 90, 8, 44, 95, 48] predicted None
+l=103 predicted rank 8 = newspace 3 + Eisenstein 1 + weight-106 level-6 4
+l=103 rank 8 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,)]
+l=103 Q=5 rows 1664 failures 0 charpoly [1, 68, 1, 31, 42, 50, 85, 56, 50] predicted [1, 68, 1, 31, 42, 50, 85, 56, 50]
+l=103 Q=7 rows 849 failures 0 charpoly [1, 80, 88, 80, 52, 7, 89, 14, 22] predicted None
+l=107 predicted rank 10 = newspace 5 + Eisenstein 1 + weight-110 level-6 4
+l=107 rank 10 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,), (29,), (31,)]
+l=107 Q=5 rows 916 failures 0 charpoly [1, 45, 100, 93, 73, 51, 67, 1, 55, 64, 40] predicted None
+l=107 Q=7 rows 468 failures 0 charpoly [1, 6, 48, 6, 5, 96, 27, 65, 101, 53, 65] predicted None
+l=109 predicted rank 9 = newspace 4 + Eisenstein 1 + weight-112 level-6 4
+l=109 rank 9 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,), (29,)]
+l=109 Q=5 rows 1047 failures 0 charpoly [1, 90, 97, 95, 19, 2, 3, 99, 27, 33] predicted [1, 90, 97, 95, 19, 2, 3, 99, 27, 33]
+l=109 Q=7 rows 534 failures 0 charpoly [1, 99, 64, 6, 30, 101, 42, 74, 15, 7] predicted None
+l=113 predicted rank 10 = newspace 5 + Eisenstein 1 + weight-116 level-6 4
+l=113 rank 10 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,), (29,), (31,)]
+l=113 Q=5 rows 916 failures 0 charpoly [1, 26, 50, 45, 1, 9, 52, 66, 79, 81, 42] predicted [1, 26, 50, 45, 1, 9, 52, 66, 79, 81, 42]
+l=113 Q=7 rows 468 failures 0 charpoly [1, 40, 81, 58, 70, 65, 84, 106, 33, 0, 0] predicted None
+l=127 predicted rank 5 = newspace 4 + Eisenstein 1 + weight-130 level-6 0 (LEVEL-6 DATA MISSING)
+l=127 rank 10 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,), (29,), (31,)]
+l=127 Q=5 rows 916 failures 0 charpoly [1, 108, 86, 107, 15, 60, 65, 48, 102, 43, 0] predicted [1, 10, 24, 122, 97, 0]
+l=127 Q=7 rows 468 failures 0 charpoly [1, 61, 82, 32, 64, 36, 117, 37, 100, 88, 17] predicted [1, 11, 14, 44, 112, 72]
+l=131 predicted rank 6 = newspace 5 + Eisenstein 1 + weight-134 level-6 0 (LEVEL-6 DATA MISSING)
+l=131 rank 11 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,), (29,), (31,), (37,)]
+l=131 Q=5 rows 643 failures 0 charpoly [1, 111, 59, 88, 85, 101, 4, 25, 26, 104, 126, 3] predicted [1, 7, 123, 29, 35, 88, 96]
+l=131 Q=7 rows 329 failures 0 charpoly [1, 44, 98, 71, 21, 8, 53, 12, 43, 24, 34, 91] predicted None
+l=137 predicted rank 7 = newspace 6 + Eisenstein 1 + weight-140 level-6 0 (LEVEL-6 DATA MISSING)
+l=137 rank 12 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,), (29,), (31,), (37,), (41,)]
+l=137 Q=5 rows 524 failures 0 charpoly [1, 86, 24, 15, 14, 122, 136, 21, 28, 29, 14, 47, 38] predicted [1, 7, 124, 133, 43, 69, 86, 116]
+l=137 Q=7 rows 268 failures 0 charpoly [1, 85, 102, 67, 31, 71, 116, 121, 82, 100, 111, 59, 0] predicted None
+l=139 predicted rank 6 = newspace 5 + Eisenstein 1 + weight-142 level-6 0 (LEVEL-6 DATA MISSING)
+l=139 rank 11 of 13 vectors on n<=11898 basis [(), (5,), (7,), (11,), (13,), (17,), (19,), (23,), (29,), (31,), (37,)]
+l=139 Q=5 rows 643 failures 0 charpoly [1, 92, 127, 11, 82, 56, 52, 76, 2, 25, 124, 8] predicted [1, 11, 26, 79, 34, 106, 115]
+l=139 Q=7 rows 329 failures 0 charpoly [1, 44, 116, 72, 82, 26, 65, 7, 112, 89, 58, 73] predicted [1, 7, 119, 49, 72, 37, 11]

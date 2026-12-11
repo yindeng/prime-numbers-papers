@@ -1,0 +1,6 @@
+A: plain=23941102.9 model=23260689.1 (-2.842%) primes-ratio=23262944.4 (-2.833%) no-model-buckets carry 0.0 obs=23254204 obs/plain-1=-2.869% z(plain)=-140.4 z(model)=-1.3
+B: plain=35025678.2 model=34661917.3 (-1.039%) primes-ratio=34663151.3 (-1.035%) no-model-buckets carry 0.8 obs=34653252 obs/plain-1=-1.063% z(plain)=-62.9 z(model)=-1.5
+
+Grading of pred285.txt (sd = model + Poisson, model_sd285.txt):
+P1 (plain HL fails): A obs/plain - 1 = -2.869% (in [-3.4, -2.3]), B = -1.063% (in [-1.4, -0.7]) -> PASS
+P2 (|obs - model| <= 3 sd): A (23254204 - 23260689.1)/5916 = -1.10; B (34653252 - 34661916.5)/7083 = -1.22 -> PASS

@@ -1,0 +1,2 @@
+q3: sum p<=37 -0.0533  sum 41..97 +0.0205  sum all -0.0328  PRODUCT -0.1019
+q2: sum p<=37 +0.0372  sum 41..97 +0.0091  sum all +0.0464  PRODUCT +0.0201

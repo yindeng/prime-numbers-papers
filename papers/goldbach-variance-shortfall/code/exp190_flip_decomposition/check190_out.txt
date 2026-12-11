@@ -1,0 +1,26 @@
+# primelab commit 21cc2ec73173920b8b73a90fa605c71209411529
+step   0 nl 2 sum  n 250003: W/diag model    +0.546 data    +0.000;  Bt/diag model    -0.321 data    +0.000
+step   0 nl 2 sum  n 250010: W/diag model    +0.546 data    +1.092;  Bt/diag model    -0.322 data    -1.092
+step   0 nl 2 sum  n 333337: W/diag model    +0.540 data    +0.000;  Bt/diag model    -0.307 data    +0.000
+step   0 nl 2 diff n 250003: W/diag model    +0.565 data    +0.000;  Bt/diag model    -0.307 data    +0.000
+step   0 nl 2 diff n 250010: W/diag model    +0.566 data    +0.440;  Bt/diag model    -0.308 data    -0.378
+step   0 nl 2 diff n 333337: W/diag model    +0.559 data    +0.000;  Bt/diag model    -0.294 data    +0.000
+step   6 nl 2 sum  n 250003: W/diag model    +0.763 data    +0.000;  Bt/diag model    -0.254 data    +0.000
+step   6 nl 2 sum  n 250010: W/diag model    +0.765 data    +0.080;  Bt/diag model    -0.258 data    -0.006
+step   6 nl 2 sum  n 333337: W/diag model    +0.618 data    +0.000;  Bt/diag model    -0.157 data    +0.000
+step   6 nl 2 diff n 250003: W/diag model    +0.773 data    +0.000;  Bt/diag model    -0.240 data    +0.000
+step   6 nl 2 diff n 250010: W/diag model    +0.776 data    +0.109;  Bt/diag model    -0.243 data    -0.064
+step   6 nl 2 diff n 333337: W/diag model    +0.634 data    +0.000;  Bt/diag model    -0.135 data    +0.000
+step  30 nl 3 sum  n 250003: W/diag model    +0.803 data    +0.000;  Bt/diag model    -0.226 data    +0.000
+step  30 nl 3 sum  n 250010: W/diag model    +0.803 data    +1.943;  Bt/diag model    -0.226 data    -0.823
+step  30 nl 3 sum  n 333337: W/diag model    +0.791 data    +0.000;  Bt/diag model    -0.186 data    +0.000
+step  30 nl 3 diff n 250003: W/diag model    +0.811 data    +0.000;  Bt/diag model    -0.227 data    +0.000
+step  30 nl 3 diff n 250010: W/diag model    +0.811 data    +2.211;  Bt/diag model    -0.227 data    -0.542
+step  30 nl 3 diff n 333337: W/diag model    +0.800 data    +0.000;  Bt/diag model    -0.223 data    +0.000
+step 210 nl 2 sum  n 250003: W/diag model    +0.575 data    +0.000;  Bt/diag model    -0.134 data    +0.000
+step 210 nl 2 sum  n 250010: W/diag model    +0.574 data    +0.147;  Bt/diag model    -0.133 data    +0.111
+step 210 nl 2 sum  n 333337: W/diag model    +0.623 data    +0.000;  Bt/diag model    -0.171 data    +0.000
+step 210 nl 2 diff n 250003: W/diag model    +0.593 data    +0.000;  Bt/diag model    -0.113 data    +0.000
+step 210 nl 2 diff n 250010: W/diag model    +0.592 data    +0.474;  Bt/diag model    -0.112 data    -0.197
+step 210 nl 2 diff n 333337: W/diag model    +0.639 data    +0.000;  Bt/diag model    -0.160 data    +0.000
+max |split total - offsets.one| / diag (model and data), and diag: 1.6e-12

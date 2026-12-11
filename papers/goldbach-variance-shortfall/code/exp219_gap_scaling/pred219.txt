@@ -1,0 +1,15 @@
+Exp 219 pre-registration. Written before the runs.
+
+Question. Exp 218's over-correction (D4 < 0 at d/N1 in (0.01, 0.1], every band of p/N) was measured in units of N1 with N
+spanning a factor 2. Does the negative lobe sit at a fixed fraction d/N (global structure) or at a fixed gap d (local)?
+Method. run219.py: all-gap runs over narrow bands N in [N1, 1.1 N1) (d/N sharp to 10%), N1 = 5e5, 1e6, 2e6, z = 13; d bins
+at fractions 0, .001, .002, .005, .01, .02, .05, .1, .2, .55 of N1. grade219.py: TOTAL and LOW D4(d); lobe location d_c =
+|D4|-weighted geometric mean of d over the bins with TOTAL D4 < 0; joint N-block replicates (20 blocks).
+Registered runs: for N1 in 5e5 1e6 2e6: python3 run219.py $N1 13 4 ; then python3 grade219.py
+Predictions:
+P1 (decision): with ratio = d_c(2e6)/d_c(5e5): "scales with N" if ratio in [2.5, 6.4] and ln ratio within 2 se of ln 4;
+   "fixed d" if ratio in [0.62, 1.6] and ln ratio within 2 se of 0; otherwise "unclear". No strong expectation; slightly
+   favour "scales with N" (exp 218 saw the same d/N1 range at two heights a factor 2 apart, but with factor-2 smearing).
+P2: TOTAL D4 summed over d/N1 in (0.005, 0.1] is below 0 by 2 se at all three heights. Expected: pass at 1e6 and 2e6,
+   uncertain at 5e5 (narrow bands have 10x fewer N than exp 218's).
+Limits: narrow bands are noisier; d_c's bin selection depends on signs (noisy bins can flip); one centring depth.

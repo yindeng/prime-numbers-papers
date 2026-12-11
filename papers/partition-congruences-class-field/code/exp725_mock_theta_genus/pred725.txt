@@ -1,0 +1,17 @@
+Exp 725 pre-registration. Written after the exploration below and before any alpha(n) with n > 2*10^7
+or any Selmer bound with n > 2*10^7 was computed.
+
+Exploration (share_explore.txt; n in (2*10^6, 2*10^7], 1,500 Selmer samples per q, seed 1, compared with exp 705's
+posthoc705.txt table (b) for l = 11): Delta(q) = share(s >= 2 | G = +1) - share(s >= 2 | G = -1) correlates 0.958 with
+exp 705's diff(q) = Z(G = +1) - Z(G = -1) over the 27 primes 5 <= q <= 113, q != 11; same sign for all 17 q with
+|Delta| >= 0.2; the q with |Delta| < 0.05 have |diff| <= 0.03.
+
+Fresh run (n in [2*10^7 + 1, 4*10^7], N = 24n - 1 up to 9.6*10^8):
+  Selmer side: python3 share725.py Q 2000 725 20000001 40000000 > share725.txt (no alpha used)
+  alpha side:  python3 z725.py a11.bin 20000001 40000000 Q > z725.txt (squarefree N, class (-N|11) = -1, q || N)
+  Q = 5,7,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113.
+
+P1 (sign). Among q with |Delta_fresh(q)| >= 0.2, sign(diff_fresh(q)) = sign(Delta_fresh(q)) for at least 90% of them.
+P2 (correlation). Pearson correlation of Delta_fresh and diff_fresh over the 27 q is at least 0.8.
+P3 (null cases). Among q with |Delta_fresh(q)| < 0.05, at least 80% have |diff_fresh(q)| < 0.05.
+Pass/fail per P as stated.

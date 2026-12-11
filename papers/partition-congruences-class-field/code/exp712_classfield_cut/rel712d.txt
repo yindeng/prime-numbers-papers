@@ -1,0 +1,6 @@
+# primelab commit 3a9dd0acee632a29fd903a6517466e1533bb4547
+l=17 e=-1 forced 794: relation holds 43 (0.054); p=0 43, spt=0 43, both 43
+l=19 e=-1 forced 500: relation holds 30 (0.060); p=0 30, spt=0 30, both 30
+l=23 e=-1 forced 279: relation holds 12 (0.043); p=0 12, spt=0 12, both 12
+l=29 e=-1 forced 102: relation holds 3 (0.029); p=0 4, spt=0 0, both 0
+l=31 e=-1 forced 70: relation holds 0 (0.000); p=0 1, spt=0 1, both 0

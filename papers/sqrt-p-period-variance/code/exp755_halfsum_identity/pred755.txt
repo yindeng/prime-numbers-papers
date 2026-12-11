@@ -1,0 +1,16 @@
+Exp 755 — pre-registration. Prove the exp-754 half-sum identity.
+
+Claim (to be verified exact to machine precision on all primes 3 < p < P, P >= 6e4):
+Let the CF of sqrt(p) be [a0; a1,...,a_{l-1}, 2a0] with complete quotients
+alpha_i = (P_i + sqrt p)/Q_i, g_i = log alpha_i, SL = sum_{i=1}^{floor(l/2)} g_i,
+SR = sum_{i>floor(l/2)}^{l} g_i (so log eps = SL + SR).
+
+P1. Reflection identities hold for every p: Q_i = Q_{l-i} (0<i<l) and P_i = P_{l+1-i} (0<i<=l).
+P2. Even l: SL - SR = -log Q_{l/2} exactly (telescoping of the reflection).
+P3. Even l: the central norm Q_{l/2} = 2 for every prime p (so SL - SR = -ln 2). 0 exceptions.
+P4. Odd l: SL - SR = -log(P_{(l+1)/2} + sqrt p) exactly (central numerator), and this quantity
+    is NOT constant (its spread is what makes rho(Z_L,Z_R) < 1 for odd l).
+P5. Even period <=> p ≡ 3 mod 4 (<=> N(eps)=+1); odd period <=> p ≡ 1 mod 4. 0 exceptions.
+
+Pass: P1-P5 all hold with 0 exceptions on 3<p<6e4 (P2,P4 exact to <1e-10; P3,P5 exact integer/congruence).
+This is a deterministic verification of a proof, not a statistical test.

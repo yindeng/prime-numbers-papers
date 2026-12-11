@@ -1,0 +1,27 @@
+Exp 278 pre-registration. Written after the stationary-phase series (sp278.c, extrap278_out.txt)
+and after a validation of count278.c on c = 3/2 up to 1e7 (which reproduces exp 276); BEFORE any count for
+c = 4/3, 5/4, 5/3, 7/4 or sqrt(2).
+
+Quantity: D_p(N) = #{2 <= n <= N : p | floor(n^c)} - (N-1)/p, p in {2,3,5,7,11,13}; checkpoints N = 1e5, 1e6, 1e7, 1e8, 1e9.
+
+Theory (generalised van der Corput B-process). For c = 1 + 1/b the stationary points of h n^c / p have a dual phase
+-p^b b^b nu^(b+1) / (h^b (b+1)^(b+1)) that is periodic in nu, so the points add coherently:
+D_p = C_p N^(c/2) + lower order, C_p = 2 Re sum_h c_h (2/(b+1)) sqrt(h(b+1)/p) mu_h e(1/8).
+For other c the dual exponent c/(c-1) is not an integer and no such coherent term exists.
+
+Registered constants (extrapolated in H, uncertainty about 0.001):
+  c = 4/3: C_2 = 0, C_3 = +0.0488, C_5 = +0.2117, C_7 = +0.0565, C_11 = +0.0887, C_13 = +0.0564
+  c = 5/4: C_2 = +0.0962, C_3 = +0.1303, C_5 = 0, C_7 = +0.0830, C_11 = +0.0621, C_13 = +0.0548
+  (c = 3/2 check, already known from exp 276: 0.2124, 0, 0.1973, 0.1568, 0.1038, 0.1104)
+
+Predictions, graded at N = 1e9:
+P1 (4/3): |D_p/N^(2/3) - C_p| <= 0.01 for all six p, and D_p/N^(2/3) changes by <= 0.01 from 1e7 to 1e9.
+P2 (5/4): |D_p/N^(5/8) - C_p| <= 0.015 for all six p.
+P3 (zero rule, observed in the series: C_p = 0 exactly when p | b+1): |D_p|/sqrt(N) <= 10 at every checkpoint
+   >= 1e6 for (4/3, p = 2) and (5/4, p = 5).
+P4 (incoherent exponents 5/3, 7/4, sqrt(2)): |D_p|/sqrt(N) <= 20 for every p and every checkpoint >= 1e6
+   (no N^(c/2) term; for comparison the coherent cases reach D_p/sqrt(N) = C_p N^((c-1)/2), e.g. about 66 for 4/3, p = 5).
+
+Exploratory, not graded: for 5/3 the stationary points with nu a perfect square (n = s^3, where n^(5/3) = s^5 is an
+integer) form a coherent sub-lattice that should give a term of order sqrt(N), so D_p/sqrt(N) may tend to a nonzero
+constant there; for 7/4 the analogous sub-lattice (nu a cube) gives only N^(3/8).

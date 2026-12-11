@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\newtheorem{proposition}{Proposition}\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{conjecture}[proposition]{Conjecture}\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\title{Hidden reducible polynomials in $\fl{n^{3/2}}$ and the prime-counting heuristic\\
+\large Draft 1 (not refereed; the main count is a theorem, the prime statements are conjectural and numerical)}
+\author{Yindeng Jiang}
+\date{November 12, 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+Let $a_n=\fl{n^{3/2}}$. The usual heuristic for primes in a sequence treats $a_n$ as a random integer of its size and predicts
+$\sum_{n\le N}1/\ln a_n$ primes among $a_2,\dots,a_N$. For $N\le10^9$ this overcounts the actual number by $0.74\%$ ($-24\sigma$), and by $1.31\%$ for $N\le10^8$.
+Sequences $\fl{n^c}$ with irrational $c$ show no such effect. The cause is elementary. Writing $n=m^2+t$, the value $a_n$ equals $m(m^2+3t/2)$ \emph{exactly}
+whenever $t$ is even and $|t|\lesssim\sqrt{8m/3}$, so the sequence contains reducible polynomials along short stretches.
+We prove that the number of $n\le N$ for which $m=\mathrm{round}(\sqrt n)$ divides $a_n$ is $\tfrac23\sqrt{8/3}\,N^{3/4}+O(N^{1/2})$; a chance model would give about $N^{1/2}$.
+Feeding the forced residues of $a_n$ modulo $m$, together with exact divisibility by the primes $\le100$, into the Hardy--Littlewood local principle
+predicts primes on fresh data, $n\in(10^9,10^{10}]$ ($2.7\cdot10^8$ primes), to within $0.01\%$ ($|z|<1$).
+Averaging the local factors over $m$ gives a conjectural secondary term $\kappa\sum_{m\le\sqrt N}\sqrt m/\ln m^3\sim\tfrac49\kappa N^{3/4}/\ln N$, with an explicit series
+$\kappa_0=-1.8710\pm0.0002$ from the main stretch. Secondary points $n\approx(P/q)^2$, $P=qm+j$, add derived terms (dominated by $q=3$ and the stretch ends), giving $\kappa\approx-1.907$, within about $1\sigma$ of the data. The failure is that of an independence assumption, not of the Hardy--Littlewood principle.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/piatetski-shapiro-hidden-polynomials/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{Introduction}
+For non-integer $c>1$, the Piatetski-Shapiro sequence $\fl{n^c}$ contains infinitely many primes when $c<243/205$ (Rivat--Wu), with the expected
+density $1/(c\ln n)$. For larger $c$, including $c=3/2$, infinitude is open: OEIS A291139 lists the primes of the form $\fl{k^{3/2}}$ and notes that it is not known whether there are infinitely many. The natural prediction, used for instance in OEIS A291139 and by
+Guo and Yi (arXiv:2202.06286), is the ``constant~$1$'' heuristic
+\begin{equation}\label{eq:plain}
+\pi_c(N):=\#\{2\le n\le N:\ \fl{n^c}\ \text{prime}\}\ \approx\ \sum_{2\le n\le N}\frac1{\ln\fl{n^c}}.
+\end{equation}
+It rests on the residues of $\fl{n^c}$ being uniformly and independently distributed modulo small primes. Mauduit and Rivat proved uniform distribution modulo any
+fixed modulus. Deshouillers, Drmota, M\"ullner and Spiegelhofer found non-random behaviour of blocks of residues (arXiv:1812.03036).
+
+We point out that for rational $c$ the residues modulo a \emph{growing} modulus are forced. This makes~\eqref{eq:plain} wrong by a slowly decaying amount at all
+computable heights. We quantify the effect for $c=3/2$ and show how to repair the heuristic. Section~\ref{s:lemma} proves the structural count. Section~\ref{s:heur} derives the
+corrected heuristic and the constant $\kappa$. Section~\ref{s:num} gives the numerics, all pre-registered.
+
+\section{The identity and the forced composites}\label{s:lemma}
+For $n\ge2$ let $m=m(n)$ be the integer nearest to $\sqrt n$ and $t=n-m^2$, so $-m<t\le m$. Put
+\[
+f_m(t)=(m^2+t)^{3/2}-m^3-\tfrac32tm .
+\]
+\begin{lemma}\label{lem:f}
+$f_m$ is convex on $(-m^2,\infty)$, with $f_m(0)=f_m'(0)=0$. Hence $f_m\ge0$, and $f_m(t)=\frac{3t^2}{8m}-\frac{t^3}{16m^3}+O(t^4/m^5)$ for $|t|\le m$.
+\end{lemma}
+\begin{proof}
+$f_m'(t)=\frac32(\sqrt{m^2+t}-m)$ and $f_m''(t)=\frac34(m^2+t)^{-1/2}>0$. The expansion is Taylor's formula.
+\end{proof}
+\begin{proposition}\label{prop:id}
+Let $m\ge2$ and $|t|\le m$.
+\begin{enumerate}
+\item[(i)] If $t$ is even, then $a_n=m^3+\tfrac32tm+\fl{f_m(t)}$. In particular, if $f_m(t)<1$, then $a_n=m(m^2+\tfrac32t)$ is composite.
+\item[(ii)] If $t$ is odd and $m$ is even, then $a_n=m^3+\tfrac32tm+\fl{f_m(t)}$. If $f_m(t)<1$, then $\tfrac m2\mid a_n$, so $a_n$ is composite for $m\ge4$.
+\item[(iii)] If $t$ is odd, then $m\nmid a_n$. If $t$ is even, then $m\mid a_n$ if and only if $f_m(t)<1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In (i) and (ii), $m^3+\tfrac32tm$ is an integer and $f_m\ge0$. For (iii): $f_m(t)\le f_m(\pm m)<\tfrac{3m}8+1<m$, so for even $t$ the residue $\fl{f_m(t)}\bmod m$ vanishes
+exactly when $\fl{f_m(t)}=0$. For odd $t$, $a_n=m^3+3\frac{t-1}2m+\fl{\tfrac32m+f_m(t)}$ and $m<\tfrac32m\le\tfrac32m+f_m(t)<2m$.
+\end{proof}
+\begin{proposition}\label{prop:count}
+As $N\to\infty$,
+\[
+\#\{n\le N:\ m(n)\mid a_n\}=\tfrac23\sqrt{8/3}\,N^{3/4}+O(N^{1/2}),
+\]
+and the number of $n\le N$ covered by Proposition~\ref{prop:id}(i) or (ii) is $\sqrt{8/3}\,N^{3/4}+O(N^{1/2})$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:f}, $\{t:\ f_m(t)<1\}$ is an interval $(t_-,t_+)$ with $t_\pm=\pm\sqrt{8m/3}\,(1+O(m^{-1/2}))$. It contains $\sqrt{8m/3}+O(1)$ even and
+$\sqrt{8m/3}+O(1)$ odd integers. Summing $\sqrt{8m/3}$ over $m\le\sqrt N$ gives $\tfrac23\sqrt{8/3}N^{3/4}$. Odd $t$ adds the same amount over even $m$, that is, half
+as much. The last, partial $m$ and the $O(1)$ terms contribute $O(N^{1/2})$.
+\end{proof}
+If the residues of $a_n$ were random, $m\mid a_n$ would hold about $\sum_{m\le\sqrt N}2m\cdot\frac1m\approx2\sqrt N$ times. Counted exactly, the ratios to $N^{3/4}$ are
+$1.08868$, $1.08865$ and $1.08866$ at $N=10^8$, $10^9$ and $4\cdot10^9$, against $\frac23\sqrt{8/3}=1.08866$. With (ii) included they are $1.63299$, $1.63298$ and $1.63298$,
+against $\sqrt{8/3}=1.63299$.
+
+\begin{remark}
+For $c=a/b\in(1,2)$ in lowest terms, the same expansion around $n=m^b$ gives $a_n=m^{a-b}\bigl(m^b+\tfrac abt\bigr)+\fl{\,\cdot\,}$ for $b\mid t$. Forced divisibility by $m^{a-b}$ then
+occurs on $\asymp N^{(b-a/2+1)/b}$ values of $n$: $N^{3/4}$ for $3/2$ and $N^{2/3}$ for $4/3$. For $4/3$ the leftover $\fl{\,\cdot\,}$ can exceed $m$, and its multiples of $m$ add to the constant.
+For irrational $c$ there are no such polynomial stretches.
+\end{remark}
+
+\section{The heuristic with forced residues}\label{s:heur}
+\paragraph{Local factors.} The Hardy--Littlewood (Cram\'er--Granville) principle assigns $a_n$ the probability $\prod_\ell\lambda_\ell/\ln a_n$. When the residue of $a_n$ modulo
+a prime $\ell$ is known, $\lambda_\ell=\mathbf 1[\ell\nmid a_n]/(1-1/\ell)$; otherwise $\lambda_\ell=1$. The plain heuristic~\eqref{eq:plain} takes $\lambda_\ell=1$ for all $\ell$.
+In the stretch around $m^2$ write $a_n=m^3+\tfrac32tm+r$ with $r=\fl{f_m(t)}$ when $t$ is even, or when $t$ is odd and $m$ even. When $t$ and $m$ are both odd, write instead
+$a_n=m^3+3\tfrac{t-1}2m+\tfrac{3m-1}2+s$ with $s=\fl{\frac12+f_m(t)}$ (for example $n=10$: $m=3$, $t=1$, $s=0$, $a_{10}=27+0+4+0=31$).
+\begin{itemize}
+\item For $\ell\mid m$ the residue is fixed: $a_n\equiv r$ (respectively $-\tfrac12+s$).
+\item For $\ell\nmid m$, $\ell\ne3$, the term $\tfrac32tm$ runs over all residues as $t$ moves, so $a_n$ is equidistributed.
+\item For $\ell=3$ the term $\tfrac32tm$ vanishes modulo~$3$ ($t$ even) or is constant, so $a_n\bmod3$ is fixed by $(m,r)$. For example, $a_n\equiv m+r\pmod3$ for even $t$.
+\end{itemize}
+The \emph{exact-residue model} uses the exact $\lambda_\ell$ for $\ell\mid m$ and for $\ell\le100$, and $\lambda_\ell=1$ otherwise.
+
+\paragraph{Averaging over $m$.} By the Chinese remainder theorem the classes of $m$ modulo different primes are independent. Averaging $\prod_\ell\lambda_\ell$ over $m$ for fixed $r$ gives
+\[
+E(r)=\prod_\ell e_\ell(r),\qquad e_\ell(r)=\begin{cases}1+\frac1{\ell(\ell-1)},&\ell\nmid r,\\ 1-\frac1\ell,&\ell\mid r,\end{cases}
+\]
+except that $e_3\equiv1$, and $e_2\equiv1$ in the odd-$t$ classes. With $A=\zeta(2)\zeta(3)/\zeta(6)$ and $g(\ell)=(\ell-1)^2/(\ell^2-\ell+1)$, this gives
+\[
+E_{\rm even}(r)=\tfrac{6A}7\prod_{\ell\mid r,\ \ell\ne3}g(\ell),\qquad E_{\rm oe}(r)=\tfrac{4A}7\prod_{\ell\mid r,\ \ell\ge5}g(\ell),\qquad E_{\rm oo}(s)=\tfrac{4A}7\prod_{\ell\mid 2s-1,\ \ell\ge5}g(\ell).
+\]
+Each has mean $1$ over its argument, and $E_{\rm even}(0)=E_{\rm oe}(0)=0$. These are the forced composites of Proposition~\ref{prop:id}. On a stretch, $\fl{f_m(t)}=k$ on a $t$-interval of
+length $\sqrt{8m/3}(\sqrt{k+1}-\sqrt k)$. Summing $E-1$ over the stretch gives $\kappa\sqrt m+o(\sqrt m)$ on average over $m$, where
+\[
+\kappa_0=\sqrt{8/3}\,\Bigl[\sum_{r\ge0}(E_{\rm even}(r)-1)w_r+\tfrac12\sum_{r\ge0}(E_{\rm oe}(r)-1)w_r+\tfrac12\Bigl((E_{\rm oo}(0)-1)\sqrt{\tfrac12}+\sum_{s\ge1}(E_{\rm oo}(s)-1)w'_s\Bigr)\Bigr],
+\]
+with $w_r=\sqrt{r+1}-\sqrt r$ and $w'_s=\sqrt{s+\frac12}-\sqrt{s-\frac12}$. The sums converge, because each $E$ has mean~$1$. Summing to $4\cdot10^6$ gives
+\[
+\kappa_0=-1.8710\pm0.0002 .
+\]
+This averages over the main stretch only, where $r$ is small and independent of the prime factors of $m$. Secondary points $x_0=P/q$ ($P=qm+j$) contribute further terms, derived in Section~\ref{s:sec}:
+$\kappa=\kappa_0+\sum_{q\ge2}W_q$, with $W_2=+0.047$, $W_3=-0.089$ and $\sum_{q=4}^{9}W_q=+0.006$, so that $\kappa\approx-1.907$ (tail $q\ge10$: about $\pm0.01$).
+\begin{conjecture}\label{conj}
+$\displaystyle \pi_{3/2}(N)=\sum_{2\le n\le N}\frac1{\ln a_n}+\kappa\sum_{2\le m\le\sqrt N}\frac{\sqrt m}{\ln m^3}+o\Bigl(\frac{N^{3/4}}{\ln N}\Bigr),$
+where the second term is $\sim\frac49\kappa N^{3/4}/\ln N$. Relative to the main term, it is $\approx\frac23\kappa N^{-1/4}$.
+\end{conjecture}
+\noindent Square-root-size fluctuations are expected to be of order $N^{1/2}$, so this secondary term dominates them.
+
+\section{Numerics}\label{s:num}
+Primality was tested by deterministic Miller--Rabin. The value $a_n$ was computed in exact integer arithmetic for rational $c$, and with a quad-precision guard for irrational $c$.
+The plain-heuristic comparisons and the two fresh-range exact-residue tests were pre-registered before their primality runs; the registration files (\texttt{pred*.txt}) are in the code folders of exps.~269--271.
+The exact-residue fits on $n\le10^8$ and $n\le10^9$ (marked $^\dagger$) are \emph{exploratory}: they are the data that suggested the model, which was then tested only on the fresh ranges.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrr}\toprule
+$n$ range & primes & plain~\eqref{eq:plain} & exact-residue model\\\midrule
+$\fl{n^{3/2}}$, $n\le10^8$ & $3\,791\,137$ & $-1.310\%$ & $+0.037\%^\dagger$\\
+$\fl{n^{3/2}}$, $n\le10^9$ & $33\,649\,268$ & $-0.738\%$ ($-24\sigma$) & $+0.008\%$ ($+0.6\sigma$)$^\dagger$\\
+$\fl{n^{3/2}}$, $(10^9,4\cdot10^9]$ (fresh) & $92\,337\,296$ & $-0.438\%$ ($-34\sigma$) & $+0.008\%$ ($+0.8\sigma$)\\
+$\fl{n^{3/2}}$, $(4\cdot10^9,10^{10}]$ (fresh) & $176\,120\,525$ & $-0.343\%$ ($-55\sigma$) & $-0.002\%$ ($-0.25\sigma$)\\
+$\fl{n^{4/3}}$, $n\le10^9$ & $38\,105\,057$ & $-0.084\%$ ($-5.1\sigma$) & $-0.009\%$ ($-0.6\sigma$, $m$ only)\\
+$\fl{n^{\sqrt2}}$, $n\le10^9$ & $35\,943\,747$ & $-0.034\%$ ($-2.2\sigma$) & --\\
+$\fl{n^{\pi/2}}$, $n\le10^9$ & $32\,365\,496$ & $-0.019\%$ ($-1.2\sigma$) & --\\\bottomrule
+\end{tabular}
+\caption{Observed minus predicted, relative to the prediction. $\sigma$ uses a block-dispersion estimate with the mean removed.}\label{tab:main}
+\end{table}
+
+\paragraph{Partial models.} On the fresh range $(10^9,4\cdot10^9]$, three partial versions of the model fall short:
+\begin{itemize}
+\item the residues modulo $m$ alone leave $-0.062\%$ ($-6.2\sigma$);
+\item exact divisibility by $\ell\le100$ alone leaves $-0.113\%$ ($-11\sigma$);
+\item adding the primes of $\mathrm{round}(q\sqrt n)$ for $q=2,\dots,6$ changes nothing beyond noise.
+\end{itemize}
+The mod-$3$ rule $a_n\equiv m+r\pmod 3$ ($t$ even, $3\nmid m$) holds without exception for $n<10^7$ (about $3.1\cdot10^5$ cases).
+
+\paragraph{The constant.} The leading-order law of Conjecture~\ref{conj} gives $-1.277\%$, $-0.716\%$, $-0.428\%$ and $-0.327\%$ for the four $\fl{n^{3/2}}$ ranges of Table~\ref{tab:main}. The exact-residue
+model gives $-1.347\%$, $-0.746\%$, $-0.446\%$ and $-0.342\%$, and the primes $-1.310\%$, $-0.738\%$, $-0.438\%$ and $-0.343\%$. The $N^{3/4}/\ln N$ scaling is confirmed: the ratio
+of model to law is $1.055$, $1.043$, $1.042$ and $1.046$, with no trend. But the derived constant is about $4.5\%$ too small in magnitude (an effective $\kappa\approx-1.95$).
+Adding the secondary terms of Section~\ref{s:sec} closes the gap: the derived $W_3$, restricted to the primes $\le100$ used by the exact-residue model, is $-0.101$, against a direct measurement of $-0.099\pm0.008$ per stretch, and $W_2=+0.037$ against a measured $+0.034$. With all primes, $\kappa\approx-1.907$, within about $1\sigma$ of the data's $-1.95\pm0.04$.
+
+\section{Secondary points}\label{s:sec}
+Let $x_0=P/q$ with $P=qm+j$, $\gcd(j,q)=1$, and put $N=P(3q^2n-P^2)\in\mathbb Z$. Then $n^{3/2}=N/(2q^3)+\varepsilon$ with $\varepsilon\approx\frac{3u^2}{8x_0}\ge0$, $u=n-x_0^2$, so
+\[
+a_n=\frac{N-R}{2q^3}+k,\qquad R=N\bmod 2q^3,\qquad k=\Bigl\lfloor\frac R{2q^3}+\varepsilon\Bigr\rfloor
+\]
+exactly. Two consequences follow.
+\begin{itemize}
+\item For an odd prime $p\mid P$ with $p\nmid q$, $N\equiv0\pmod p$, so $p\mid a_n$ if and only if $p\mid v$, where $v=2q^3k-R$ is a small integer shared by all primes of $P$. This is the structure of Section~\ref{s:heur} with $(P,v)$ in place of $(m,r)$.
+\item For the special primes $p\in S=\{2,3\}\cup\{p\mid q\}$, the coefficient of $n$ in $N$ makes $N\bmod p$ independent of $n$, and $a_n\equiv\lfloor(N\bmod 2q^3\textstyle\prod_S p)/(2q^3)\rfloor+k\pmod p$ for \emph{every} $P$. So these residues, including the parity of $a_n$, are tied to $R$.
+\end{itemize}
+Averaging over $P$ (each odd $p\notin S$ divides $P$ with probability $1/p$, independently by CRT) gives local factors $C_q\prod_{p\mid v,\ p\notin S}g(p)$, times the exact factors of the special primes. Weighting by the band lengths gives
+\[
+W_q=n_q\cdot2\sqrt{8/3}\;\Bigl\langle\sum_{k\ge0}\bigl(\sqrt{k+1-f}-\sqrt{\max(k-f,0)}\bigr)\bigl(E_q(k,R)-1\bigr)\Bigr\rangle_{P\bmod4q^3,\ n\bmod4q},
+\]
+where $f=R/(2q^3)$ and $n_q=\varphi(q)$ secondary points per stretch ($n_2=1$, the shared end). Numerically, with all primes: $W_2=+0.047$, $W_3=-0.089$, $W_4=+0.003$, $W_5=+0.011$, $W_6=-0.004$, and $W_7+W_8+W_9=-0.004$.
+\begin{itemize}
+\item The parity coupling is the main part of $W_3$; without it $W_3$ would be $-0.026$.
+\item At the ends ($q=2$) the coupling of the prime $3$ supplies most of $W_2$.
+\item With only the primes $\le100$, $W_2=+0.037$ and $W_3=-0.101$, matching direct measurements of $+0.034$ and $-0.099\pm0.008$.
+\item A convergence argument for $\sum_qW_q$ is open.
+\end{itemize}
+
+\section{Remarks}
+\begin{enumerate}
+\item The heuristic did not fail because primes in $\fl{n^{3/2}}$ behave unusually. One of its inputs was false: that the residues of $a_n$ are independent
+of a modulus $m\approx n^{1/2}$ attached to $n$. The input is a statement about divisibility, so it can be checked, and Proposition~\ref{prop:count} proves that it fails.
+\item Local factors that depend on the height are standard in random models of the primes (Granville, 1995; Banks--Ford--Tao, \emph{Invent.\ Math.}\ 2023) and in special
+sequences ($n!\pm1$; Mersenne numbers). Ismailescu and Lee (arXiv:2501.04851) split $\fl{n^t/d}$, for a fixed modulus $d$, into reducible polynomials. We have not found the
+growing-modulus identity of Proposition~\ref{prop:id}, nor a prime heuristic for rational-exponent Piatetski-Shapiro sequences beyond~\eqref{eq:plain}. The search is described in exp.~270 and is not exhaustive.
+\item The model is still a heuristic. Its inputs are exact, but the passage from ``no small factor'' to ``prime with probability $\prod_\ell\lambda_\ell/\ln a$'' is the usual
+unproved step (cf.\ the parity barrier).
+\end{enumerate}
+
+\end{document}

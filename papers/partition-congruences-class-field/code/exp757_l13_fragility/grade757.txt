@@ -1,0 +1,18 @@
+# exp 757: 1367847 squarefree N in the dump
+## forced cases (s < r): rule predicts p(n) = 0 mod l
+  l=5: forced=4987  EXCEPTIONS (p!=0)=0   none(ungenerated)=0
+  l=7: forced=1669  EXCEPTIONS (p!=0)=0   none(ungenerated)=0
+  l=13: forced=208  EXCEPTIONS (p!=0)=0   none(ungenerated)=0
+## unforced l|h cases (s == r): rule predicts uniform
+  unforced l=5: n=131161 zeros=25965 l*share=0.9898 +- 0.0055
+  unforced l=7: n=94882 zeros=13632 l*share=1.0057 +- 0.0080
+  unforced l=13: n=52245 zeros=4076 l*share=1.0142 +- 0.0153
+## l does not divide h, e=-1 (uniform control)
+  nmid l=5: n=433801 zeros=86861 l*share=1.0012 +- 0.0030
+  nmid l=7: n=501890 zeros=71714 l*share=1.0002 +- 0.0035
+  nmid l=13: n=582634 zeros=44777 l*share=0.9991 +- 0.0045
+## GRADE
+  P1 (l=13 forced: 0 exceptions): 0 -> PASS
+  P2 (l=5,7 forced: 0 exceptions): 0,0 -> PASS
+  P3 (l=13 nmid-h uniform, |13*share-1|<=3SE): 0.9991 +- 0.0045 -> PASS
+  P4 (l=13 forced count >= 500): 208 -> FAIL

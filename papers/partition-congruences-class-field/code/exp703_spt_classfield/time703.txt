@@ -1,0 +1,1 @@
+spt703 8000000: 88 s; cls703: 33 s (4 cores); D = exp 701's dump of ./pc701 6000000 8000000 dump (made Dec 5 for exp 701, reused unchanged)

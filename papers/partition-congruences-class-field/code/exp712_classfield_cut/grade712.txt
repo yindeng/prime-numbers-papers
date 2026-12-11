@@ -1,0 +1,21 @@
+P1 p(n), e = -1, forced, l >= 17, n <= 1.6e7:
+  p l=17: forced 794, zeros 43, share 0.054, Z 0.92
+  p l=19: forced 500, zeros 30, share 0.060, Z 1.14
+  p l=23: forced 279, zeros 12, share 0.043, Z 0.99
+  p l=29: forced 102, zeros 4, share 0.039, Z 1.14
+  p l=31: forced 70, zeros 1, share 0.014, Z 0.44
+  p l=37: forced 46, zeros 0, share 0.000, Z 0.00
+  p l=41: forced 14, zeros 0, share 0.000, Z 0.00
+  p l=43: forced 15, zeros 1, share 0.067, Z 2.87
+  p l=47: forced 16, zeros 0, share 0.000, Z 0.00
+  pooled zeros 91, expected without a rule 93.2, Z 0.98
+P1: PASS
+P2 spt(n), e = +1, forced, l = 37 ... 47, n <= 1.6e7:
+  spt l=37: forced 41, zeros 1, share 0.024, Z 0.90
+  spt l=41: forced 29, zeros 0, share 0.000, Z 0.00
+  spt l=43: forced 15, zeros 1, share 0.067, Z 2.87
+  spt l=47: forced 17, zeros 0, share 0.000, Z 0.00
+  pooled zeros 2, expected without a rule 2.5, Z 0.79
+P2: PASS
+P3 spt e = +1 forced, l = 17, 19, 23 on (1.2e7, 1.6e7]: l=17 228/228, l=19 148/148, l=23 91/91: PASS
+P4 p e = -1 forced, l = 5, 7, 13 on (1.2e7, 1.6e7]: l=5 13500/13500, l=7 4673/4673, l=13 582/582: PASS

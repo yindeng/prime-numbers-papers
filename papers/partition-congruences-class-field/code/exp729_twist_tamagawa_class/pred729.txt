@@ -1,0 +1,17 @@
+Exp 729 pre-registration. Written after the exploration (explore729.txt = ana729.py on exp 728's
+out728_37a.txt and out728_66a.txt) and before any fresh central value was computed.
+
+Objects: x(N) = L(E x chi_{-N}, 1) sqrt(N) / Omega from lib twistfam (exp 728's classes and Omegas), K = log2 of the
+Tamagawa product at q | N, omega = omega(N). Fresh ranges: 37a N in (120,000, 200,000]; 66a N in (300,000, 400,000].
+Run: ./run729.sh WORKDIR, then ana729.py on each output.
+
+Exploration (37a N <= 120,000; 66a N in (2e5, 3e5]): 37a zero share 0, 0.105, 0.197 and mean log2 x 4.67, 5.46, 6.23
+at K = 0, 2, 4; within K = 2 the omega = 1..4 cells agree (chi2 p = 0.81, mean spread 0.25); no zero at K = 0 (2,200 N).
+66a mean log2 x 4.84, 5.59, 6.15 at K = 1, 3, 5; K = 3 cells omega = 2, 3: p = 0.16, spread 0.06.
+
+P1. 37a: no x = 0 with K = 0.
+P2. For each curve, pooled mean log2 x (x != 0) is strictly increasing over its three lowest K (37a 0, 2, 4; 66a 1, 3, 5).
+P3. Homogeneity in omega at fixed K, on the cells with >= 150 N: 37a K = 2 and 66a K = 3: zero shares chi2 p > 0.01 and
+    max - min of the cell means of log2 x < 0.35 (both conditions, both curves).
+P4. 37a pooled zero share strictly increasing over K = 0, 2, 4.
+Pass/fail per P as stated.

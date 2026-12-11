@@ -1,0 +1,11 @@
+f = 2 n^2 + 2 n + 3; n in [1000000000, 1100000000] (100000001 values; grid 20000); A 1.0564911476, K 1.17283571, c -0.91775675, a2 0.911511
+G = #(P+ > n): observed 0 (0.000000)
+  predicted U              0.7096945
+  predicted S1 (K)         0.7374628
+  predicted S2 (K, c)      0.7379773
+  predicted S3 (K, c, a2)  0.7380015
+  predicted BH             0.7380062
+  predicted S2c            0.7371562
+  predicted S3c            0.7371804
+  predicted BHc            0.7371851
+  mean l 42.2365; K 1.17284; K - c/l 1.19456; BH-implied 1.19579; SE of K_hat for this N about 0.00186

@@ -1,0 +1,16 @@
+Exp 304 pre-registration (literature check; written before any search). Expected findings:
+L1  Bombieri's asymptotic sieve: a level of distribution close to 1 (x^{1-eps}) alone gives asymptotics for
+    Lambda_k (k >= 2), not for primes (k = 1); the obstruction is parity (Selberg). Expected: found.
+L2  Friedlander-Iwaniec's asymptotic sieve for primes (Annals 1998) needs, besides level of distribution,
+    an explicit bilinear (Type II) hypothesis; the X^2+Y^4 theorem supplies it. Expected: found.
+L3  A "Moebius randomness in progressions" hypothesis (sum over n = 0 mod d of mu(n) a_n small for d up to a
+    power of x) appears in the literature as a needed condition, but is NOT stated to suffice alone
+    with level x^theta, theta < 1: Type I-type information (Moebius-twisted included) is not enough; a
+    bilinear form is needed. Expected: found, but with only medium confidence.
+L4  The identity Lambda(m) = lambda(m) * sum_{q | m} lambda(q) h(q), h = mu^2 * Lambda (h >= 0) holds
+    (checked numerically for m <= 10^5), so prime counts are exact combinations of parity sums over
+    divisibility classes. Expected: true; expected NOT found stated in this form (Not found != new).
+L5  Twin primes from Chowla need log-power savings and uniformity in dilations (Tao-Teraevaeinen; as in exp 292).
+L6  The pattern / single-sequence asymmetry is not real: patterns are single sequences of reducible polynomials
+    (Bateman-Horn covers both), and the rigorous reduction for patterns needs the same divisibility-class
+    (dilation) uniformity as one sequence. Expected: consistent with the sources.

@@ -1,0 +1,15 @@
+envelope ratio L: Qr = 0.129;  |S(1e11)|/sqrt(1e11) = 1.08
+envelope ratio T: Qr = 0.123;  |S(1e11)|/sqrt(1e11) = 0.61
+envelope ratio Q: Qr = 0.074;  |S(1e11)|/sqrt(1e11) = 0.20
+envelope ratio S: Qr = 0.716;  |S(1e11)|/sqrt(1e11) = 770.39
+envelope ratio E: Qr = 0.734;  |S(1e11)|/sqrt(1e11) = 3778.62
+U1 T (and L) Qr <= 0.3: 0.123, 0.129 -> PASS
+U2 Q Qr <= 0.35: 0.074 -> PASS
+  S x=1e+09: mean -2.8402e-03+1.8708e-03j  pred -2.5379e-03+1.5442e-03j  |q| 1.145 arg -0.036
+  S x=1e+10: mean -2.3910e-03+1.5626e-03j  pred -2.1577e-03+1.3128e-03j  |q| 1.131 arg -0.032
+  S x=1e+11: mean -2.0434e-03+1.3264e-03j  pred -1.8631e-03+1.1336e-03j  |q| 1.117 arg -0.029
+U3 S Qr >= 0.4: 0.716; ratio failures 0 of 3 (<= 1) -> PASS
+  E x=1e+09: mean 4.9343e-03+1.5514e-02j  pred 4.9131e-03+1.5682e-02j  rel 0.0103
+  E x=1e+10: mean 5.6556e-03+1.2638e-02j  pred 5.6599e-03+1.2731e-02j  rel 0.0066
+  E x=1e+11: mean 5.9413e-03+1.0367e-02j  pred 5.9518e-03+1.0419e-02j  rel 0.0044
+U4 -> PASS

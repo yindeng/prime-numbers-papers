@@ -1,0 +1,2 @@
+c=3/2 N=100000000: forced m|a_n count=1088675, chance=19997, excess=1068678 (1.0687% of n); sum w=3841473.3; predicted deficit D=1.0925%; Poisson rel se=0.0510%
+c=4/3 N=100000000: forced m|a_n count=463368, chance=323163, excess=140205 (0.1402% of n); sum w=4321657.4; predicted deficit D=0.1447%; Poisson rel se=0.0481%

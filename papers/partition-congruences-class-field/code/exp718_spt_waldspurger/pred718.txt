@@ -1,0 +1,16 @@
+Exp 718 pre-registration.
+
+Curves (exp 715): E_11 [1,0,0,-45,81], E_17 [1,0,0,-114,-396], E_19 [1,0,0,-8,0], E_29 [1,0,0,-1,137],
+E_31 [1,0,0,15,9], E_37 [1,0,0,2,-4]. For squarefree N = 23 mod 24, l not dividing N, ((-N)/l) = -1:
+r(N) = L(E_l x chi_{-N}, 1) * sqrt(N) (lval718.py), a(N) = 12 spt(n) + (24n - 1) p(n) mod l (exp 715/716 bins).
+Omega_l = the smallest positive r(N) in the range. N-range: all N up to the limit set by a_p <= 10^6 (lval718 stops
+when the series needs more a_n); for l = 19 only N > 3000 is graded.
+
+Exploration (before this file): l = 19, N <= 3000 (57 values): r/Omega = b^2 with b in {0, ..., 6}, and a(N) = +-3b mod 19
+in every case; a(N) = 0 whenever r = 0.
+
+P1 (Kohnen-Zagier shape): every graded r(N)/Omega_l is the square of a rational with denominator <= 12 (tolerance 1e-5).
+P2 (Waldspurger mod l): with kappa_l fixed by the first N (in increasing order) whose value u/v is nonzero mod l,
+a(N)^2 * v^2 = kappa_l * u^2 mod l for every graded N. Zero failures required for each l.
+P3: every graded N with r(N) = 0 has a(N) = 0 mod l (and at least one such N occurs over all l).
+Each P passes only if it holds for all six l.

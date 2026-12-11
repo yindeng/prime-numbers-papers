@@ -1,0 +1,130 @@
+% Draft 1 (December 10, 2026): how often the sum of p^k over primes p <= x is ahead of li(x^{k+1}).
+% The densities are conditional on RH and the linear independence of the zeta zeros (LI), as in Rubinstein--Sarnak;
+% the numerical tests were pre-registered.
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}
+\newtheorem{observation}{Observation}
+\DeclareMathOperator{\li}{li}
+\title{The race between $\sum_{p\le x}p^k$ and $\li(x^{k+1})$\\[2pt]
+\large Densities, a pointwise explicit formula, and two transitions below $k=0$ (draft 1)}
+\author{Yindeng Jiang}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\pi_k(x)=\sum_{p\le x}p^k$. By partial summation $\pi_k(x)\sim\li(x^{k+1})$, and for $k=0$ the sign of
+$\pi(x)-\li(x)$ is the classical Chebyshev--Rubinstein--Sarnak race, with $\pi>\li$ on a set of logarithmic density
+$2.6\cdot10^{-7}$. For $k>0$ the bias towards $\pi_k<\li$ coming from prime squares weakens to $-1/(2k+1)$ while the
+contribution of the zeros keeps its size, so the race becomes far more even. Under RH and LI we compute the logarithmic
+density $\delta_k$ of $\{x:\pi_k(x)>\li(x^{k+1})\}$ to five digits by Fourier inversion: $\delta_{1/2}=0.00921$,
+$\delta_1=0.06056$, $\delta_2=0.17731$, $\delta_3=0.25368$, $\delta_4=0.30208$, $\delta_5=0.33462$ (and $2.63\cdot10^{-7}$
+at $k=0$). Exact sums over all primes to $10^{11}$ follow the explicit formula with the first $3000$ zeros pointwise
+(rms $0.026$ in the natural normalisation; correct sign at all but one of $1\,057$ points away from zero), for $k=\tfrac12$
+to $5$, the exponents $\tfrac12,4,5$ being registered in advance. For $-1<k<0$ the picture changes twice: at $k=-\tfrac12$
+the difference stops oscillating and tends to a constant $C_k=\li(2)+\sum_{m\ge1}\frac{\mu(m)}m\log|\zeta(-mk)|$, and the
+sign of the lead flips at $k^*\approx-0.5436$, where $C_k$ vanishes, not at $-\tfrac12$. The integral average and
+$\Omega_\pm$ results are due to Washington; we did not find the densities in the literature.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/prime-power-sums/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{The explicit formula and the bias}
+Write $E_k(x)=\big(\pi_k(x)-\li(x^{k+1})\big)\,\dfrac{\log x}{x^{k+1/2}}$ for $k>-\tfrac12$. The explicit formula for
+$\theta(x)$, partial summation, and the contribution of prime squares give, under RH,
+\[
+  E_k(x)=-\frac1{2k+1}-\sum_{\rho}\frac{x^{i\gamma}}{\rho+k}+o(1)\qquad(\rho=\tfrac12+i\gamma),
+\]
+in the sense of a logarithmic-density limit. The constant comes from $\sum_{p\le\sqrt x}p^{2k}$ (the squares counted by
+$\theta$ but not by $\pi$), and the zero sum from $\psi$. For $k=0$ this is the Rubinstein--Sarnak decomposition of
+$\pi(x)-\li(x)$, with bias $-1$ and weights $1/|\rho|$. The bias coefficient $1/(2k+1)$ appears in Washington's proof of
+his Lemma~8 [W2]. The point of this note is that the zero weights $1/|\tfrac12+k+i\gamma|$ shrink only slightly as $k$
+grows, while the bias shrinks like $1/(2k+1)$.
+
+\section{The densities}
+\begin{proposition}[conditional on RH + LI; standard]
+$E_k$ has a limiting logarithmic distribution, that of $-\frac1{2k+1}+X_k$ with
+$X_k=\sum_{\gamma>0}\frac{2}{|\frac12+k+i\gamma|}\cos\Theta_\gamma$ and $\Theta_\gamma$ independent and uniform. Hence
+$\delta_k=\Pr\big(X_k>\frac1{2k+1}\big)$, and the characteristic function of $X_k$ is
+$\prod_{\gamma>0}J_0\big(2t/|\tfrac12+k+i\gamma|\big)$.
+\end{proposition}
+This is the Rubinstein--Sarnak argument with different weights and bias; Akbary--Ng--Shahabi give a general framework
+of this kind.
+
+\paragraph{Computation (exp.\ 687).} We invert the characteristic function numerically. The first $3000$ zeros are used
+exactly, and the remainder is replaced by a Gaussian of variance $\frac1\pi\big(\log\frac T{2\pi}+1\big)/T$ (an earlier
+Monte Carlo, exp.~644, dropped the $+1$ and sat $0.0005$ low). The results are stable to $10^{-5}$ in the truncation, and
+$k=0$ reproduces Rubinstein--Sarnak.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrrrrrrr}\toprule
+$k$ & $0$ & $\tfrac12$ & $1$ & $2$ & $3$ & $4$ & $5$\\\midrule
+bias $1/(2k+1)$ & $1$ & $0.5$ & $0.333$ & $0.2$ & $0.143$ & $0.111$ & $0.091$\\
+$\delta_k$ (RH + LI) & $2.63\cdot10^{-7}$ & $0.00921$ & $0.06056$ & $0.17731$ & $0.25368$ & $0.30208$ & $0.33462$\\
+share ahead in $[10^4\text{ or }10^6,10^{11}]$ & --- & $0.003$ & $0.040$ & $0.157$ & $0.238$ & $0.294$ & $0.328$\\\bottomrule
+\end{tabular}
+\caption{Limiting densities and the log-measure share observed up to $10^{11}$ ($[10^4,10^{11}]$ for $k=1,2,3$ (exp.~644);
+$[10^6,10^{11}]$ for $k=\tfrac12,4,5$, pre-registered (exp.~687)). The finite-range shares lie below the limits, as they
+must when the first large excursions of $X_k$ have not yet occurred.}
+\end{table}
+
+\section{Pointwise agreement}
+Over all primes to $10^{11}$ (an exact segmented sieve with $128$-bit accumulation), $E_k(x)$ was compared at
+logarithmically spaced points with the finite-range form of the explicit formula used in exps.~644 and 687,
+\[
+  -\frac{\log x}{x^{k+1/2}}\Big(\tfrac12\li(x^{k+1/2})+\tfrac13\li(x^{k+1/3})\Big)
+  -2\,\mathrm{Re}\sum_{0<\gamma<T}\frac{x^{i\gamma}}{s_\gamma}\Big(1+\frac1{s_\gamma\log x}+\frac2{(s_\gamma\log x)^2}\Big),
+  \qquad s_\gamma=\tfrac12+k+i\gamma,
+\]
+with the first $3000$ zeros. (The square and cube terms and the $1/\log x$ corrections are the next terms of the
+expansion; the leading-order form of Section~1 alone gives rms about $0.043$ on $[10^9,10^{11}]$ at $k=\tfrac12$.) The
+residual has rms $0.026$ for $k=1,2,3$ and $0.0255$ for $k=\tfrac12,4,5$, with mean $\pm0.001$. Among points where the prediction
+is not near zero, the sign is right at $397/397$, $331/331$ and $328/329$ points for $k=\tfrac12,4,5$, and at every such
+point on $[10^9,10^{11}]$ for $k=1,2,3$. So the race is not only right in distribution: the first $3000$ zeros predict
+where $\pi_k$ is ahead.
+
+\section{Below $k=0$: two transitions (exp.\ 750)}
+For $-1<k<-\tfrac12$ the normalisation above fails. The sum $\sum_p p^k$ diverges more slowly than its secondary terms
+converge, and $\pi_k(x)-\li(x^{k+1})$ tends to a constant. Under RH, the finite part is
+\[
+  C_k=\li(2)+\sum_{m\ge1}\frac{\mu(m)}{m}\log|\zeta(-mk)|
+\]
+(in the shifted-$\li$ convention of the computation), a prime-zeta identity. It matches exact sums:
+$C_{-0.90}=2.884$, $C_{-0.75}=1.660$, $C_{-0.60}=0.615$. For example $k=-0.60$ shows no sign change at all up to $10^9$.
+\begin{itemize}
+\item \emph{Term dominance} changes at $k=-\tfrac12$. For $k>-\tfrac12$ the difference grows like $x^{k+1/2}/\log x$ and
+  is governed by the bias and the zeros; for $k<-\tfrac12$ it tends to $C_k$.
+\item \emph{The sign of the lead} changes at $k^*\approx-0.5436$, where $C_k=0$. For $k\in(-1,k^*)$, $\pi_k>\li$
+  eventually (density $1$). For $k\in(k^*,-\tfrac12)$, $C_k<0$ and $\pi_k<\li$ eventually, the same sign as for
+  $k>-\tfrac12$. An independent sieve to $10^8$ confirms the negative drift at $k=-0.52$. Near $k^*$, convergence is
+  like $x^{k+1/2}\approx x^{-0.02}$, so the asymptotic sign there comes from the formula, not from the reachable range.
+\end{itemize}
+
+\section{Literature and status}
+Gerard and Washington (2018) showed that $\pi_k(x)-\pi(x^{k+1})$ changes sign and is ``usually negative''. Washington
+[W2] proved $\Omega_\pm$ results, the integral average
+$\int_1^\infty(\pi_k(t)-\pi(t^{k+1}))t^{-k-2}\,dt=-\log(k+1)/(k+1)$, and an RH equivalence for $0<k\le10.32$. Boran
+et al.\ extend the average to progressions. For $k\ge1$, $\pi(x^{k+1})-\li(x^{k+1})=O(x^{(k+1)/2})$ is negligible against
+$x^{k+1/2}/\log x$, so the races against $\pi(x^{k+1})$ and against $\li(x^{k+1})$ have the same density. Two searches
+(exps.~687, 750) did not find the densities $\delta_k$, the pointwise weight $1/|\tfrac12+k+i\gamma|$ used as a predictor,
+or the transition at $k^*$: Not found. The constant $C_k$ is a standard prime-zeta finite part.
+
+Status: the densities are conditional on RH + LI, and their computation is standard once the decomposition is written.
+The numerics are pre-registered and exact. Open: a rigorous error bound on $\delta_k$; $k^*$ to more
+digits; and the analogue for primes in progressions.
+
+\paragraph{Reproduction.} \url{code/exp644_prime_power_sums}, \url{code/exp687_prime_power_sums_k} and
+\url{code/exp750_prime_power_neg}; the sieve to $10^{11}$ takes about $90$\,s, and the zeros and densities about $25$\,min.
+
+\begin{thebibliography}{9}
+\bibitem{RS} M.~Rubinstein and P.~Sarnak, Chebyshev's bias, \emph{Experiment.\ Math.}\ 3 (1994), 173--197.
+\bibitem{GW} J.~Gerard and L.~C.~Washington, Sums of powers of primes, \emph{Ramanujan J.}\ 45 (2018), 171--180.
+\bibitem{W2} L.~C.~Washington, Sums of powers of primes II, \emph{Ramanujan J.}\ (2024); arXiv:2209.12845.
+\bibitem{B} B.~Boran, S.~Byun, Z.~Li, S.~J.~Miller, S.~Reyes, arXiv:2309.16007 (PUMP J.\ Undergrad.\ Res.\ 7 (2024)).
+\bibitem{ANS} A.~Akbary, N.~Ng and M.~Shahabi, Limiting distributions of the classical error terms of prime number
+theory, arXiv:1306.1657.
+\end{thebibliography}
+\end{document}

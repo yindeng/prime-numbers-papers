@@ -1,0 +1,34 @@
+Exp 690 pre-registration. Written before lpf690 is run on any test range below.
+
+Question. Exp 685 found that the measured second-order constant K_hat of the share of n with P+(f(n)) > n
+sits slightly off K, by what the full Bateman-Horn (BH) cofactor sum implies. Derivation (this experiment): with
+F(s) = sum_m w(m) m^(-s) = 1/s + K + c s + a2 s^2 + ..., the share at a = 1 has the asymptotic series
+   ln(ln f/ln n) + K/l - c/l^2 + 2 a2/l^3 - ...,   l = ln f(n),
+and c, a2 have closed forms from the Laurent data of zeta(1+s), L(1+s, chi_D) and the Euler product H(s)
+(k690.py; checked against direct partial sums to 1e7, consts690.txt). Also: first test of the recipe on real
+quadratic fields.
+
+Constants (k690.py, primes < 1e8):
+   f            D    K           c            a2
+   n^2+1       -4   1.62687154  -0.46669731   0.334476
+   n^2+n+1     -3   1.83189495  -0.13176376   0.230526
+   n^2-2        8   2.09023621  -0.00888193  -0.233855
+   n^2+n-1      5   2.39702542  +0.63533185  -0.244848
+Calibration (looked at; n in [1e7, 2e7], calib690_*_ana.txt): G vs BH z +0.91 (n^2-2), -0.75 (n^2+n-1), -0.62
+(n^2+1); vs S1 = U + K/l: +0.89, -5.22, +2.62. a-bin chi^2 11.2, 3.8, 2.9; cofactor totals z -1.04, +0.39, -0.18.
+Sieve lpf690.c agrees with sympy for n <= 3000 (all four f) and reproduces exp 685's calib685.txt byte for byte.
+
+Test ranges (N = 1e8 + 1 each; model grid 20000; ana690.py; predictions in model690_*.txt):
+   n^2-2:   T1 [1e8, 2e8]  BH 0.7487233 (S1 0.7487241);   T2 [1e9, 1.1e9]  BH 0.7434620 (S1 0.7434618)
+   n^2+n-1: T1 [1e8, 2e8]  BH 0.7564212 (S1 0.7568813);   T2 [1e9, 1.1e9]  BH 0.7504704 (S1 0.7508467)
+   n^2+1:   T2 [1e9, 1.1e9] BH 0.7325879 (S1 0.7323081);  T3 [2e9, 2.1e9]  BH 0.7313478 (S1 0.7310855)
+Commands: ./lpf690 b c lo hi > out690_<f>_<T>.txt; python3 ana690.py out690_<f>_<T>.txt b c lo hi 20000.
+
+P1. Real quadratics: G = #(P+ > n) vs BH, |z| < 3 in all four cells (n^2-2, n^2+n-1; T1, T2).
+P2. Real quadratics, T1: 10 a-bins chi^2 < 25.2, and cofactors m <= 2000 total |z| < 3 with chi^2/(admissible m)
+    < 1.3, for both polynomials.
+P3. The 1/l^2 term. In the four cells n^2+n-1 T1, T2 and n^2+1 T2, T3: |z| vs S2 = S1 - c/l^2 is < 3 in each; and
+    the signed z vs S1 (sign flipped for n^2+n-1, so that the -c direction is positive) pooled as sum/2 is > 8
+    (predicted about 15).
+P4. n^2-2, T2: K_hat = (G/N - mean U) * mean l within 3 SE of the BH-implied 2.0903, and more than 10 SE from each of
+    the other three K values (1.6269, 1.8319, 2.3970).

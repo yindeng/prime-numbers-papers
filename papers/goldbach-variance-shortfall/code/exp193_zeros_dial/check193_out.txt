@@ -1,0 +1,13 @@
+# primelab commit bc3af114a18210bc034843a74c296d13793f6a7c
+3000 zeros, gamma_max 3533.33
+T=  30: sd R 0.00532; max |primes - zeros| 8.19e-06; weight of last zero 0.0e+00
+T= 100: sd R 0.01611; max |primes - zeros| 2.18e-05; weight of last zero 8.0e-272
+T= 300: sd R 0.03457; max |primes - zeros| 4.68e-05; weight of last zero 7.6e-31
+T= 600: sd R 0.05707; max |primes - zeros| 8.81e-05; weight of last zero 2.9e-08
+T=0 vs exp 192 fakes: max |mu - mu192| 0.0e+00, max |v - v192| 0.0e+00
+T=1e6: corr(mu, Lambda) 0.999998; mean |mu - Lambda| at prime powers 3.55e-04, elsewhere 1.08e-06; mean var / log m 5.64e-04
+T=    0: mean mu over [1.2e5, 3e5] 1.000039; sd of mu smoothed over 100 0.0641
+T=  100: mean mu over [1.2e5, 3e5] 0.999055; sd of mu smoothed over 100 0.0660
+T= 1000: mean mu over [1.2e5, 3e5] 0.998649; sd of mu smoothed over 100 0.1005
+T= 3000: mean mu over [1.2e5, 3e5] 0.998597; sd of mu smoothed over 100 0.1527
+T=10000: mean mu over [1.2e5, 3e5] 0.998540; sd of mu smoothed over 100 0.2151

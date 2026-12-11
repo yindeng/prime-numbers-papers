@@ -1,0 +1,13 @@
+Exp 301 pre-registration.  Written after a brute-force validation of hunt301 at N = 5000 (seen: for rev,
+S_cross = 343 with the palindrome part D = 223; for n+rev, S_cross = -141 with D = -223).  Nothing else computed.
+
+Run: ./hunt301 1000000000 3200000000.  z = S/sqrt(N-1); z_cross = S_cross/sqrt(N-1); z_a = S_a/sqrt(N_a), a = 1..6.
+Corrected versions subtract the structural part D (computed from the n whose trailing-zero-stripped part is a palindrome:
+rev: lambda(rev n) = lambda(n); n+rev: lambda(n) lambda(n+rev n) = lambda(10^k+1)).
+
+P1  controls floor(n sqrt2), floor(n pi), n XOR 1: all 24 values (z, z_cross, z_1..z_6) have |z| <= 4, rms in [0.6, 1.4];
+    and their residue-class means (n mod q, q = 2..12) all have |z| <= 4.5.
+P2  rev(n): the raw z_cross >= 3 (the hidden link is detected); the corrected (S_cross - D_cross)/sqrt(N) has |z| <= 3;
+    the corrected z_a (a = 1..6) all |z| <= 3.5.
+P3  n + rev(n): the raw z_cross <= -3 (detected, opposite sign); corrected |z| <= 3; corrected z_a all |z| <= 3.5.
+P4  the o(N) statement is untouched: |S_cross|/N <= 1e-3 for all five f.

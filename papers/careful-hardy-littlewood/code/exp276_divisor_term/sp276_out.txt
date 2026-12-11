@@ -1,0 +1,12 @@
+p=2 H=128  C_p(partial) = +0.20080
+p=2 H=512  C_p(partial) = +0.20703
+p=2 H=600  C_p(partial) = +0.20740
+p=5 H=128  C_p(partial) = +0.18730
+p=5 H=512  C_p(partial) = +0.19251
+p=5 H=600  C_p(partial) = +0.19282
+p=7 H=128  C_p(partial) = +0.14876
+p=7 H=512  C_p(partial) = +0.15251
+p=7 H=600  C_p(partial) = +0.15284
+p=13 H=128  C_p(partial) = +0.10387
+p=13 H=512  C_p(partial) = +0.10712
+p=13 H=600  C_p(partial) = +0.10737

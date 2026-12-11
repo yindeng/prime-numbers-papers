@@ -1,0 +1,7 @@
+zeros used 3000 (T = 3533.3)
+k=1: bias 1/(2k+1) = 0.3333, wave variance 0.04584, RS density delta_k = 0.0601 +- 0.0005
+k=2: bias 1/(2k+1) = 0.2000, wave variance 0.04573, RS density delta_k = 0.1774 +- 0.0009
+k=3: bias 1/(2k+1) = 0.1429, wave variance 0.04533, RS density delta_k = 0.2534 +- 0.0010
+k=1: x>=1e+09: n 401 mean resid +0.0010 rms 0.0262; sign agreement where |pred|>0.05: 374/374; grid share positive obs 0.0574 pred 0.0474
+k=2: x>=1e+09: n 401 mean resid +0.0011 rms 0.0262; sign agreement where |pred|>0.05: 354/354; grid share positive obs 0.1970 pred 0.1895
+k=3: x>=1e+09: n 401 mean resid +0.0011 rms 0.0262; sign agreement where |pred|>0.05: 351/351; grid share positive obs 0.2594 pred 0.2544

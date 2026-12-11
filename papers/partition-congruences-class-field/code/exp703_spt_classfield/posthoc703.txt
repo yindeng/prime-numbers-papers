@@ -1,0 +1,77 @@
+# primelab commit a579bdcf4ec5aa9d702a2dda52c2a4c78dd9fbdc
+# cls703: spt(n) mod l, squarefree N = 24n - 1, n in (200000, 2000000]; Z = l * zero share
+l=17 e=-1 l||h, 2,3 split  count       45 zeros        3 Z 1.1333 se 0.6321
+l=17 e=-1 l||h, other      count    45382 zeros     2693 Z 1.0088 se 0.0189
+l=17 e=+1 l||h, 2,3 split  count       51 zeros       51 Z 17.0000 se 0.0000
+l=17 e=+1 l||h, other      count    45508 zeros     2707 Z 1.0112 se 0.0188
+l=19 e=-1 l||h, 2,3 split  count       39 zeros        7 Z 3.4103 se 1.1676
+l=19 e=-1 l||h, other      count    40709 zeros     2187 Z 1.0207 se 0.0212
+l=19 e=+1 l||h, 2,3 split  count       34 zeros       34 Z 19.0000 se 0.0000
+l=19 e=+1 l||h, other      count    40807 zeros     2145 Z 0.9987 se 0.0210
+l=23 e=-1 l||h, 2,3 split  count       10 zeros        0 Z 0.0000 se 0.0000
+l=23 e=-1 l||h, other      count    34343 zeros     1457 Z 0.9758 se 0.0250
+l=23 e=+1 l||h, 2,3 split  count        8 zeros        8 Z 23.0000 se 0.0000
+l=23 e=+1 l||h, other      count    34380 zeros     1404 Z 0.9393 se 0.0246
+l=29 e=-1 l||h, 2,3 split  count        1 zeros        0 Z 0.0000 se 0.0000
+l=29 e=-1 l||h, other      count    27537 zeros      935 Z 0.9847 se 0.0317
+l=29 e=+1 l||h, 2,3 split  count        5 zeros        0 Z 0.0000 se 0.0000
+l=29 e=+1 l||h, other      count    27360 zeros     1003 Z 1.0631 se 0.0329
+# exceptions (any l, either class, 2,3 split, spt(n) != 0): 90
+EXC 17 -1 328310 3740 11
+EXC 17 -1 361253 2805 4
+EXC 19 -1 392665 4484 14
+EXC 19 -1 414946 3629 8
+EXC 17 -1 598590 4964 16
+EXC 17 -1 620455 3740 13
+EXC 17 -1 625456 4080 3
+EXC 17 -1 642607 3043 14
+EXC 17 -1 644190 4131 16
+EXC 17 -1 652593 4216 10
+EXC 23 -1 693636 5612 1
+EXC 17 -1 705173 6868 8
+EXC 19 -1 708537 3135 18
+EXC 19 -1 714218 5396 6
+EXC 19 -1 723358 7809 1
+EXC 17 -1 740606 3723 4
+EXC 23 -1 749380 5589 9
+EXC 17 -1 750043 5967 16
+EXC 23 -1 783658 4968 4
+EXC 17 -1 790031 3349 16
+EXC 23 -1 794828 6187 4
+EXC 23 -1 801038 8533 13
+EXC 17 -1 805673 6018 7
+EXC 29 1 819680 6409 20
+EXC 19 -1 822271 5377 12
+EXC 19 -1 833307 3116 2
+EXC 19 -1 839383 6954 5
+EXC 19 -1 868567 5016 1
+EXC 19 -1 930590 5016 12
+EXC 19 -1 977748 5833 16
+EXC 19 -1 988870 5130 9
+EXC 29 1 988987 5191 3
+EXC 19 -1 994081 3439 7
+EXC 23 -1 997193 5474 19
+EXC 19 -1 1012255 5016 4
+EXC 23 -1 1021110 6072 6
+EXC 17 -1 1031081 4420 7
+EXC 19 -1 1074461 3933 12
+EXC 19 -1 1079015 5662 2
+EXC 17 -1 1092613 4896 13
+EXC 19 -1 1093366 4788 18
+EXC 23 -1 1094488 6026 5
+EXC 23 -1 1098098 5727 10
+EXC 29 1 1159995 4901 25
+EXC 19 -1 1177918 7106 10
+EXC 29 1 1186310 9338 20
+EXC 23 -1 1234435 6187 6
+EXC 17 -1 1238338 4284 9
+EXC 17 -1 1260843 7021 14
+EXC 17 -1 1269462 5236 2
+REL l=17 e=-1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 70425 of 847059 n
+REL l=17 e=+1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 49819 of 847059 n
+REL l=19 e=-1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 63619 of 852632 n
+REL l=19 e=+1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 44610 of 852632 n
+REL l=23 e=-1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 39323 of 860869 n
+REL l=23 e=+1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 37414 of 860870 n
+REL l=29 e=-1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 67520 of 868966 n
+REL l=29 e=+1: 12 spt(n) + (24n - 1) p(n) = 0 mod l for 29870 of 868965 n

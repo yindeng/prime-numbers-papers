@@ -1,0 +1,7 @@
+a = 0.4: P(P+ <= n^a) observed 0.000136; rho(2/a) = 0.000355; ratio 0.385
+a = 0.5: P(P+ <= n^a) observed 0.002704; rho(2/a) = 0.004911; ratio 0.551
+a = 0.6: P(P+ <= n^a) observed 0.015715; rho(2/a) = 0.023652; ratio 0.664
+a = 0.7: P(P+ <= n^a) observed 0.048305; rho(2/a) = 0.065386; ratio 0.739
+a = 0.8: P(P+ <= n^a) observed 0.103841; rho(2/a) = 0.130320; ratio 0.797
+a = 0.9: P(P+ <= n^a) observed 0.176763; rho(2/a) = 0.212240; ratio 0.833
+a = 1.0: P(P+ <= n^a) observed 0.263256; rho(2/a) = 0.306853; ratio 0.858

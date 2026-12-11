@@ -1,0 +1,3 @@
+q= 7 windows  6  W_q = -0.00497   cumulative -0.00497
+q= 8 windows  4  W_q = +0.00011   cumulative -0.00486
+q= 9 windows  6  W_q = -0.00546   cumulative -0.01032

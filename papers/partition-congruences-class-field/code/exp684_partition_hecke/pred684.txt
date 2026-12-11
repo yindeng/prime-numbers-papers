@@ -1,0 +1,33 @@
+Exp 684 pre-registration. Written before p(n) mod l is computed for n > 2*10^6.
+
+Object. a(N) = p(n) mod l, N = 24n - 1, l in {5, 7, 13}, restricted to the class (-N/l) = -1 (equivalently
+((1 - 24n)/l) = -1, the class with the zero excess in exp 633). Write N = t m^2 with t squarefree.
+
+Model (model684.py). a(N) = a(t) * prod over q^k || m of c_l(q, k, (t/q)) mod l, where c is the coefficient of
+x^k in (1 - s E_q x)/(1 - L_q x + q^(l-4) x^2), s = (t/q) in {-1, 0, +1}. (L_q, E_q) are fitted in
+table684_l{5,7,13}.txt from n <= 2*10^6 (fit684.py; 127, 124 and 123 primes q up to about 800-1000).
+Calibration (calib684_n2e6.txt, n <= 2*10^6): the law holds for 39961, 59130 and 76248 of 39961, 59130 and
+76248 non-squarefree N; the k = 1 zero multipliers sit exactly on the primes q = -2 mod l (Atkin's 1968
+"Type II" congruences, as reported by Ahlgren-Allen-Tang arXiv 2112.09481, eq. (1.7)); the zero multipliers
+at q^3 and q^4 for other primes come from the recursion.
+
+Fresh range: n in (2*10^6, 4*10^7], N up to 9.6*10^8. Command: python3 test684.py 2000000 40000000 <pdir>.
+
+P1 (main). For each l, every non-squarefree N in the class whose square part uses only tabled primes:
+   the model value equals a(N). Pass: 0 failures for each of l = 5, 7, 13.
+P2 (fresh primes). Primes q not in the table, fitted on the fresh range from N = t q^2 (single square prime,
+   a(t) != 0, at least 3 cases per sign). Pass requires all of: (a) no cell with two different ratios;
+   (b) E_q^2 = q^(l-5) mod l for all; (c) the sign E_q / q^((l-5)/2) is a function of (q mod 24, q mod l)
+   over table + fresh primes (0 mixed keys); (d) a fresh prime has a zero k = 1 multiplier iff q = -2 mod l.
+P3 (zero share). Over the class, with a(t) taken zero at the rate z0 measured on the squarefree N of the
+   fresh range and the forced zeros (some multiplier 0) counted as zeros: predicted vs observed number of
+   zeros, binomial z. Pass: |z| <= 3 for each l.
+P4 (squarefree residual). Zero share * l over squarefree N in the class: l = 5 in [1.015, 1.045]; l = 7 in
+   [1.000, 1.025]; l = 13 in [0.990, 1.015]. (Calibration: 1.0297, 1.0111, 1.0027. This tests that the part
+   of the excess not explained by the multipliers persists at the same size; it has no derivation here.)
+P5 (controls). Class +1 for l = 5, 7, 13, and class -1 for l = 11: no cell (q <= 50, at least 50 cases) has a
+   modal ratio a(N)/a(t) share >= 0.5. (Calibration max 0.275, 0.205, 0.129 and 0.148.)
+
+Reported, not graded: the Euler-product limit of the excess with a(t) uniform, and the split of the measured
+excess into the forced part and the squarefree part, compared with exp 633's shares at n <= 2.5*10^7
+(1.056, 1.125, 1.057).

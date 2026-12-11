@@ -1,0 +1,28 @@
+Exp 307 pre-registration.  Written after theory307.txt (no data; lambda(m) for m <= 100 only) and before any run
+(a timing run to 1e8 was sent to /dev/null).  Data: cut307 at X = 1e9, 1e10, 1e11 (validated against brute force at X = 3000).
+fwd_y(n) = (-1)^{# prime factors <= y}, rev_y(n) = (-1)^{# prime factors > y} (with multiplicity); means over n <= X.
+Units: F = mean(fwd) * log^2 X;  for the top end, mean(fwd) * log X.
+
+F1 (plateau, 1 < u <= 2)  At u in {1.5, 1.75} and all three X: F within 0.10 |P| + 3 log X / sqrt(K) of
+   P = -2 zeta(2) (1 + 5.434/log X) (PLATEAU lines: -4.153, -4.066, -3.996), where K = X/y and the second term budgets the
+   unpredicted top-end term B(K) ~ 1/sqrt(K) (lambda-dependent).  6 cells; at most 1 may fail.
+F2 (the zero is born at the top: y = X/K)  mean(fwd) * log X within 0.05 + 0.10 |pred| of pred = B(K) + D(K)/log X
+   (KCURVE lines; B(K) = 2 sum_{m<=K} lambda(m)(1/m - 1/K): 1, 1, 0.833, 0.653, 0.443, 0.256 for K = 2, 3, 5, 10, 30, 100;
+   zero only at K = 1, i.e. y = X, where fwd = lambda).  18 cells; at most 2 may fail.
+F3 (forward curve beyond u = 2, leading order only; expected 1/log corrections of tens of %)  At u in {2.5, 3, 4, 5, 6} and
+   X in {1e10, 1e11}: F / F_lead in [0.5, 2.0] with the sign of F_lead (DIAL lines: +5.01, +2.03, +8.48, +12.99, +18.66).
+   10 cells; at most 1 may fail.  [The leading curve jumps at u = 2 from -2 zeta(2) to about +6 zeta(2); not graded near u = 2.]
+F4 (fixed small y: the sieve's world)  For y in {10, 100} and all three X: mean(fwd) within 5% of prod_{p<=y}(p-1)/(p+1)
+   (0.08333, 0.02377).
+R1 (reverse dial: large-prime parity)  mean(rev) within 1.5/log X of g(u) (u g'(u) = -2 g(u-1); DIAL lines) at
+   u in {1.25, 1.5, 1.75, 2.25, 2.5, 3, 4, 5, 6, 8} and all three X.  30 cells; at most 2 may fail.
+R2 (the 1/Gamma(-1) zero in the large-prime variable: faster than any power)  |mean(rev)| <= 0.02 at u = 8 and u = 10, all X.
+C1 (the zero lives in the coupling)  At X = 1e11 and u in {1.25, 1.5, 2.5, 3, 4, 5}: |mean(lambda)| <= 0.05 |mean(fwd) mean(rev)|,
+   i.e. the two halves' correlation cancels the product of their means to better than 5%.
+
+Literature (after the run; expectations):
+L1  Averages of (-1)^{Omega_{>y}} or of Omega restricted to large/small primes (Alladi; Hildebrand; Tenenbaum; Buchstab-type
+    functions with weights) are classical: the reverse curve g(u) found or directly derivable from known results.  Expected: found in part.
+L2  The forward plateau -2 zeta(2) x/log^2 x for y^2 >= x and the top-end curve B(K): Not found.
+L3  The dictionary Omega(n) <-> cycles of a random permutation (Granville's "anatomy"); parity <-> sign, with the zero of the
+    rising factorial at -1 as the source of 1/Gamma(-1) = 0.  Expected: the dictionary found; the parity/sign framing Not found.

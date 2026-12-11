@@ -1,0 +1,40 @@
+Exp 743 pre-registration. Written after exploring the committed sieve histograms of exp 658 (n^2+1,
+n in [1e8, 2e8]) and exp 685 (n^2+n+1, n in [1e8, 2e8] and [1e9, 1.1e9]), and before run743.sh is run.
+
+Model (wd743.c, no fitted parameter). f(n) is treated as a random integer of its size whose valuation at each prime p
+has f's local law: n^2+1: v_2 = 1 or 0 with probability 1/2 each; p = 1 mod 4: P(v_p = e) = 2(1 - 1/p)/p^e (e >= 1);
+p = 3 mod 4 never. n^2+n+1: v_3 = 1 or 0 with probability 1/3, 2/3; p = 1 mod 3 as above; p = 2 mod 3 never.
+P(P+(f(n)) <= n^a) = A x (density at t = ln f of the measure sum over n^a-smooth m of prod_p w_p(v_p(m)) delta_{ln m}),
+w_p(e) = P(v_p = e)/P(v_p = 0), A = 1.3728134628 (n^2+1, exp 659) and 2.2414655071 (n^2+n+1, exp 685). Small primes
+(p <= 10^4) are convolved exactly; larger primes enter by the log-derivative recursion t mu = mu * Lambda_w. Grid 0.001
+in ln m; averaged over the n range in 20 subranges.
+
+Exploration (|z| = Poisson z of the count against the model, a = 0.3, 0.4, ..., 1.0):
+  n^2+1 at 1e8:    z +1.46 -0.62 -0.52 -0.65 +0.17 -0.02 -0.35 -0.35 (obs/model 1.21 at a = 0.3 on 59 n; 0.995-1.000 above)
+  n^2+n+1 at 1e8:  all |z| <= 0.89;   n^2+n+1 at 1e9: all |z| <= 1.00
+  Murphy's alpha shift rho((ln f + alpha)/ln y) gives obs/Murphy 0.42-0.94 (n^2+1), 0.34-0.95 (n^2+n+1); plain
+  rho(ln f/ln y) 0.23-0.86.
+
+Fresh ranges (run743.sh): n^2+1 for n in [1e9, 1.1e9] (exp 658's lpf658.c), n^2+n+1 for n in [3e9, 3.1e9] (exp 685's
+lpf685.c). Model predictions P(P+ <= n^a) (model743.txt, computed before the sieve runs):
+  n^2+1    a = 0.3000: 5.4979224e-07
+  n^2+1    a = 0.4000: 1.5501871e-04
+  n^2+1    a = 0.5000: 2.9062927e-03
+  n^2+1    a = 0.6000: 1.6470913e-02
+  n^2+1    a = 0.7000: 4.9952979e-02
+  n^2+1    a = 0.8000: 1.0640065e-01
+  n^2+1    a = 0.9000: 1.8018721e-01
+  n^2+1    a = 1.0000: 2.6741187e-01
+  n^2+n+1  a = 0.3000: 5.5431889e-07
+  n^2+n+1  a = 0.4000: 1.5210810e-04
+  n^2+n+1  a = 0.5000: 2.8608597e-03
+  n^2+n+1  a = 0.6000: 1.6225776e-02
+  n^2+n+1  a = 0.7000: 4.9272241e-02
+  n^2+n+1  a = 0.8000: 1.0521625e-01
+  n^2+n+1  a = 0.9000: 1.7851401e-01
+  n^2+n+1  a = 1.0000: 2.6484065e-01
+
+P1. n^2+1: the observed count is within 3 Poisson standard errors of the model at each of the 8 values of a.
+P2. n^2+n+1: the same.
+P3. In all 16 cells the model is closer to the observed share than Murphy's alpha comparator (grade743.py).
+Pass/fail per P as stated. Anything else is post hoc.

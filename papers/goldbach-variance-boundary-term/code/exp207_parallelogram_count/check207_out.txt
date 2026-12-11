@@ -1,0 +1,19 @@
+# primelab commit 8274c15b04029622708bb4776ac9a77f5eca6ac4
+
+## 1. local densities: C (generic products to 1e6, no tail, like for like) vs brute force (primes to 1e6) and exp 177
+max rel |S4_C - S4_brute| = 1.77e-15;  max rel |S4_exp177 - S4_brute| = 3.44e-13;  max rel |m4_C - m4_brute| = 2.40e-13  (z = 100)
+g = 30, o in (30, 4e4): mean S4 / S2(30)^2 = 0.99947 (CRT average 1, less the secondary term)
+
+## 2. identity: every even N in [100000, 120000), cells = 10 bands of p/N x 12 d-bins
+shape bookkeeping: 45 s
+N blocks: 4 blocks summed vs one block, all stats: max |diff| / max = 7.4e-15; fully random pass (g = 0 mod 40): 1.8e-15
+per-N direct: 2218 s
+RAW                                total shape 6.9611688402e+13  per-N 6.9611688402e+13  max cell |diff| / max cell = 7.3e-15
+Q (z-centred)                      total shape 2.6704675682e+10  per-N 2.6704675682e+10  max cell |diff| / max cell = 6.8e-13
+S2N (exp 173 model, uncentred)     total shape 6.9751395773e+13  per-N 6.9751441099e+13  max cell |diff| / max cell = 6.5e-07
+M173 (z-centred model)             total shape 2.6912344970e+10  per-N 2.6957671210e+10  max cell |diff| / max cell = 1.0e-03
+S2N, exact C2                      total shape 6.9751395773e+13  per-N 6.9751395775e+13  max cell |diff| / max cell = 2.7e-11
+M173, exact C2                     total shape 2.6912344970e+10  per-N 2.6912346833e+10  max cell |diff| / max cell = 4.3e-08
+swapped reading (mode 1, near pair (p, N-q)): RAW cell by cell vs mode 0: max |diff| / max cell = 7.3e-15 (same quadruples, same cells)
+N = 100000: shape S2N over all cells 5.7413421982e+09 vs shifted.window off 5.7413459291e+09 (rel 6.5e-07)
+N = 110000: shape S2N over all cells 6.9447966209e+09 vs shifted.window off 6.9448011338e+09 (rel 6.5e-07)

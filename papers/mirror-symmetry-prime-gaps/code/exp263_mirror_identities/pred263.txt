@@ -1,0 +1,36 @@
+Experiment 263 — pre-registration (Nov 12, 2026). Derivation: exp 262.
+
+Data: consecutive primes p < p' < p'' with 17 <= p < x, x = 1e10, 1e11, 1e12 (cumulative), counted by tri263.c
+(sieve copied from lib/primelab/consres.c; checked against brute force in test263.py).
+Disclosure: grade263.py was debugged on tri263 output for x <= 5e7 (all lines below passed there; controls failed
+strongly, as predicted). A timing run to 1e10 was made and its output deleted unread. Exp 255 tested only the MEANS of
+pair gaps on [17, 1e12]; the per-gap shapes, the translations and the triples below are new statistics on that range.
+
+Theory (exp 262): under Hardy–Littlewood in arithmetic progressions with power-saving error terms, for every fixed g the
+predicted number of consecutive pairs (p, p+g) with p = a (mod q) is, to every order in 1/log x,
+ (i)  unchanged by the mirror  a -> -a-g, i.e. cell (a,b) -> (-b,-a), same g;
+ (ii) unchanged by the translation a -> a+c with c = 0 mod rad(q) (HL's local factors see a only mod each prime l | q),
+      i.e. (a,b) -> (a+c, b+c).
+For consecutive triples with gaps (g1, g2): the mirror is (a,b,c) -> (-c,-b,-a) WITH g1 and g2 swapped; translations as in (ii).
+Consequence: for q in {4, 8, 9, 12, 24} (rad(q) | 6) the gap statistics of cell (a, a+d) depend on d only.
+For q in {5, 7, 11, 15} cells with the same d in different HL orbits differ at relative order 1/log x (LOS-type).
+
+Tests (shape tests are chi-square homogeneity of gap histograms, conditional on cell totals, bins merged until every
+expected count >= 20, pooled over all orbits of a modulus; HQ = {3,4,5,7,8,9,11,12,15,24}, TQ = {3,4,5,7,8,9,11,12}):
+
+P1 (mirror, whole distributions): for every q in HQ and every x: pooled p-value >= 1e-4.             Prediction: PASS.
+P2 (full HL group = mirror + translations), for q in {4,8,9,12,24}, every x: pooled p >= 1e-4.       Prediction: PASS.
+   (This is the new part beyond exp 255–256: e.g. mod 8 all four cells (a,a) have the same gap distribution,
+    and mod 4 (1,3) and (3,1) do too.)
+P3 (control, power): for q in {5,7,11,15} at x = 1e12, comparing merged HL orbits with the same d:
+   chi2/dof >= 2 and p < 1e-10.                                                                       Prediction: PASS
+   (i.e. the test does see the LOS-type differences HL predicts).
+P4a (triple mirror): for q in TQ, every x, over all pairs {(a,b,c), (-c,-b,-a)} that differ (cells with N >= 1000):
+   z for counts, for mean g1 vs mirror's mean g2, mean g2 vs mirror's mean g1, and mean g1*g2: max |z| <= 4.5.
+   Prediction: PASS. (Up to ~1750 z's per modulus; for Gaussian z the chance that the max over all moduli exceeds 4.5
+   at a given x is roughly 3%.)
+P4b (triple translations), q in {4,8,9,12}: same-statistic z's (g1, g2, g1*g2 means) between translated cells:
+   max |z| <= 4.5.                                                                                      Prediction: PASS.
+
+Descriptive (not graded): chi2/dof values, rms of z's, P3 for q = 15 at smaller x.
+Failure handling: every registered line is reported as it comes out; a failed line stays failed.

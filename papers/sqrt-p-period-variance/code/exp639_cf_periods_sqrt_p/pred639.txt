@@ -1,0 +1,18 @@
+Exp 639 pre-registration (Dec 3, 2026).  Continued fraction of sqrt(p), one period, all odd primes p < 1e8 (cf639.c);
+graded on p in [1e7, 1e8) (quarter decades 28..31).  log eps = sum of log alpha_i over the period, l = period length,
+lambda = pi^2/(12 ln 2) = 1.186569, Z = (log eps - lambda l)/sqrt(l) for l >= 50,
+sigma^2 = 0.8618 +- 0.004 (Levy CLT variance of the Gauss map, sigma639.py: 200000 orbits of 2000 steps).
+
+Calibration (calib639.txt, calib639_ana.txt, p < 1e7; quarter decades 24..27):
+  sum log eps / sum l - lambda = +0.00028 / +0.00029 (excess per step, persistent);
+  Var Z = 0.946 / 0.971 sigma^2 (rising), NOT 2 sigma^2: random palindromes of fixed length give 1.73 sigma^2
+    (scratch simulation), so the palindromic doubling expected for a 'typical' half period is absent;
+  mean Z +0.09;  Gauss–Kuzmin: a = 1 +0.04 to +0.08% (z +7, +8), others within 0.1%; a > 50 deficit -2.5% / -1.4%
+    (digits are capped at 2 sqrt p).
+
+P1  Levy: sum log eps / sum l - lambda in [0, +0.0006].
+P2  Var Z / sigma^2 in [0.95, 1.05]  (no palindromic doubling).
+P3  mean Z in [+0.05, +0.15].
+P4  Gauss–Kuzmin shares for a = 1..5 and 10 within 0.1% relative; a > 50 deficit in [-2%, -0.5%].
+
+Run: ./cf639 3 100000000 > out639.txt   (about 2-3 min on 4 cores);  python3 grade639.py out639.txt > grade639.txt

@@ -1,0 +1,19 @@
+Exp 266 predictions, written before any search or computation.
+
+Object: rho*(y) = largest admissible tuple inside y consecutive integers.
+A violation of HL2 (conditional on HL1) is any y with rho*(y) > pi(y).
+Literature value: Engelsma, 447 in 3159 (pi(3159) = 446).
+
+P1 (search reaches a violation): our greedy-sieve + local-improvement search
+    finds some y <= 4000 with an admissible tuple of size > pi(y).
+    Expected: YES (Hensley-Richards symmetric sieving already gains several
+    points over pi(y) at y ~ 3000-4000).
+P2 (how close to Engelsma): the smallest violating y we find is in [3159, 3400].
+    Expected: we do not beat 3159 (Engelsma's search was much longer).
+P3 (Engelsma's y): at y = 3159 our search reaches a size >= 440
+    (within 7 of 447); whether it reaches 447 is open, guess NO.
+P4 (first expected occurrence): for our violating tuple, the HL1 count
+    S * int_2^x dt/ln^k t first reaches 1 at log10 x* in [170, 1200]
+    (the range quoted for Engelsma's tuples); guess log10 x* ~ 400-1000.
+P5 (admissibility check): every reported tuple misses at least one class
+    mod every prime p <= k (exact check, two independent implementations).

@@ -1,0 +1,25 @@
+Exp 237 — registered predictions. Committed before the data run (no data mode of lib/primelab/shiftlaw has been
+run on these windows; its library tests counted p only in short windows below 1e12 + 2e4).
+
+Share delta_a(c) of odd primes p in (x0, x0 + 2e9] with P+(p+a) > p^c (threshold p^c, local window).
+Offset = (delta_a(c) - log(1/c)) * log x0. Shifts a in {-1, 1, 2, 4, 6, 30, 210}; x0 = 1e12, 1e15, 1e18; c = 0.5, 0.6, 0.7, 0.8.
+
+Theory (exp 236 generalised; primelab.lpflaw.K_shift):
+  K_a = gamma + sum_{l | a} log l/(l-1) - sum_{l !| a} log l/(l-1)^2 = gamma - 1.2269688 + sum_{l | a} l log l/(l-1)^2
+  (1.2269688 = sum_l log l/(l-1)^2, OEIS A345308; derivation: K_a is the constant of the Dirichlet series of the HL weight,
+  gamma plus sum_l R_l'(1), R_l = local factor ratio):
+  a = +-1: -0.6498;  a = 2, 4: +0.7365;  a = 6: +1.5605;  a = 30: +2.0634;  a = 210: +2.4418.
+  Literature (agent, Nov 9): no second-order term found for shifted primes (Wang 2018, Wu 2020 full texts unread);
+  integer analogue gamma for a local window (Hildebrand–Tenenbaum 1993 / Saias), consistent.
+  Model-only offsets (pred237_values.txt): within 0.05 of K_a at 1e12, 0.04 at 1e15, 0.033 at 1e18 (largest for a = 210;
+  next-order term ~ 1.4/log^2 x), flat in c.
+
+P1 (model). Every data offset (21 runs x 4 cutoffs) within 4 sigma of the model offset, sigma = log x0 sqrt(d(1-d)/N).
+
+P2 (the K_a law). For every (x0, a), the data offset averaged over the four cutoffs is within 0.06 of K_a, and the five distinct
+   K values are strictly ordered in the data at every height: p+-1 < p+2, p+4 < p+6 < p+30 < p+210.
+
+P3 (p-1 and p+1 fall below Pomerance's law). Data offset < 0 at every cutoff and height for a = -1 and a = 1, each by > 10 sigma.
+
+P4 (only the prime divisors of a matter). Data offsets of a = 1 and a = -1 agree within 4 sigma_diff, and those of a = 2 and a = 4,
+   at every cutoff and height (sigma_diff = sqrt(sigma_1^2 + sigma_2^2), treating the runs as independent).

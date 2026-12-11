@@ -1,0 +1,4 @@
+A=10000000000 d1=2 generic(size-matched): primes=1668539 model=1667802.6 ratio-1=+0.044% (se 0.077%)
+A=10000000000 d1=4 generic(size-matched): primes=1613618 model=1612480.5 ratio-1=+0.071% (se 0.079%)
+A=10000000000 d1=6 generic(size-matched): primes=1578677 model=1575748.8 ratio-1=+0.186% (se 0.080%)
+A=10000000000 d1=8 generic(size-matched): primes=1549134 model=1548809.8 ratio-1=+0.021% (se 0.080%)

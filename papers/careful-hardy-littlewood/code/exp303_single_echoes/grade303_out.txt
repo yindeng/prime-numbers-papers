@@ -1,0 +1,15 @@
+Z0 (predicted) = 2.924
+P1 matched filter Z = 2.828 (>= 1.5 and |Z - 2.92| <= 2) -> PASS
+P2 residual T = 144.7 in [121.3, 204.5] (160 cells) -> PASS
+P3 control n^2+1: Z_ctrl = -0.202 (|.| <= 2.5); T_ctrl = 139.1 in [121.3, 204.5] -> PASS
+P4 correlation over the 80 even cells of S/sqrt(V) with D/sqrt(V): +0.307 (> 0) -> PASS
+(for comparison: T without the echo term sum S^2/V = 152.7; T - T_no-echo = -8.0)
+per class, pooled over windows: sum D, sum S, sqrt(sum V)
+  a=1: D       +0  S    +4586  sd    7376
+  a=2: D    -3501  S    +4405  sd   13195
+  a=3: D       +0  S    +2157  sd   15705
+  a=4: D    +8100  S   +12341  sd   15455
+  a=5: D       +0  S   +16258  sd   12741
+  a=6: D    -8394  S    -9057  sd   10524
+  a=7: D       +0  S     +684  sd    7388
+  a=8: D    +5929  S    +6586  sd    5902

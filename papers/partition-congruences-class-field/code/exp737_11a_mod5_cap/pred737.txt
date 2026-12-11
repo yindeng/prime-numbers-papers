@@ -1,0 +1,19 @@
+Exp 737 pre-registration. Written after exploring exp 736's committed data (out736.txt, N in
+(100,000, 250,000], 13,930 twists) and before the fresh run.
+
+Objects: quadratic twists of 11a by chi_{-N} as in exp 736 (tw736.py run unchanged: N = 3 mod 4 squarefree, 11 not | N,
+(-N|11) = -1; x = L(E x chi_{-N}, 1) sqrt(N) / 2.9176332339 = T m^2). h = h(-N) by counting reduced forms (h737.c).
+Fresh range: N in (250,000, 500,000] (run737.sh, 4 chunks).
+
+Exploration (out736.txt): x = -h^2 mod 5 for 13,930 / 13,930 twists, so x = 0 only when 5 | h. Share with 5 | h:
+0.225 / 0.224 / 0.216 at T = 1 / 4 / 16. Vanishing given 5 | h: 0 / 0.385 / 0.657 (ratio 1.71). Exp 732's rmt732.py
+fitted at T = 4 on the 5 | h subset with x replaced by x / 25 (labelled 37a) gives 0.635 at T = 16 (log-normal 0.664).
+
+P1. Every fresh twist has x = -h(-N)^2 mod 5; hence no twist with 5 not | h vanishes, and every twist with 5 | h has
+    25 T | x.
+P2. The share of twists with 5 | h at T = 4 and at T = 16 are each within 2 standard errors of the share at T = 1,
+    and the pooled share lies in [0.20, 0.26].
+P3. rmt732.py run unchanged on the fresh 5 | h subset with x / 25 (label 37a, fitted at T = 4) predicts the T = 16
+    vanishing share of that subset within 0.07 of the observed.
+P4. The fresh unconditional vanishing ratio share(T=16) / share(T=4) is below 1.85 (37a's pooled value is 1.93).
+Pass/fail per P as stated. Anything else is post hoc.

@@ -1,0 +1,4 @@
+# omega(N): count, alpha=0, L=0 (b=0), 11|b>0, Z = 11*zero share, Z without L=0 cases
+1 136 3 0 3 0.24 0.24
+2 163 24 24 0 1.62 0.00
+3 36 7 7 0 2.14 0.00

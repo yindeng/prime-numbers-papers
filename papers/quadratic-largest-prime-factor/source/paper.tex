@@ -1,0 +1,169 @@
+% Draft 1 (December 10, 2026): the share of n with P^+(f(n)) > n for quadratic f, beyond the ln 2 term.
+% Everything rests on the Bateman--Horn conjecture for f(n)/m. The Dirichlet-series closed forms are a proof draft,
+% checked by machine; the numerical tests were pre-registered.
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\title{How often does $n^2+1$ have a prime factor larger than $n$?\\[2pt]
+\large The second-order constant, in closed form and tested (draft 1)}
+\author{Yindeng Jiang}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $P^+(m)$ be the largest prime factor of $m$. It is conjectured (Chowla--Todd 1949; Everest--Harman 2008,
+Conj.~1.5) that the proportion of $n\le x$ with $P^+(n^2+1)>n$ tends to $\ln 2=0.6931$. Numerically the
+proportion is near $0.737$ at $n\approx10^8$, and Everest and Harman remark that convergence is ``very slow''.
+We identify the correction. Under the Bateman--Horn conjecture, summing over the cofactor $m=f(n)/P^+$ gives,
+for an irreducible quadratic $f$ of discriminant $D$ (monic first),
+\[
+  \Pr\big(P^+(f(n))>n\big)=\ln\frac{\ln f}{\ln n}+\frac{K_f}{\ln f}-\frac{c_f}{\ln^2 f}+O\Big(\frac{1}{\ln^3 f}\Big),
+  \qquad K_f=\gamma+\frac{L'}{L}(1,\chi_D)+\frac{H_f'}{H_f}(0),
+\]
+where $H_f$ is an absolutely convergent Euler product of local cofactor densities and $c_f$ comes from the next
+Taylor coefficient of the same Dirichlet series. For $n^2+1$, $K=2\gamma+2\ln2+3\ln\pi-4\ln\Gamma(\tfrac14)+
+H'/H(0)=1.6268715$. The formula, with nothing fitted, predicts the measured share to within sampling error
+($|z|\le1.2$) for eight quadratics (discriminants $-4,-3,-8,-12,-20,5,8$, including class number~2
+and two real fields) on $10^8$ fresh values near $10^8$ and near $10^9$; for leading coefficient $a>1$ a double-count term
+$\approx2A\ln a/\ln^2f$ must be subtracted, which we derive. Without the $K_f$ term the misses are $10^3$
+standard errors; without the $c_f$ term, up to $11$.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/quadratic-largest-prime-factor/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{The question and what is known}
+For $f(n)=n^2+1$, at most one prime factor of $f(n)$ exceeds $n$, so the event $P^+(f(n))>n^\alpha$
+($1\le\alpha<2$) is the same as ``$f(n)=mP$ with $P$ prime and $m<f(n)/n^\alpha$''. A heuristic in which each
+prime $q\equiv1\pmod4$ divides $n^2+1$ for two residues out of $q$, spread evenly (``uniform roots''), gives
+\[
+  U(\alpha)=\ln\frac{\ln f}{\alpha\ln n}\ \xrightarrow[\alpha=1]{}\ \ln 2 .
+\]
+The limit $\ln 2$ at $\alpha=1$ is a conjecture going back to Chowla and Todd and restated as Conjecture~1.5 by
+Everest and Harman; the best unconditional bounds for the proportion are roughly $0.54$ and $0.85$. For
+$\alpha>1$, Martin's theorem gives $\ln(2/\alpha)+O(1/\log x)$ under a uniformity hypothesis, with the error
+term not made explicit. Infinitely often $P^+(n^2+1)>n^{1.279}$ (Deshouillers--Iwaniec, Merikoski). In the
+sources we read (one automated literature search, exp 685) no second-order constant was found; this is
+``Not found'', not ``new''.
+
+\section{The cofactor model}
+Fix $f$ irreducible with discriminant $D$. For a cofactor $m$, the Bateman--Horn conjecture applied to the
+integer-valued polynomial $f(n)/m$ on the residue classes of $n$ where $m\,\|\,f(n)$ in the appropriate local
+sense gives the density of $n$ with $f(n)/m$ prime as $w(m)/\ln(f/m)$, where
+\[
+  w(m)=\frac{A\,g(m)}{m},\qquad g \text{ multiplicative},
+\]
+$A$ is the Bateman--Horn constant of $f$, and $g(q^e)$ counts the roots of $f$ modulo $q^e$, modified at each
+$q\mid m$ because the valuation $v_q(f(n))=v_q(m)$ is forced. For $n^2+1$: $g(2)=2$, $g(2^e)=0$ ($e\ge2$),
+$g(q^e)=2c_q$ with $c_q=(1-1/q)/(1-2/q)$ for $q\equiv1\pmod4$, and $g(q^e)=0$ for $q\equiv3\pmod 4$.
+Then
+\[
+  \Pr\big(P^+(f(n))>n^\alpha\big)=\sum_{m<f/n^\alpha}\frac{w(m)}{\ln(f/m)} .
+\]
+Write $W(M)=\sum_{m\le M}w(m)=\ln M+K+E(M)$. Partial summation gives $U(\alpha)+K/\ln f$ plus terms in $E$;
+the expansion to higher order (exp 690) uses the Laurent data of $F(s)=\sum w(m)m^{-s}=1/s+K+cs+a_2s^2+\dots$,
+which yields the series in the abstract with $c=(K^2+G''(0))/2$, $G=\ln(sF)$.
+
+\section{The constants in closed form}
+\begin{proposition}[proof draft, exp 659]
+$\sum_m g(m)m^{-1-s}=\zeta(1+s)\,L(1+s,\chi_D)\,H(s)$ with $H(s)=\prod_q h_q(s)$ absolutely convergent for
+$\operatorname{Re}s>-\tfrac12$. For $n^2+1$, with $x=q^{-1-s}$: $h_2=(1+2x)(1-x)$,
+$h_q=(1-x)\big(1+xq/(q-2)\big)$ for $q\equiv1\pmod4$, $h_q=1-x^2$ for $q\equiv3\pmod4$. Consequently
+\[
+  A=\frac{1}{L(1,\chi_D)H(0)},\qquad K=\gamma+\frac{L'}{L}(1,\chi_D)+\frac{H'}{H}(0).
+\]
+\end{proposition}
+\noindent\emph{Sketch.} Each local factor of $\sum g(m)m^{-1-s}$ is a rational function of $x$; dividing by the
+local factors of $\zeta(1+s)L(1+s,\chi_D)$ leaves $1+O(q^{-2-2\operatorname{Re}s})$. The simple pole at $s=0$
+with residue $R=L(1,\chi_D)H(0)$ and constant term $R(\gamma+L'/L+H'/H)$ give, by the standard Tauberian
+argument for a simple pole with holomorphic continuation to the left, $\sum_{m\le M}g(m)/m=R\ln M+C_0+o(1)$.
+The model's main term must be $\ln M$, so $AR=1$ and $K=C_0/R$. (The Tauberian step is textbook but not written
+out; the identity $AR=1$ reproduces the known Bateman--Horn constant $1.3728134628$ of $n^2+1$, a check.)
+
+For $\chi_{-4}$, $\frac{L'}{L}(1,\chi_{-4})=\gamma+2\ln2+3\ln\pi-4\ln\Gamma(\tfrac14)=0.2456095848$.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrrrrr}\toprule
+$f$ & $D$ & $\gamma$ & $L'/L(1,\chi_D)$ & $H'/H(0)$ & $K_f$ \\\midrule
+$n^2+1$ & $-4$ & $0.5772$ & $0.2456$ & $0.8040$ & $1.626872$\\
+$n^2+n+1$ & $-3$ & $0.5772$ & $0.3683$ & $0.8864$ & $1.831895$\\
+$n^2-2$ & $8$ & & & & $2.090236$\\
+$n^2+n-1$ & $5$ & & & & $2.397025$\\
+$n^2+5$ & $-20$ & & & & $0.826260$\\
+$2n^2+1$ & $-8$ & & & & $1.550210$\\\bottomrule
+\end{tabular}
+\caption{Second-order constants (Euler products over primes $<10^8$; tails $<10^{-7}$). Direct partial sums
+$\sum_{m\le M}w(m)-\ln M$ at $M=10^7$ agree to $10^{-6}$. The second constants are
+$c=-0.466697,\,-0.131764,\,-0.008882,\,+0.635332,\,-1.20412,\,-0.58307$.}
+\end{table}
+
+\section{Leading coefficient $a>1$: a double count}
+When $f(n)\approx an^2$ with $a>1$, a value can be a product of two primes both larger than $n$, and the cofactor
+sum then counts it twice. This requires $f/n^\alpha>\sqrt f$, which never happens for monic $f$ at $\alpha=1$. By
+the prime ideal theorem the excess is
+\[
+  \Delta(\alpha)=\frac{A}{\ln f}\ln\frac{\ln(f/n^\alpha)}{\alpha\ln n}\quad(f/n^\alpha>\sqrt f),\qquad
+  \Delta(1)\approx\frac{2A\ln a}{\ln^2 f}
+\]
+(exp 694; for $a\le3$ only prime cofactors can double count). In effect $c_f$ is replaced by $c_f+2A\ln a$.
+
+\section{Numerical tests}
+All tests sieve $10^8+1$ consecutive $n$, factor $f(n)$ completely by sieving both roots modulo every prime up
+to $\sqrt{\max f}$ (checked against direct factorisation for $n\le3000$), and compare the count with
+$P^+>n$ against the cofactor model evaluated on a $20\,000$-point grid. Predictions were committed before each
+fresh range was sieved.
+
+\begin{table}[h]\centering
+\begin{tabular}{llrrr}\toprule
+$f$ & range of $n$ & observed share & model & $z$\\\midrule
+$n^2+1$ & $[10^8,2\cdot10^8]$ & $0.736744$ & $0.736747$ & $-0.06$\\
+$n^2+n+1$ & $[10^8,2\cdot10^8]$ & $0.741962$ & $0.741962$ & $+0.00$\\
+$n^2+n+1$ & $[10^9,1.1\cdot10^9]$ & $0.737331$ & $0.737330$ & $+0.02$\\
+$n^2-2$, $n^2+n-1$ & $10^8$, $10^9$ (4 cells) & & & $|z|\le1.04$\\
+$n^2+5$ & $10^8$, $10^9$ & & & $|z|\le0.1$\\
+$2n^2+1$, $2n^2+2n+3$, $3n^2+1$ & $10^8$, $10^9$ (8 cells, with $\Delta$) & & & $|z|\le1$\\\bottomrule
+\end{tabular}
+\caption{Pre-registered tests (exps 658, 685, 690, 694). One standard error in the share is about
+$4.4\cdot10^{-5}$. The plain $\ln2$ is $945$--$1058$ standard errors away; dropping $c_f$ misses by
+$6$--$11\sigma$ ($n^2+n-1$, $n^2+1$ at $10^9$); dropping $\Delta$ for $a>1$ misses by $19$--$58\sigma$.}
+\end{table}
+
+The whole distribution of $P^+$ on $[n,n^2]$ also fits: $\chi^2=5.4$ on ten exponent bins for $n^2+1$, and the
+counts of each small cofactor $m\le2000$ have $\chi^2/\text{dof}\approx0.5$ (sub-Poisson, as prime counts in
+fixed polynomial families are). The uniform-roots law alone fits the middle bins but fails near $\alpha=2$, where
+the few allowed cofactors $m=1,2,5,10,\dots$ carry individual Bateman--Horn weights. From the data alone, the
+fitted $K$ for $n^2+n+1$ is $1.8356\pm0.0018$, $114$ standard errors from the $n^2+1$ value: the constant is
+specific to the polynomial.
+
+\section{What is and is not established}
+\begin{itemize}
+\item The share formula is a consequence of Bateman--Horn (for each $f(n)/m$, uniformly enough in $m$). It is not
+  a theorem; the numerical evidence is that its first three terms are right to within $10^{-4}$ at $n\approx10^9$.
+\item The closed forms for $A$, $K$, $c$ follow from the factorisation of the cofactor Dirichlet series; the
+  factorisation is elementary and the Tauberian step standard. Status: proof draft, checked by machine, not yet independently verified.
+\item Open: leading coefficients $a\ge4$ (composite cofactors can double count); thresholds
+  $\alpha<1$, where the monic case also double counts; a literature check of the $c/\ln^2f$ term against Martin's
+  error term and the work of Dartyge and Merikoski on $P^+(n^2+1)$.
+\end{itemize}
+
+\paragraph{Reproduction.} Code and outputs are in \url{code/exp658_largest_factor},
+\url{code/exp659_cofactor_constant}, \url{code/exp685_quadratic_largest_factor},
+\url{code/exp690_real_quadratic_lpf} and \url{code/exp694_nonmonic_lpf}; the README of this paper's folder gives commands and run
+times (the largest sieve is $41$\,s, $2.3$\,GB).
+
+\begin{thebibliography}{9}
+\bibitem{CT} S.~Chowla and J.~Todd, The density of reducible integers, \emph{Canad.\ J.\ Math.}\ 1 (1949), 297--299.
+\bibitem{EH} G.~Everest and G.~Harman, On primitive divisors of $n^2+b$, in \emph{Number Theory and
+Polynomials}, LMS Lecture Note Ser.\ 352 (2008), 142--154.
+\bibitem{DI} J.-M.~Deshouillers and H.~Iwaniec, On the greatest prime factor of $n^2+1$, \emph{Ann.\ Inst.\
+Fourier} 32 (1982).
+\bibitem{Me} J.~Merikoski, Largest prime factor of $n^2+1$, arXiv:1908.08816.
+\bibitem{Ma} G.~Martin, An asymptotic formula for the number of smooth values of a polynomial, \emph{J.\ Number Theory} 93 (2002).
+\bibitem{BH} P.~T.~Bateman and R.~A.~Horn, A heuristic asymptotic formula concerning the distribution of prime
+numbers, \emph{Math.\ Comp.}\ 16 (1962), 363--367.
+\end{thebibliography}
+\end{document}

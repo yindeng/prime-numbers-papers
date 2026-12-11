@@ -1,0 +1,5 @@
+q= 5 windows  4  W_q = +0.01051
+q= 6 windows  2  W_q = -0.00410
+q= 7 windows  6  W_q = +0.00147
+q= 8 windows  4  W_q = +0.00031
+q= 9 windows  6  W_q = -0.00546

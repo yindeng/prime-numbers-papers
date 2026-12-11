@@ -1,0 +1,307 @@
+# primelab commit a59a5888f31d4bc8bacde0fe7dca9922df4f2fce
+# cls704: spt(n) mod l, squarefree N = 24n - 1, n in (200000, 2000000] (1641431 n); Z = l * zero share
+# l || h: split_rank's 'forced' differs from exp 701's l-th-power test in 0 cases
+l= 5 e=-1 l!|h                   count   523598 zeros   108483 Z 1.0359 se 0.0028
+l= 5 e=-1 l^2|h r=1 forced       count      968 zeros      197 Z 1.0176 se 0.0647
+l= 5 e=-1 l^2|h r=1 free         count    30795 zeros     6349 Z 1.0308 se 0.0115
+l= 5 e=-1 l^2|h r=2 forced       count      229 zeros       54 Z 1.1790 se 0.1403
+l= 5 e=-1 l^2|h r=2 free         count     1122 zeros      230 Z 1.0250 se 0.0603
+l= 5 e=-1 l||h r=1 forced        count     3903 zeros      824 Z 1.0556 se 0.0327
+l= 5 e=-1 l||h r=1 free          count   123312 zeros    25418 Z 1.0306 se 0.0058
+l= 5 e=+1 l!|h                   count   522469 zeros   104095 Z 0.9962 se 0.0028
+l= 5 e=+1 l^2|h r=1 forced       count      997 zeros      217 Z 1.0883 se 0.0653
+l= 5 e=+1 l^2|h r=1 free         count    31205 zeros     6302 Z 1.0098 se 0.0114
+l= 5 e=+1 l^2|h r=2 forced       count      231 zeros       54 Z 1.1688 se 0.1392
+l= 5 e=+1 l^2|h r=2 free         count     1140 zeros      243 Z 1.0658 se 0.0606
+l= 5 e=+1 l||h r=1 forced        count     4321 zeros      842 Z 0.9743 se 0.0301
+l= 5 e=+1 l||h r=1 free          count   123577 zeros    24536 Z 0.9927 se 0.0057
+l= 7 e=-1 l!|h                   count   601749 zeros    89445 Z 1.0405 se 0.0032
+l= 7 e=-1 l^2|h r=1 forced       count      212 zeros       33 Z 1.0896 se 0.1743
+l= 7 e=-1 l^2|h r=1 free         count    16256 zeros     2285 Z 0.9839 se 0.0191
+l= 7 e=-1 l^2|h r=2 forced       count       40 zeros        3 Z 0.5250 se 0.2915
+l= 7 e=-1 l^2|h r=2 free         count      284 zeros       41 Z 1.0106 se 0.1460
+l= 7 e=-1 l||h r=1 forced        count     1292 zeros      188 Z 1.0186 se 0.0687
+l= 7 e=-1 l||h r=1 free          count    98275 zeros    14506 Z 1.0332 se 0.0079
+l= 7 e=+1 l!|h                   count   601448 zeros    85660 Z 0.9970 se 0.0032
+l= 7 e=+1 l^2|h r=1 forced       count      240 zeros       26 Z 0.7583 se 0.1404
+l= 7 e=+1 l^2|h r=1 free         count    16335 zeros     2433 Z 1.0426 se 0.0195
+l= 7 e=+1 l^2|h r=2 forced       count       39 zeros       10 Z 1.7949 se 0.4894
+l= 7 e=+1 l^2|h r=2 free         count      247 zeros       38 Z 1.0769 se 0.1607
+l= 7 e=+1 l||h r=1 forced        count     1534 zeros      209 Z 0.9537 se 0.0613
+l= 7 e=+1 l||h r=1 free          count    98303 zeros    14183 Z 1.0099 se 0.0078
+l=11 e=-1 l!|h                   count   678732 zeros    67627 Z 1.0960 se 0.0040
+l=11 e=-1 l^2|h r=1 forced       count       17 zeros        3 Z 1.9412 se 1.0171
+l=11 e=-1 l^2|h r=1 free         count     6667 zeros      661 Z 1.0906 se 0.0403
+l=11 e=-1 l^2|h r=2 forced       count        3 zeros        0 Z 0.0000 se 0.0000
+l=11 e=-1 l^2|h r=2 free         count       44 zeros        4 Z 1.0000 se 0.4767
+l=11 e=-1 l||h r=1 forced        count      272 zeros       27 Z 1.0919 se 0.1994
+l=11 e=-1 l||h r=1 free          count    66558 zeros     6549 Z 1.0823 se 0.0127
+l=11 e=+1 l!|h                   count   678141 zeros    61791 Z 1.0023 se 0.0038
+l=11 e=+1 l^2|h r=1 forced       count       27 zeros        5 Z 2.0370 se 0.8223
+l=11 e=+1 l^2|h r=1 free         count     6748 zeros      623 Z 1.0156 se 0.0388
+l=11 e=+1 l^2|h r=2 forced       count        6 zeros        1 Z 1.8333 se 1.6736
+l=11 e=+1 l^2|h r=2 free         count       55 zeros        7 Z 1.4000 se 0.4943
+l=11 e=+1 l||h r=1 forced        count      308 zeros       21 Z 0.7500 se 0.1580
+l=11 e=+1 l||h r=1 free          count    67068 zeros     6185 Z 1.0144 se 0.0123
+l=13 e=-1 l!|h                   count   698964 zeros    54409 Z 1.0120 se 0.0042
+l=13 e=-1 l^2|h r=1 forced       count       12 zeros        0 Z 0.0000 se 0.0000
+l=13 e=-1 l^2|h r=1 free         count     4716 zeros      386 Z 1.0640 se 0.0519
+l=13 e=-1 l^2|h r=2 free         count       27 zeros        2 Z 0.9630 se 0.6552
+l=13 e=-1 l||h r=1 forced        count      139 zeros       11 Z 1.0288 se 0.2977
+l=13 e=-1 l||h r=1 free          count    58235 zeros     4573 Z 1.0208 se 0.0145
+l=13 e=+1 l!|h                   count   699397 zeros    53949 Z 1.0028 se 0.0041
+l=13 e=+1 l^2|h r=1 forced       count        9 zeros        0 Z 0.0000 se 0.0000
+l=13 e=+1 l^2|h r=1 free         count     4689 zeros      358 Z 0.9925 se 0.0504
+l=13 e=+1 l^2|h r=2 forced       count        1 zeros        0 Z 0.0000 se 0.0000
+l=13 e=+1 l^2|h r=2 free         count       29 zeros        2 Z 0.8966 se 0.6117
+l=13 e=+1 l||h r=1 forced        count      140 zeros       12 Z 1.1143 se 0.3076
+l=13 e=+1 l||h r=1 free          count    57833 zeros     4416 Z 0.9927 se 0.0144
+l=17 e=-1 l!|h                   count   726998 zeros    43441 Z 1.0158 se 0.0047
+l=17 e=-1 l^2|h r=1 forced       count        2 zeros        0 Z 0.0000 se 0.0000
+l=17 e=-1 l^2|h r=1 free         count     2666 zeros      145 Z 0.9246 se 0.0747
+l=17 e=-1 l^2|h r=2 free         count        4 zeros        0 Z 0.0000 se 0.0000
+l=17 e=-1 l||h r=1 forced        count       45 zeros        1 Z 0.3778 se 0.3736
+l=17 e=-1 l||h r=1 free          count    45382 zeros     2740 Z 1.0264 se 0.0190
+l=17 e=+1 l!|h                   count   726819 zeros    42833 Z 1.0018 se 0.0047
+l=17 e=+1 l^2|h r=1 forced       count        4 zeros        0 Z 0.0000 se 0.0000
+l=17 e=+1 l^2|h r=1 free         count     2750 zeros      174 Z 1.0756 se 0.0789
+l=17 e=+1 l^2|h r=2 forced       count        1 zeros        0 Z 0.0000 se 0.0000
+l=17 e=+1 l^2|h r=2 free         count       13 zeros        0 Z 0.0000 se 0.0000
+l=17 e=+1 l||h r=1 forced        count       51 zeros        2 Z 0.6667 se 0.4621
+l=17 e=+1 l||h r=1 free          count    45508 zeros     2670 Z 0.9974 se 0.0187
+l=19 e=-1 l!|h                   count   736862 zeros    39926 Z 1.0295 se 0.0050
+l=19 e=-1 l^2|h r=1 free         count     2042 zeros      127 Z 1.1817 se 0.1015
+l=19 e=-1 l^2|h r=2 free         count        7 zeros        0 Z 0.0000 se 0.0000
+l=19 e=-1 l||h r=1 forced        count       39 zeros        2 Z 0.9744 se 0.6711
+l=19 e=-1 l||h r=1 free          count    40709 zeros     2173 Z 1.0142 se 0.0212
+l=19 e=+1 l!|h                   count   736762 zeros    39125 Z 1.0090 se 0.0050
+l=19 e=+1 l^2|h r=1 free         count     2114 zeros      105 Z 0.9437 se 0.0898
+l=19 e=+1 l^2|h r=2 free         count        5 zeros        0 Z 0.0000 se 0.0000
+l=19 e=+1 l||h r=1 forced        count       34 zeros        1 Z 0.5588 se 0.5505
+l=19 e=+1 l||h r=1 free          count    40807 zeros     2149 Z 1.0006 se 0.0210
+l=23 e=-1 l!|h                   count   750769 zeros    32977 Z 1.0103 se 0.0054
+l=23 e=-1 l^2|h r=1 free         count     1368 zeros       58 Z 0.9751 se 0.1253
+l=23 e=-1 l^2|h r=2 free         count        2 zeros        0 Z 0.0000 se 0.0000
+l=23 e=-1 l||h r=1 forced        count       10 zeros        1 Z 2.3000 se 2.1820
+l=23 e=-1 l||h r=1 free          count    34343 zeros     1501 Z 1.0052 se 0.0254
+l=23 e=+1 l!|h                   count   750697 zeros    32923 Z 1.0087 se 0.0054
+l=23 e=+1 l^2|h r=1 forced       count        1 zeros        0 Z 0.0000 se 0.0000
+l=23 e=+1 l^2|h r=1 free         count     1471 zeros       57 Z 0.8912 se 0.1157
+l=23 e=+1 l^2|h r=2 free         count        4 zeros        1 Z 5.7500 se 4.9796
+l=23 e=+1 l||h r=1 forced        count        8 zeros        0 Z 0.0000 se 0.0000
+l=23 e=+1 l||h r=1 free          count    34380 zeros     1546 Z 1.0343 se 0.0257
+# forced cases with spt(n) != 0 mod l: 12391
+EXCCOUNT l=5 e=-1 4025
+EXCCOUNT l=5 e=+1 4436
+EXCCOUNT l=7 e=-1 1320
+EXCCOUNT l=7 e=+1 1568
+EXCCOUNT l=11 e=-1 262
+EXCCOUNT l=11 e=+1 314
+EXCCOUNT l=13 e=-1 140
+EXCCOUNT l=13 e=+1 138
+EXCCOUNT l=17 e=-1 46
+EXCCOUNT l=17 e=+1 54
+EXCCOUNT l=19 e=-1 37
+EXCCOUNT l=19 e=+1 33
+EXCCOUNT l=23 e=-1 9
+EXCCOUNT l=23 e=+1 9
+EXC 5 -1 200736 1785 1 0 1
+EXC 5 -1 201326 2325 1 0 3
+EXC 5 -1 201701 1320 1 0 2
+EXC 5 -1 201942 2140 1 0 3
+EXC 5 -1 202456 1615 1 0 2
+EXC 5 -1 202472 1340 1 0 1
+EXC 5 -1 202737 1760 1 0 1
+EXC 5 -1 202936 2000 1 0 4
+EXC 5 -1 203271 1600 1 0 1
+EXC 5 -1 203601 1940 1 0 4
+EXC 5 -1 203677 2140 1 0 1
+EXC 5 -1 205201 1795 1 0 1
+EXC 5 -1 205386 1655 1 0 1
+EXC 5 -1 207897 1590 1 0 4
+EXC 5 -1 208802 2430 1 0 4
+EXC 5 -1 209576 2115 1 0 2
+EXC 5 -1 210097 2655 1 0 4
+EXC 5 -1 211386 2420 1 0 3
+EXC 5 -1 212181 1415 1 0 4
+EXC 5 -1 212246 1650 1 0 1
+EXC 5 -1 212822 1740 1 0 3
+EXC 5 -1 213277 2020 1 0 3
+EXC 5 -1 214477 1520 1 0 3
+EXC 5 -1 214986 1605 1 0 3
+EXC 5 -1 215381 1920 1 0 1
+EXC 5 -1 215822 1300 1 0 1
+EXC 5 -1 216831 2445 1 0 3
+EXC 5 -1 217752 1700 1 0 2
+EXC 5 -1 218462 2260 1 0 4
+EXC 5 -1 219582 2880 1 0 2
+EXC 5 -1 219796 1220 1 0 1
+EXC 5 -1 219876 1940 1 0 1
+EXC 5 -1 220462 1470 1 0 2
+EXC 5 -1 220976 2310 1 0 3
+EXC 5 -1 221832 2880 1 0 4
+EXC 5 -1 223556 1565 1 0 1
+EXC 5 -1 223776 1500 2 1 1
+EXC 5 -1 224496 2420 1 0 2
+EXC 5 -1 224751 2600 1 0 3
+EXC 5 -1 225706 1810 1 0 1
+EXC 5 -1 225947 1800 1 0 1
+EXC 5 -1 225987 1755 1 0 4
+EXC 5 -1 226261 1890 1 0 4
+EXC 5 -1 227432 2215 1 0 3
+EXC 5 -1 229077 2280 1 0 3
+EXC 5 -1 229376 2455 1 0 1
+EXC 5 -1 229481 2145 1 0 3
+EXC 5 -1 229622 1410 1 0 1
+EXC 5 -1 230022 2140 1 0 1
+EXC 5 -1 230956 2420 1 0 1
+EXC 5 -1 231031 1705 1 0 2
+EXC 5 -1 231066 2220 1 0 4
+EXC 5 -1 231701 1390 1 0 3
+EXC 5 -1 231757 1900 1 0 4
+EXC 5 -1 234221 2425 1 0 2
+EXC 5 -1 234332 1765 1 0 2
+EXC 5 -1 235701 1915 1 0 1
+EXC 5 -1 236906 2100 1 0 4
+EXC 5 -1 237077 1315 1 0 4
+EXC 5 -1 237366 2175 2 1 1
+EXC 5 -1 237487 1580 1 0 3
+EXC 5 -1 237762 2105 1 0 2
+EXC 5 -1 237907 1930 1 0 2
+EXC 5 -1 238406 2415 1 0 2
+EXC 5 -1 238906 1400 1 0 3
+EXC 5 -1 239227 2530 1 0 3
+EXC 5 -1 239442 2440 1 0 4
+EXC 5 -1 239977 1660 1 0 4
+EXC 5 -1 240426 2150 1 0 1
+EXC 5 -1 240667 2670 1 0 1
+EXC 5 -1 241276 2205 1 0 3
+EXC 5 -1 241517 1470 1 0 4
+EXC 5 -1 242446 1520 1 0 1
+EXC 5 -1 242542 1975 1 0 2
+EXC 5 -1 243047 2950 2 1 2
+EXC 5 -1 244131 2085 1 0 2
+EXC 5 -1 244621 2570 1 0 3
+EXC 5 -1 244692 2320 1 0 4
+EXC 5 -1 244792 2420 1 0 3
+EXC 5 -1 246022 2130 1 0 2
+EXC 5 -1 246597 2370 1 0 4
+EXC 5 -1 246756 2815 1 0 1
+EXC 5 -1 246852 1840 1 0 1
+EXC 5 -1 246977 1255 1 0 2
+EXC 5 -1 247041 1325 1 0 2
+EXC 5 -1 248937 2205 1 0 2
+EXC 5 -1 249441 1385 1 0 3
+EXC 5 -1 250641 2760 1 0 4
+EXC 5 -1 250691 1825 1 0 1
+EXC 5 -1 251121 1730 1 0 4
+EXC 5 -1 251292 2170 1 0 3
+EXC 5 -1 251301 1600 1 0 1
+EXC 5 -1 251656 2180 1 0 4
+EXC 5 -1 251957 2520 1 0 3
+EXC 5 -1 252597 2635 1 0 1
+EXC 5 -1 253501 1890 1 0 2
+EXC 5 -1 253962 1900 1 0 1
+EXC 5 -1 254201 2165 1 0 2
+EXC 5 -1 254521 1560 1 0 1
+EXC 5 -1 255037 1625 1 0 4
+EXC 5 -1 256217 1495 1 0 1
+EXC 5 -1 256442 2370 1 0 1
+EXC 5 -1 256476 1995 1 0 1
+EXC 5 -1 256561 1600 1 0 4
+EXC 5 -1 257341 2710 1 0 3
+EXC 5 -1 257976 2200 1 0 3
+EXC 5 -1 258062 1820 1 0 3
+EXC 5 -1 258807 1925 2 1 4
+EXC 5 -1 259261 2235 1 0 3
+EXC 5 -1 260182 2780 1 0 1
+EXC 5 -1 260302 2325 1 0 2
+EXC 5 -1 260331 1920 1 0 1
+EXC 5 -1 260687 2765 1 0 1
+EXC 5 -1 260836 2960 1 0 2
+EXC 5 -1 260987 2490 1 0 3
+EXC 5 -1 261051 3160 1 0 3
+EXC 5 -1 261336 1720 1 0 2
+EXC 5 -1 261612 1805 1 0 1
+EXC 5 -1 261836 1710 1 0 1
+EXC 5 -1 263216 1740 1 0 4
+EXC 5 -1 263987 1720 1 0 2
+EXC 5 -1 264167 1200 1 0 2
+EXC 5 -1 264271 2600 1 0 4
+EXC 5 -1 265036 1740 1 0 2
+EXC 5 -1 265162 2655 1 0 1
+EXC 5 -1 265257 1880 1 0 2
+EXC 5 -1 265427 1640 1 0 4
+EXC 5 -1 265756 2080 1 0 2
+EXC 5 -1 266916 2400 2 1 3
+EXC 5 -1 267227 2110 1 0 4
+EXC 5 -1 268147 1860 1 0 1
+EXC 5 -1 268376 2150 1 0 2
+EXC 5 -1 268801 1815 1 0 1
+EXC 5 -1 268836 2070 1 0 4
+EXC 5 -1 269422 2375 2 1 4
+EXC 5 -1 270472 2660 1 0 4
+EXC 5 -1 271011 2675 1 0 4
+EXC 5 -1 271112 1700 1 0 2
+EXC 5 -1 271601 1600 1 0 3
+EXC 5 -1 272167 2345 1 0 2
+EXC 5 -1 273507 1665 1 0 3
+EXC 5 -1 274816 1960 1 0 3
+EXC 5 -1 274946 2140 1 0 4
+EXC 5 -1 275121 2470 1 0 1
+EXC 5 -1 275197 2595 1 0 4
+EXC 5 -1 275897 2680 1 0 2
+EXC 5 -1 275911 2760 1 0 3
+EXC 5 -1 276817 2195 1 0 2
+EXC 5 -1 277062 1700 1 0 3
+EXC 5 -1 277237 2420 1 0 4
+EXC 5 -1 277861 1620 1 0 3
+EXC 5 -1 278851 3115 1 0 3
+EXC 5 -1 279047 2515 1 0 4
+EXC 5 -1 280587 2850 1 0 4
+EXC 5 -1 280681 2825 1 0 2
+EXC 5 -1 281032 2640 1 0 4
+EXC 5 -1 281076 2130 1 0 2
+EXC 5 -1 284871 2250 1 0 3
+EXC 5 -1 285511 2400 1 0 3
+EXC 5 -1 285926 1455 1 0 2
+EXC 5 -1 286881 1875 1 0 4
+EXC 5 -1 286882 1755 1 0 3
+EXC 5 -1 286936 3150 2 1 3
+EXC 5 -1 287091 2205 1 0 3
+EXC 5 -1 287742 3585 1 0 2
+EXC 5 -1 288726 1675 1 0 3
+EXC 5 -1 288801 2760 1 0 4
+EXC 5 -1 289121 2900 1 0 4
+EXC 5 -1 289902 1500 1 0 4
+EXC 5 -1 290067 1525 1 0 1
+EXC 5 -1 290236 2650 2 1 4
+EXC 5 -1 290797 2000 2 1 3
+EXC 5 -1 291062 1920 1 0 2
+EXC 5 -1 292697 3045 1 0 4
+EXC 5 -1 293036 2695 1 0 3
+EXC 5 -1 293886 2220 1 0 1
+EXC 5 -1 293951 3015 1 0 4
+EXC 5 -1 294832 2500 1 0 3
+EXC 5 -1 294931 2995 1 0 3
+EXC 5 -1 295101 3250 1 0 1
+EXC 5 -1 295276 2250 1 0 1
+EXC 5 -1 295766 3195 1 0 3
+EXC 5 -1 296281 3530 1 0 3
+EXC 5 -1 296547 3480 1 0 4
+EXC 5 -1 298646 2040 1 0 3
+EXC 5 -1 298737 1780 1 0 3
+EXC 5 -1 299051 1800 1 0 1
+EXC 5 -1 299067 2330 1 0 2
+EXC 5 -1 299142 2200 1 0 4
+EXC 5 -1 300311 2660 1 0 3
+EXC 5 -1 300442 2800 1 0 1
+EXC 5 -1 301742 2550 1 0 2
+EXC 5 -1 302186 1775 1 0 4
+EXC 5 -1 303571 3115 1 0 4
+EXC 5 -1 304026 3210 1 0 2
+EXC 5 -1 304107 3000 1 0 1
+EXC 5 -1 304447 2270 1 0 1
+EXC 5 -1 304802 1860 1 0 4
+EXC 5 -1 306961 1700 1 0 4
+EXC 5 -1 307237 3140 1 0 1

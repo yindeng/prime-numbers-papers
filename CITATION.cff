@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these papers, code or data, please cite them as below, or cite the individual paper."
+title: "Papers on the distribution of primes: drafts, LaTeX sources and reproduction code"
+type: software
+authors:
+  - family-names: Jiang
+    given-names: Yindeng
+version: "1.0.0"
+date-released: "2026-12-11"
+license: CC-BY-4.0
+repository-code: "https://github.com/yindeng/prime-numbers-papers"
+abstract: >-
+  Research drafts on the distribution of primes and related questions
+  (prime pairs and singular series, Goldbach counts, almost primes, prime gaps,
+  the Hardy–Littlewood heuristic, partition congruences, continued fractions,
+  Thue–Morse correlations). Each paper comes with its LaTeX source, the code and
+  recorded outputs of the computations it reports, and instructions to rerun them.
+  The papers are licensed CC BY 4.0 and the code MIT.
+keywords:
+  - prime numbers
+  - Hardy–Littlewood conjecture
+  - singular series
+  - prime gaps
+  - Goldbach problem
+  - almost primes
+  - experimental mathematics

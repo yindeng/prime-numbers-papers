@@ -1,0 +1,23 @@
+Exp 274 predictions, written after the deterministic designs
+(design274_*.txt, n <= 1e9, no primality) and BEFORE any primality test on
+the graded ranges.
+
+Model (fully determined, nothing fitted): local singular series Wloc = exact
+residues of a_n modulo primes(m) U primes(P_q, q = 2..6) U {p <= 100},
+m = round(n^{1/b}), P_q = round(q n^{1/b}); plain W0 = sum 1/ln a_n. models274.c
+reproduces exp 270's W2b/W3 for 3/2 exactly.
+
+Design (model only):
+  4/3: Wloc/W0 - 1 = -0.090% for n <= 1e9 (exp 269 primes there, seen: -0.084%);
+       block deficits fall roughly like N^-1/3 (fit -0.38, noisy).
+  5/4: -0.035% (n <= 1e9); 6/5: -0.023% (n <= 1e9); block-to-block model
+       wobble +-0.03%, so the exponent fits are meaningless.
+
+GRADED (fresh; z uses the centred block dispersion):
+ 4/3 on n in (1e9, 4e9], blocks of 1e8:
+  P1: |z(obs vs Wloc)| < 3.
+  P2: obs/W0 - 1 in [-0.09%, -0.02%] (N^-1/3 extrapolation: about -0.053%),
+      and z(obs vs W0) < -3.
+ 5/4 on n in [2, 2e9]; 6/5 on n in [2, 1e9] (no primes ever counted):
+  P3: |z(obs vs Wloc)| < 3 for both.
+  P4: obs/W0 - 1 < 0 for both (sign only; expected ~2 sigma, weak).

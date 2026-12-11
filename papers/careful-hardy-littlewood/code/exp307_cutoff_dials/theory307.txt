@@ -1,0 +1,24 @@
+# primelab commit 306db6ab6adb9ded5f94737f8c23347716b9c086
+# c1 = -1.644934, c2 = -5.649156, plateau next-order coefficient (c2+2c1)/c1 = 5.4343
+DIAL u=1.25 g_rev=+0.553733 F_fwd_lead=-3.289868
+DIAL u=1.5 g_rev=+0.189103 F_fwd_lead=-3.289868
+DIAL u=1.75 g_rev=-0.119189 F_fwd_lead=-3.289868
+DIAL u=2.25 g_rev=-0.568300 F_fwd_lead=+7.085024
+DIAL u=2.5 g_rev=-0.646056 F_fwd_lead=+5.008250
+DIAL u=3 g_rev=-0.608253 F_fwd_lead=+2.025215
+DIAL u=4 g_rev=-0.267267 F_fwd_lead=+8.481362
+DIAL u=5 g_rev=-0.068262 F_fwd_lead=+12.992390
+DIAL u=6 g_rev=-0.012116 F_fwd_lead=+18.662860
+DIAL u=8 g_rev=-0.000180 F_fwd_lead=+33.186968
+DIAL u=10 g_rev=-0.000004 F_fwd_lead=+51.854620
+PLATEAU x=1000000000 F_fwd_pred=-4.152572 (leading -3.289868)
+PLATEAU x=10000000000 F_fwd_pred=-4.066302 (leading -3.289868)
+PLATEAU x=100000000000 F_fwd_pred=-3.995717 (leading -3.289868)
+KCURVE K=2 B=+1.000000 D=+0.306853
+KCURVE K=3 B=+1.000000 D=+0.306853
+KCURVE K=5 B=+0.833333 D=+0.100925
+KCURVE K=10 B=+0.653175 D=-0.252801
+KCURVE K=30 B=+0.442992 D=-0.849916
+KCURVE K=100 B=+0.255734 D=-1.584004
+FIXEDY y=10 mean_fwd_limit=+0.083333
+FIXEDY y=100 mean_fwd_limit=+0.023769

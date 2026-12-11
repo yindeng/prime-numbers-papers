@@ -1,0 +1,9 @@
+# primelab commit fd7a63921f01e34766065c4def7b348663cd81fd
+sampled n: 600003 .. 603002, 3000 per configuration; D = (model - meas)/diag = D_W + D_Bt
+
+sum_0_2       D +0.0340 +- 0.0073   within +0.0259 +- 0.0074   between +0.0081 +- 0.0105
+sum_6_2       D +0.0100 +- 0.0155   within +0.0473 +- 0.0186   between -0.0373 +- 0.0189
+
+sum: residuals from the rule (d = D of sum_0_2)
+  sum_0_2       total +0.0000 +- 0.0000   within +0.0089 +- 0.0083   between -0.0089 +- 0.0083
+  sum_6_2       total +0.0100 +- 0.0155   within +0.0303 +- 0.0175   between -0.0203 +- 0.0185

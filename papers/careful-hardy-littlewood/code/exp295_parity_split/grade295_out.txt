@@ -1,0 +1,17 @@
+# 81 checkpoints in [1e9, 1e11]; sum rule: L - sum_(a<=20) S_a is at most #(Omega > 20) at every checkpoint (max 526888 such n by 1e11)
+P1 mean L/sqrt x = -0.699 in [-0.95, -0.45] (theory -0.685) -> PASS
+P2 sd of L/sqrt x = 0.277; coin-null 5/50/95% = 0.379 0.625 1.064 -> PASS
+d_a = mean S_a/sqrt x: a=1:-0.295  a=2:-0.487  a=3:-0.007  a=4:+0.077  a=5:+0.257  a=6:-0.412  a=7:-0.084  a=8:+0.003  a=9:+0.051  a=10:+0.089  a=11:+0.016  a=12:+0.027
+P3 d1+d2 = -0.782 (<= -0.4); d6..d9 = -0.442 (>= 0) -> FAIL
+P4 primes: S_1 < 0 at 100% of checkpoints (>= 80%); mean S_1/sqrt(N_1) = -1.39 (<= -0.8) -> PASS
+P5 median T/S_1 = 0.315 in [0.15, 0.85]; T/sqrt x at 1e9 -0.1012, at 1e11 -0.0817 -> PASS
+   a=1: sd 0.495, null band [0.372, 1.052] in; mean S_a/sqrt(N_a) -1.39; corr with L/sqrt x +0.22
+   a=2: sd 0.344, null band [0.374, 1.057] OUT; mean S_a/sqrt(N_a) -1.26; corr with L/sqrt x +0.42
+   a=3: sd 0.347, null band [0.377, 1.060] OUT; mean S_a/sqrt(N_a) -0.02; corr with L/sqrt x +0.45
+   a=4: sd 0.410, null band [0.379, 1.064] in; mean S_a/sqrt(N_a) +0.17; corr with L/sqrt x +0.22
+   a=5: sd 0.418, null band [0.382, 1.068] in; mean S_a/sqrt(N_a) +0.65; corr with L/sqrt x +0.24
+   a=6: sd 0.493, null band [0.384, 1.070] in; mean S_a/sqrt(N_a) -1.32; corr with L/sqrt x +0.08
+   a=7: sd 0.669, null band [0.385, 1.071] in; mean S_a/sqrt(N_a) -0.37; corr with L/sqrt x +0.12
+   a=8: sd 0.863, null band [0.386, 1.072] in; mean S_a/sqrt(N_a) +0.04; corr with L/sqrt x +0.12
+   a=9: sd 0.673, null band [0.387, 1.073] in; mean S_a/sqrt(N_a) +0.43; corr with L/sqrt x -0.02
+P6 7/9 parts inside the coin band (>= 6) -> PASS

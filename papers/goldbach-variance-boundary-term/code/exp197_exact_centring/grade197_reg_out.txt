@@ -1,0 +1,14 @@
+# primelab commit 7ea4b4bfbd54d0adc1303ec012b3fc43746c47f4
+n = 10200 random even n in 1000114..1999990
+Goldbach centred D_c         +0.02578 +- 0.00314
+Goldbach uncentred D_u       +0.02752 +- 0.00317
+pairs (0,1/2] centred D_c    +0.00454 +- 0.00391
+pairs (0,1/2] uncentred D_u  +0.00454 +- 0.00393
+gap centred (G - P)          +0.02124 +- 0.00458
+gap uncentred (G - P)        +0.02297 +- 0.00465
+Goldbach: centring effect    -0.00174 +- 0.00042
+pairs: centring effect       -0.00000 +- 0.00034
+P1 (uncentred reproduces exp 196 at 1e6: Goldbach D_u within 2 se of +0.0292 +- 0.0047): pass
+P2 (decision): centred gap +0.02124 +- 0.00458 vs uncentred gap +0.02297: survives
+P3 (pairs centred within 2 se of 0): pass
+P4 (descriptive): centring moves Goldbach by -0.00174 +- 0.00042 and pairs by -0.00000 +- 0.00034

@@ -1,0 +1,17 @@
+# primelab commit 145c12c42bed69811ed7b9b82432618eeb872e9e
+kappa (T2 empirical / empirical-spectrum, mean of 21 bins) = 0.862 (range 0.553-1.404)
+N1 = 5e+05: TOTAL D4 (calibrated se) by bin: +0.0021(0.0064)  -0.0136(0.0069)  +0.0089(0.0106)  -0.0028(0.0136)  -0.0055(0.0154)  +0.0292(0.0245)  -0.0262(0.0264)  -0.0055(0.0304)  -0.0069(0.0323)
+   gap-level share of error^2: 1.00 0.99 1.00 1.00 0.99 1.00 0.99 0.98 0.96
+   lobe218 (bins 4-6): -0.00255 +- 0.03174 (-0.08 se); gap-level sd 0.03396, N-block 0.00364
+   all d: -0.02029 +- 0.05215 (-0.39 se); gap-level sd 0.05401, N-block 0.01435
+N1 = 1e+06: TOTAL D4 (calibrated se) by bin: +0.0076(0.0055)  +0.0006(0.0063)  +0.0066(0.0085)  -0.0087(0.0106)  -0.0151(0.0132)  +0.0086(0.0197)  -0.0000(0.0229)  -0.0006(0.0274)  -0.0022(0.0308)
+   gap-level share of error^2: 1.00 1.00 1.00 1.00 0.99 0.99 0.98 0.97 0.96
+   lobe218 (bins 4-6): -0.00650 +- 0.02992 (-0.22 se); gap-level sd 0.03168, N-block 0.00550
+   all d: -0.00333 +- 0.05179 (-0.06 se); gap-level sd 0.05273, N-block 0.01688
+N1 = 2e+06: TOTAL D4 (calibrated se) by bin: -0.0089(0.0053)  -0.0054(0.0056)  +0.0103(0.0088)  +0.0026(0.0109)  +0.0032(0.0133)  -0.0107(0.0188)  -0.0188(0.0222)  +0.0167(0.0273)  -0.0112(0.0302)
+   gap-level share of error^2: 1.00 1.00 1.00 1.00 1.00 0.98 0.98 0.96 0.94
+   lobe218 (bins 4-6): -0.02623 +- 0.02944 (-0.89 se); gap-level sd 0.03098, N-block 0.00628
+   all d: -0.02211 +- 0.05140 (-0.43 se); gap-level sd 0.05132, N-block 0.01927
+P3 (decision): chi2/dof of 27 TOTAL bins against 0 = 0.70 -> errors calibrated, the fine-d profile is consistent with noise
+P4: exp 218 lobe within 2 calibrated se at all heights: pass
+P5: cross-height variance / mean calibrated error^2, pooled over 9 bins = 0.30 -> FAIL

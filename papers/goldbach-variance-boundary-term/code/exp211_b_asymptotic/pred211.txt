@@ -1,0 +1,33 @@
+Exp 211 pre-registration. Written after the exploration and derivation, before the registered runs.
+
+Question. How does exp 207's 4-point correction B depend on N, and why does exp 210 see a crossing in the centring depth z?
+Derivation (explore/derivation files committed with this file; to be written up in the note):
+  1. Reduction. num = sum_{d<e} F(d,e) w(d+e) ~ sum_v Psi(v) Lambda(v) + sum_t Phi(t) Omega(t): Psi(e) = F averaged over d
+     (e-profile), Phi(t) = F averaged over d along e = d + 2t (diagonal profile); both are combinations of multiplicative
+     functions with explicit local factors (phi211.py). Mixed modes are corner terms. Checked against exact all-gap B
+     (exp 207 at 1-2e6, z = 7, 13; exp 208 at 2-4e6, z = 13): the reduction is high by 0.2-0.4%, falling with N.
+  2. Asymptotics (Mellin; theory211.py): num / N^2 = (alpha + alpha_Phi(z)) ln N + beta(z) + o(1), bands [N, 2N),
+     alpha = ln2 * int(omega) (TOTAL 3/8 ln 2 = 0.25993, UP 0.15 ln 2 = 0.10397), independent of z;
+     beta(z) = b_P4 + b_P3(z) + b_Phi(z), b_P3(z) = -4 ln2 int(omega) prod_{3<=l<=z} l/(l-1) (TOTAL: -1.0397 x that
+     product, which grows like (e^gamma / 2) ln z); so B = 2 num / diag ~ ln2 / ln N eventually, after a peak at N* ~ exp(-2 beta / alpha).
+Registered runs (commit of this file = registration; theory211.py and predB211_out.txt are the formula as registered):
+  R0 python3 asym211.py reg7 7,13,31,61,101 1e7        (reduction at 1e7 for P5; z = 61, 101 not yet computed)
+  R1 python3 asym211.py reg3 7,13,31,61,101 3e7        (reduction, bands [N, 2N), TOTAL and UP; ~15 min)
+  R2 python3 asym211.py reg8 7,13,31,61,101 1e8        (~1-2 h, ~10 GB)
+  R3 python3 exact211.py z61 1000000 2000000 61 4      (exact all-gap B at a new z; ~45 min)
+  then python3 grade211.py
+Definitions: dev(N, z) = num/N^2 (reduction) - num/N^2 (formula, theory211.py as registered); B from num via D(N).
+Predictions:
+P1 (decision, the asymptotic formula): at N = 1e8, |dev| <= 0.010 (TOTAL) and <= 0.005 (UP) for z = 7, 13, 31.
+   Pass if all six hold. Expected: pass.
+P2 (convergence): for every z in 7..101 and both regions, |dev(1e8)| <= |dev(3e7)| + 0.001; and at z = 61, 101,
+   |dev(1e8)| <= 0.03 (TOTAL), 0.015 (UP). Expected: pass (less sure for z = 101).
+P3 (universal slope): (epart(1e8) - epart(3e7)) / ln(1e8/3e7) within 0.005 of alpha = 0.25993 (TOTAL) for z = 7, 13, 31.
+P4 (reduction vs exact at a new z): exact all-gap B at z = 61, N in [1e6, 2e6): the reduction exceeds it by 0 to 0.8%
+   (TOTAL and UP). Expected: pass (the residual was +0.3% at z = 13, +0.4% at z = 7, growing with z at fixed N).
+P5 (sign pattern of the height dependence at the new height, reduction, TOTAL): B(1e8)/B(1e7) < 1 at z = 7 and 13,
+   > 1 at z = 31, 61, 101 (formula: 0.922, 0.953, 1.034, 1.173, 1.424). B uses D(N) for diag at both heights.
+Limits stated in advance: B only (as exps 209, 210): the measured shortfall D173 is not computed; the statement about it
+is that if D4 ~ 0 persists, D173 inherits B's N-dependence. The reduction is checked against exact sums only up to
+4e6; at 1e8 it is itself the reference for the formula. Exp 210's measured R(z) was seen before this file (post hoc
+comparison only).

@@ -1,0 +1,43 @@
+# primelab commit fc3f72a614174580e7f2505214364af3959a12fa (lib/ modified)
+tables 3 s
+125000 gaps (6257 with the fully random pass); diag 6.549309e+12
+50/1954 chunks  D173 +0.02021  D4 +0.01933 (partial)  23 s
+100/1954 chunks  D173 +0.02713  D4 +0.02541 (partial)  41 s
+150/1954 chunks  D173 +0.03464  D4 +0.03205 (partial)  59 s
+200/1954 chunks  D173 +0.01500  D4 +0.01160 (partial)  76 s
+250/1954 chunks  D173 +0.01258  D4 +0.00834 (partial)  94 s
+300/1954 chunks  D173 -0.00634  D4 -0.01144 (partial)  112 s
+350/1954 chunks  D173 -0.01927  D4 -0.02526 (partial)  130 s
+400/1954 chunks  D173 +0.00351  D4 -0.00329 (partial)  148 s
+450/1954 chunks  D173 +0.00040  D4 -0.00723 (partial)  166 s
+500/1954 chunks  D173 +0.00398  D4 -0.00452 (partial)  184 s
+550/1954 chunks  D173 +0.00602  D4 -0.00332 (partial)  202 s
+600/1954 chunks  D173 +0.00027  D4 -0.00995 (partial)  219 s
+650/1954 chunks  D173 -0.00240  D4 -0.01347 (partial)  236 s
+700/1954 chunks  D173 +0.01223  D4 +0.00030 (partial)  254 s
+750/1954 chunks  D173 +0.00223  D4 -0.01053 (partial)  270 s
+800/1954 chunks  D173 +0.00073  D4 -0.01285 (partial)  287 s
+850/1954 chunks  D173 -0.00690  D4 -0.02135 (partial)  303 s
+900/1954 chunks  D173 +0.00502  D4 -0.01030 (partial)  320 s
+950/1954 chunks  D173 +0.02906  D4 +0.01292 (partial)  336 s
+1000/1954 chunks  D173 +0.03429  D4 +0.01732 (partial)  354 s
+1050/1954 chunks  D173 +0.05190  D4 +0.03410 (partial)  371 s
+1100/1954 chunks  D173 +0.07089  D4 +0.05225 (partial)  389 s
+1150/1954 chunks  D173 +0.06014  D4 +0.04066 (partial)  406 s
+1200/1954 chunks  D173 +0.05328  D4 +0.03295 (partial)  423 s
+1250/1954 chunks  D173 +0.03869  D4 +0.01753 (partial)  442 s
+1300/1954 chunks  D173 +0.03081  D4 +0.00880 (partial)  460 s
+1350/1954 chunks  D173 +0.04521  D4 +0.02237 (partial)  477 s
+1400/1954 chunks  D173 +0.05742  D4 +0.03373 (partial)  495 s
+1450/1954 chunks  D173 +0.05169  D4 +0.02716 (partial)  512 s
+1500/1954 chunks  D173 +0.05031  D4 +0.02496 (partial)  530 s
+1550/1954 chunks  D173 +0.05759  D4 +0.03139 (partial)  548 s
+1600/1954 chunks  D173 +0.05174  D4 +0.02468 (partial)  566 s
+1650/1954 chunks  D173 +0.04872  D4 +0.02081 (partial)  583 s
+1700/1954 chunks  D173 +0.03474  D4 +0.00597 (partial)  602 s
+1750/1954 chunks  D173 +0.03379  D4 +0.00415 (partial)  620 s
+1800/1954 chunks  D173 +0.06128  D4 +0.03080 (partial)  637 s
+1850/1954 chunks  D173 +0.03190  D4 +0.00058 (partial)  656 s
+1900/1954 chunks  D173 +0.04513  D4 +0.01295 (partial)  674 s
+1950/1954 chunks  D173 +0.02241  D4 -0.01062 (partial)  690 s
+1954/1954 chunks  D173 +0.01923  D4 -0.01386 (partial)  691 s

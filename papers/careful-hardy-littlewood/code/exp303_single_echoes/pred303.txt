@@ -1,0 +1,10 @@
+Exp 303 pre-registration.  Written after predict303.txt (no lambda: D_a from the squares, V_a = N_a + 2 P_a
+from lib echo, Z0 = 2.924) and lib echo's tests; no measurement on these windows has been made.
+Windows W_j = [2^j, 2^{j+1}), j = 10..29; classes a = 1..8; f = floor(n^{3/2}); control g = n^2 + 1 (no echoes).
+Matched filter: Z = sum_{j,a} D_{j,a} S_{j,a} / V_{j,a} / sqrt(sum D^2/V)  (prediction: mean Z0 = 2.92, sd 1; no echo: mean 0).
+
+P1  Z >= 1.5 and |Z - 2.92| <= 2  (single echoes detected, at the predicted strength).
+P2  residual T = sum over the 160 cells of (S - D)^2 / V within the chi^2(160) 1%-99% range [121.3, 204.5].
+P3  control n^2 + 1: the same matched filter Z_ctrl (weights D/V with V = N_a) has |Z_ctrl| <= 2.5, and
+    T_ctrl = sum S^2/N_a within [121.3, 204.5].
+P4  across the 80 even cells, the Pearson correlation of S_{j,a}/sqrt(V) with D_{j,a}/sqrt(V) is > 0.

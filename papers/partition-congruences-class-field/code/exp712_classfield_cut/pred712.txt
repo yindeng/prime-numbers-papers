@@ -1,0 +1,23 @@
+Exp 712 pre-registration. Where the class-field rule for p(n) and spt(n) mod l stops.
+
+Rule (exps 701, 704; CONJECTURE): N = 24n - 1 squarefree, K = Q(sqrt -N), l | h(-N), "forced" = the classes above 2 and 3
+do not generate Cl/Cl^l (lib binforms.split_rank, s < r). e = ((1 - 24n)/l).
+  p(n)   = 0 mod l when forced and e = -1, for l = 5, 7, 13 (fails at l = 11: exp 701, 37/450 zeros).
+  spt(n) = 0 mod l when forced and e = +1, for l = 5 ... 23 (fails at l = 29, 31: exp 704, 1/63 zeros).
+Exp 702's reading: 5, 7, 13 are the primes with l - 1 | 12. Exp 704's post hoc guess for spt: dim S_{l-1}(SL2(Z)) <= 1.
+Never tested on record: p(n) for l >= 17 (any n), spt(n) for l >= 37.
+
+Hypothesis: both cuts are sharp. p(n) has no forced zeros for any l >= 17; spt(n) has none for l >= 29 (all have
+dim S_{l-1} >= 2). Without a rule, forced cases have zero share about 1/l (Z = l * share about 1).
+
+Data: h712.c (h(-N) by form count, checked against a brute-force class number for n <= 5000), lib sptmod to
+n = 1.6e7 for l = 5, 7, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, cls712.py (cells by forced/free).
+Seen before registration: calib712_2e5.txt (n <= 2e5, l = 5, 7, 13: the known rule, all forced zeros), and exps 701-704.
+
+Predictions ("forced" cells pool l || h and l^2 | h):
+P1  p(n), e = -1, forced, l = 17, 19, 23, 29, 31, 37, 41, 43, 47, n <= 1.6e7: for every l with >= 10 cases the zero
+    share is < 0.5, and the pooled Z = (sum zeros)/(sum count/l) is in [0.4, 2.0].
+P2  spt(n), e = +1, forced, l = 37, 41, 43, 47, n <= 1.6e7: zero share < 0.5 for every l with >= 10 cases; pooled Z in
+    [0.4, 2.0].
+P3  spt(n), e = +1, forced, l = 17, 19, 23, fresh n in (1.2e7, 1.6e7]: every case is zero (at least 5 cases in all).
+P4  p(n), e = -1, forced, l = 5, 7, 13, fresh n in (1.2e7, 1.6e7]: every case is zero.

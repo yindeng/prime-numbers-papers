@@ -1,0 +1,24 @@
+## 1e12
+P1 pass: 15+9 cells, max|z| 2.02, chi2/n 0.58
+P2 pass: mean shift 0.35587 vs 0.35575 (diff +0.00012); var shift 0.2570 vs 0.2553 (diff +0.0017)
+P3 pass: R1 0.65977; pooled R12-14 1.8437 +- 0.0165 (model 1.8416; R_inf - R = 4.0 sigma)
+P4 pass: bulk max |T~/P-1| 0.0099; k=8 overshoot +0.0627 (registered +0.063)
+   data: mean 3.75516 var 2.43417 skew +0.6271; primes 72381054
+## 1e14
+P1 pass: 16+9 cells, max|z| 1.64, chi2/n 0.68
+P2 pass: mean shift 0.35860 vs 0.35851 (diff +0.00009); var shift 0.2648 vs 0.2628 (diff +0.0020)
+P3 pass: R1 0.66053; pooled R12-14 1.8445 +- 0.0147 (model 1.8466; R_inf - R = 4.4 sigma)
+P4 pass: bulk max |T~/P-1| 0.0077; k=8 overshoot +0.0467 (registered +0.048)
+   data: mean 3.90553 var 2.58349 skew +0.6135; primes 62036118
+## 1e16
+P1 pass: 16+10 cells, max|z| 1.74, chi2/n 0.87
+P2 pass: mean shift 0.36065 vs 0.36058 (diff +0.00008); var shift 0.2696 vs 0.2684 (diff +0.0012)
+P3 pass: R1 0.65956; pooled R12-14 1.8526 +- 0.0135 (model 1.8474; R_inf - R = 4.2 sigma)
+P4 pass: bulk max |T~/P-1| 0.0073; k=8 overshoot +0.0366 (registered +0.037)
+   data: mean 4.03624 var 2.71221 skew +0.6018; primes 54290341
+## 1e18
+P1 pass: 16+10 cells, max|z| 0.89, chi2/n 0.26
+P2 pass: mean shift 0.36226 vs 0.36219 (diff +0.00007); var shift 0.2736 vs 0.2728 (diff +0.0009)
+P3 pass: R1 0.66025; pooled R12-14 1.8566 +- 0.0125 (model 1.8463; R_inf - R = 4.2 sigma)
+P4 pass: bulk max |T~/P-1| 0.0061; k=8 overshoot +0.0298 (registered +0.030)
+   data: mean 4.15183 var 2.82646 skew +0.5918; primes 48254877

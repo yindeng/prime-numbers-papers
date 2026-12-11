@@ -1,0 +1,17 @@
+Exp 234 — pre-registration (committed before measuring Cov(N_1, N_3), Cov(N_1, N_4) on any data; Cov(N_1, N_2) at these
+cells was measured in exp 231). Values: pred234_values.txt (pred234.py, cross234.c).
+
+THEORY (done before registration; in the note).
+ (T1) V*(0, w; theta) = 1 - (sin pi w / pi w) B_theta(1 - w, 1 + w) = (sin pi w / pi w) int_theta^1 ((1-u)/u)^w du  (series
+      identity at z = 0; checked against primelab.zmeasure.Vstar to 1e-12 at 16 points, gcheck234.py). Hence the integer
+      large-x law Cov(N_1, N_k)/Y = v_{0,k-1}(theta)/log x with v_{0,d} = [w^d] of that function (d = 1: -H(theta)).
+ (T2) Function field (large q, Rodgers Thm 3.1 polarised): n q^-(h+1) Cov(N_1, N_k) = (1/n) sum_{r=h+2}^{n-1} [t^(k-1)] P_r(t),
+      P_r = prod_{j<n-r} (1 + t/j) prod_{i<=r} (1 - t/i), -> v_{0,k-1}(theta) as n -> infinity (ff234_out.txt, exact rationals,
+      O(1/n) convergence to n = 800).
+
+DATA: exp 229's set A window counts (regeneration in exp 229's note), theta = 0.2, 0.3, 0.4, heights 1e9 .. 1e15; c_k = -Cov(N_1, N_k) L / Y,
+ both counts detrended by a quadratic in the window index, 20-block errors (as exp 231's cov231.py, re-implemented here).
+
+P1: |c_meas - c_pred(finite)| <= 3 sigma + 0.015 in >= 32 of the 36 cells (k = 2, 3, 4).
+P2: the finite-x prediction is closer to c_meas than the large-x limit -v_{0,k-1} in >= 30 of 36 cells.
+P3 (sign): Cov(N_1, N_4) > 0 (c_4 < 0) at theta = 0.3 and 0.4 at every height; c_4 > 0 at theta = 0.2 (8 + 4 = 12 checks, >= 11).

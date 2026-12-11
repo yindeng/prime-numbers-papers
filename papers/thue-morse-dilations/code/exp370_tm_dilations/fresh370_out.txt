@@ -1,0 +1,5 @@
+# # primelab commit d69818938df6703287a1652592d00bf2e7385a01
+# mode=fresh
+FRESH a=3 N=1000000000 direct=25490 exact_dp=25490 C=+2.549000e-05 z=0.8
+FRESH a=11 N=1000000000 direct=665498 exact_dp=665498 C=+6.654980e-04 z=21.0
+FRESH a=25 N=1000000000 direct=147042 exact_dp=147042 C=+1.470420e-04 z=4.6

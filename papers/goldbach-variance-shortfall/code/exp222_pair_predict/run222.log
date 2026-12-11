@@ -1,0 +1,28 @@
+chunk 0 done at 561 s
+chunk 1 done at 1098 s
+chunk 2 done at 1639 s
+chunk 3 done at 2203 s
+chunk 4 done at 2783 s
+chunk 5 done at 3388 s
+chunk 6 done at 3966 s
+chunk 7 done at 4539 s
+chunk 8 done at 5092 s
+chunk 9 done at 5659 s
+chunk 10 done at 6219 s
+chunk 11 done at 6772 s
+chunk 12 done at 7344 s
+chunk 13 done at 7918 s
+chunk 14 done at 8519 s
+chunk 15 done at 9078 s
+# primelab commit 40a97190e24ab7cb6b2e4b6e558740c7d7926eee N1=4000000 done in 9082 s (this session)
+# primelab commit 40a97190e24ab7cb6b2e4b6e558740c7d7926eee
+N in [4000000, 4400000), diag (run) 1.700175e+14 vs (pair222) 1.700175e+14; columns per bin: measured D4 | predicted | B
+  TOTAL -0.0062|-0.0062|0.0002  -0.0003|-0.0005|0.0002  -0.0148|-0.0149|0.0005  +0.0011|+0.0009|0.0008  +0.0061|+0.0052|0.0014  +0.0083|+0.0072|0.0035  +0.0260|+0.0224|0.0046  -0.0052|-0.0090|0.0067  -0.0099|-0.0132|0.0081
+        all d: measured +0.0052, predicted -0.0080, diff +0.0132
+  LOW   -0.0059|-0.0059|0.0000  -0.0010|-0.0011|0.0000  -0.0115|-0.0115|0.0001  -0.0000|-0.0002|0.0002  +0.0013|+0.0009|0.0004  +0.0114|+0.0114|0.0012  +0.0241|+0.0221|0.0020  -0.0091|-0.0124|0.0047  -0.0093|-0.0126|0.0081
+        all d: measured -0.0001, predicted -0.0093, diff +0.0092
+  UP    -0.0003|-0.0003|0.0001  +0.0007|+0.0006|0.0001  -0.0033|-0.0034|0.0004  +0.0011|+0.0011|0.0006  +0.0048|+0.0043|0.0010  -0.0031|-0.0041|0.0023  +0.0019|+0.0003|0.0025  +0.0040|+0.0034|0.0020  -0.0005|-0.0006|0.0000
+        all d: measured +0.0053, predicted +0.0013, diff +0.0041
+P1 (decision): bins 0-7 of TOTAL, LOW, UP: 21/24 cells within 0.003; corr 0.992 -> FAIL
+P2: bin 8 (TOTAL, LOW) and all-d (TOTAL, LOW, UP) within 0.01: FAIL (max 0.0132)
+FINISHED

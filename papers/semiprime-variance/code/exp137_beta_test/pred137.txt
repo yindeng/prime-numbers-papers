@@ -1,0 +1,24 @@
+Exp 137 — registered test of exp 133's post hoc variant (finite-x one-swap rule with the coprimality factor).
+Pre-registration, 28 Oct 2026, the experiment record.  Committed before computing any prediction and before measuring any data.
+
+RULE ("beta rule"; exp 133 q133.c with Q133_BETA=1, moved unchanged to lib)
+  f(n) = z^Omega(n), z in {0.5, i, 0.5+0.5i}.
+  a_q = sum over p-adic valuation choices (k_p)_{p|q} of prod_p [(1-z/p)(z/p)^k eps_p(k)] * m(x/P)/m(x) * (1 + (z-1) beta_q / log(x/P)),
+    eps_p(e-1) = -1/(p-1), eps_p(k>=e) = 1;  P = prod p^k_p;  beta_q = sum_{p|q} z log p / (p - z);
+    m(y) = 4-term Selberg–Delange density.  Choices pruned below 1e-10 of the largest, and where x/P < e^3.
+  W_Y(q) = phi(q) - (1/Y) sum_{|h|<Y} (Y-|h|) c_q(h).
+  V_beta = 1 - (|m|^2/D) (1 + S(20Y) + [S(20Y) - S(10Y)]),  S(Q) = sum_{2<=q<=Q} |a_q|^2 W_Y(q);
+  m, D = measured region means of z^Omega and |z|^(2 Omega), L = log(x0 + N/2).
+  For comparison, the registered rule of exp 133 (same, without the beta factor): V_reg.
+
+DATA (new; nothing measured yet)
+  theta in {0.15, 0.35}, x0 in {1e10, 1e12, 1e14, 1e16}, Y = round(x0^theta):
+    theta = 0.15: Y = 32, 63, 126, 251;   theta = 0.35: Y = 3162, 15849, 79433, 398107.
+  Region [x0, x0 + 2e9) at every height; primelab.winsum; V = window variance about a quadratic trend / (Y D),
+  block errors (primelab.winvar.detrended_V).  24 cells.
+  Blind predictions (m, D from Selberg–Delange) are committed before the data are measured; grading uses measured m, D.
+
+PREDICTIONS (sigma = block error of V)
+P1: at least 22 of the 24 cells satisfy |V - V_beta| <= 3 sigma + 0.001.
+P2: chi^2/n = mean ((V - V_beta)/sigma)^2 over the 24 cells is <= 2.5.
+P3: mean |V - V_beta| < mean |V - V_reg| over the 24 cells, and at z = 0.5+0.5i every one of the 8 cells is closer to V_beta than to V_reg.

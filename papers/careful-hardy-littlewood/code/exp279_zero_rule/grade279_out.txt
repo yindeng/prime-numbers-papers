@@ -1,0 +1,9 @@
+p= 2  predicted C_p=+0.000  D/N^0.6 at 1e+10 = +0.0737   D/sqrt(N) by checkpoint: +0.63 -0.04 +0.55 -0.01 +0.81 +1.03 +0.74
+p= 3  predicted C_p=-0.057  D/N^0.6 at 1e+10 = -0.0478   D/sqrt(N) by checkpoint: -0.64 +0.28 -0.09 -0.69 -0.49 -0.46 -0.48
+p= 5  predicted C_p=+0.049  D/N^0.6 at 1e+10 = +0.0333   D/sqrt(N) by checkpoint: +0.65 +0.30 +1.22 -0.02 +0.90 +1.19 +0.33
+p= 7  predicted C_p=+0.048  D/N^0.6 at 1e+10 = +0.0629   D/sqrt(N) by checkpoint: -0.22 +0.27 +0.49 +1.06 +1.09 +1.22 +0.63
+p=11  predicted C_p=+0.039  D/N^0.6 at 1e+10 = +0.0262   D/sqrt(N) by checkpoint: +0.36 -0.04 -0.06 -0.36 +0.34 +0.10 +0.26
+p=13  predicted C_p=+0.034  D/N^0.6 at 1e+10 = +0.0359   D/sqrt(N) by checkpoint: -0.03 +0.33 -0.19 +0.09 -0.15 +0.22 +0.36
+P2a: max |D_2|/sqrt(N) (N >= 1e6) = 1.03 (<= 3): PASS
+P2b: D_3 at 1e+10 = -0.0478 N^0.6 (< 0): PASS
+P2c: S = +0.1583 (0.170 +- 0.15, > 0): PASS

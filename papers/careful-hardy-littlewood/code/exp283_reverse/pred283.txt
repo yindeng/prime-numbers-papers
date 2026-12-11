@@ -1,0 +1,23 @@
+Exp 283 pre-registration. Written after the design runs (design283_*.txt: densities of l | N over the
+primes p, no primality test of N), the random-model runs (rough283_*.txt: all 1000-rough integers, no primality
+information) and the random-digit DP (dp283_*.txt), BEFORE any count of N prime beyond the brute-force check to 1e5.
+
+Findings already in hand (design level): the digit map has strong local structure beyond the locks at 2, 3, 5, 11:
+101 divides N 3-5.7x as often as chance, 9901 up to 19x, 9091 up to 13x, 37 almost never (x0.02-0.3), 7 and 13 by
+1-3%. The 1000-rough random model reproduces every one of these densities (e.g. 101: 4.674 vs 4.684; 37: 0.1049 vs
+0.1050). Divisibility by different primes is strongly correlated through the digits: the product of per-prime factors
+and the joint survival share differ by about 2.2% at D = 11.
+
+Models (sum over primes p of the class (D, d1), d1 even, D odd):
+  M1   locks only (2, 3, 5, 11):                      D9 2 982 269   D11 198 346 422
+  M3   random model, product over l (independence):   D9 2 973 306   D11 195 004 207   (M3/M1 - 1: -0.30%, -1.69%)
+  M3j  random model, joint survival (MAIN, a priori): D9 2 997 210   D11 199 312 612   (M3j/M1 - 1: +0.50%, +0.49%)
+  M2j  same as M3j with densities measured on the primes p (design): D9 2 995 975   D11 199 284 606
+  sd(M3j): D9 model 907 + Poisson 1731 -> 1955;  D11 model 17139 + Poisson 14118 -> 22205.
+
+Predictions:
+P1 (even D): no N = p + rev(p) is prime for D = 10 (p in (1e9, 1e10)).
+P2 (main, a priori): |obs - M3j| <= 3 sd for D9 and for D11 totals.
+P3 (locks alone are not enough): obs/M1 - 1 between +0.2% and +0.8% at D11 (> 10 sd from M1).
+P4 (independence across primes fails): |obs/M3 - 1| > 1.5% at D11.
+P5 (per class, D11): each of the four classes within 3 sd of M3j, with sd = sqrt(class Poisson + class model var).

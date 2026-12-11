@@ -1,0 +1,12 @@
+Exp 225 registration, for a later test (option 2 in the owner's list); nothing below has been computed from
+counts at these heights. Written after compare225.py (which uses only N1 <= 4.4e6 data).
+
+Closed form (this experiment): far_steady(N) = 2 [log(2/pi) - gamma - e(N)] / (ln^2 N - 2 ln N + 2 - pi^2/6), N = band middle,
+e(N) = band mean of (psi(N) - psi(N/2) - N/2)^2/(N/2) from 3000 zeta zeros (exp 193's list). Scatter of exp 223's exact far
+term about it at 5 heights: mean -0.0031, sd 0.0066.
+
+P1: exp 223's exact far term (primelab.pairterms.slice_terms, TOTAL, all d, D4 units) over N in [1e7, 1.1e7) lies within 0.0132
+    (2 sd) of far_steady = -0.0122 (e = 0.376), i.e. in [-0.0254, +0.0010].
+P2: the same at [1e8, 1.1e8) if computable: within 0.0132 of -0.0080.
+P3: the HL piece's closed form, log(2/pi) - gamma = -1.0288 (x N/2), matches the exact z-centred HL sum within 0.002 at any
+    band tested (already checked to 1e-4 at 5e5 ... 1e8; this is a standing claim, not a new test).

@@ -1,0 +1,24 @@
+Exp 275 predictions, written after deterministic designs to
+n <= 1e8 (design275_*.txt, no primality) and BEFORE any primality test.
+
+Same model as exp 274 (Wloc: exact residues modulo primes of m = round(sqrt n),
+of P_q = round(q sqrt n) (q <= 6), and primes <= 100).
+
+Design, model deficit Wloc/W0 - 1 for n <= 1e8:
+  floor(n^1.5)      : -1.318%   (exp 269 primes: -1.310%; seen)
+  floor(n^1.5) + 1  : +0.826%   <- SURPLUS predicted
+  floor(n^1.5) - 1  : +0.520%   <- surplus
+  floor(n^1.5) + 2  : -0.212%
+  floor(sqrt(n^3+7)): -1.318%   (same as c = 0)
+  floor(sqrt2 n^2)  : -0.043%   (control: about 0)
+
+GRADED, primes for n <= 1e9 (all fresh except c = 0, which is not rerun).
+Expected n <= 1e9 deficits = design x 0.564 (the N^-1/4 decay seen for c = 0:
+-1.310% -> -0.738%):
+  +1: +0.47%   -1: +0.29%   +2: -0.12%   sqrt(n^3+7): -0.74%   sqrt2 n^2: about 0
+P1 (signs): obs/W0 - 1 > 0 for c = +1 and -1, < 0 for +2 and for sqrt(n^3+7),
+   each with |z(obs vs W0)| > 3.
+P2 (fit): |z(obs vs Wloc)| < 3 for all five.
+P3 (control): |z(obs vs W0)| < 3 for floor(sqrt2 n^2).
+P4 (size): obs/W0 - 1 within 30% of the expected value above, for +1, -1 and
+   sqrt(n^3+7).

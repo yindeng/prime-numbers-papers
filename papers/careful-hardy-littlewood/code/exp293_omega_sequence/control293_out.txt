@@ -1,0 +1,69 @@
+## control seed 1: ./control293 999999999 20 1 | serial293.py
+# serial test on 999999980 overlapping windows (blocks of length 20, lower k by marginalisation)
+k= 1 nabla_psi2=          0.00 dof=      1 (d-dof)/sqrt(2dof)=-0.71 p=0.9736
+k= 2 nabla_psi2=          0.48 dof=      2 (d-dof)/sqrt(2dof)=-0.76 p=0.7884
+k= 3 nabla_psi2=          0.56 dof=      4 (d-dof)/sqrt(2dof)=-1.22 p=0.9677
+k= 4 nabla_psi2=          5.61 dof=      8 (d-dof)/sqrt(2dof)=-0.60 p=0.6905
+k= 5 nabla_psi2=         14.63 dof=     16 (d-dof)/sqrt(2dof)=-0.24 p=0.5522
+k= 6 nabla_psi2=         23.71 dof=     32 (d-dof)/sqrt(2dof)=-1.04 p=0.8547
+k= 7 nabla_psi2=         50.90 dof=     64 (d-dof)/sqrt(2dof)=-1.16 p=0.8826
+k= 8 nabla_psi2=        112.53 dof=    128 (d-dof)/sqrt(2dof)=-0.97 p=0.8331
+k= 9 nabla_psi2=        216.66 dof=    256 (d-dof)/sqrt(2dof)=-1.74 p=0.9646
+k=10 nabla_psi2=        436.57 dof=    512 (d-dof)/sqrt(2dof)=-2.36 p=0.9931
+k=11 nabla_psi2=        985.96 dof=   1024 (d-dof)/sqrt(2dof)=-0.84 p=0.7985
+k=12 nabla_psi2=       1966.97 dof=   2048 (d-dof)/sqrt(2dof)=-1.27 p=0.8984
+k=13 nabla_psi2=       4001.87 dof=   4096 (d-dof)/sqrt(2dof)=-1.04 p=0.8510
+k=14 nabla_psi2=       8131.57 dof=   8192 (d-dof)/sqrt(2dof)=-0.47 p=0.6801
+k=15 nabla_psi2=      16348.09 dof=  16384 (d-dof)/sqrt(2dof)=-0.20 p=0.5772
+k=16 nabla_psi2=      32664.62 dof=  32768 (d-dof)/sqrt(2dof)=-0.40 p=0.6560
+k=17 nabla_psi2=      65207.05 dof=  65536 (d-dof)/sqrt(2dof)=-0.91 p=0.8181
+k=18 nabla_psi2=     130235.33 dof= 131072 (d-dof)/sqrt(2dof)=-1.63 p=0.9491
+k=19 nabla_psi2=     260256.26 dof= 262144 (d-dof)/sqrt(2dof)=-2.61 p=0.9955
+k=20 nabla_psi2=     521467.71 dof= 524288 (d-dof)/sqrt(2dof)=-2.75 p=0.9971
+Fisher combination over k=1..20: X=7.76 dof=40 p=1.0000; min p = 0.5522
+## control seed 2: ./control293 999999999 20 2 | serial293.py
+# serial test on 999999980 overlapping windows (blocks of length 20, lower k by marginalisation)
+k= 1 nabla_psi2=          0.95 dof=      1 (d-dof)/sqrt(2dof)=-0.04 p=0.3300
+k= 2 nabla_psi2=          0.95 dof=      2 (d-dof)/sqrt(2dof)=-0.52 p=0.6204
+k= 3 nabla_psi2=          3.18 dof=      4 (d-dof)/sqrt(2dof)=-0.29 p=0.5274
+k= 4 nabla_psi2=          6.74 dof=      8 (d-dof)/sqrt(2dof)=-0.31 p=0.5644
+k= 5 nabla_psi2=         13.38 dof=     16 (d-dof)/sqrt(2dof)=-0.46 p=0.6448
+k= 6 nabla_psi2=         31.28 dof=     32 (d-dof)/sqrt(2dof)=-0.09 p=0.5027
+k= 7 nabla_psi2=         77.17 dof=     64 (d-dof)/sqrt(2dof)=+1.16 p=0.1249
+k= 8 nabla_psi2=        131.53 dof=    128 (d-dof)/sqrt(2dof)=+0.22 p=0.3973
+k= 9 nabla_psi2=        284.95 dof=    256 (d-dof)/sqrt(2dof)=+1.28 p=0.1032
+k=10 nabla_psi2=        533.19 dof=    512 (d-dof)/sqrt(2dof)=+0.66 p=0.2501
+k=11 nabla_psi2=       1063.22 dof=   1024 (d-dof)/sqrt(2dof)=+0.87 p=0.1920
+k=12 nabla_psi2=       2016.41 dof=   2048 (d-dof)/sqrt(2dof)=-0.49 p=0.6864
+k=13 nabla_psi2=       4031.17 dof=   4096 (d-dof)/sqrt(2dof)=-0.72 p=0.7620
+k=14 nabla_psi2=       8189.42 dof=   8192 (d-dof)/sqrt(2dof)=-0.02 p=0.5060
+k=15 nabla_psi2=      16376.88 dof=  16384 (d-dof)/sqrt(2dof)=-0.04 p=0.5142
+k=16 nabla_psi2=      32795.64 dof=  32768 (d-dof)/sqrt(2dof)=+0.11 p=0.4560
+k=17 nabla_psi2=      65554.42 dof=  65536 (d-dof)/sqrt(2dof)=+0.05 p=0.4790
+k=18 nabla_psi2=     131413.68 dof= 131072 (d-dof)/sqrt(2dof)=+0.67 p=0.2520
+k=19 nabla_psi2=     262826.15 dof= 262144 (d-dof)/sqrt(2dof)=+0.94 p=0.1730
+k=20 nabla_psi2=     524583.77 dof= 524288 (d-dof)/sqrt(2dof)=+0.29 p=0.3861
+Fisher combination over k=1..20: X=39.67 dof=40 p=0.4850; min p = 0.1032
+## control seed 3: ./control293 999999999 20 3 | serial293.py
+# serial test on 999999980 overlapping windows (blocks of length 20, lower k by marginalisation)
+k= 1 nabla_psi2=          0.04 dof=      1 (d-dof)/sqrt(2dof)=-0.68 p=0.8364
+k= 2 nabla_psi2=          0.07 dof=      2 (d-dof)/sqrt(2dof)=-0.96 p=0.9635
+k= 3 nabla_psi2=          0.90 dof=      4 (d-dof)/sqrt(2dof)=-1.10 p=0.9253
+k= 4 nabla_psi2=          4.85 dof=      8 (d-dof)/sqrt(2dof)=-0.79 p=0.7738
+k= 5 nabla_psi2=          8.83 dof=     16 (d-dof)/sqrt(2dof)=-1.27 p=0.9204
+k= 6 nabla_psi2=         29.04 dof=     32 (d-dof)/sqrt(2dof)=-0.37 p=0.6169
+k= 7 nabla_psi2=         63.14 dof=     64 (d-dof)/sqrt(2dof)=-0.08 p=0.5069
+k= 8 nabla_psi2=        127.92 dof=    128 (d-dof)/sqrt(2dof)=-0.01 p=0.4854
+k= 9 nabla_psi2=        259.71 dof=    256 (d-dof)/sqrt(2dof)=+0.16 p=0.4236
+k=10 nabla_psi2=        511.21 dof=    512 (d-dof)/sqrt(2dof)=-0.02 p=0.5016
+k=11 nabla_psi2=       1046.19 dof=   1024 (d-dof)/sqrt(2dof)=+0.49 p=0.3080
+k=12 nabla_psi2=       2080.42 dof=   2048 (d-dof)/sqrt(2dof)=+0.51 p=0.3035
+k=13 nabla_psi2=       4147.28 dof=   4096 (d-dof)/sqrt(2dof)=+0.57 p=0.2838
+k=14 nabla_psi2=       8262.17 dof=   8192 (d-dof)/sqrt(2dof)=+0.55 p=0.2905
+k=15 nabla_psi2=      16339.56 dof=  16384 (d-dof)/sqrt(2dof)=-0.25 p=0.5956
+k=16 nabla_psi2=      32475.47 dof=  32768 (d-dof)/sqrt(2dof)=-1.14 p=0.8736
+k=17 nabla_psi2=      65509.39 dof=  65536 (d-dof)/sqrt(2dof)=-0.07 p=0.5286
+k=18 nabla_psi2=     131395.60 dof= 131072 (d-dof)/sqrt(2dof)=+0.63 p=0.2634
+k=19 nabla_psi2=     263669.49 dof= 262144 (d-dof)/sqrt(2dof)=+2.11 p=0.0177
+k=20 nabla_psi2=     525300.06 dof= 524288 (d-dof)/sqrt(2dof)=+0.99 p=0.1615
+Fisher combination over k=1..20: X=34.83 dof=40 p=0.7018; min p = 0.0177

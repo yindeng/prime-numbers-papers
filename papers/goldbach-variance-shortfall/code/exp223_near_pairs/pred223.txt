@@ -1,0 +1,25 @@
+Exp 223 predictions, registered before the full 4-point count at N in [3e6, 3.3e6) (a height not counted before).
+
+Exploration before registering (all-gap counts already on disk; terms223.py, ana223.py, win223.py):
+- At 5e5, 1e6, 2e6 (exp 220) and 4e6 (exp 222), D4 = far + near + remainder, with the remainder per d bin <= 0.0005 for
+  d <= 0.02 N1 and all-d remainders (TOTAL) +0.0009, +0.0087, -0.0060, +0.0141, each within 1 jackknife se (0.014-0.019).
+- The remainder's 20-block jackknife se is about the same as measured D4's: per-N noise of the connected part.
+- far's systematic piece (constant-S2 approximation): HL's pair means predict a negative variance for the window
+  (N/2, N); in D4 units -0.0140, -0.0126, -0.0113, -0.0102 at 5e5..4e6 (deterministic); the window's actual squared
+  count error adds -0.002 to -0.004.
+
+Prediction (python3 terms223.py 3e6 10, provenance bdd3e5f; python3 pred223.py -> pred223_table.txt):
+  D4 by d/N1 bin (0,.001] (.001,.002] (.002,.005] (.005,.01] (.01,.02] (.02,.05] (.05,.1] (.1,.2] (.2,.55]:
+  TOTAL -0.0061 +0.0062 +0.0045 -0.0075 +0.0135 -0.0115 +0.0004 -0.0104 -0.0001   all d -0.0111
+  LOW   -0.0007 +0.0030 -0.0022 +0.0003 +0.0084 -0.0038 -0.0064 -0.0087 +0.0005   all d -0.0096
+  UP    -0.0054 +0.0031 +0.0067 -0.0078 +0.0051 -0.0077 +0.0068 -0.0018 -0.0006   all d -0.0015
+
+Then: python3 run223.py 3e6 4 (~1.5 h) and python3 grade223.py.
+
+P1 (decision): with R = measured D4 - prediction and se_R its 20-block N jackknife (ana223.py), |R| <= 2 se_R in at
+   least 24 of the 27 cells (3 regions x 9 bins), and |R| <= 2 se_R for the all-d sum of each region. Expected: pass.
+   (Pass: the shortfall's departure from HL's 4-point law is the two windows' 2-point errors plus per-N noise.)
+P2: in bins 0-4 (d <= 0.02 N1), |R| <= 0.0015 in at least 14 of the 15 cells. Expected: pass.
+P3: the shortfall itself, D173 = B + D4, all d: predicted B + prediction with B forecast from exps 209/222 at
+   0.0258 / 0.0167 / 0.0090 -> D173 = +0.0147 (TOTAL), +0.0071 (LOW), +0.0075 (UP); measured within 2 se of D4
+   in each region. Expected: pass.

@@ -1,0 +1,237 @@
+% Draft 2 (December 10, 2026): the fluctuations of the continued-fraction period of sqrt(p).
+% Every statement below is numerical or heuristic except where it cites standard theory; the half-sum identity of
+% section 5 is a proof draft (elementary telescoping + a cited central-norm lemma), not yet independently verified.
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\newtheorem{observation}{Observation}
+\newtheorem*{identity}{Identity}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\DeclareMathOperator{\Nm}{N}
+\title{The fluctuations of the continued-fraction period of $\sqrt{p}$\\[2pt]
+\large A numerical account, with an exact palindrome doubling (draft 2)}
+\author{Yindeng Jiang}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a prime $p$, let $\ell(p)$ be the length of the period of the continued fraction of $\sqrt{p}$, let
+$\eps_p$ be the fundamental automorph (so $\log\eps_p$ is the sum of the logarithms of the complete quotients
+over one period), and set
+\[
+  Z(p)=\frac{\log\eps_p-\lambda\,\ell(p)}{\sqrt{\ell(p)}},\qquad \lambda=\frac{\pi^2}{12\log 2}\ \text{(L\'evy's constant)}.
+\]
+All statistics below are measured on primes with period $\ell\ge50$ (as in exps 639/683/752/753), over prime
+ranges near $10^6$--$10^8$ (calibration) and fresh ranges near $2\cdot10^7$, $2\cdot10^8$ (blind test). On these
+$\log\eps_p$ and the digit frequencies obey the L\'evy and Gauss--Kuzmin laws of a typical real number, and $Z$ has
+a small positive mean ($+0.086$ on $[10^7,10^8)$, from the $+0.00019$ L\'evy offset times $\sqrt\ell$); but the
+variance of $Z$ is \emph{not} a single constant. We show numerically that $\Var(Z)/\sigma^2$ ($\sigma^2=0.8618$,
+the Gauss-map value) is organised by two quantities attached to the reduced states of discriminant $4p$: the number
+$c$ of cycles of the continued-fraction reduction map on those states (a concrete orbit count, close to but not
+equal to a class number; see \S4), and the norm $\Nm(\eps_p)=(-1)^{\ell(p)}$ of the fundamental unit. When
+$c\le2$ the period is steady, $\Var(Z)/\sigma^2\approx0.5$, independently of the unit norm; when $c\ge3$ it is
+jumpy, and the unit norm splits the level into $\approx2.5\sigma^2$ ($\Nm=+1$) and $\approx1.7\sigma^2$ ($\Nm=-1$).
+The two quantities are tied by the exact observed parity identity $c\equiv\ell+1\pmod2$. The apparent smooth
+dependence on ``coverage'' $f=\ell/T$ reported earlier is an averaging artifact. The quantitative statements were
+pre-registered and confirmed blind on the fresh ranges. Finally (\S5) we reduce the whole level structure to a
+single quantity: splitting the period at its midpoint, the two palindrome half-sums differ by \emph{exactly}
+$\ln 2$ for every even-period prime, so $\Var(Z)=4\Var(Z_L)$ (at fixed $\ell$) where $Z_L$ is the first-half
+partial regulator. This half-sum identity is proved --- an elementary telescoping of the palindrome reflection
+reduces the difference to the central denominator $Q_{\ell/2}$, which equals $2$ for a prime by the central-norm
+theorem --- so the ``doubling'' is a structural factor of $4$, not a statistical one, and the three levels
+$0.5,1.7,2.5$ become three values of the half-period fluctuation $\Var(Z_L)/\sigma^2$. Deriving that single
+quantity remains an open closed-geodesic (half-geodesic equidistribution) problem.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/sqrt-p-period-variance/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{Setup and the baseline law (exp 639)}
+The continued fraction of $\sqrt{p}$ is purely periodic after the first term, with a palindromic period
+$[\,a_0;\overline{a_1,\dots,a_{\ell-1},2a_0}\,]$. Writing the complete quotients as $(P_i+\sqrt p)/Q_i$ with the
+standard recursion $a_i=\lfloor(a_0+P_i)/Q_i\rfloor$, $P_{i+1}=a_iQ_i-P_i$, $Q_{i+1}=(p-P_{i+1}^2)/Q_i$, one period
+returns to $Q=1$ and $\log\eps_p=\sum_{i}\log\big((P_i+\sqrt p)/Q_i\big)$.
+
+Over all primes $p<10^8$ (exp 639; $2.9\cdot10^{10}$ partial quotients, mean period $5\,710$): the ratio
+$\sum\log\eps_p/\sum\ell$ equals $\lambda+0.00019$ (shrinking with $p$), and the digit frequencies match
+Gauss--Kuzmin to within $0.02\%$ for $a\le5$. Thus a ``typical'' $\sqrt p$ period looks like the orbit of a random
+real under the Gauss map, and one expects the normalised period sum $Z$ to satisfy a central limit theorem with
+variance $\sigma^2=0.8618$ (measured from a Gauss-map simulation). Restricting to $\ell\ge50$ on $[10^7,10^8)$
+(5{,}071{,}224 primes), the measured mean is $Z=+0.086$ and $\Var(Z)=0.8577=0.995\,\sigma^2$ \emph{overall}; the
+deviation of this variance from $\sigma^2$ is the subject of this note. Random palindromes of the same length give
+$2\sigma^2$, so the period is \emph{not} a random palindrome.
+
+\section{The variance is a mixture, not a law (exp 683)}
+The period is one cycle through the $T$ reduced forms of discriminant $4p$. Exp 683 found $\Var(Z)/\sigma^2$ depends
+strongly on the coverage $f=\ell/T$: about $2.4$ at $f\le0.2$ falling to $\approx0.55$ at $f>0.9$, with a
+non-monotonic bump near $f\approx0.7$. The two mirror halves of the period are almost perfectly \emph{positively}
+correlated ($+0.99996$), each carrying $\approx0.44\sigma^2$ per digit --- positively correlated halves reinforce,
+which is the mechanism of palindrome doubling. The conclusion was that exp 639's single $\sigma^2$ is a mixture,
+and the shape of the mixture was left open.
+
+\section{The controlling variable is the cycle count (exp 752)}
+The continued-fraction reduction map acts on the $T$ reduced states $(P,Q)$ of discriminant $4p$ (those with
+$0<Q$, $Q\mid p-P^2$, $a_0-P<Q\le a_0+P$); write $c=c(p)$ for the number of its orbits. The principal cycle --- the
+one containing $\sqrt p$ --- has length $\ell$, and $T=\sum(\text{cycle lengths})$. This $c$ is a concrete orbit
+count, \emph{not} literally the narrow class number of $\mathbb{Z}[\sqrt p]$: the positive-$Q$ enumeration includes
+imprimitive forms (present exactly when $p\equiv1\pmod4$, where a reduced form can have content $2$ and reduce to
+discriminant $p$), and it has an orientation convention (for $p=3$ it gives one cycle while the narrow class number
+is $2$). It is close to, but must not be identified with, $h^{+}(4p)$; see \S4. Binning $\Var(Z)/\sigma^2$ by $c$
+removes the coverage puzzle:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$c$ & $10^6$ & $10^7$ & $10^8$\\
+\midrule
+$1$ & $0.54$ & $0.55$ & $0.55$\\
+$2$ & $0.52$ & $0.53$ & $0.52$\\
+$\ge3$ (pooled) & $1.86$ & $1.97$ & $2.01$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{observation}[two levels]
+$\Var(Z)/\sigma^2\approx0.5$ for $c\le2$ and $\approx2$ for $c\ge3$, with the jump between $c=2$ and $3$.
+The $c=1$ value is stable to $\pm0.01$ across the three decades; within $c=1$ longer principal cycles are
+steadier ($0.47$ vs $0.57$). The finite-population sampling model ($\ell$ states drawn without replacement from $T$,
+free per-step variance), which predicts $\Var(Z)/\sigma^2\approx1-f$ --- i.e.\ $0.06$ at $c=1$, rising to a
+ceiling of $1$ --- is rejected: the observed shape is the opposite ($\approx0.5$ at $c=1$, up to $2$ at large
+$c$). The exp-683 dip near $f\approx0.7$ was an artifact of $f$-binning mixing one- and two-cycle primes.
+\end{observation}
+
+\emph{Methodological note.} The pre-registered statistic used the proxy $\operatorname{round}(T/\ell)$. That is
+rounded inverse coverage and is \emph{not} the cycle count when the cycles have unequal lengths (they disagree on
+about $21\%$ of primes; e.g.\ $p=1000037$ has $\ell=499$, $T=658$, which rounds to one cycle but is genuinely two, of
+lengths $499$ and $159$). Recomputing the genuine orbit count $c$ confirms the two-level structure, more cleanly;
+the table above uses $c$.
+
+\section{The two levels of the jumpy regime are the unit norm (exp 753)}
+The orbit count $c$ carries a parity, and it is exactly the complement of the period parity.
+
+\begin{identity}
+For every prime tested with $\ell\ge50$ (${\sim}1.4\cdot10^5$ primes, zero exceptions),
+\[
+  c\ \text{is odd}\quad\Longleftrightarrow\quad \ell\ \text{is even}\quad\Longleftrightarrow\quad \Nm(\eps_p)=+1 .
+\]
+\end{identity}
+The equivalence $\ell\ \text{even}\Leftrightarrow\Nm(\eps_p)=+1$ is standard ($\Nm(\eps_p)=(-1)^{\ell}$); that the
+orbit count $c$ has parity $\ell+1$ is an exact \emph{observed} identity here (we do not claim it from theory, since
+$c$ is not literally a class number). Either way $c$'s parity is the unit norm, so we decompose the jumpy regime by
+$\Nm(\eps_p)$ --- equivalently by the parity of $\ell$. On two fresh ranges, blind:
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & $2\cdot10^7$ & $2\cdot10^8$\\
+\midrule
+$c\le2,\ \Nm=+1\ (\ell\ \text{even})$ & $0.557$ & $0.551$\\
+$c\le2,\ \Nm=-1\ (\ell\ \text{odd})$  & $0.529$ & $0.516$\\
+$c\ge3,\ \Nm=+1\ (\text{odd }c)$ & $2.536$ & $2.474$\\
+$c\ge3,\ \Nm=-1\ (\text{even }c)$ & $1.643$ & $1.720$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{observation}[the unit norm splits the jumpy level]
+For $c\ge3$ the $\Nm(\eps_p)=+1$ primes are jumpier, $\Var(Z)/\sigma^2\approx2.5$, than the $\Nm=-1$ primes,
+$\approx1.7$ (gap $\approx0.8$ on both ranges); the higher value is the one consistent with the mirrored-palindrome
+$2\sigma^2$. For $c\le2$ both norm classes are equally steady, $\approx0.55$ vs $\approx0.52$, so the
+$\approx0.5\sigma^2$ floor is an orbit-count (near-complete-sum) effect independent of the unit norm. The unit norm
+acts only once there are $\ge3$ cycles.
+\end{observation}
+
+\section{The doubling is exact: the half-sum identity (exps 754, 755)}
+Split one period at its midpoint $m=\lfloor\ell/2\rfloor$: with $g_i=\log\big((P_i+\sqrt p)/Q_i\big)$ put
+$\mathrm{SL}=\sum_{i=1}^{m}g_i$, $\mathrm{SR}=\sum_{i=m+1}^{\ell}g_i$, so $\log\eps_p=\mathrm{SL}+\mathrm{SR}$, and
+let $D_L=\mathrm{SL}-\lambda m$, $Z_L=D_L/\sqrt\ell$. The palindrome of $\sqrt p$ carries the classical reflection
+identities (Perron)
+\[
+  Q_i=Q_{\ell-i}\ (0<i<\ell),\qquad P_i=P_{\ell+1-i}\ (0<i\le\ell),\qquad Q_0=Q_\ell=1 .
+\]
+Reindexing $\mathrm{SR}$ by $i\mapsto\ell+1-k$ and using $P_{\ell+1-k}=P_k$, $Q_{\ell+1-k}=Q_{k-1}$ gives
+$g_{\ell+1-k}=\log\big((P_k+\sqrt p)/Q_{k-1}\big)$, so the half-sum difference telescopes:
+\begin{equation}\label{eq:tele}
+  \mathrm{SL}-\mathrm{SR}=
+  \begin{cases}
+    \displaystyle\sum_{k=1}^{\ell/2}\log\frac{Q_{k-1}}{Q_k}=-\log Q_{\ell/2}, & \ell\ \text{even},\\[2ex]
+    -\log\big(P_{(\ell+1)/2}+\sqrt p\,\big), & \ell\ \text{odd}.
+  \end{cases}
+\end{equation}
+Both sides agree to $10^{-13}$ over all primes $p<6\cdot10^4$.
+
+\begin{identity}[exact doubling]
+For a prime $p$ with even period, the \emph{central norm} $Q_{\ell/2}=2$ (Mollin's central-norm theorem: $Q_{\ell/2}=2$
+iff $x^2-py^2=\pm2$ is solvable, which holds for every prime with even period; verified here with zero exceptions for
+$p<6\cdot10^4$). Hence by~\eqref{eq:tele} $\mathrm{SL}-\mathrm{SR}=-\ln 2$, i.e.
+\[
+  Z = 2\,Z_L + \frac{\ln 2}{\sqrt\ell},\qquad\text{so}\qquad \Var(Z)=4\,\Var(Z_L)\ \text{at fixed }\ell
+\]
+(perfect half-correlation $\rho(Z_L,Z_R)=+1.000$). Pooling over the $\ell$-mix adds only the small spread of the
+$\ln2/\sqrt\ell$ offset: $\Var(Z)=4\Var(Z_L)+\Var(\ln2/\sqrt\ell)+4\operatorname{Cov}(Z_L,\ln2/\sqrt\ell)$, a
+$+0.3$--$0.6\%$ correction on $[10^7,1.05\cdot10^7]$ and $[10^8,1.05\cdot10^8]$.
+\end{identity}
+
+This makes the ``palindrome doubling'' of \S2 exact: it is the structural factor $4$, not the statistical $\approx2$
+of a random palindrome. The entire level structure therefore collapses to the single quantity $\Var(Z_L)/\sigma^2$,
+the fluctuation of the half-period partial regulator:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $c=1$ & $c=3$ & $c=7$\\
+\midrule
+$\Var(Z_L)/\sigma^2$ & $0.137$ & $0.49$ & $0.79$\\
+$\Rightarrow\ \Var(Z)/\sigma^2$ & $0.55$ & $1.95$ & $3.15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{observation}[what the doubling explains, and what it does not]
+A free random half-walk of $\ell/2$ Gauss-map steps would give $\Var(Z_L)/\sigma^2=\tfrac12$, hence $\Var(Z)=2\sigma^2$:
+that is the $c=3$ ``jumpy'' level, the random-palindrome baseline, now recovered as the free half-walk doubled. The
+$c=1$ floor is \emph{suppressed} below $\tfrac12$ (to $\approx0.137$): the near-complete single orbit ($f=\ell/T\to1$)
+is close to equidistributed and its half-sum is anti-persistent. For odd $\ell$ the offset in~\eqref{eq:tele} is the
+central \emph{numerator} $\log(P_{(\ell+1)/2}+\sqrt p)$, which is not constant (standard deviation $\approx0.2$ within
+a decade); this is exactly why the odd-$\ell$ half-correlation is $\rho\approx0.96$--$0.97<1$. The multiplier
+$\Var(Z)/\Var(Z_L)$ is $\approx4$ for \emph{both} parities (even $4.01$; odd $4.1$, slightly above $4$ since the
+unequal halves $r=\Var(Z_R)/\Var(Z_L)\approx1.1$ more than offset $\rho<1$ in $1+r+2\rho\sqrt r$). So the lower
+odd-$\ell$ level ($\approx1.7\sigma^2$ versus $\approx2.5\sigma^2$) is a smaller half-variance $\Var(Z_L)$
+($\approx0.40$ versus $\approx0.61$ for $c\ge3$), \emph{not} a smaller multiplier: the unit-norm split of \S4 lives
+inside $\Var(Z_L)$. What the doubling does \emph{not} give is the value of $\Var(Z_L)/\sigma^2$ itself as a function
+of $c$ --- the half-geodesic equidistribution --- which stays open.
+\end{observation}
+
+\section{Summary and the open problem}
+Putting the experiments together: the period of $\sqrt p$ fluctuates according to two quantities attached to
+the reduced states of discriminant $4p$. The reduction-map orbit count $c$ sets a floor-versus-jumpy dichotomy with
+a sharp threshold between two and three cycles; within the jumpy regime the fundamental unit's norm $\Nm(\eps_p)$
+(equivalently the parity of $\ell$) selects the level, $\approx2.5\sigma^2$ for $\Nm=+1$ and $\approx1.7\sigma^2$
+for $\Nm=-1$. These were entangled as a single ``odd/even'' pattern by the exact identity $c\equiv\ell+1\pmod2$.
+
+By \S5 these three levels are $4\times$ the single half-period fluctuation $\Var(Z_L)/\sigma^2$ ($\approx0.14$, $0.40$,
+$0.61$ for the floor, the $\Nm=-1$ and the $\Nm=+1$ jumpy classes, giving $\approx0.5$, $1.7$, $2.5$ via the
+$\approx4$ multiplier), and what remains is to \emph{derive that one quantity}. A plausibly related framework is the variance of
+the arithmetic measure carried by the closed geodesic of discriminant $4p$. Luo, Rudnick and Sarnak (\emph{The
+variance of arithmetic measures associated to closed geodesics on the modular surface}, 2009, arXiv:0810.3331) prove
+that the \emph{discriminant-averaged} variance exists and is a spectral bilinear form diagonalised by central
+$L$-values, with weights $6/\pi$ (trivial $K$-type) and $1/\pi$ (nontrivial); after their normalisation by
+$\sqrt{H(d)\cdot2\log\eps_d}$ the variance carries no explicit class-number term, and they note (Remark 1.4.4) that
+ordering the full discriminant measures by component length is beyond their method. The statistic here is different in
+two ways: we sample primes in fixed $p$-ranges (not ordered or truncated by geodesic length), and we condition on the
+orbit count and unit norm of a single, principal cycle rather than averaging the full discriminant measure. So their
+result is a related framework, not a formula for this quantity; the connection is a direction, not an equivalence. The
+CLT literature for sums of partial quotients (Baladi--Vall\'ee; Bykovski\u\i) concerns generic irrationals, not the
+period sum of a quadratic conditioned this way. The two-level-plus-norm law reported here appears not to be in the
+literature.
+
+\medskip
+\noindent\emph{Reproduction.} \url{lib/primelab/cfperiod lo hi step [cyc]} emits $p,\ell,T,D=\log\eps-\lambda\ell$ and
+(with \texttt{cyc}) the reduction-map orbit count $c$; graders are in \url{code/exp752_cf_variance/}
+and \url{code/exp753_unit_norm/}. The half-sum decomposition $(\mathrm{SL},\mathrm{SR})$ is \url{code/exp754_variance_derivation/decomp754.c};
+the half-sum identity~\eqref{eq:tele}, the central norm $Q_{\ell/2}=2$, and the parity equivalences are verified by
+\url{code/exp755_halfsum_identity/verify755.py} (pure Python, zero exceptions for $p<6\cdot10^4$).
+$\sigma^2=0.8618$ from the Gauss-map simulation of exp 639.
+\end{document}

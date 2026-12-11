@@ -1,0 +1,7 @@
+post hoc (not pre-registered): fit V = V_inf + a/L + b/L^2
+z=0.5, theta=0.2  V_inf = 0.1898 +- 0.0038  (V* = 0.1834; diff +1.7 sigma; chi2 5.8 on 2)
+z=0.5, theta=0.3  V_inf = 0.1166 +- 0.0114  (V* = 0.1162; diff +0.0 sigma; chi2 2.0 on 2)
+z=1j, theta=0.2  V_inf = 0.9429 +- 0.0146  (V* = 0.9271; diff +1.1 sigma; chi2 1.9 on 2)
+z=1j, theta=0.3  V_inf = 0.7768 +- 0.0596  (V* = 0.8379; diff -1.0 sigma; chi2 0.1 on 2)
+z=(0.5+0.5j), theta=0.2  V_inf = 0.3345 +- 0.0058  (V* = 0.3352; diff -0.1 sigma; chi2 5.0 on 2)
+z=(0.5+0.5j), theta=0.3  V_inf = 0.2179 +- 0.0155  (V* = 0.2182; diff -0.0 sigma; chi2 3.4 on 2)

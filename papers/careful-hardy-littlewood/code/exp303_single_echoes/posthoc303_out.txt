@@ -1,0 +1,3 @@
+registered V = N + 2P:      Z0 = 2.924, Z = 2.828, T = 144.7
+corrected  V = N + 2P - D^2: Z0 = 3.221, Z = 3.197, T = 152.6 on 160 (99% range [121.3, 204.5]); without the echo mean: T = 162.8
+corr over even cells with V': +0.326

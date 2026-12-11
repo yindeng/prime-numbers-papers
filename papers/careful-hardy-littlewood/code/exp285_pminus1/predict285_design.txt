@@ -1,0 +1,2 @@
+A: plain=23941102.9 model=23260689.1 (-2.842%) primes-ratio=23262944.4 (-2.833%) no-model-buckets carry 0.0
+B: plain=35025678.2 model=34661917.3 (-1.039%) primes-ratio=34663151.3 (-1.035%) no-model-buckets carry 0.8

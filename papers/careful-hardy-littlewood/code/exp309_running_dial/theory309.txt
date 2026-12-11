@@ -1,0 +1,18 @@
+# primelab commit 2fe7c4d15fd1b14a3c15dd528cfa1d0731dcc43c
+# c=0.5 y0=1000  R_A=0.890047-0.652696j (tail 0.00015-0.02413j)  R_B=0.564906-0.987278j (tail 0.00603-0.21952j)  z=-0.877583-0.479426j
+PRED sched=A X=100000000 mean_re=+1.717679e-04 mean_im=+2.342311e-04 abs=2.904625e-04 arg=+0.9381
+PRED sched=B X=100000000 mean_re=+7.991777e-04 mean_im=+5.434988e-04 abs=9.664761e-04 arg=+0.5972
+PRED sched=D X=100000000 mean_re=-2.677830e-03 mean_im=+1.764306e-03 abs=3.206798e-03 arg=+2.5590
+PRED sched=E X=100000000 mean_re=+1.423796e-03 mean_im=+4.748771e-03 abs=4.957622e-03 arg=+1.2795
+PRED sched=A X=1000000000 mean_re=+1.206381e-04 mean_im=+1.645080e-04 abs=2.040011e-04 arg=+0.9381
+PRED sched=B X=1000000000 mean_re=+5.969193e-04 mean_im=+4.021043e-04 abs=7.197225e-04 arg=+0.5928
+PRED sched=D X=1000000000 mean_re=-1.909770e-03 mean_im=+1.722155e-03 abs=2.571583e-03 arg=+2.4078
+PRED sched=E X=1000000000 mean_re=+1.415249e-03 mean_im=+3.567206e-03 abs=3.837693e-03 arg=+1.1931
+PRED sched=A X=10000000000 mean_re=+8.794519e-05 mean_im=+1.199263e-04 abs=1.487168e-04 arg=+0.9381
+PRED sched=B X=10000000000 mean_re=+4.597221e-04 mean_im=+3.071914e-04 abs=5.529114e-04 arg=+0.5891
+PRED sched=D X=10000000000 mean_re=-1.389626e-03 mean_im=+1.591250e-03 abs=2.112613e-03 arg=+2.2887
+PRED sched=E X=10000000000 mean_re=+1.336686e-03 mean_im=+2.758954e-03 abs=3.065706e-03 arg=+1.1196
+PRED sched=A X=100000000000 mean_re=+6.607452e-05 mean_im=+9.010244e-05 abs=1.117331e-04 arg=+0.9381
+PRED sched=B X=100000000000 mean_re=+3.629522e-04 mean_im=+2.408429e-04 abs=4.355911e-04 arg=+0.5859
+PRED sched=D X=100000000000 mean_re=-1.027802e-03 mean_im=+1.438730e-03 abs=1.768140e-03 arg=+2.1911
+PRED sched=E X=100000000000 mean_re=+1.235988e-03 mean_im=+2.184200e-03 abs=2.509660e-03 arg=+1.0558

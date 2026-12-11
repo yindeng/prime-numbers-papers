@@ -1,0 +1,34 @@
+# cls701 on dump701.txt: Z = l * share of p(n) = 0 mod l; '2,3 split' = classes of the primes above 2 and 3 are l-th powers
+l= 5 e=-1 l||h, 2,3 split  count     5040 zeros     5040 Z 5.0000 se 0.0000
+l= 5 e=-1 l||h, other      count   138510 zeros    27747 Z 1.0016 se 0.0054
+l= 5 e=-1 l^2|h            count    37338 zeros     8725 Z 1.1684 se 0.0109
+l= 5 e=-1 l!|h             count   579006 zeros   116101 Z 1.0026 se 0.0026
+l= 5 e=+1 l||h, 2,3 split  count     5122 zeros      996 Z 0.9723 se 0.0277
+l= 5 e=+1 l||h, other      count   137638 zeros    27669 Z 1.0051 se 0.0054
+l= 5 e=+1 l^2|h            count    37526 zeros     7540 Z 1.0046 se 0.0103
+l= 5 e=+1 l!|h             count   579637 zeros   115894 Z 0.9997 se 0.0026
+l= 7 e=-1 l||h, 2,3 split  count     1836 zeros     1836 Z 7.0000 se 0.0000
+l= 7 e=-1 l||h, other      count   108721 zeros    15562 Z 1.0020 se 0.0074
+l= 7 e=-1 l^2|h            count    18802 zeros     2931 Z 1.0912 se 0.0185
+l= 7 e=-1 l!|h             count   668537 zeros    95963 Z 1.0048 se 0.0030
+l= 7 e=+1 l||h, 2,3 split  count     1960 zeros      288 Z 1.0286 se 0.0560
+l= 7 e=+1 l||h, other      count   108868 zeros    15481 Z 0.9954 se 0.0074
+l= 7 e=+1 l^2|h            count    18754 zeros     2736 Z 1.0212 se 0.0180
+l= 7 e=+1 l!|h             count   668318 zeros    95466 Z 0.9999 se 0.0030
+l=11 e=-1 l||h, 2,3 split  count      450 zeros       37 Z 0.9044 se 0.1424
+l=11 e=-1 l||h, other      count    75194 zeros     6673 Z 0.9762 se 0.0114
+l=11 e=-1 l^2|h            count     7449 zeros      679 Z 1.0027 se 0.0367
+l=11 e=-1 l!|h             count   752804 zeros    68407 Z 0.9996 se 0.0036
+l=11 e=+1 l||h, 2,3 split  count      470 zeros       40 Z 0.9362 se 0.1416
+l=11 e=+1 l||h, other      count    74921 zeros     6693 Z 0.9827 se 0.0115
+l=11 e=+1 l^2|h            count     7513 zeros      704 Z 1.0307 se 0.0370
+l=11 e=+1 l!|h             count   752999 zeros    68423 Z 0.9995 se 0.0036
+l=13 e=-1 l||h, 2,3 split  count      247 zeros      247 Z 13.0000 se 0.0000
+l=13 e=-1 l||h, other      count    64244 zeros     4888 Z 0.9891 se 0.0136
+l=13 e=-1 l^2|h            count     5353 zeros      423 Z 1.0273 se 0.0479
+l=13 e=-1 l!|h             count   776897 zeros    60072 Z 1.0052 se 0.0039
+l=13 e=+1 l||h, 2,3 split  count      273 zeros       22 Z 1.0476 se 0.2142
+l=13 e=+1 l||h, other      count    64267 zeros     4944 Z 1.0001 se 0.0137
+l=13 e=+1 l^2|h            count     5274 zeros      368 Z 0.9071 se 0.0456
+l=13 e=+1 l!|h             count   776970 zeros    59608 Z 0.9973 se 0.0039
+# exceptions (l = 5, 7, 13, e = -1, 2,3 split, p(n) != 0): 0

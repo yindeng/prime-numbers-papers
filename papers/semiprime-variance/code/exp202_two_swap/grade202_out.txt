@@ -1,0 +1,25 @@
+# primelab commit 3ef77d9f6087632d381eab1599942362e3f71333
+P1 (k = 4: identity (I) for r = 0..4; zero order of P_{r,4} at alpha = r exactly (4-r)^2 + r^2): pass  r=0: PASS, order 16 (>= 16), r=1: PASS, order 10 (>= 10), r=2: PASS, order 8 (>= 8), r=3: PASS, order 10 (>= 10), r=4: PASS, order 16 (>= 16)
+
+P2 (real z: |(1 - E1) - V*| <= 2 err + 1e-4, theta in {0.55 .. 0.9}):
+  z = 0.5: 0.55: 7.13e-08 <= 1.09e-04 ok; 0.6: 3.51e-08 <= 1.08e-04 ok; 0.65: 3.12e-08 <= 1.06e-04 ok; 0.7: 1.67e-07 <= 1.04e-04 ok; 0.8: 1.27e-06 <= 1.05e-04 ok; 0.9: 1.54e-05 <= 1.29e-04 ok
+  z = 0.75: 0.55: 1.27e-08 <= 1.07e-04 ok; 0.6: 3.92e-08 <= 1.06e-04 ok; 0.65: 8.05e-08 <= 1.05e-04 ok; 0.7: 1.52e-07 <= 1.05e-04 ok; 0.8: 6.03e-07 <= 1.11e-04 ok; 0.9: 4.71e-06 <= 1.80e-04 ok
+  z = 1.25: 0.55: 1.24e-07 <= 1.05e-04 ok; 0.6: 3.69e-08 <= 1.05e-04 ok; 0.65: 5.51e-08 <= 1.06e-04 ok; 0.7: 1.89e-07 <= 1.09e-04 ok; 0.8: 9.65e-07 <= 1.22e-04 ok; 0.9: 8.42e-06 <= 1.65e-04 ok
+  z = 1.5: 0.55: 1.76e-07 <= 1.12e-04 ok; 0.6: 3.11e-07 <= 1.13e-04 ok; 0.65: 7.43e-07 <= 1.16e-04 ok; 0.7: 1.23e-06 <= 1.14e-04 ok; 0.8: 3.05e-06 <= 1.30e-04 ok; 0.9: 1.48e-05 <= 4.43e-04 ok
+  -> pass
+
+P3 (integer k: extrapolated E1, E2 within 2 err + 1e-4 of the exact polynomials):
+  k = 2: 0.3: E1 7.6e-06/1.5e-04, E2 2.4e-15/1.0e-04 ok; 0.4: E1 7.9e-06/4.0e-04, E2 2.4e-15/1.0e-04 ok; 0.5: E1 1.8e-05/1.9e-04, E2 2.4e-15/1.0e-04 ok; 0.55: E1 1.7e-06/1.2e-04, E2 1.7e-06/1.2e-04 ok; 0.6: E1 1.5e-06/1.1e-04, E2 1.5e-06/1.1e-04 ok; 0.65: E1 2.5e-06/2.2e-04, E2 2.5e-06/2.2e-04 ok; 0.7: E1 1.2e-05/4.6e-04, E2 1.2e-05/4.6e-04 ok; 0.8: E1 5.6e-05/1.5e-03, E2 5.6e-05/1.5e-03 ok; 0.9: E1 1.4e-04/3.6e-03, E2 1.4e-04/3.6e-03 ok
+  k = 3: 0.3: E1 2.2e-04/2.2e-03, E2 3.1e-15/1.0e-04 ok; 0.4: E1 8.5e-06/2.1e-04, E2 3.1e-15/1.0e-04 ok; 0.5: E1 7.0e-06/5.4e-04, E2 3.1e-15/1.0e-04 ok; 0.55: E1 4.7e-06/3.7e-04, E2 1.3e-05/2.1e-04 ok; 0.6: E1 1.0e-05/1.5e-04, E2 1.3e-05/1.7e-04 ok; 0.65: E1 9.8e-05/1.5e-03, E2 9.8e-05/1.5e-03 ok; 0.7: E1 2.9e-04/3.9e-03, E2 2.9e-04/3.9e-03 ok; 0.8: E1 8.4e-05/5.4e-03, E2 8.2e-05/5.4e-03 ok; 0.9: E1 4.2e-04/1.9e-03, E2 8.9e-05/1.0e-03 ok
+  -> pass
+
+P4 (log-log slope of E2 vs (2 theta - 1) on [0.55, 0.7] within 0.15 of (z-2)^2 + 3; z = 3: of the exact local slope 3.461):
+  z = 0.5: slope 5.343 vs 5.250 ok
+  z = 0.75: slope 4.524 vs 4.562 ok
+  z = 1.25: slope 3.531 vs 3.562 ok
+  z = 1.5: slope 3.246 vs 3.250 ok
+  z = 2: slope 2.999 vs 3.000 ok
+  z = 3: slope 3.455 vs 3.461 ok
+  -> pass
+
+Decision: P1 pass, P2 pass -> "r swaps = r large Thoma coordinates" exact for k <= 4; V* is the first Bonferroni term for all theta; T_2 = E[binom(N, 2)] is the two-swap term for real z (by continuation)

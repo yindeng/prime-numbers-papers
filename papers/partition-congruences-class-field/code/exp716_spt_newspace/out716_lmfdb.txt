@@ -1,0 +1,65 @@
+l=79 d=3 forms=[('474.2.a.e', 3)]
+l=79 Q=5 lmfdb_charpoly [1, 3, 78, 77]
+l=79 Q=7 lmfdb_charpoly [1, 0, 75, 78]
+l=79 Q=11 lmfdb_charpoly n/a
+l=79 Q=13 lmfdb_charpoly n/a
+l=83 d=4 forms=[('498.2.a.g', 4)]
+l=83 Q=5 lmfdb_charpoly [1, 2, 75, 72, 14]
+l=83 Q=7 lmfdb_charpoly n/a
+l=83 Q=11 lmfdb_charpoly n/a
+l=83 Q=13 lmfdb_charpoly n/a
+l=89 d=4 forms=[('534.2.a.f', 4)]
+l=89 Q=5 lmfdb_charpoly [1, 1, 76, 73, 85]
+l=89 Q=7 lmfdb_charpoly n/a
+l=89 Q=11 lmfdb_charpoly n/a
+l=89 Q=13 lmfdb_charpoly n/a
+l=97 d=3 forms=[('582.2.a.d', 1), ('582.2.a.h', 2)]
+l=97 Q=5 lmfdb_charpoly [1, 2, 93, 89]
+l=97 Q=7 lmfdb_charpoly [1, 0, 0, 0]
+l=97 Q=11 lmfdb_charpoly [1, 93, 0, 0]
+l=97 Q=13 lmfdb_charpoly [1, 0, 89, 8]
+l=101 d=3 forms=[('606.2.a.f', 1), ('606.2.a.j', 2)]
+l=101 Q=5 lmfdb_charpoly [1, 1, 95, 95]
+l=101 Q=7 lmfdb_charpoly [1, 4, 98, 83]
+l=101 Q=11 lmfdb_charpoly [1, 2, 91, 4]
+l=101 Q=13 lmfdb_charpoly [1, 97, 95, 24]
+l=103 d=3 forms=[('618.2.a.g', 1), ('618.2.a.j', 2)]
+l=103 Q=5 lmfdb_charpoly [1, 3, 101, 97]
+l=103 Q=7 lmfdb_charpoly [1, 2, 97, 99]
+l=103 Q=11 lmfdb_charpoly [1, 0, 98, 101]
+l=103 Q=13 lmfdb_charpoly [1, 1, 77, 42]
+l=107 d=5 forms=[('642.2.a.h', 5)]
+l=107 Q=5 lmfdb_charpoly n/a
+l=107 Q=7 lmfdb_charpoly n/a
+l=107 Q=11 lmfdb_charpoly n/a
+l=107 Q=13 lmfdb_charpoly n/a
+l=109 d=4 forms=[('654.2.a.e', 4)]
+l=109 Q=5 lmfdb_charpoly [1, 2, 104, 98, 106]
+l=109 Q=7 lmfdb_charpoly n/a
+l=109 Q=11 lmfdb_charpoly n/a
+l=109 Q=13 lmfdb_charpoly n/a
+l=113 d=5 forms=[('678.2.a.d', 1), ('678.2.a.e', 1), ('678.2.a.f', 1), ('678.2.a.i', 2)]
+l=113 Q=5 lmfdb_charpoly [1, 1, 99, 85, 8, 32]
+l=113 Q=7 lmfdb_charpoly [1, 6, 107, 42, 53, 0]
+l=113 Q=11 lmfdb_charpoly [1, 110, 82, 110, 96, 36]
+l=113 Q=13 lmfdb_charpoly [1, 1, 81, 90, 18, 1]
+l=127 d=4 forms=[('762.2.a.f', 1), ('762.2.a.g', 1), ('762.2.a.j', 2)]
+l=127 Q=5 lmfdb_charpoly [1, 4, 0, 122, 0]
+l=127 Q=7 lmfdb_charpoly [1, 3, 117, 124, 9]
+l=127 Q=11 lmfdb_charpoly [1, 0, 107, 102, 0]
+l=127 Q=13 lmfdb_charpoly [1, 126, 114, 22, 0]
+l=131 d=5 forms=[('786.2.a.m', 1), ('786.2.a.p', 4)]
+l=131 Q=5 lmfdb_charpoly [1, 1, 117, 113, 12, 16]
+l=131 Q=7 lmfdb_charpoly n/a
+l=131 Q=11 lmfdb_charpoly n/a
+l=131 Q=13 lmfdb_charpoly n/a
+l=137 d=6 forms=[('822.2.a.e', 1), ('822.2.a.f', 1), ('822.2.a.l', 4)]
+l=137 Q=5 lmfdb_charpoly [1, 1, 118, 110, 68, 72, 65]
+l=137 Q=7 lmfdb_charpoly n/a
+l=137 Q=11 lmfdb_charpoly n/a
+l=137 Q=13 lmfdb_charpoly n/a
+l=139 d=5 forms=[('834.2.a.j', 2), ('834.2.a.l', 3)]
+l=139 Q=5 lmfdb_charpoly [1, 5, 135, 103, 111, 135]
+l=139 Q=7 lmfdb_charpoly [1, 138, 127, 6, 24, 123]
+l=139 Q=11 lmfdb_charpoly n/a
+l=139 Q=13 lmfdb_charpoly n/a

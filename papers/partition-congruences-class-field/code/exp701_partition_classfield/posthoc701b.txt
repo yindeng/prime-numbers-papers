@@ -1,0 +1,14 @@
+# l^2 | h, e = -1: r = l-rank, forced = (s < r), s = rank of the image of the classes above 2, 3 in S/S^l
+l= 5 rank 1 forced True : count   1233 zero share 1.000
+l= 5 rank 1 forced False: count  34587 zero share 0.201
+l= 5 rank 2 forced True : count    333 zero share 1.000
+l= 5 rank 2 forced False: count   1185 zero share 0.178
+l= 7 rank 1 forced True : count    293 zero share 1.000
+l= 7 rank 1 forced False: count  18143 zero share 0.140
+l= 7 rank 2 forced True : count     55 zero share 1.000
+l= 7 rank 2 forced False: count    311 zero share 0.132
+l=13 rank 1 forced True : count     10 zero share 1.000
+l=13 rank 1 forced False: count   5304 zero share 0.077
+l=13 rank 2 forced True : count      2 zero share 1.000
+l=13 rank 2 forced False: count     37 zero share 0.108
+# exceptions (forced, p(n) != 0): 0 []

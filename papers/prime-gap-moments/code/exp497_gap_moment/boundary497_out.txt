@@ -1,0 +1,10 @@
+A=1e+09 gaps=19 sum=642 max=64 recorded c_V=-1.9854 shift=-7.91e-06
+A=1e+10 gaps=19 sum=946 max=114 recorded c_V=-1.9740 shift=-2.25e-07
+A=1e+11 gaps=19 sum=800 max=78 recorded c_V=-1.9737 shift=-2.10e-07
+A=1e+12 gaps=19 sum=860 max=130 recorded c_V=-1.9676 shift=-1.76e-07
+A=1e+13 gaps=19 sum=876 max=130 recorded c_V=-1.9608 shift=-2.13e-07
+A=1e+14 gaps=19 sum=798 max=118 recorded c_V=-1.9569 shift=-7.82e-08
+A=1e+15 gaps=19 sum=1130 max=120 recorded c_V=-1.9516 shift=-3.96e-07
+A=1e+16 gaps=19 sum=1016 max=134 recorded c_V=-1.9459 shift=-5.96e-07
+A=1e+17 gaps=19 sum=1416 max=216 recorded c_V=-1.9418 shift=+6.34e-07
+A=1e+18 gaps=19 sum=1386 max=168 recorded c_V=-1.9404 shift=-2.09e-07

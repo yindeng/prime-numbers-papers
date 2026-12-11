@@ -1,0 +1,70 @@
+Gap-length distributions of consecutive pairs (chi-square homogeneity, conditional on totals)
+x = 1e+10
+  q= 3  P1 mirror: chi2/dof =      42.7/   46 = 0.928  p = 0.613  | P3 control: n/a (one HL orbit per gap class)
+  q= 4  P1 mirror: chi2/dof =      56.6/   67 = 0.845  p = 0.814  | P2 full HL group:     114.0/  134 = 0.851  p = 0.894
+  q= 5  P1 mirror: chi2/dof =     148.4/  150 = 0.990  p = 0.521  | P3 control (different HL orbits, same d):    596370.4/  128 = 4659.1  p = 0
+  q= 7  P1 mirror: chi2/dof =     248.6/  254 = 0.979  p = 0.583  | P3 control (different HL orbits, same d):    905715.3/  240 = 3773.8  p = 0
+  q= 8  P1 mirror: chi2/dof =     160.0/  188 = 0.851  p = 0.932  | P2 full HL group:     330.3/  375 = 0.881  p = 0.953
+  q= 9  P1 mirror: chi2/dof =     189.2/  198 = 0.956  p = 0.66  | P2 full HL group:     336.0/  360 = 0.933  p = 0.813
+  q=11  P1 mirror: chi2/dof =     461.4/  442 = 1.044  p = 0.253  | P3 control (different HL orbits, same d):    695158.8/  440 = 1579.9  p = 0
+  q=12  P1 mirror: chi2/dof =     113.4/  128 = 0.886  p = 0.818  | P2 full HL group:     181.0/  211 = 0.858  p = 0.934
+  q=15  P1 mirror: chi2/dof =     212.4/  204 = 1.041  p = 0.329  | P3 control (different HL orbits, same d):     40104.1/  158 = 253.8  p = 0
+  q=24  P1 mirror: chi2/dof =     225.6/  259 = 0.871  p = 0.934  | P2 full HL group:     428.7/  484 = 0.886  p = 0.966
+x = 1e+11
+  q= 3  P1 mirror: chi2/dof =      51.8/   59 = 0.878  p = 0.735  | P3 control: n/a (one HL orbit per gap class)
+  q= 4  P1 mirror: chi2/dof =      61.6/   86 = 0.716  p = 0.978  | P2 full HL group:     147.2/  172 = 0.856  p = 0.915
+  q= 5  P1 mirror: chi2/dof =     193.2/  195 = 0.991  p = 0.524  | P3 control (different HL orbits, same d):   4270047.4/  164 = 26036.9  p = 0
+  q= 7  P1 mirror: chi2/dof =     319.3/  333 = 0.959  p = 0.696  | P3 control (different HL orbits, same d):   6814201.4/  314 = 21701.3  p = 0
+  q= 8  P1 mirror: chi2/dof =     238.0/  242 = 0.983  p = 0.561  | P2 full HL group:     467.9/  486 = 0.963  p = 0.714
+  q= 9  P1 mirror: chi2/dof =     253.2/  261 = 0.970  p = 0.624  | P2 full HL group:     423.7/  470 = 0.902  p = 0.938
+  q=11  P1 mirror: chi2/dof =     580.1/  594 = 0.977  p = 0.65  | P3 control (different HL orbits, same d):   5452811.4/  584 = 9337.0  p = 0
+  q=12  P1 mirror: chi2/dof =     131.2/  165 = 0.795  p = 0.975  | P2 full HL group:     238.6/  275 = 0.868  p = 0.945
+  q=15  P1 mirror: chi2/dof =     261.8/  272 = 0.963  p = 0.66  | P3 control (different HL orbits, same d):    341237.4/  210 = 1624.9  p = 0
+  q=24  P1 mirror: chi2/dof =     336.7/  346 = 0.973  p = 0.63  | P2 full HL group:     629.1/  643 = 0.978  p = 0.645
+x = 1e+12
+  q= 3  P1 mirror: chi2/dof =      59.8/   72 = 0.831  p = 0.846  | P3 control: n/a (one HL orbit per gap class)
+  q= 4  P1 mirror: chi2/dof =      88.1/  107 = 0.823  p = 0.909  | P2 full HL group:     179.6/  215 = 0.835  p = 0.962
+  q= 5  P1 mirror: chi2/dof =     275.6/  245 = 1.125  p = 0.087  | P3 control (different HL orbits, same d):  31510884.3/  207 = 152226.5  p = 0
+  q= 7  P1 mirror: chi2/dof =     432.7/  424 = 1.020  p = 0.375  | P3 control (different HL orbits, same d):  52491569.1/  396 = 132554.5  p = 0
+  q= 8  P1 mirror: chi2/dof =     296.5/  307 = 0.966  p = 0.655  | P2 full HL group:     605.5/  615 = 0.985  p = 0.6
+  q= 9  P1 mirror: chi2/dof =     299.2/  331 = 0.904  p = 0.894  | P2 full HL group:     549.5/  596 = 0.922  p = 0.914
+  q=11  P1 mirror: chi2/dof =     773.8/  762 = 1.015  p = 0.375  | P3 control (different HL orbits, same d):  43209106.0/  744 = 58076.8  p = 0
+  q=12  P1 mirror: chi2/dof =     178.8/  206 = 0.868  p = 0.914  | P2 full HL group:     330.3/  344 = 0.960  p = 0.692
+  q=15  P1 mirror: chi2/dof =     358.6/  353 = 1.016  p = 0.408  | P3 control (different HL orbits, same d):   2914620.6/  270 = 10794.9  p = 0
+  q=24  P1 mirror: chi2/dof =     443.1/  446 = 0.994  p = 0.53  | P2 full HL group:     837.3/  832 = 1.006  p = 0.442
+
+Consecutive triples (a,b,c) with gaps g1, g2.  Stats: N=0 S1=1 S2=2 Q1=3 Q2=4 P=5 PP=6
+x = 1e+10
+  q= 3  P4a mirror (count, g1<->g2 crossed, g1*g2):    16 z's, max|z| = 1.77, rms = 0.71
+  q= 4  P4a mirror (count, g1<->g2 crossed, g1*g2):    16 z's, max|z| = 1.45, rms = 0.81  | P4b translation (g1, g2, g1*g2):   12 z's, max|z| = 1.77, rms = 0.84
+  q= 5  P4a mirror (count, g1<->g2 crossed, g1*g2):   128 z's, max|z| = 3.04, rms = 0.89
+  q= 7  P4a mirror (count, g1<->g2 crossed, g1*g2):   432 z's, max|z| = 3.55, rms = 0.98
+  q= 8  P4a mirror (count, g1<->g2 crossed, g1*g2):   128 z's, max|z| = 2.63, rms = 0.96  | P4b translation (g1, g2, g1*g2):  288 z's, max|z| = 2.52, rms = 0.95
+  q= 9  P4a mirror (count, g1<->g2 crossed, g1*g2):   432 z's, max|z| = 3.98, rms = 0.95  | P4b translation (g1, g2, g1*g2):  648 z's, max|z| = 4.03, rms = 0.94
+  q=11  P4a mirror (count, g1<->g2 crossed, g1*g2):  2000 z's, max|z| = 3.40, rms = 0.98
+  q=12  P4a mirror (count, g1<->g2 crossed, g1*g2):   128 z's, max|z| = 2.71, rms = 0.99  | P4b translation (g1, g2, g1*g2):   96 z's, max|z| = 2.79, rms = 0.95
+x = 1e+11
+  q= 3  P4a mirror (count, g1<->g2 crossed, g1*g2):    16 z's, max|z| = 1.59, rms = 0.86
+  q= 4  P4a mirror (count, g1<->g2 crossed, g1*g2):    16 z's, max|z| = 1.42, rms = 0.82  | P4b translation (g1, g2, g1*g2):   12 z's, max|z| = 1.71, rms = 0.91
+  q= 5  P4a mirror (count, g1<->g2 crossed, g1*g2):   128 z's, max|z| = 2.34, rms = 0.83
+  q= 7  P4a mirror (count, g1<->g2 crossed, g1*g2):   432 z's, max|z| = 2.85, rms = 0.96
+  q= 8  P4a mirror (count, g1<->g2 crossed, g1*g2):   128 z's, max|z| = 2.33, rms = 0.93  | P4b translation (g1, g2, g1*g2):  288 z's, max|z| = 2.94, rms = 0.95
+  q= 9  P4a mirror (count, g1<->g2 crossed, g1*g2):   432 z's, max|z| = 3.31, rms = 1.00  | P4b translation (g1, g2, g1*g2):  648 z's, max|z| = 3.92, rms = 1.03
+  q=11  P4a mirror (count, g1<->g2 crossed, g1*g2):  2000 z's, max|z| = 3.70, rms = 0.98
+  q=12  P4a mirror (count, g1<->g2 crossed, g1*g2):   128 z's, max|z| = 2.69, rms = 0.91  | P4b translation (g1, g2, g1*g2):   96 z's, max|z| = 2.99, rms = 0.90
+x = 1e+12
+  q= 3  P4a mirror (count, g1<->g2 crossed, g1*g2):    16 z's, max|z| = 2.13, rms = 1.10
+  q= 4  P4a mirror (count, g1<->g2 crossed, g1*g2):    16 z's, max|z| = 3.31, rms = 1.39  | P4b translation (g1, g2, g1*g2):   12 z's, max|z| = 3.31, rms = 1.68
+  q= 5  P4a mirror (count, g1<->g2 crossed, g1*g2):   128 z's, max|z| = 3.09, rms = 0.96
+  q= 7  P4a mirror (count, g1<->g2 crossed, g1*g2):   432 z's, max|z| = 3.25, rms = 0.92
+  q= 8  P4a mirror (count, g1<->g2 crossed, g1*g2):   128 z's, max|z| = 2.88, rms = 1.00  | P4b translation (g1, g2, g1*g2):  288 z's, max|z| = 2.90, rms = 1.05
+  q= 9  P4a mirror (count, g1<->g2 crossed, g1*g2):   432 z's, max|z| = 2.96, rms = 0.95  | P4b translation (g1, g2, g1*g2):  648 z's, max|z| = 3.06, rms = 0.94
+  q=11  P4a mirror (count, g1<->g2 crossed, g1*g2):  2000 z's, max|z| = 3.42, rms = 0.93
+  q=12  P4a mirror (count, g1<->g2 crossed, g1*g2):   128 z's, max|z| = 3.55, rms = 1.09  | P4b translation (g1, g2, g1*g2):   96 z's, max|z| = 2.81, rms = 1.19
+
+Verdicts:
+  P1: PASS
+  P2: PASS
+  P3: PASS
+  P4a: PASS
+  P4b: PASS

@@ -1,0 +1,33 @@
+# primelab commit 3ef77d9f6087632d381eab1599942362e3f71333
+
+== k = 2
+  r = 0: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = alpha**4;  zero order at alpha = r: 4 (Prop. 3: >= 4)
+  r = 1: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = -(alpha - 1)**2*(alpha**2 - 2*alpha + 7);  zero order at alpha = r: 2 (Prop. 3: >= 2)
+  r = 2: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = (alpha - 2)**4;  zero order at alpha = r: 4 (Prop. 3: >= 4)
+  (II) gamma_2 on (0,1): alpha**3/6  vs KRRR: PASS
+  (II) gamma_2 on (1,2): -(alpha - 2)**3/6  vs KRRR: PASS
+  (0 s)
+
+== k = 3
+  r = 0: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = alpha**9;  zero order at alpha = r: 9 (Prop. 3: >= 9)
+  r = 1: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = -(alpha - 1)**5*(alpha**4 - 4*alpha**3 + 78*alpha**2 - 316*alpha + 493);  zero order at alpha = r: 5 (Prop. 3: >= 5)
+  r = 2: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = (alpha - 2)**5*(alpha**4 - 8*alpha**3 + 96*alpha**2 - 152*alpha + 220);  zero order at alpha = r: 5 (Prop. 3: >= 5)
+  r = 3: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = -(alpha - 3)**9;  zero order at alpha = r: 9 (Prop. 3: >= 9)
+  (II) gamma_3 on (0,1): alpha**8/40320  vs KRRR: PASS
+  (II) gamma_3 on (1,2): -(2*alpha**8 - 24*alpha**7 + 252*alpha**6 - 1512*alpha**5 + 4830*alpha**4 - 8568*alpha**3 + 8484*alpha**2 - 4392*alpha + 927)/40320  vs KRRR: PASS
+  (II) gamma_3 on (2,3): (alpha - 3)**8/40320  vs KRRR: PASS
+  (1 s)
+
+== k = 4
+  r = 0: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = alpha**16;  zero order at alpha = r: 16 (Prop. 3: >= 16)
+  r = 1: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = -(alpha - 1)**10*(alpha**6 - 6*alpha**5 + 375*alpha**4 - 4820*alpha**3 + 32275*alpha**2 - 95246*alpha + 107461);  zero order at alpha = r: 10 (Prop. 3: >= 10)
+  r = 2: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = (alpha - 2)**8*(3*alpha**8 - 48*alpha**7 + 1776*alpha**6 - 18624*alpha**5 + 104320*alpha**4 - 352256*alpha**3 + 1341056*alpha**2 - 3308032*alpha + 4690248)/3;  zero order at alpha = r: 8 (Prop. 3: >= 8)
+  r = 3: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = -(alpha - 3)**10*(alpha**6 - 18*alpha**5 + 495*alpha**4 - 1500*alpha**3 + 10435*alpha**2 - 26058*alpha + 28349);  zero order at alpha = r: 10 (Prop. 3: >= 10)
+  r = 4: (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha): PASS;  P_{r,k}(alpha) = (alpha - 4)**16;  zero order at alpha = r: 16 (Prop. 3: >= 16)
+  (II) gamma_4 on (0,1): alpha**15/1307674368000  (no printed reference)
+  (II) gamma_4 on (1,2): -(3*alpha**15 - 60*alpha**14 + 1680*alpha**13 - 29120*alpha**12 + 294840*alpha**11 - 1873872*alpha**10 + 7927920*alpha**9 - 23268960*alpha**8 + 48674340*alpha**7 - 73653580*alpha**6 + 80912832*alpha**5 - 63969360*alpha**4 + 35497280*alpha**3 - 13131720*alpha**2 + 2910240*alpha - 292464)/1307674368000  (no printed reference)
+  (II) gamma_4 on (2,3): (3*alpha**15 - 120*alpha**14 + 3360*alpha**13 - 58240*alpha**12 + 644280*alpha**11 - 4948944*alpha**10 + 28428400*alpha**9 - 128700000*alpha**8 + 470398500*alpha**7 - 1381480100*alpha**6 + 3179336160*alpha**5 - 5531176560*alpha**4 + 6950332480*alpha**3 - 5910494520*alpha**2 + 3031004640*alpha - 705916304)/1307674368000  (no printed reference)
+  (II) gamma_4 on (3,4): -(alpha - 4)**15/1307674368000  (no printed reference)
+  (47 s)
+
+ALL PASS

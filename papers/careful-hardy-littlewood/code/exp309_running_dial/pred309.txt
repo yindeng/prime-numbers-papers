@@ -1,0 +1,13 @@
+Exp 309 pre-registration.  Written after theory309.txt (no lambda; lib at 2fe7c4d) and before the graded run
+(validated against brute force at X = 5000, all six functions to 6 decimals; a timing run to 1e8 was sent to /dev/null).
+Data: run309 X = 1e11 (checkpoints every 4e6).  f(p) = -e^{i eps_p}, c = 0.5, y0 = 1000.  mean = S(x)/x (complex).
+Schedules: A eps = c/log p;  B eps = c/sqrt(log p);  C eps = c on p <= y0 only;  D eps = c on p > y0 only;  E eps = c;  L lambda.
+
+R1 (Selberg-Delange, a THEOREM, 4 terms)  E and D at x in {1e9, 1e10, 1e11}: |mean - pred| <= 0.03 |pred| + 3/sqrt(x).  6 cells; at most 1 may fail.
+R2 (running dial, leading order: the bias is set by the rotation at the top primes)  A and B at x in {1e9, 1e10, 1e11}: q = mean/pred
+   (complex) with |q| in [0.6, 1.5] and |arg q| <= 0.4 rad.  6 cells; at most 1 may fail.
+   [A: pred = 2 i c zeta(2) R_A / log^3 x, |.| = 2.0e-4, 1.5e-4, 1.1e-4, arg +0.94;  B: pred = zeta(2) R_B (1.5 i c log^-2.5 x - c^2 log^-3 x).]
+R3 (only the large primes create a bias)  Envelope decay test: ratio Q = [M(1e11)/1e11] / [M(1e9)/1e9], M(X) = max_{checkpoints x <= X} |S(x)|.
+   A square-root remainder gives Q ~ 0.1; any log-power main term gives Q >= ~0.5.
+   C (small primes rotated) and L (lambda): Q <= 0.3.   D, E, A, B: Q >= 0.4.
+R4 (C is far below its mirror D)  |mean_C| <= 0.05 |pred_D| at x in {1e10, 1e11}.

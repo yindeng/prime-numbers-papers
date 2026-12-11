@@ -1,0 +1,16 @@
+Stage 1 (residue tables):
+  P1: A chi71 = 1844 (900..4000), 514 (<1300); chi5 = 6.0, 4.8 (<32): PASS
+  P2: chi3 0.1 1.9 1.3 0.1; chi7 10.5 27.5 12.8 7.8; B chi5 6.7 6.5; B chi71 376 398: PASS
+Stage 2 (prime counts), decades 1e5..1e9:
+  A 1e5: obs=8163 plain=8287.9 cond=8233.3  obs/plain-1=-1.5073%  z_plain=-1.48  z_cond=-1.29
+  A 1e6: obs=60486 plain=60194.4 cond=60368.3  obs/plain-1=+0.4844%  z_plain=+1.27  z_cond=+0.71
+  A 1e7: obs=454871 plain=455101.4 cond=455455.1  obs/plain-1=-0.0506%  z_plain=-0.36  z_cond=-1.19
+  A 1e8: obs=3558033 plain=3558685.8 cond=3557715.0  obs/plain-1=-0.0183%  z_plain=-0.36  z_cond=+0.22
+  A 1e9: obs=28600368 plain=28597399.4 cond=28597623.2  obs/plain-1=+0.0104%  z_plain=+0.58  z_cond=+0.65
+  A: P3 max|z_cond|=1.29, sum z_cond^2=4.0: PASS;  P4 max|z_plain|=1.48: PASS
+  B 1e5: obs=8347 plain=8333.5 cond=8396.9  obs/plain-1=+0.1620%  z_plain=+0.16  z_cond=-0.91
+  B 1e6: obs=59880 plain=60166.9 cond=60135.3  obs/plain-1=-0.4768%  z_plain=-1.25  z_cond=-1.54
+  B 1e7: obs=454568 plain=454934.1 cond=454744.4  obs/plain-1=-0.0805%  z_plain=-0.57  z_cond=-0.36
+  B 1e8: obs=3559980 plain=3558884.7 cond=3559078.9  obs/plain-1=+0.0308%  z_plain=+0.61  z_cond=+0.63
+  B 1e9: obs=28597903 plain=28597200.2 cond=28598465.5  obs/plain-1=+0.0025%  z_plain=+0.14  z_cond=-0.13
+  B: P3 max|z_cond|=1.54, sum z_cond^2=3.7: PASS;  P4 max|z_plain|=1.25: PASS

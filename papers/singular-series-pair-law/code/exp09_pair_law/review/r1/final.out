@@ -1,0 +1,16 @@
+C3 omega(q)=2 l=1: 40 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.2420 at (611, [13, 47], 1740.259); worst |S|/RHS(K)=0.0968; RHS(K*)<N in 0 configs
+C3 omega(q)=2 l=2: 40 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.3118 at (0, [1, 37, 83], 1135.0); worst |S|/RHS(K)=0.2827; RHS(K*)<N in 0 configs
+C3 omega(q)=2 l=3: 40 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.2472 at (2279, [1, 1, 53, 43], 1395.377); worst |S|/RHS(K)=0.2370; RHS(K*)<N in 0 configs
+C3 omega(q)=2 l=4: 40 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.2251 at (0, [1, 1, 1, 103, 73], 14541.0); worst |S|/RHS(K)=0.2208; RHS(K*)<N in 0 configs
+C3 omega(q)=3 l=1: 40 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.2565 at (182573, [41, 4453], 172187.431); worst |S|/RHS(K)=0.0888; RHS(K*)<N in 0 configs
+C3 omega(q)=3 l=2: 40 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.3514 at (57017, [1, 1541, 37], 43533.0); worst |S|/RHS(K)=0.3132; RHS(K*)<N in 0 configs
+C3 omega(q)=3 l=3: 40 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.2661 at (0, [1, 47, 13, 43], 11992.0); worst |S|/RHS(K)=0.2534; RHS(K*)<N in 0 configs
+C3 omega(q)=3 l=4: 40 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.1583 at (11137, [7, 1, 37, 1, 43], 7165.007); worst |S|/RHS(K)=0.1541; RHS(K*)<N in 0 configs
+C3 omega(q)=4 l=1: 24 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.1175 at (27265, [19, 1435], 2742.12); worst |S|/RHS(K)=0.0554; RHS(K*)<N in 0 configs
+C3 omega(q)=4 l=2: 24 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.1858 at (0, [1, 16687, 5], 16687.0); worst |S|/RHS(K)=0.1712; RHS(K*)<N in 0 configs
+C3 omega(q)=4 l=3: 24 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.1506 at (0, [11, 23, 37, 17], 1073.419); worst |S|/RHS(K)=0.1311; RHS(K*)<N in 0 configs
+C3 omega(q)=4 l=4: 24 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.1206 at (0, [37, 1, 7, 19, 17], 693.567); worst |S|/RHS(K)=0.1140; RHS(K*)<N in 0 configs
+C3 omega(q)=5 l=1: 10 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.0999 at (51051, [7, 7293], 28025.118); worst |S|/RHS(K)=0.0484; RHS(K*)<N in 0 configs
+C3 omega(q)=5 l=2: 10 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.0622 at (0, [119, 377, 19], 377.0); worst |S|/RHS(K)=0.0441; RHS(K*)<N in 0 configs
+C3 omega(q)=5 l=3: 10 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.1217 at (0, [1, 299, 3, 209], 3299.303); worst |S|/RHS(K)=0.1171; RHS(K*)<N in 0 configs
+C3 omega(q)=5 l=4: 10 configs (max over all intervals of length<=N), worst |S|/RHS(K*)=0.0645 at (238119, [7, 17, 1, 87, 23], 87.0); worst |S|/RHS(K)=0.0624; RHS(K*)<N in 0 configs

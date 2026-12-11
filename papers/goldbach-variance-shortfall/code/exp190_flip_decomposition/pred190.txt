@@ -1,0 +1,37 @@
+Exp 190 pre-registration. Written after exploration (seen data: n in [6.0e5, 6.03e5] and [7.0e5, 7.03e5]), before the
+registered run.
+
+Question: exp 188 fitted, post hoc, D = f D(Z) - (1 - f) x with x ~ D(Z): pairs of terms whose crossed links coincide exactly
+keep Goldbach's shortfall and all other pairs contribute the same amount with the opposite sign. Test it directly: split the terms
+into labelled groups and the wobble into within-label and between-label pairs, E^2 = sum_a E_a^2 + sum_{a != b} E_a E_b, with the
+model split the same way (split190.py; the parts sum exactly to primelab.offsets.one = exp 188's model, check190_out.txt, 1.6e-12).
+
+Design change after exploration (recorded): the planned split E^2 = H^2 - 2HM + M^2 is not measurable for integers:
+the HH, HM, MM pieces carry noise ~ +-25 to 45 diag units per 1500 n (explore0_onepiece.log; jackknife), ~1000x the shortfall,
+because M ~ n S(n) is large and fluctuating. The label split replaces it; its pieces are of the size of E^2.
+
+Labels: l_p uniform on {0..nl-1} for every integer p, from default_rng([190, step, nl]) (fresh draws, independent of exp 188's);
+offset c_p = step * l_p. Within-label share of pairs f = 1/nl.
+Configurations (n = 240003 + k, k < 120000: fresh band, both parities, same n for all):
+  sum Z split   (step 0, nl 2: random labels, no offsets)     -> d = D(Z split total), the Goldbach reference
+  sum step 6, nl 2; sum step 210, nl 2; sum step 2, nl 3; sum step 30, nl 3   (offset classes; split)
+  sum step 2, nl 1001 (offsets 0..2000; not split, primelab.offsets.one)
+  diff Z split (step 0, nl 2); diff step 6, nl 2 (split)
+Statistic: D = (model - meas)/diag (> 0 is Goldbach's direction) = D_W (within) + D_Bt (between); joint 20-block jackknife.
+Exploration (3000 n at 6e5): Z split D 0.034 +- 0.007, within 0.026 +- 0.007, between 0.008 +- 0.011; step 6 nl 2: within
+0.047 +- 0.019, between -0.037 +- 0.019. Expected se at 120 000 n: ~0.002 (Z), ~0.003 per offset arm piece.
+
+Rule predictions (d from the same run): Z split: D_W = D_Bt = d/2. Offset arms: D_W = f d, D_Bt = -(1 - f) d
+(-0.5 d for nl 2, -0.67 d for nl 3). nl 1001: D = (2f - 1) d ~ -d.
+Criteria:
+P1: d > 3 se.
+P2 (control): Z split, D_Bt - D_W within 2 se of 0 (with no offsets, between-label pairs keep Goldbach's rate).
+P3 (decision): the four offset arms, equal-weight mean of D_Bt and of its residual r = D_Bt + (1 - f) d:
+   "flip confirmed" if |r| <= 2 se and mean D_Bt < -2 se;
+   "fade without flip" if |mean D_Bt| <= 2 se and r > 3 se;
+   "kept" if mean D_Bt > 2 se; otherwise "undecided".
+   Expected: flip confirmed.
+P4: the four offset arms, mean of D_W - f d within 2 se of 0 (within-class pairs keep Goldbach's rate).
+P5: nl 1001: D - (2f - 1) d within 2 se of 0.
+P6: differences: D(diff Z split) and D_Bt(diff step 6) both within 3 se of 0.
+Grading: grade190.py reg (writes grade190_reg_out.txt and run190_reg_blocks.npz).

@@ -1,0 +1,5 @@
+# primelab commit 0e8e3357cc69cb4275c677031650bc2938e48b2d
+Mean over N1 = 5e5, 1e6, 2e6, 3e6, 4e6 (bands [N1, 1.1 N1)), all d, units of the diagonal:
+  TOTAL D173 +0.0171 +- 0.0075 (scatter 0.0053)  = B +0.0259  + far -0.0174 (heights -0.0252 -0.0143 -0.0249 -0.0148 -0.0080)  + near +0.0036  + remainder +0.0051 +- 0.0074
+  LOW   D173 +0.0102 +- 0.0062 (scatter 0.0041)  = B +0.0169  + far -0.0130 (heights -0.0221 -0.0072 -0.0137 -0.0128 -0.0093)  + near +0.0034  + remainder +0.0029 +- 0.0062
+  UP    D173 +0.0069 +- 0.0017 (scatter 0.0025)  = B +0.0089  + far -0.0044 (heights -0.0030 -0.0071 -0.0112 -0.0020 +0.0013)  + near +0.0002  + remainder +0.0022 +- 0.0016

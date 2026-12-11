@@ -1,0 +1,34 @@
+Exp 359 — registered predictions (written and committed before any prime data are counted) Literature check (issue comment, Nov 21): exact finite-H HL prediction of the third
+cumulant of the unweighted count pi(x+H)-pi(x), compared with data: Not found.
+
+Quantity. N = #{primes in (x, x+H]} for window starts x in [X, X+R), stride s = H/10 (H=30: s=3),
+overlapping windows; errors by jackknife over 50 contiguous x-blocks. Measured: k1, k2, k3 (pooled
+over all windows of the range), Var/mean = k2/k1, the third factorial cumulant c3 = k3 - 3k2 + 2k1,
+c3/c1 (c1 = k1), and k3/k1.
+
+Models (model359.py, nothing fitted; exact singular series from lib hlsums, primes <= 2e8 + tail):
+  HL:        c2 = u^2 (P - H), c3 = u^3 (R3 - 6P + 2H), u = 1/log(x+H/2), pooled over x.
+  Pair-only: the same with R3 = 0 (triples carry no connected 3-point correlation).
+  Poisson (Cramer): c3/c1 = 0, k3/k1 = 1.
+P, R3 = ordered sums of S0 over distinct pairs/triples of positions 1..H.
+Sanity checks (done before registration): P = -H log H - 0.4148 H + O(sqrt H) (MS), e.g.
+H = 1000: -7317.6 vs -7322.6; R3/6 = 1.02-1.03 x Kuperberg's fitted 0.3737 H log^2 H (her
+fit over h <= 20000; she reports lower-order fluctuations).
+
+Cells: X = 1e9 (R = 1e8), 1e10 (1e9), 1e11 (1e10), 1e12 (2e10); H = 30, 100, 300, 1000, 3000.
+Predicted values: pred359_table.txt (columns: k1, Var/mean, c3/c1, k3/k1 for HL; c3/c1, k3/k1 for
+the pair-only null). Range of the HL predictions: c3/c1 from 0.071 (1e12, H=30) to 0.461 (1e9, H=3000);
+k3/k1 from 0.10 to 0.54 (Poisson: 1).
+
+Rough expected precision (6 k2^3 / #disjoint windows): sigma(c3/c1) ~ 1e-3 at H=30 up to ~0.06 at
+1e9, H=3000; HL minus pair-only exceeds 5 sigma in every cell.
+
+Registered criteria.
+ P1 (shape). In every cell the measured c3/c1 is closer to HL than to the pair-only null and to
+    Poisson; the pair-only null and Poisson are rejected at > 5 sigma in every cell.
+ P2 (size). Measured/HL for c3 within 0.95-1.05 in every cell where the HL prediction is > 20 sigma.
+    Prior: the variance law for primes matched to ~3.5% with excess scatter (exp 4), so percent-level
+    systematic offsets are possible; if P2 fails, the residual's pattern (in H and X) is reported,
+    not fitted.
+ P3 (variance, control). |measured Var/mean - HL| <= 0.02 in every cell.
+No prediction is made for the sign of the residual.

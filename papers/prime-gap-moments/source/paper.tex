@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\title{Secondary terms for the moments and correlations of prime gaps\\ from the Hardy--Littlewood conjecture\\
+\large Draft 1 (not refereed; heuristic derivations and pre-registered numerics)}
+\author{Yindeng Jiang}
+\date{November 30, 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+Let $g_n=p_{n+1}-p_n$. Heath-Brown and Oliveira e Silva conjectured $\sum_{p_n\le x}g_n^k\sim k!\,x\log^{k-1}x$.
+We point out two elementary identities: if $d_j(m)$ is the distance from $m$ to the $j$-th prime $\ge m$, then
+$\sum_n g_n^k=\sum_m\big((d_1(m)+1)^k-d_1(m)^k\big)$ and $\sum_n g_ng_{n+j}=\sum_m\big(d_{j+1}(m)-d_j(m)\big)$.
+These identities turn moments and correlations of gaps into sums over interval lengths $h$ of the probabilities
+$P_j(h)$ that $h$ consecutive integers hold exactly $j$ primes. Feeding in the Hardy--Littlewood conjecture through the first two
+factorial cumulants of the window count, we obtain, heuristically, for every $k\ge2$ and $j\ge1$,
+\[
+\mathbb E\,g^k=k!\,L^k\Big[1-\frac{k-1}{2L}\big(\log L+\log2\pi+H_{k-1}-1\big)+o(L^{-1})\Big],\qquad
+\mathrm{Cov}(g_n,g_{n+j})=-\frac{L}{2j}+o(L),
+\]
+where $L=\log x$ and $H_{k-1}$ is a harmonic number. In particular
+$\sum_{p_n\le x}g_n^2=2x\log x-x\log\log x-(2+\log2\pi)x+o(x)$, and the harmonic law of gap covariances holds at every lag,
+including lag~1. The constants are reached slowly. At accessible heights the finite-height values follow from the same
+expansion carried to fifth order with exact singular-series sums and no fitted parameter. In pre-registered tests on fresh
+windows between $10^{16}$ and $2\cdot10^{18}$, the observed values agree with this model to $0.002$--$0.006$ in the normalised
+constants. A short literature search found none of these statements. We also note that Wolf's conjecture
+$\sum g^2=2x^2/\pi(x)+O(x)$ is, under Hardy--Littlewood, off by a term of order $x\log\log x$, while it agrees with Wolf's own
+single fitted constant at $4\cdot10^{18}$.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/prime-gap-moments/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{Results}
+Throughout, $L$ is the local mean gap near height $x$ (so $L=\log x+O(1/\log x)$ on short windows), averages $\mathbb E$ are over
+primes $p_n$ in a window near $x$, and $\lambda=1/L$.
+
+\begin{proposition}[forward-distance identities; exact]\label{prop:id}
+For $m\in(p_n,p_{n+1}]$ let $d_j(m)\ge0$ be the distance from $m$ to the $j$-th prime $\ge m$. Then
+\[
+g_n^k=\sum_{m\in(p_n,p_{n+1}]}\big((d_1(m)+1)^k-d_1(m)^k\big),\qquad
+g_ng_{n+j}=\sum_{m\in(p_n,p_{n+1}]}\big(d_{j+1}(m)-d_j(m)\big).
+\]
+\end{proposition}
+\begin{proof}
+On $(p_n,p_{n+1}]$, $d_1(m)$ runs through $0,\dots,g_n-1$, and the first sum telescopes to $g_n^k$. Also
+$d_{j+1}(m)-d_j(m)=p_{n+j+1}-p_{n+j}=g_{n+j}$ for each of the $g_n$ values of $m$.
+\end{proof}
+Hence, with $P_j(h)$ the proportion of $m$ near $x$ for which $[m,m+h)$ contains exactly $j$ primes, and $\Delta^2f(h)=f(h+1)-2f(h)+f(h-1)$:
+\begin{equation}\label{eq:moments}
+\mathbb E\,g^k=L\Big[1+\sum_{h\ge1}\Delta^2(h^k)\,P_0(h)\Big],\qquad
+\mathbb E\,g_ng_{n+j}=L\sum_{h\ge1}P_j(h).
+\end{equation}
+
+\begin{conjecture}[moments]\label{conj:mom}
+For every fixed $k\ge2$, $\mathbb E\,g^k=k!L^k\big[1-\frac{k-1}{2L}(\log L+e_k)\big]+o(L^{k-1})$ with
+$e_k=\log2\pi+H_{k-1}-1$ ($e_2=1.8379$, $e_3=2.3379$, $e_4=2.6712$, $e_5=2.9212$). Consequently
+\[
+\sum_{p_n\le x}g_n^k=k!\,x\log^{k-1}x-\tfrac{(k-1)k!}{2}\,x\log^{k-2}x\,\log\log x+O(x\log^{k-2}x),
+\]
+and for $k=2$, $\sum_{p_n\le x}g_n^2=2x\log x-x\log\log x-(2+\log2\pi)x+o(x)$.
+\end{conjecture}
+
+\begin{conjecture}[harmonic law]\label{conj:harm}
+For every fixed $j\ge1$, $\mathrm{Cov}(g_n,g_{n+j})=-\log x/(2j)+o(\log x)$.
+\end{conjecture}
+
+Conjecture~\ref{conj:harm} at large $j$ is the gap-domain form of the Montgomery--Soundararajan variance law for primes in
+short intervals (a renewal argument). The point here is that $j=1$ is included, and that both conjectures follow from
+the same two-cumulant computation.
+
+\section{The Hardy--Littlewood input}
+Write $N(h)$ for the number of primes in $[m,m+h)$. With prime density $\lambda$, the factorial moments of $N(h)$ under
+Hardy--Littlewood are $\lambda^r$ times the ordered sums of the singular series $\mathfrak S$ over $r$-tuples of distinct positions.
+The factorial cumulants are therefore $c_1=\lambda h$ and $c_2=\lambda^2(2B(h)-h)$ with
+\[
+B(h)=\sum_{0<d<h}(h-d)\big(\mathfrak S(\{0,d\})-1\big)=-\tfrac12h\log h+bh+o(h),\qquad b=\tfrac12(2-\gamma-\log2\pi),
+\]
+which is the classical average of the singular series (the constant $1-\gamma-\log2\pi=2b-1$ of Montgomery--Soundararajan).
+We checked $b$ numerically to $2\cdot10^{-5}$ at $h=10^6$ with the full twin constant. The generating function is
+$\sum_jP_j(h)z^j=\exp\big(\sum_rc_r(h)(z-1)^r/r!\big)$, and higher $c_r$ come from $r$-point series.
+
+\section{The two-cumulant computation}
+Keep $c_1,c_2$. To first order in $c_2$, $P_j=p_j+\frac12c_2\,\Delta^2p_j$, where $p_j$ is the Poisson weight of mean $\lambda h$
+and $\Delta^2p_j=p_{j-2}-2p_{j-1}+p_j$ (backward differences in $j$). Put $h=Lu$, replace sums by integrals (the Euler--Maclaurin
+corrections are $O(L^{-2})$ relative), and note
+$c_2=\frac uL(-\log L-\log u+2b-1)$.
+
+\emph{Lags.} $\int u\,\Delta^2p_j(u)\,du=(j-1)-2j+(j+1)=0$, so the $\log L$ and $b$ terms drop out. What remains is
+$-\frac12\int u\log u\,\Delta^2p_j\,du=-\frac12\Delta^2_k[k\psi(k+1)]_{k=j}=-\frac1{2j}$, because
+$\int_0^\infty u^{k+1}e^{-u}\log u\,du/k!=(k+1)\psi(k+2)$ and the second difference of $kH_k$ is $1/j$ (the $\gamma$'s cancel).
+So $\sum_hP_j(h)=L-\frac1{2j}+o(1)$ and Conjecture~\ref{conj:harm} follows from \eqref{eq:moments}.
+
+\emph{Moments.} $\Delta^2(h^k)=k(k-1)h^{k-2}+O(h^{k-4})$; the $c_0$ part gives $k!L^{k-1}$ and the $c_2$ part gives
+$\frac{k(k-1)}2(k-1)!\,L^{k-2}\big(-\log L-\psi(k)+2b-1\big)$. Since $\psi(k)+1-2b=\log2\pi+H_{k-1}-1$, Conjecture~\ref{conj:mom}
+follows; summing $\mathbb E g^k$ over primes up to $x$ gives the integrated form.
+
+\begin{remark}
+At height $h\sim L$ the $r$-th factorial cumulant is of size $(\log L)^{r-1}/L^{r-1}$, so it does not affect the limits. That the
+higher cumulants drop out uniformly is the heuristic step. Numerically the two-cumulant model alone converges slowly: at $L=30$ it gives
+$\kappa_1:=-\mathrm{Cov}(g_n,g_{n+1})/L=0.64$ and $e_2=1.33$; the limits $\tfrac12$ and $1.838$ are reached only at $L\approx10^4$.
+\end{remark}
+
+\section{Numerics}
+\emph{Instruments.} A segmented sieve accumulates, for every gap whose left end lies in a window, $g$, $g^2$, $g^3$, $g^4$ and
+$g_ng_{n+j}$ ($j\le6$). It is exact across block boundaries and checked against an independent sieve. The finite-height model
+evaluates \eqref{eq:moments} with the exact factorial cumulants of orders $\le R$ ($R\le5$) of $N(h)$, from exact sums of the
+2- to 5-point singular series. It has no fitted parameter. All tests were pre-registered (the registration files are in \url{code/}).
+
+\emph{Variance (exp.~497).} The local constant $c_V$ in $\lambda^2\mathrm{Var}\,g=1-\lambda\log(1/\lambda)+c_V\lambda$ (so $c_V=-e_2$)
+rises from $-1.985$ at $10^9$ to $-1.940$ at $10^{18}$. An earlier measurement of ours, the cumulative constant $-3.93$ below $10^{12}$, is a finite-height
+value of $-2-\log2\pi=-3.838$.
+
+\emph{Lag covariances (exp.~499).} $\kappa_1$ is $0.4675$, $0.4681$, $0.4694$, $0.4700$ at $10^{15}$--$10^{18}$ (errors
+$3$--$5\cdot10^{-4}$), rising toward $\tfrac12$. The order-4 model failed its pre-registered tolerance at low heights. The order-5
+model was registered before the $10^{17}$ and $10^{18}$ windows finished, and predicted $\kappa_1$ there within $0.0022$ and $c_V$
+within $0.0012$.
+
+\emph{Higher moments (exp.~504).} Measured $e_k=(1-\mathbb Eg^k/(k!L^k))\,2L/(k-1)-\log L$ on fresh windows:
+\begin{center}
+\begin{tabular}{lcccccc}
+window & $e_2$ & model & $e_3$ & model & $e_4$ & model\\\hline
+$[2\cdot10^{16},+10^{11})$ & 1.9484 & 1.9452 & 2.2424 & 2.2379 & 2.3109 & 2.3054\\
+$[2\cdot10^{17},+10^{11})$ & 1.9430 & 1.9418 & 2.2433 & 2.2427 & 2.3204 & 2.3209\\
+$[2\cdot10^{18},+10^{11})$ & 1.9399 & 1.9387 & 2.2485 & 2.2470 & 2.3371 & 2.3350\\
+\end{tabular}
+\end{center}
+(jackknife errors $0.001$--$0.003$; ``model'' is order 5.) $e_3$ and $e_4$ rise toward their limits $2.338$ and $2.671$, while $e_2$
+falls toward $1.838$, as the model says.
+
+\emph{Wolf's conjecture (exp.~503).} Under Conjecture~\ref{conj:mom}, $2x^2/\pi(x)-\sum g^2=A(x)\,x$ with
+$A(x)=2x/\pi(x)-2\log x+\log\log x+2+\log2\pi+o(1)$, unbounded. Using measured constants, $A=4.66$, $4.92$, $5.17$ at $10^{7.5}$,
+$10^{9.5}$, $10^{12}$, and $5.61$ at $4\cdot10^{18}$ with an extrapolated constant. Wolf's single fit there is $5.624$.
+
+\section{Status and literature}
+The identities are exact; the conjectures are heuristic consequences of Hardy--Littlewood with a truncated cumulant expansion. We
+found no statement of either conjecture or of the identities in a search of about a dozen sources: Heath-Brown, Wolf (2011, 2017, 2018),
+Funkhouser--Goldston--Ledoan, Soundararajan's notes, Kuperberg, Stadlmann, Goldston, Cohen and OEIS A074741. The search is short;
+``not found'' is not a claim of novelty. Open: a proof that higher cumulants do not alter the limits under a uniform
+Hardy--Littlewood hypothesis; the sixth-order model (the remaining residuals are mostly positive); the $O(x\log^{k-2}x)$
+constant of the integrated moments for $k\ge3$.
+
+\end{document}

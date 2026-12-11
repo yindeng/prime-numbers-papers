@@ -1,0 +1,16 @@
+# primelab commit 3c80db28d52f70ccb60987471e289b980fdb3dad
+fresh: blocks 30, N = 92,337,296
+GRADED fresh range c = 3/2, n in (1e9, 4e9]:
+  W0 plain       N/model-1 = -0.4381%  z = -33.73 (phi 1.56)
+  W1 m           N/model-1 = -0.0616%  z =  -6.24 (phi 0.90)
+  W2a m+<=30     N/model-1 = +0.0141%  z =  +1.36 (phi 0.99)
+  W2b m+<=100    N/model-1 = +0.0080%  z =  +0.81 (phi 0.89)
+  W3 +p_q        N/model-1 = -0.0017%  z =  -0.17 (phi 0.90)
+  WL <=100 only  N/model-1 = -0.1134%  z = -11.28 (phi 0.93)
+exploratory (seen): exp 269 counts, c = 3/2, n <= 1e9:
+  W0 plain       N/model-1 = -0.7381%  z = -24.09 (phi 3.18)
+  W1 m           N/model-1 = -0.1099%  z =  -7.00 (phi 0.83)
+  W2a m+<=30     N/model-1 = +0.0189%  z =  +1.28 (phi 0.73)
+  W2b m+<=100    N/model-1 = +0.0082%  z =  +0.57 (phi 0.70)
+  W3 +p_q        N/model-1 = -0.0086%  z =  -0.61 (phi 0.68)
+  WL <=100 only  N/model-1 = -0.1924%  z = -11.80 (phi 0.90)

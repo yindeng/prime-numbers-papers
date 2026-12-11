@@ -1,0 +1,17 @@
+Exp 732 pre-registration. Written after the exploration (explore732.txt: rmt732.py on the outputs of
+exps 728, 729 and 731) and before any fresh twist was computed.
+
+Objects: x(N) from lib twistfam on fresh ranges 37a N in (300,000, 400,000] and 66a N in (500,000, 600,000].
+T as in exp 731 (37a 2^K, 66a 2^(K-1)). RMT model (rmt732.py): L = a * det(I - U), U Haar in SO(2N), x = T *
+round(sqrt(L/T))^2; a fitted at T = 4 to mean log2 x, integer N in 2..20 chosen to match the T = 4 vanishing share.
+LN model: exp 731's disc731.py run unchanged on the same data. Run: ./run732.sh WORKDIR.
+
+Exploration (6 data sets), T = 16 vanishing, model - observed: RMT +0.003 -0.021 -0.031 -0.014 +0.011 +0.009;
+LN +0.042 +0.017 +0.001 +0.019 +0.042 +0.042. Mean log2 x at T = 16, RMT - observed: -0.18 -0.02 +0.00 -0.06
+-0.15 -0.12. Fitted N: 37a 5, 8, 7; 66a 4, 4, 7.
+
+P1. At T = 16, |RMT - observed| vanishing share <= 0.03 for both curves.
+P2. At T = 16, |RMT - observed| vanishing share < |LN - observed| for both curves.
+P3. At T = 16, |RMT - observed| mean log2 x <= 0.25 for both curves.
+P4. The fitted N is >= 6 for both curves.
+Pass/fail per P as stated.

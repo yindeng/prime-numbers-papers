@@ -1,0 +1,20 @@
+Exp 282 pre-registration. Written after the random-model runs (model282_*.txt: no real primes used) and the
+design on the fresh range (design282.txt: primes p in (1e10, 1e11] and their gaps g, never n = p + 2g), BEFORE the count.
+
+Seen before this file, on OLD ranges only (not graded): exp 281's counts (p <= 1e10); the model at heights 10^8.5 and
+10^9.5 (g = 36: -2.89%, -2.89%; g = 42: +3.77%, +3.25%) next to exp 281's combined (1e8,1e10] values (-2.46%, +3.22%);
+and a validation run of count282 on (1e8, 1e9] (g = 36: obs/M1 - 1 = -2.80%).
+
+Model: Cramer-Granville with z = 1000 (z = 300, 3000, 1e4 agree with 1000 within the chunk standard errors at 10^10.5;
+z = 100 differs by up to 0.4%). delta(g, height) at the bin centres 10^10.125 ... 10^10.875, windows of 1e9 integers.
+
+Predictions for p in (1e10, 1e11] (predict282_z1000.txt): predicted = sum M1 (1 + delta).
+  total over all g: predicted/M1 - 1 = +1.062%   (sd_stat 12002, sd_model 7333 on 1.615e8)
+  per g, predicted/M1 - 1:  6: -0.057%  12: +1.575%  18: +0.798%  24: +1.707%  30: +1.707%
+                           36: -2.277%  42: +2.812%  48: +0.697%  54: +3.490%  60: +1.849%
+
+P1 (total): |obs - predicted| <= 3 sqrt(sd_stat^2 + sd_model^2) (about 0.026%).
+P2 (per gap, g = 6 ... 60): every |obs - predicted| <= 3 sqrt(sd_stat^2 + sd_model^2).
+P3 (M1 fails again on fresh data): obs/M1 - 1 between +0.8% and +1.4%.
+P4 (pattern): obs/M1 - 1 has the predicted sign for every g with |predicted/M1 - 1| > 0.5% (9 of 10).
+If P1/P2 fail by less than about 0.1% of M1 this would point at the model's z-limit or primes > z; it is still a FAIL.

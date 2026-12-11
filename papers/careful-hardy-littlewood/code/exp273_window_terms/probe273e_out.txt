@@ -1,0 +1,2 @@
+q3: m-primes part -0.0000  small-primes part -0.1019  total -0.1089  (interaction -0.0071)
+q2: m-primes part +0.0006  small-primes part +0.0201  total +0.0343  (interaction +0.0137)

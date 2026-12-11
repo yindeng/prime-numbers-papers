@@ -1,0 +1,14 @@
+{
+  "title": "Papers on the distribution of primes: drafts, LaTeX sources and reproduction code",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "description": "<p>Research drafts on the distribution of primes and related questions: prime pairs and singular series, Goldbach counts, almost primes, prime gaps, the Hardy–Littlewood heuristic, partition congruences, continued fractions and Thue–Morse correlations. Each paper comes with its PDF, its LaTeX source, the code and recorded outputs of the computations it reports, and instructions to rerun them.</p><p>Preprints, not yet peer reviewed; each paper states its own status. Papers: CC BY 4.0. Code: MIT.</p>",
+  "creators": [
+    {"name": "Jiang, Yindeng"}
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": ["prime numbers", "Hardy–Littlewood conjecture", "singular series", "prime gaps", "Goldbach problem", "almost primes", "experimental mathematics"],
+  "language": "eng",
+  "notes": "The code in papers/*/code and papers/*/lib is released under the MIT License (see LICENSE)."
+}

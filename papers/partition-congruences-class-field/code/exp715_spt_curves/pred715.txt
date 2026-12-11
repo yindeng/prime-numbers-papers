@@ -1,0 +1,25 @@
+Exp 715 pre-registration (Dec 5, 2026). Builds on exp 714.
+
+a(n) = 12 spt(n) + (24n - 1) p(n) mod l, N = 24n - 1, e = ((1 - 24n)/l). Relation (exp 714), Q prime, Q not in {2, 3, l}:
+    R(Q, N):  a(Q^2 N) + (12/Q)(-N/Q) a(N) + Q a(N/Q^2) = lambda a(N)  (mod l),  for all N with 24n' - 1 = Q^2 N, n' <= 2.2e7, e = -1.
+Data: lib sptmod to n = 2.2e7.
+
+Curves (found by a small-coefficient search of Weierstrass models [a1,a2,a3,a4,a6], a1,a3 in {0,1}, a2 in {-1,0,1},
+|a4|,|a6| <= 400 (500 for l >= 53), keeping curves whose discriminant has only the primes 2, 3, l and with multiplicative
+reduction at all three, i.e. conductor 6l; E_l is the one with split reduction at 2, 3 and l, a_2 = a_3 = a_l = +1):
+  E_11 [1,0,0,-45,81]  E_17 [1,0,0,-114,-396]  E_19 [1,0,0,-8,0]  E_29 [1,0,0,-1,137]  E_31 [1,0,0,15,9]  E_37 [1,0,0,2,-4]
+  E_61 [1,0,0,-5,33]   E_71 [1,0,0,-20,48]   E_73 [1,0,0,-13,-19]
+  (also found: E_41 [1,0,0,-29,-51], E_43 [1,0,0,-2,0]; none of this type for 23, 47, 53, 59, 67 in the box)
+Exploration before this file: for l = 11, 17, 19, 29, 31, 37 and Q = 5..23, exp 714's lambda_Q equal (12/Q) a_Q(E_l) mod l.
+No spt data for l >= 53, and no Q > 23, has been looked at.
+
+P1  l = 11, 17, 19, 29, 31, 37, every prime Q with 29 <= Q <= 1000, Q != l: R holds for every N with
+    lambda = (12/Q) a_Q(E_l). Zero failures in total.
+P2  l = 53, 59, 67 (no curve of the type found): the relation fails, i.e. for at least one Q in 5..23 the best lambda
+    (the mode of the implied lambda) fits less than half of the N with e = -1.
+P3  l = 61, 71, 73: for every Q in 5..23, either the best lambda fits less than half of the N, or the relation holds for
+    every N with lambda = (12/Q) a_Q(E_l). (No prediction of which; reported.)
+P4  Control, l = 41, 43: for Q = 5..23, (12/Q) a_Q(E_l) fits less than half of the N for at least one Q (the relation
+    failed there in exp 714 although a curve of the type exists).
+
+Reported, not graded: which of 61, 71, 73 satisfy the relation; whether l = 23's exact Q = 17 relation is lambda = 4.

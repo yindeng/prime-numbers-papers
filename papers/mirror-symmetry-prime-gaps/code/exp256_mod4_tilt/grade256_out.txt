@@ -1,0 +1,19 @@
+Main and secondary tests on (1e12, 1e13]:
+  d4 (main): d = -0.000142  SE = 0.000140  z = -1.01  N = 7.14e+10  -> NOT REAL AT THE OLD SIZE
+     sub-windows (1e12,2e12], (2e12,5e12], (5e12,1e13]: d=+0.00014 z=+0.36  d=-0.00034 z=-1.40  d=-0.00008 z=-0.42
+  d3: d = -0.000082  SE = 0.000141  z = -0.58  N = 7.1e+10  -> NOT REAL AT THE OLD SIZE
+     sub-windows (1e12,2e12], (2e12,5e12], (5e12,1e13]: d=-0.00017 z=-0.43  d=+0.00029 z=+1.20  d=-0.00029 z=-1.50
+  d12: d = -0.000190  SE = 0.000303  z = -0.63  N = 1.54e+10  -> NOT REAL AT THE OLD SIZE
+     sub-windows (1e12,2e12], (2e12,5e12], (5e12,1e13]: d=-0.00104 z=-1.22  d=-0.00058 z=-1.13  d=+0.00023 z=+0.55
+P3 (mirror of gap means, exp 255 P1 on fresh data):
+  q= 3: max|z| = 0.61
+  q= 4: max|z| = 1.02
+  q= 5: max|z| = 1.17
+  q= 7: max|z| = 1.35
+  q= 8: max|z| = 1.20
+  q= 9: max|z| = 0.56
+  q=11: max|z| = 2.49
+  q=12: max|z| = 1.17
+  q=15: max|z| = 1.72
+  q=24: max|z| = 1.14
+  P3 PASS

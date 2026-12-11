@@ -1,0 +1,20 @@
+Exp 293 pre-registration. Written after the development run to 10^8 (dev293_1e8.txt: checkpoints 10^6, 10^7,
+10^8, lags h <= 200, no block counts) and BEFORE any computation beyond 10^8.  Graded at N = 10^9 (omega293 1e9 200 20).
+
+Definitions: Cov_N(h) = covariance of Omega(n), Omega(n+h) over 2 <= n <= N; K(h) = sum_p g_p(v_p(h)) the Kubilius limit
+(predict293.py; K(1) = -sum_p 1/(p-1)^2 = -1.37506); A_N(h) = mean of lambda(n) lambda(n+h); z = A sqrt(N).
+
+Factor counts (memory through divisibility only):
+P1 (shape) For every h <= 200, sign Cov_N(h) = sign K(h), and the Pearson correlation over h of Cov_N(h) with K(h) >= 0.995.
+P2 (convergence) For every h <= 200, |Cov_N(h) - K(h)| at 10^9 is smaller than at 10^8.  At h = 1 the gap
+   (Cov - K) ln N is 2.64, 2.61, 2.58 at 10^6..10^8; predicted 2.56 +- 0.04 at 10^9, i.e. Cov_1e9(1) = -1.2515 +- 0.002.
+P3 (finite-N law, fitted on development data) Cov_N(h) = K(h)(1 - a/ln N) + b/ln N with a = 1.5282, b = 0.1079 (fixed):
+   rms residual over h <= 200 at 10^9 <= 0.020 (development: 0.028, 0.024, 0.021) and max |residual| <= 0.055.
+   (Known not to be the full story: the worst residuals are odd h with several odd prime factors, e.g. 105, 165.)
+
+Parity (no memory):
+P4 For h <= 200: max |z| <= 4.0, rms z over h in [0.8, 1.2], |mean z| <= 0.3 (development rms 0.91, 0.91, 0.99).
+P5 Normality (Chowla) by Good's overlapping serial test on b(n) = [lambda(n) = -1], 2 <= n <= 10^9:
+   for k = 1..20, nabla psi^2_k = psi^2_k - psi^2_{k-1} ~ chi^2 with 2^{k-1} dof; every p-value > 1e-4 and the
+   Fisher combination over k = 1..20 has p > 0.001.  (k = 1 is the mean of lambda.)
+P6 Longest run of equal lambda in 2 <= n <= 10^9 is between 26 and 34 (fair-coin expectation about 29-30).

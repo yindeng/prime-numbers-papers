@@ -1,0 +1,13 @@
+P1 lambda(n+2) | (Omega(n), Omega(n+1)): 63 graded cells; max|z| 3.46; rms 1.145; mean -0.173 -> PASS
+   z by cell (rows a = Omega(n), cols b = Omega(n+1)):
+      .  -0.43 -0.92 -1.45 +0.89 -2.22 +0.84 +1.08
+   +0.25 -1.73 +0.75 +0.79 +1.83 +0.07 +0.73 +0.93
+   +0.58 -0.18 +0.71 -1.09 +0.61 -0.70 -2.82 +0.62
+   +0.37 +0.09 +0.56 -0.73 -1.95 +0.55 -0.17 +0.82
+   -0.54 -0.31 +0.27 -0.47 +0.11 -1.77 +0.13 -1.42
+   -3.46 +0.40 +0.40 +0.38 +0.68 +0.52 -1.03 +1.12
+   +1.44 -1.05 +0.08 -0.81 +1.39 -1.14 -1.73 +0.17
+   -1.18 -1.00 -1.68 +1.94 +1.24 +0.41 -1.11 -1.55
+P2 lambda(n+1) | (Omega(n), Omega(n+2)): 64 graded cells; max|z| 2.36; rms 1.031; mean -0.089 -> PASS
+P3 lambda(n+3) | (Omega(n), Omega(n+1), Omega(n+2)): 426 graded cells; max|z| 3.07; rms 1.021; mean -0.042 -> PASS
+P4 control: mean Omega(n+2) across graded A cells from 2.718 to 7.176 (spread 4.458 > 1.0) -> PASS

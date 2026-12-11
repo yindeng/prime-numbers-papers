@@ -1,0 +1,1 @@
+q=3 PMAX=100: window term = -0.1011 (units sqrt m)  [20000 samples]

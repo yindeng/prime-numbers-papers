@@ -1,0 +1,20 @@
+Exp 496 pre-registration (an open item; the experiment record). Written before any code for this experiment.
+
+Seen beforehand (a throwaway probe while writing exp 494, floating-point Krylov rank of the start
+vector e_0 under exp 370's carry matrix M_a, x -> x M_a): dimension 7, 6, 5, 6 for a = 33, 31, 15, 17,
+and log2 of the largest eigenvalue on that subspace equals exp 494's eff (0.2713, 0.2808, 0.3242, 0.3416).
+Exp 494 (seen): k*eff for 2^k-1 / 2^k+1 rises to 1.517 / 1.522 at k = 16 (L = 1600k), estimator jitter
+up to 0.01; post-hoc fit A - B/k gave A = 1.575-1.580.
+
+Computation: the minimal polynomial of e_0 under M_a, found exactly (sparse integer iteration modulo
+large primes + Berlekamp-Massey on random projections, confirmed on extra terms and on a second prime;
+coefficients reconstructed over Z), for a = 2^k +- 1, k = 3 .. as large as runs in a few minutes
+(target k >= 24). Exact rate eff* = log2 of the largest |root| of that polynomial (among roots that
+actually appear in e_0 M^L, which is all of them by minimality).
+
+Predictions.
+ K1: the Krylov dimension d(a) is at most 2k + 2 for every a = 2^k +- 1 computed.
+ K2: |k*eff* - k*eff_494| < 0.01 for k = 8..16, both families (eff_494 at L = 1600k from stab494_out.txt).
+ K3: at the largest k reached (>= 24), k*eff* lies in (1.54, 1.585) for both families.
+ K4: a fit k*eff* = A - B/k over k >= 12 (both families pooled) gives |A - log2 3| < 0.01.
+Exploratory (not graded): the shape of the minimal polynomials as k varies.

@@ -1,0 +1,147 @@
+[local] Lemma W (local complete sums) and the degeneracy criterion.
+(1) for random families (t_i, eps_i), all alpha, beta mod p:
+    |W_p| <= the cited Weil bound (v poles) + (u - v) <= 2 D sqrt(p)
+    whenever beta != 0 or (alpha != 0 and R != 0 in F_p(X));
+(2) for the 2^l shifts t_T = sum_{i in T} h_i, signs (-1)^{|T|}:
+    R = 0 in F_p(X)  <=>  p | h_1...h_l  or  p <= l.
+  Lemma W0 (cited Weil bound, exact form) + (u-v)            worst ratio 1.000000  [1131 cases] OK
+      at (53, 1, [-84], [1], 'beta=0')
+  Lemma W:  |W_p| <= 2 D sqrt(p)                             worst ratio 0.982695  [1131 cases] OK
+      at (53, 1, 'beta!=0')
+  Lemma W:  |W_p| <= p (always)                              worst ratio 0.983607  [612 cases] OK
+      at (61, 1)
+  degeneracy criterion  R_p = 0 <=> (p | prod h_i or p <= l):  OK  [14400 cases]
+[local] done in 2.4s
+
+ALL INEQUALITIES HOLD
+[k0small] Lemma K0 for all odd squarefree q <= 451, selected a (all a if q <= 40),
+ALL intervals: for a window of w consecutive integers the real length N
+ranges over [w-1, w+1], so sup |S - (N/q) c_q(a)| is attained at N = w -+ 1.
+Also the congruence variant for a few r.
+  K0:  |S-(N/q)c_q(a)| <= 2^w (a,q)^.5 q^.5 (1+ln q)         worst ratio 1.000000  [1926 cases] OK
+      at (1, 0)
+  K0': |S-(N/q)c_q(a)| <= 2^w (q/(a,q))^.5 (1+ln q)          worst ratio 1.000000  [1926 cases] OK
+      at (1, 0)
+  K0  restricted to q >= 3                                   worst ratio 0.160562  [1925 cases] OK
+      at (19, 4)
+  K0' restricted to q >= 3                                   worst ratio 0.317670  [1925 cases] OK
+      at (3, 0)
+  K0 with n == s (mod r): same error bound                   worst ratio 1.000000  [329 cases] OK
+      at (1, 0, 1000, 955)
+  K0' with n == s (mod r)                                    worst ratio 1.000000  [329 cases] OK
+      at (1, 0, 1000, 955)
+[k0small] done in 4.2s
+
+ALL INEQUALITIES HOLD
+[k0rand] Lemma K0 for random q <= 10^6 (1..4 prime factors), random a, random real
+intervals with N in [1, 2q]; also the congruence variant.
+  K0  (random q <= 1e6)                                      worst ratio 0.141192  [662 cases] OK
+      at (7, [7], 2, 1, 0, 17.006979456493507, 4.988668423058755)
+  K0' (random q <= 1e6)                                      worst ratio 0.310338  [662 cases] OK
+      at (3, [3], 3, 1, 0, 5.0202191771622475, 4.953837580227159)
+  K0  with n == s (mod r)                                    worst ratio 0.143070  [330 cases] OK
+      at (13, [13], -3, 2, 1, 32.96749199033269, 12.224488698478279)
+  K0' with n == s (mod r)                                    worst ratio 0.143070  [330 cases] OK
+      at (13, [13], -3, 2, 1, 32.96749199033269, 12.224488698478279)
+  K0  (q >= 1e4 only, with or without congruence)            worst ratio 0.052479  [599 cases] OK
+      at (33797, [33797], -7280, 1, 0, 85290.01371912965, 14778.02383351028)
+  K0' (q >= 1e4 only, with or without congruence)            worst ratio 0.082635  [599 cases] OK
+      at (18541, [18541], 18541, 4, 2, 107862.02839272769, 8679.62616498729)
+[k0rand] done in 75.2s
+
+ALL INEQUALITIES HOLD
+[skappa] The bound for the fully differenced sums used in the proof of Lemma K:
+|S_kappa| <= 2^{(l+1) omega(q0)} q0^{1/2} (a kappa_1..kappa_l, q0)^{1/2}
+             * ( M/q0 + ell(q0) ),      M = number of integers summed over
+(shifts t_T = sum_{i in T} kappa_i q_i, signs (-1)^{|T|}, modulus q0).
+  |S_kappa| <= 2^{(l+1)w} (q0 g)^.5 (M/q0 + ell(q0))         worst ratio 0.225829  [74716 cases] OK
+      at (47, [7], -34, [-183], 8, 181)
+[skappa] done in 45.0s
+
+ALL INEQUALITIES HOLD
+[cor] Corollary: | sum g(n) F(n) | <= (sup|g| + Var(g)) max_{I' initial segment} |S(I')|
+(exact maximum over initial segments; Var computed on the integer points).
+  Corollary (partial summation)                              worst ratio 1.000000  [61641 cases] OK
+      at (73, -1, 48, 1, 4)
+[cor] done in 30.0s
+
+ALL INEQUALITIES HOLD
+[diff] Lemma D (one differencing step), with all T_kappa computed exactly:
+|T|^2 <= 4N^2/K + (2N/K) sum_{0<|k|<K} (1-|k|/K) |T_k|,
+T over a set J of M <= N+1 consecutive integers, 1 <= K <= N/q.
+  Lemma D: |T|^2 <= 4N^2/K + (2N/K) sum (1-|k|/K)|T_k|       worst ratio 1.000000  [30162 cases] OK
+      at (1, 1, 0, [0], [1], 0, 2, 1.0, 1)
+  Lemma D restricted to Q' >= 3 and q >= 3                   worst ratio 0.725521  [24346 cases] OK
+      at (97, 263, 25511, [0], [1], 8837, 19653, 19652.0, 74)
+  FYI blueprint form 2N^2/K + (2N/K) sum |T_k| (not claimed): worst ratio 2.0000 at (1, 1, 0, [0], [1], 0, 2, 1.0, 1)
+[diff] done in 60.2s
+
+ALL INEQUALITIES HOLD
+[ksmall] Lemma K for ALL odd squarefree q <= 300 (then random q <= 3000 until the
+time budget), all ordered factorizations q = q_0...q_l, l = 1,2,3, selected a,
+several N, and ALL intervals of length <= N (max over all windows of at most
+floor(N)+1 consecutive integers).
+  (all q <= 299 done: True; plus 211 random q <= 3000)
+  Lemma K (K*), l=1, all intervals of length <= N            worst ratio 0.500000  [304895 cases] OK
+      at ([1, 1], 0, 1.0)
+  Lemma K (K) blueprint shape, l=1                           worst ratio 0.414214  [304895 cases] OK
+      at ([1, 1], 0, 1.0)
+  Lemma K (K*), l=2, all intervals of length <= N            worst ratio 0.387591  [1347112 cases] OK
+      at ([1, 41, 71], 0, 5822.0)
+  Lemma K (K) blueprint shape, l=2                           worst ratio 0.343546  [1347112 cases] OK
+      at ([1, 41, 71], 0, 5822.0)
+  Lemma K (K*), l=3, all intervals of length <= N            worst ratio 0.290560  [4025351 cases] OK
+      at ([1, 1, 41, 71], 0, 5822.0)
+  Lemma K (K) blueprint shape, l=3                           worst ratio 0.276689  [4025351 cases] OK
+      at ([1, 1, 41, 71], 0, 5822.0)
+[ksmall] done in 100.9s
+
+ALL INEQUALITIES HOLD
+[krand1] Lemma K for random q <= 10^6 with 2, 3, 4 prime factors grouped into
+q_0..q_l; random a (also sharing factors with q); N log-uniform in
+[max_{i>=1} q_i, q]; random position.  Left side: |S(I)| and a lower bound for
+max over subintervals I' of |S(I')| (16-direction width of the prefix path).
+  Lemma K (K*), l=1: |S(I)|                                  worst ratio 0.292208  [9047 cases] OK
+      at ([1, 966703], 966703, 5181.687230965722, 966703.6550646555)
+  Lemma K (K*), l=1: max over subintervals                   worst ratio 0.292208  [9047 cases] OK
+      at ([1, 966703], 966703, 5181.687230965722, 966703.6550646555)
+  Lemma K (K) blueprint shape, l=1: max over subintervals    worst ratio 0.249415  [9047 cases] OK
+      at ([1, 966703], 966703, 5181.687230965722, 966703.6550646555)
+  Lemma K (K*), l=1: generic cases only (q_0>=3, (a,q)=1)    worst ratio 0.089824  [4460 cases] OK
+      at ([7, 5], -2, 30.06817773090957, 7.0)
+  FYI (not a claim): max_sub|S| / diagonal terms alone: worst 159.0729 at ([701467, 1], 701467, 203320.30123193338, 118794.2558960201)
+[krand1] done in 80.0s
+
+ALL INEQUALITIES HOLD
+[krand2] Lemma K for random q <= 10^6 with 2, 3, 4 prime factors grouped into
+q_0..q_l; random a (also sharing factors with q); N log-uniform in
+[max_{i>=1} q_i, q]; random position.  Left side: |S(I)| and a lower bound for
+max over subintervals I' of |S(I')| (16-direction width of the prefix path).
+  Lemma K (K*), l=2: |S(I)|                                  worst ratio 0.431175  [8303 cases] OK
+      at ([1, 191, 4649], 0, 261345.3681033983, 231157.03243840145)
+  Lemma K (K*), l=2: max over subintervals                   worst ratio 0.431175  [8303 cases] OK
+      at ([1, 191, 4649], 0, 261345.3681033983, 231157.03243840145)
+  Lemma K (K) blueprint shape, l=2: max over subintervals    worst ratio 0.378903  [8303 cases] OK
+      at ([1, 191, 4649], 0, 261345.3681033983, 231157.03243840145)
+  Lemma K (K*), l=2: generic cases only (q_0>=3, (a,q)=1)    worst ratio 0.082999  [3831 cases] OK
+      at ([5, 3, 1], -4, 11.076980277870636, 3.0)
+  FYI (not a claim): max_sub|S| / diagonal terms alone: worst 12.6162 at ([830987, 1, 1], 830987, 701149.0832659769, 506940.0)
+[krand2] done in 80.0s
+
+ALL INEQUALITIES HOLD
+[krand3] Lemma K for random q <= 10^6 with 2, 3, 4 prime factors grouped into
+q_0..q_l; random a (also sharing factors with q); N log-uniform in
+[max_{i>=1} q_i, q]; random position.  Left side: |S(I)| and a lower bound for
+max over subintervals I' of |S(I')| (16-direction width of the prefix path).
+  Lemma K (K*), l=3: |S(I)|                                  worst ratio 0.346425  [7980 cases] OK
+      at ([1, 1, 919, 311], 285809, 158490.54937121313, 195291.71452557688)
+  Lemma K (K*), l=3: max over subintervals                   worst ratio 0.346425  [7980 cases] OK
+      at ([1, 1, 919, 311], 285809, 158490.54937121313, 195291.71452557688)
+  Lemma K (K) blueprint shape, l=3: max over subintervals    worst ratio 0.327511  [7980 cases] OK
+      at ([1, 1, 919, 311], 285809, 158490.54937121313, 195291.71452557688)
+  Lemma K (K*), l=3: generic cases only (q_0>=3, (a,q)=1)    worst ratio 0.075108  [3414 cases] OK
+      at ([23, 3, 1, 1], -2, 62.542545505709946, 3.0)
+  FYI (not a claim): max_sub|S| / diagonal terms alone: worst 1.9574 at ([535979, 1, 1, 1], 535979, 179771.86347078005, 295673.60300470976)
+[krand3] done in 80.0s
+
+ALL INEQUALITIES HOLD

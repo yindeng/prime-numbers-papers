@@ -1,0 +1,25 @@
+Exp 738 pre-registration. Written after exploring 14a twists with N <= 30,000 (2,655 twists, scratch)
+and after fixing 26b's period from N <= 1,500 (integrality only; no residue of a 26b value was looked at). Before the
+fresh runs.
+
+Objects: quadratic twists of E by chi_{-N}, N = 3 mod 4 squarefree, prime to the conductor, root number +1
+(tw738.py): 14a (rational 3-torsion; family chi(2) chi(7) = -1) and 26b = [1,-1,1,-3,3] (rational 7-torsion; family
+chi(2) chi(13) = -1), chi = chi_{-N}. x = L(E x chi, 1) sqrt(N) / Omega, Omega(14a) = 2.650982479365,
+Omega(26b) = 1.804057193382. h = h(-N) (exp 737's h737.c). Fresh: 14a N in (30,000, 100,000]; 26b N in (1,500, 60,000].
+
+Exploration (14a, N <= 30,000): in class chi(2) = +1, x = -h^2 mod 3 for all 1,330 twists (vanishing only at 3 | h,
+145 of 145). In class chi(2) = -1 (twist split multiplicative at 2 and 7, Tamagawa 6 and 3), 9 | x for 1,324 of 1,325
+twists (the exception is N = 3, x = 1), and 102 of 170 vanishing twists have 3 not | h.
+(Correction made before any fresh run: the first commit of this file quoted wrong exploration counts, 1,268 / 1,387 /
+64 of 124, typed before they were tallied; the predictions P1-P4 are unchanged.)
+
+Rule under test: the class-number gate x = c h^2 mod l (l = torsion order) is active exactly when the twist's
+Tamagawa numbers at the bad primes of E are prime to l; when they are not, l | x always and h plays no role.
+For 26b (I7 at 2, I1 at 13): chi(2) = +1 makes the twist split at 2 (c_2 = 7); chi(2) = -1 makes it non-split (c_2 = 1).
+
+P1. 14a, class chi(2) = +1: every fresh twist has x = -h^2 mod 3.
+P2. 14a, class chi(2) = -1: every fresh twist has 9 | x, and at least 25% of its vanishing twists have 3 not | h.
+P3. 26b, class chi(2) = -1: every fresh twist has 7 | x exactly when 7 | h, and x / h^2 mod 7 takes a single value
+    over all twists with 7 not | h.
+P4. 26b, class chi(2) = +1: every fresh twist has 7 | x.
+Pass/fail per P as stated. Anything else is post hoc.

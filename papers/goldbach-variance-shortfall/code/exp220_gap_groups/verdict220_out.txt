@@ -1,0 +1,21 @@
+# primelab commit ee4b1000c84dc58a03ca5421fb1d4e04352cc05b
+P0: 500000: max |N-block sums - exp 219| / max = 7.8e-16; 1000000: max |N-block sums - exp 219| / max = 7.7e-16; 2000000: max |N-block sums - exp 219| / max = 1.1e-15
+P1: gap-group / N-block se in bins (.02,.05], (.05,.1]: 23 25 23 24 18 15 -> pass
+P2 (decision): chi2/dof of 27 TOTAL bins, combined errors = 0.28 -> overstated (upper bound)
+P3: TOTAL D4 over d/N1 in (0.01, 0.1]: -0.0025 +- 0.0680, -0.0065 +- 0.0945, -0.0262 +- 0.0720 -> pass
+P4: TOTAL D4 over all d: -0.0203 (N-block 0.0143, gap-group 0.1348), -0.0033 (N-block 0.0169, gap-group 0.1599), -0.0221 (N-block 0.0193, gap-group 0.1137) -> pass
+Post hoc, cross-height scatter (a LOWER bound on the error: heights share gaps and near pairs; sample variance over the 3 heights / mean squared error), TOTAL D4:
+  TOTAL bin0   values +0.0021 +0.0076 -0.0089; var / N-block^2   764.9, var / gap-group^2 1.100
+  TOTAL bin1   values -0.0136 +0.0006 -0.0054; var / N-block^2   246.9, var / gap-group^2 0.538
+  TOTAL bin2   values +0.0089 +0.0066 +0.0103; var / N-block^2    15.4, var / gap-group^2 0.021
+  TOTAL bin3   values -0.0028 -0.0087 +0.0026; var / N-block^2    74.7, var / gap-group^2 0.086
+  TOTAL bin4   values -0.0055 -0.0151 +0.0032; var / N-block^2    80.4, var / gap-group^2 0.099
+  TOTAL bin5   values +0.0292 +0.0086 -0.0107; var / N-block^2    88.2, var / gap-group^2 0.203
+  TOTAL bin6   values -0.0262 -0.0000 -0.0188; var / N-block^2    21.0, var / gap-group^2 0.047
+  TOTAL bin7   values -0.0055 -0.0006 +0.0167; var / N-block^2     5.4, var / gap-group^2 0.025
+  TOTAL bin8   values -0.0069 -0.0022 -0.0112; var / N-block^2     0.4, var / gap-group^2 0.003
+  lobe218      values -0.0025 -0.0065 -0.0262; var / N-block^2     5.8, var / gap-group^2 0.026
+  TOTAL all d  values -0.0203 -0.0033 -0.0221; var / N-block^2     0.4, var / gap-group^2 0.006
+  LOW all d    values -0.0202 +0.0007 -0.0124; var / N-block^2     0.5, var / gap-group^2 0.008
+  UP all d     values -0.0001 -0.0040 -0.0097; var / N-block^2     1.7, var / gap-group^2 0.007
+  pooled over the 9 bins: var / N-block^2 11.3, var / gap-group^2 0.049

@@ -1,0 +1,18 @@
+Exp 502 pre-registration. Written before any code.
+
+Object: d(a) = dimension of the Krylov space of e_0 under exp 370's carry matrix M_a (odd a); dimS(a) = (a+3)/2,
+the mirror-symmetric bound (exp 498 theorem). Defect D(a) = dimS(a) - d(a).
+Seen beforehand (exp 498, a <= 1001): D = 0 for 481 a; D = 1 for 7, 9, 51, 69, 81, 105, 195; large D only for
+2^k +- 1 (D = (a+3)/2 - (k+1) or - (k+2)).
+
+Computation: for every odd a in [3, 2001], d(a) as the degree of the minimal polynomial of the scalar sequence
+<e_0 M^L, r> for two random r, modulo two primes ~2^31 (Berlekamp-Massey, 2 dimS + 20 terms; accept on agreement
+of all four; this equals d(a) with high probability). Check against exp 498 for a <= 1001. For a with D = 1,
+the missing factor: gcd-free part of the characteristic polynomial of M on S divided by the minimal polynomial,
+mod p (degree and value of its root if linear).
+
+Predictions.
+ E1: every a in [3, 2001] with D(a) > 0 that is not 2^k +- 1 is a multiple of 3.
+ E2: at least 6 values of a in (1001, 2001] have D(a) > 0 and are not 2^k +- 1.
+ E3: D(a) <= 1 for every a that is not 2^k +- 1.
+ E4: the d(a) agree with exp 498 for all odd a <= 1001.

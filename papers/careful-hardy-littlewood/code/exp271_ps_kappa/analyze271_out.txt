@@ -1,0 +1,9 @@
+# primelab commit c46b8477dff3722c94cfb34cb80b5e34fbee3a1e
+fresh (4e9, 1e10]: blocks 60, primes N = 176,120,525, W0 = 176,727,349.2
+  W0 plain       N/model-1 = -0.3434%  z = -55.33 (phi 0.68)
+  W1 m           N/model-1 = -0.0558%  z =  -8.64 (phi 0.74)
+  W2a m+<=30     N/model-1 = +0.0038%  z =  +0.61 (phi 0.67)
+  W2b m+<=100    N/model-1 = -0.0015%  z =  -0.25 (phi 0.60)
+  W3 +p_q        N/model-1 = -0.0089%  z =  -1.52 (phi 0.60)
+  WL <=100 only  N/model-1 = -0.0962%  z = -16.69 (phi 0.59)
+kappa-law deficit (kappa = -1.871): -0.3270%; primes -0.3434%; ratio observed/law = 1.0500; W2b/law = 1.0456

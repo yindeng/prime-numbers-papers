@@ -1,0 +1,5 @@
+graded N: 302 (4007 .. 20783)
+P1 squares: PASS 0 []
+P2 N a^2 = (13 b1 +- 12 b2)^2 mod 19: PASS 0 []
+P3 refit: PASS best (302, 13, 12) best outside orbit (116, 15, 17) (0.38)
+alpha = 0: 14 ; b1 = 0: 43 ; b2 = 0: 14

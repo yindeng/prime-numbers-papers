@@ -1,0 +1,21 @@
+Exp 281 pre-registration. Written after the development run to 1e7 (with counts; disclosed, not graded)
+and the design to 1e10 (design281_1e10.txt, mode 0: no primality test of n = p + 2g), BEFORE the count run.
+
+Seen in development (p <= 1e7, decade (1e6,1e7]): obs 38397; M0 77077; M1 37550; M2_100 38204; M2_1000 38353;
+M2_10000 38444 (but z^2 > n there, so M2_10000 is a near-primality test and is not used).
+Calibration of M2_z on ALL odd n (uses ordinary prime counts, not p + 2g): (1e9,1e10] relative error +4e-6 (z=100),
++1.3e-4 (z=1000), -3.2e-4 (z=1e4).
+
+Design, graded ranges (relative to M1 = HL given the pair p, p+g):
+                     M0/M1      M2_100/M1   M2_1000/M1   M2_10000/M1   sd/M1
+  (1e8, 1e9]        +98.8%     +1.387%      +1.255%      +1.219%       0.050%
+  (1e9, 1e10]       +96.6%     +1.300%      +1.159%      +1.098%       0.018%
+The M2 values still move with z (100 -> 1000 -> 1e4), so the z -> infinity limit is not pinned below about 0.1%.
+
+Predictions (graded on the two decades (1e8,1e9] and (1e9,1e10], and on gaps over p > 1e8):
+P1 (naive fails): obs/M0 between 0.45 and 0.55 in both decades; obs = 0 for g = 2 or 4 mod 6.
+P2 (pair-HL M1 misses the empty-gap effect): obs/M1 - 1 between +0.9% and +1.6% in both decades (M1 off by > 15 sd).
+P3 (residues capture it): |obs/M2_1000 - 1| <= 0.25% in both decades.
+P4 (direction of the remaining z-trend): obs is closer to M2_1000 than to M2_100 in both decades.
+P5 (per gap, g = 6, 12, ..., 60 over p > 1e8): obs/M1 - 1 has the sign of M2_1000/M1 - 1 for every g with
+    |M2_1000/M1 - 1| > 0.5% (8 of the 10), and |obs - M2_1000| <= max(3 sd, 0.4% of M1) for all 10.

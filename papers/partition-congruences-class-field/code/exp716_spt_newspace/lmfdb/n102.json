@@ -1,0 +1,68 @@
+{
+  "table": "mf_newforms",
+  "timestamp": "2026-12-05T19:36:30.198201",
+  "data": [
+    {
+      "id": 18528,
+      "label": "102.2.a.a",
+      "dim": 1,
+      "atkin_lehner_eigenvals": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          17,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 18529,
+      "label": "102.2.a.b",
+      "dim": 1,
+      "atkin_lehner_eigenvals": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          17,
+          1
+        ]
+      ]
+    },
+    {
+      "id": 18530,
+      "label": "102.2.a.c",
+      "dim": 1,
+      "atkin_lehner_eigenvals": [
+        [
+          2,
+          -1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          17,
+          -1
+        ]
+      ]
+    }
+  ],
+  "start": 0,
+  "offset": 3,
+  "query": "/api/mf_newforms/?level=102&weight=2&char_orbit_index=1&_format=json&_fields=label,dim,atkin_lehner_eigenvals&_max_count=100&_offset=0",
+  "next": "/api/mf_newforms/?level=102&weight=2&char_orbit_index=1&_format=json&_fields=label,dim,atkin_lehner_eigenvals&_max_count=100&_offset=3",
+  "rec_id": "label"
+}

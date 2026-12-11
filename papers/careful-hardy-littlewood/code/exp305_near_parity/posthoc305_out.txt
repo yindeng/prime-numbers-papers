@@ -1,0 +1,10 @@
+# primelab commit 53abea1c34c959e90cad18874a44f500a3863045
+(1) parity correlation C_h = E[lambda(n)lambda(n+h)] - E[lambda]^2 per window (eps = 0 limit of the memory)
+  W3: h=1: -4.73e-05 t=-2.09 p(t9)=0.066 | h=2: +5.55e-05 t=+3.01 p(t9)=0.015 | h=3: -2.76e-05 t=-0.78 p(t9)=0.454 | h=6: -5.32e-06 t=-0.16 p(t9)=0.878
+  W3b (fresh, adjacent): h=1: +2.97e-05 t=+0.92 p(t9)=0.384 | h=2: +1.90e-05 t=+0.63 p(t9)=0.545 | h=3: +2.58e-05 t=+1.19 p(t9)=0.264 | h=6: +2.94e-05 t=+0.85 p(t9)=0.419
+  W4: h=1: -6.22e-06 t=-0.13 p(t9)=0.898 | h=2: +4.59e-06 t=+0.13 p(t9)=0.902 | h=3: +6.10e-05 t=+2.02 p(t9)=0.075 | h=6: +3.31e-06 t=+0.10 p(t9)=0.921
+(2) |S - SD_K| / |SD_K| at large eps for K = 4 (registered), 5, 6 Selberg-Delange terms
+  eps=0.3 x=1e+10: K=4: 1.72e-02 (2.49 sqrt x) | K=5: 1.17e-02 (1.71 sqrt x) | K=6: 9.72e-03 (1.42 sqrt x)
+  eps=0.3 x=1e+11: K=4: 1.09e-02 (4.02 sqrt x) | K=5: 6.14e-03 (2.28 sqrt x) | K=6: 4.28e-03 (1.59 sqrt x)
+  eps=1.0 x=1e+10: K=4: 6.62e-03 (9.23 sqrt x) | K=5: 3.41e-03 (4.73 sqrt x) | K=6: 2.06e-03 (2.86 sqrt x)
+  eps=1.0 x=1e+11: K=4: 4.38e-03 (16.61 sqrt x) | K=5: 2.02e-03 (7.66 sqrt x) | K=6: 1.11e-03 (4.19 sqrt x)

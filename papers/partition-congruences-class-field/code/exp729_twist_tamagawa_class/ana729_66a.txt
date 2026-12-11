@@ -1,0 +1,17 @@
+# curve 66a file out729_66a.txt
+# K omega count zeros zero_share mean_log2_x sd_mean
+1 1 496 0 0.0000 5.341 0.119
+3 2 812 73 0.0899 5.621 0.082
+3 3 180 12 0.0667 5.985 0.179
+5 3 203 35 0.1724 6.312 0.128
+5 4 47 11 0.2340 6.110 0.317
+5 5 1 1 1.0000 nan nan
+7 4 4 0 0.0000 6.500 0.500
+7 5 1 0 0.0000 6.000 0.000
+# pooled by K: K count zero_share mean_log2_x
+K 1 496 0.0000 5.341
+K 3 992 0.0857 5.689
+K 5 251 0.1873 6.276
+K 7 5 0.0000 6.400
+# homogeneity over omega within K (cells with >= 150 N): K cells chi2_p mean_spread
+H 3 [3, 2] 0.3895 0.364

@@ -1,0 +1,19 @@
+Exp 699 pre-registration: p(n) mod 5 zeros and the class number h(-N), N = 24n - 1 squarefree.
+Written Dec 5, 2026, before the registered run.
+
+Seen before this file: calib699.txt (n <= 2e5, pc699 0 200000). Exp 684's posthoc (squarefree zero share x 5 = 1.037
+at N ~ 1e9 in the class e = ((1 - 24n)/5) = -1). Not seen: anything for n > 2e5 with h.
+
+Notation: Z = l * (share of n with p(n) = 0 mod l) over squarefree N in a cell; SE its binomial error.
+Calibration (n <= 2e5): l = 5, e = -1: Z = 1.108 +- 0.016 when 5 | h(-N), 1.011 +- 0.008 otherwise.
+Controls: l = 5, e = +1 and l = 7, 13 (both classes): Z(l | h) - Z(l !| h) between -0.015 and +0.064, all within 1.6 SE.
+
+Registered run: ./pc699 200000 2000000 > out699.txt (fresh n in (2e5, 2e6]).
+
+P1: l = 5, e = -1, 5 | h: Z >= 1.06.
+P2: l = 5, e = -1, 5 !| h: Z in [0.98, 1.03].
+P3: controls (l = 5, e = +1; l = 7, e = -1 and +1; l = 13, e = -1 and +1): |Z(l | h) - Z(l !| h)| <= 3 combined SE in
+    all five cells.
+P4: l = 5, e = -1, 5 | h: Z >= 1.04 in each of the four equal n-blocks of the fresh range.
+
+Not registered: any mechanism; the literature check follows the run.

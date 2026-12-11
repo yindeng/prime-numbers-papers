@@ -1,0 +1,10 @@
+# lambda(m) for m <= 51794
+  X=1e+09 u=1.25: K=63  measured F=+4.883  full prediction +4.930 (B log X = +6.476, D = -1.336, E/log X = -0.210)  diff -0.047
+  X=1e+09 u=1.5: K=1000  measured F=-1.416  full prediction -1.260 (B log X = +1.782, D = -2.525, E/log X = -0.517)  diff -0.156
+  X=1e+09 u=1.75: K=7197  measured F=-3.217  full prediction -2.969 (B log X = +0.653, D = -2.946, E/log X = -0.675)  diff -0.249
+  X=1e+10 u=1.25: K=100  measured F=+4.023  full prediction +4.068 (B log X = +5.888, D = -1.584, E/log X = -0.236)  diff -0.045
+  X=1e+10 u=1.5: K=2154  measured F=-2.084  full prediction -1.935 (B log X = +1.326, D = -2.731, E/log X = -0.531)  diff -0.149
+  X=1e+10 u=1.75: K=19307  measured F=-3.494  full prediction -3.270 (B log X = +0.444, D = -3.060, E/log X = -0.654)  diff -0.223
+  X=1e+11 u=1.25: K=158  measured F=+3.073  full prediction +3.119 (B log X = +5.206, D = -1.826, E/log X = -0.261)  diff -0.046
+  X=1e+11 u=1.5: K=4642  measured F=-2.559  full prediction -2.418 (B log X = +0.991, D = -2.880, E/log X = -0.530)  diff -0.141
+  X=1e+11 u=1.75: K=51795  measured F=-3.649  full prediction -3.451 (B log X = +0.308, D = -3.134, E/log X = -0.625)  diff -0.198

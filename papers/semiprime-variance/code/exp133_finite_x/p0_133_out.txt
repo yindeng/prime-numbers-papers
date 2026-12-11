@@ -1,0 +1,13 @@
+# primelab commit 369f4ce7cd102df479c3f0f83c9c872e9a57e3fe
+z=0.5 x=1e20 Y=10000: V_pred=0.17229  V_pred(beta)=0.17402  V*=0.18338  gaps 0.01109 0.00936
+z=0.5 x=1e25 Y=100000: V_pred=0.17421  V_pred(beta)=0.17561  V*=0.18338  gaps 0.00917 0.00777
+z=0.5 x=1e30 Y=1000000: V_pred=0.17557  V_pred(beta)=0.17674  V*=0.18338  gaps 0.00781 0.00664
+   registered: gap = 0.5978/L + -4.015/L^2  ->  gap at x = 1e60: 0.00412
+   beta: gap = 0.5133/L + -3.790/L^2  ->  gap at x = 1e60: 0.00352
+z=(0.5+0.5j) x=1e20 Y=10000: V_pred=0.32144  V_pred(beta)=0.32667  V*=0.33524  gaps 0.01380 0.00857
+z=(0.5+0.5j) x=1e25 Y=100000: V_pred=0.32362  V_pred(beta)=0.32786  V*=0.33524  gaps 0.01163 0.00738
+z=(0.5+0.5j) x=1e30 Y=1000000: V_pred=0.32523  V_pred(beta)=0.32881  V*=0.33524  gaps 0.01001 0.00643
+   registered: gap = 0.8025/L + -7.678/L^2  ->  gap at x = 1e60: 0.00541
+   beta: gap = 0.5435/L + -6.846/L^2  ->  gap at x = 1e60: 0.00358
+z=1j x=1e20 Y=10000: V_pred=0.91338  V_pred(beta)=0.91509  V*=0.92707  gaps 0.01370 0.01198
+z=1j x=1e25 Y=100000: V_pred=0.91555  V_pred(beta)=0.91701  V*=0.92707  gaps 0.01152 0.01006

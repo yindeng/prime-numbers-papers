@@ -1,0 +1,11 @@
+Exp 310 pre-registration.  Written after theory310.txt (no lambda; lib at 4368a97) and before the graded run
+(validated against brute force at X = 5000, all five functions exact to 6 decimals).  Data: run310 X = 1e11, checkpoints every 4e6.
+Envelope ratio Qr = [M(1e11)/1e11] / [M(1e9)/1e9], M(X) = max_{checkpoints x <= X} |S(x)|: about 0.1 for a sqrt(x) remainder, about 0.4 for x^{4/5},
+at least about 0.5 for any log-power main term (exp 309's test).
+
+U1 (no bias: smooth twist)  T, f(n) = lambda(n) n^{i}:  Qr <= 0.3 (as lambda; the lambda control L must also give Qr <= 0.3).
+U2 (no bias: scattered phases, average 0)  Q, f(p) = -e^{2 pi i frac(p sqrt2)}:  Qr <= 0.35 (heuristic sqrt(x); Vinogradov's bound
+   only guarantees x^{4/5}, about 0.40, so a value in (0.35, 0.45) would be inconclusive rather than a bias).
+U3 (bias: symmetric rotation, average -cos 1)  S:  Qr >= 0.4, and at x in {1e9, 1e10, 1e11} the complex ratio q = mean/pred
+   (pred = H_S (log x)^{z-1}/Gamma(z), leading order; PRED lines) has |q| in [0.7, 1.4] and |arg q| <= 0.2 rad; at most 1 of 3 cells may fail.
+U4 (control: Selberg-Delange, 4 terms)  E, f(p) = -e^{i}: |mean - pred| <= 0.03 |pred| + 3/sqrt(x) at x in {1e9, 1e10, 1e11}.

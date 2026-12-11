@@ -1,0 +1,28 @@
+Exp 306 pre-registration.  Written after theory306.txt (no data; lib at c6900f4) and before any run or search.
+Lesson from exp 305 applied: sigma comes from 10 sub-windows, so significance uses t(9); model tolerances include a 5% term.
+
+(A) Fresh windows W5 = [2e12, 2e12+1e9), W6 = [2e14, 2e14+1e9) (lib omegajoint, 10 sub-windows), lags h = 1, 2, 3, 6,
+    classes k = 1..6 (48 cells).  Measured T_k(h) = E[1_{O(n)=k} lambda(n+h) O(n+h)], P_k(h) = E[1_{O(n)=k} lambda(n+h)].
+S1 (derivative principle; exp 124's law at z = -1)  |T_meas - T_pred| <= 3 sigma + 0.05 |T_pred| in each cell; at most 4 of 48 fail.
+S2 (the slope remembers Omega(n))  With sigma_tot^2 = sigma^2 + (0.05 T_pred)^2: chi2 of T_meas against T_pred over the 48 cells
+    <= 73.7 (chi2(48) 99%), and against the memoryless slope T0 = p_k T_all (SLOPE lines) >= 300.
+S3 (parity forgets: no main term at any log order)  P_k(h)/sigma over the 48 cells: rms in [0.6, 1.5]; at most 1 cell with |.| > 4.0.
+
+(C) Zeros of P_x(z) = sum_k N_k(x) z^k (Lee-Yang zeros in the fugacity z), x = 1e8, 1e9, 1e10, 1e11, from exp 305's committed
+    hist305_out.txt (data only; no code imported), roots by mpmath at 60 digits.
+C1  Exactly two zeros in |z| <= 1.5 at every x, both real and negative.
+C2  One within 1% of -1/N_1(x) (N_1 = pi(x)).
+C3  The other at -1 + L(x)/sum_{n<=x} lambda(n) Omega(n) (Newton step from -1) to within 5% of the offset; it lies outside
+    the unit circle at all four x (L(x) < 0 there, Polya).  [Descriptive, not graded: positions of the remaining zeros.]
+
+(L) Literature (search after this file).  Expected:
+L1  Primon gas (Julia 1990; Spector 1990): zeta as a partition function; mu = (-1)^F for the fermionic gas, and lambda as
+    particle-number parity of the bosonic gas.  Found.
+L2  Bost-Connes (1995): quantum statistical system with partition function zeta(beta), phase transition at beta = 1.  Found;
+    its dial is temperature, not fugacity.
+L3  Knauf's number-theoretic spin chain (1990s): partition function zeta(s-1)/zeta(s); a Lee-Yang-type property and/or phase
+    transition studied (Knauf; Contucci-Knauf; Fiala-Kleban).  Found.
+L4  Zeros of sum_k N_k(x) z^k (the factor-count polynomial) as Lee-Yang zeros, or their convergence to the zeros of 1/Gamma,
+    or "nearest zero to -1 at distance |L(x)|/sum lambda Omega": Not found.
+L5  No Lee-Yang theorem transfers (Lee-Yang needs ferromagnetic pair interactions; z^Omega is not of that type); the value
+    of the connection is as a picture (main-term zeros of 1/Gamma(z) = limiting fugacity zeros; parity the only one on |z| = 1).

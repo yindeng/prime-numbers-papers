@@ -1,0 +1,31 @@
+# primelab commit b385d2fbae3c39cc4921e507780fa7ed9d3a88c4
+sampled n: 240003 .. 360002, 120000 per configuration; D = (model - meas)/diag = D_W + D_Bt
+
+sum_0_2       D +0.0219 +- 0.0013   within +0.0100 +- 0.0020   between +0.0119 +- 0.0017
+sum_6_2       D -0.0023 +- 0.0018   within +0.0107 +- 0.0023   between -0.0130 +- 0.0027
+sum_210_2     D +0.0047 +- 0.0038   within +0.0110 +- 0.0025   between -0.0063 +- 0.0023
+sum_2_3       D -0.0015 +- 0.0031   within +0.0090 +- 0.0021   between -0.0105 +- 0.0022
+sum_30_3      D -0.0021 +- 0.0031   within +0.0092 +- 0.0021   between -0.0113 +- 0.0030
+sum_2_1001    D -0.0168 +- 0.0037
+diff_0_2      D -0.0086 +- 0.0025   within -0.0036 +- 0.0028   between -0.0049 +- 0.0027
+diff_6_2      D -0.0105 +- 0.0036   within -0.0036 +- 0.0039   between -0.0069 +- 0.0029
+
+sum: residuals from the rule (d = D of sum_0_2)
+  sum_0_2       total +0.0000 +- 0.0000   within -0.0009 +- 0.0018   between +0.0009 +- 0.0018
+  sum_6_2       total -0.0023 +- 0.0018   within -0.0003 +- 0.0021   between -0.0021 +- 0.0025
+  sum_210_2     total +0.0047 +- 0.0038   within +0.0001 +- 0.0022   between +0.0046 +- 0.0025
+  sum_2_3       total +0.0058 +- 0.0032   within +0.0017 +- 0.0021   between +0.0041 +- 0.0025
+  sum_30_3      total +0.0052 +- 0.0032   within +0.0019 +- 0.0020   between +0.0032 +- 0.0031
+  sum_2_1001    total +0.0051 +- 0.0038
+diff: residuals from the rule (d = D of diff_0_2)
+  diff_0_2      total +0.0000 +- 0.0000   within +0.0006 +- 0.0025   between -0.0006 +- 0.0025
+  diff_6_2      total -0.0105 +- 0.0036   within +0.0007 +- 0.0039   between -0.0112 +- 0.0030
+
+P1 Goldbach (Z split) D = d = +0.0219 +- 0.0013 > 3 se: pass
+P2 control, Z split: between - within = +0.0019 +- 0.0035 within 2 se of 0: pass
+P3 (decision) offset arms pooled: between D_Bt = -0.0103 +- 0.0012; residual from -(1-f) d = +0.0025 +- 0.0013 (+1.8 se) -> flip confirmed (between-class pairs at minus Goldbach's rate)
+P4 offset arms pooled: within residual D_W - f d = +0.0009 +- 0.0010 within 2 se: pass
+P5 f ~ 0 (step 2, 1001 classes): D - (2f-1) d = +0.0051 +- 0.0038 within 2 se: pass
+P6a differences Z split: D = -0.0086 +- 0.0025
+P6b differences step 6: between = -0.0069 +- 0.0029
+P6 differences within 3 se of 0: 1/2 -> FAIL

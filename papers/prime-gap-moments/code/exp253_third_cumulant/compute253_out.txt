@@ -1,0 +1,14 @@
+# primelab commit 7ef4afaf1e1d77b016d1b93ca9efbaa9ebc89df7
+C2' C3' C4' = 0.880215754451539 0.63516635458056 0.307494878735368
+check T2 vs gaptail: max rel 4.44e-16;  T3: max rel 4.44e-16
+check T4 (k <= 40) vs brute product: max rel 4.07e-07
+t=10: K3=147.465  K3/(t ln^2 t)=2.7814  scale 2*S2^3=575
+t=20: K3=673.786  K3/(t ln^2 t)=3.7539  scale 2*S2^3=9.06e+03
+t=40: K3=2007.53  K3/(t ln^2 t)=3.6882  scale 2*S2^3=9.12e+04
+t=100: K3=7608.8  K3/(t ln^2 t)=3.5878  scale 2*S2^3=1.74e+06
+t=200: K3=19658.8  K3/(t ln^2 t)=3.5015  scale 2*S2^3=1.49e+07
+t=400: K3=48505.5  K3/(t ln^2 t)=3.3780  scale 2*S2^3=1.23e+08
+t=600: K3=81142.5  K3/(t ln^2 t)=3.3049  scale 2*S2^3=4.19e+08
+t=800: K3=117022  K3/(t ln^2 t)=3.2736  scale 2*S2^3=1e+09
+t=1000: K3=154346  K3/(t ln^2 t)=3.2346  scale 2*S2^3=1.97e+09
+t=1300: K3=213983  K3/(t ln^2 t)=3.2017  scale 2*S2^3=4.33e+09

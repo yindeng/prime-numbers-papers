@@ -1,0 +1,32 @@
+Exp 202: The two-swap term of H15 above theta = 1/2 -- are the recipe's r-swap terms the z-measure's r-coordinate terms?
+Pre-registration. Written after the exploration run (sym202.py for k = 2, 3; enumeration n = 40, 60) and
+before the registered runs (sym202.py for k = 4; enumeration n = 80, 100 and the four-n extrapolation).
+
+Objects.  Thoma law of the z-measure M_{z,z}: coordinates alpha_1 >= alpha_2 >= ... (limits of lambda_i / n); N_s = number
+of coordinates > s; F_z(s) = P(N_s = 0) = sum_r (-1)^r E[binom(N_s, r)] (Gorodetsky-Rodgers A.5).  V*(theta) = exp 126's
+size-complete one-swap curve (primelab.zmeasure.Vstar), = F_z(1 - theta) for theta <= 1/2 (exp 129, theorem).
+Bettin-Conrey (2002.09466) Thm 2, integer k: gamma_k(alpha) = (1/k^2!) sum_{r < alpha} C(k,r) P'_{r,k}(alpha), r = number of
+swapped shifts, alpha = 1/(1 - theta).  Pi_k(r; s) = P(v_1..v_r > s) under the Vandermonde-squared simplex law (z = k).
+
+Exploration findings (not predictions): (I) P'_{r,k} = (-1)^r k^2 alpha^(k^2-1) Pi_k(r; 1/alpha) holds exactly for k = 2, 3,
+all r; the sums reproduce KRRR's printed gamma_2, gamma_3.  From n = 40, 60: 1 - E_1 = V* above 1/2 to 1e-4; the
+log-log slope of E_2 in (2 theta - 1) on [0.55, 0.7] is 5.35, 4.47, 3.48, 3.21, 2.98, 3.40 at z = 0.5, 0.75, 1.25, 1.5, 2, 3.
+
+Predictions (registered run: sym202.py 4; run202.sh "80 100"; ana202.py "40 60 80 100").
+P1 (symbolic, k = 4): identity (I) holds for r = 0..4, and the zero order of P_{r,4} at alpha = r is exactly (4-r)^2 + r^2
+    (Bettin-Conrey Prop. 3's lower bound attained), as it was for k = 2, 3.
+P2 (one-point continuation, real z): with the four-n extrapolation, |(1 - E_1) - V*(theta)| <= 2 err + 1e-4 at every
+    theta in {0.55, 0.6, 0.65, 0.7, 0.8, 0.9} for z in {0.5, 0.75, 1.25, 1.5}, err = the quoted extrapolation spread.
+    (For integer k this is exact by (I) at r = 1 and exp 129.)
+P3 (extrapolation calibration, integer k): the extrapolated E_1 and E_2 at k = 2, 3 agree with the exact polynomials
+    binom(k, r) Pi_k(r; s) within 2 err + 1e-4 at every theta in the grid.
+P4 (order of vanishing at theta = 1/2+): the log-log slope of the extrapolated E_2 against (2 theta - 1) over theta in
+    {0.55, 0.6, 0.65, 0.7} is within 0.15 of (z - 2)^2 + 3 for z in {0.5, 0.75, 1.25, 1.5, 2} (continuation of Bettin-Conrey's
+    zero order (k - r)^2 + r^2 - 1 at r = 2), and within 0.15 of the exact local slope 3.461 at z = 3 (where the asymptotic
+    exponent 4 is not reached on this range).
+Decision rule.  If P1 and P2 hold: "r swaps = r large Thoma coordinates" is exact for k <= 4 and the one-swap curve is the
+    first Bonferroni term for all theta; the two-swap term of H15 is then defined for real z as T_2 = E[binom(N_{1-theta}, 2)]
+    and F_z(1 - theta) = V* + T_2 on (1/2, 2/3].  If P1 fails at k = 4: the termwise identity is reported for k = 2, 3 only.
+    If P2 fails: the continuation of V* above 1/2 is not the one-point term and the reading is withdrawn.
+Not tested here: a circle-method derivation of T_2 (Conrey-Keating IV's Type II sums, continued in z); recorded as open.
+Expected outcome: P1-P4 pass; the exponent test P4 is the one most likely to fail (local slopes, extrapolated small numbers).

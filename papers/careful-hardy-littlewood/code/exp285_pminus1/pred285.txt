@@ -1,0 +1,17 @@
+Exp 285 pre-registration. Written after the design (design285.txt: primes p in (1e9, 1e10], their shifts
+and residue tables; no primality test of N), the random-model run (model285.txt: integers m with m + 1 free of primes
+<= 1000; no primality of p or N) and the diagnostic ratio on the real primes (primesratio285.txt: uses N's small
+factors, no primality test of N), BEFORE any primality test of N beyond the brute-force check to 2e5.
+
+Correction to my statement in the experiment record: sequence A is NOT neutral. Since p = 1 + q k (k = (p-1)/q), p's residues
+are tied to q's for each k (e.g. k = 2: N = 4q + 1), and the residue tables show it (chi^2 1e5-1.5e6). The plain HL
+shift prediction S(2q)/ln N ignores this.
+
+Predictions, p in (1e9, 1e10] (predict285_design.txt, model_sd285.txt):
+                     plain HL          a-priori model (per-bucket ratio)   sd (model + Poisson)
+  A (h = 2 P+(p-1)): 23 941 102.9      23 260 689.1  (-2.842%)             5916
+  B (h = tau(p-1)):  35 025 678.2      34 661 916.5  (-1.039%)             7083
+  (diagnostic ratio measured on the primes: -2.833% and -1.035%)
+
+P1 (plain HL fails): obs/plain - 1 in [-3.4%, -2.3%] for A and in [-1.4%, -0.7%] for B (both > 40 sd).
+P2 (main, a priori): |obs - model| <= 3 sd for A and for B.

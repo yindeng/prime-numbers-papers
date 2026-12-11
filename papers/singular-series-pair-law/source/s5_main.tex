@@ -1,0 +1,405 @@
+% s5_main.tex -- condensed from main1.tex, main2.tex, main3.tex.
+% Statement, truncation, parameters, quadruples, phase, freeing a variable,
+% Fourier weights, inner sums, and the regions I_0, I_+, I_-.
+\providecommand{\mnQ}{\mathcal{Q}}
+\providecommand{\mnk}{k}
+\providecommand{\mnbinf}{b^{\infty}}
+\providecommand{\mnG}{\Gamma}
+\providecommand{\mnEK}{\mathcal{E}}
+\providecommand{\mwlam}{\lambda}
+
+\section{The main theorem: reductions and the small complementary moduli}\label{mn:sec}
+
+\subsection{Statement, truncation, parameters}
+
+We are in the reduced setting of Section~\ref{rs:sec}: $\delta\ge1$ is an integer, $p$ denotes an odd prime,
+$w(h)=(1-|h|/H)_+$, $\rsLo=\ln H$, and $g_p$, $\rsgb_p$, $M_{x,p}$ are as in \eqref{rs:gp}, \eqref{rs:R}.
+For integers $h$ and $x\in\Delta$ with $h\notin\Delta$, respectively $h\ne x$, put
+$s_\infty(h)=\prod_{p}g_p(h)$ and $M_{x,\infty}(h)=\prod_pM_{x,p}(h)$, the products over all odd primes (they
+converge absolutely, since $g_p(h)=G_p=1+O(p^{-2})$ when $p\rsndiv h(h-\delta)(h+\delta)$ and
+$M_{x,p}(h)=\rsgb_p(x)=1+O(p^{-2})$ when $p\rsndiv h-x$).  The \emph{remainder} is
+\begin{equation}\label{mn:Rdef}
+  R(H)=\sum_{\substack{|h|<H\\ h\notin\Delta}}w(h)\bigl(s_\infty(h)-1\bigr)
+  -\sum_{x\in\Delta}\ \sum_{\substack{|h|<H\\ h\ne x}}w(h)\bigl(M_{x,\infty}(h)-1\bigr).
+\end{equation}
+Throughout, $\ll$ means $\ll_\delta$: implied constants depend on $\delta$ at most.
+
+\begin{theorem}\label{mn:thm}
+For every integer $\delta\ge1$ and all $H\ge3$,
+$\ R(H)\ll(\ln\ln H)^{5}/\ln H$.
+\end{theorem}
+
+The proof occupies this section and the next.  We first pass to the truncated remainder $R^{(y)}(H)$ of
+Section~\ref{rs:sec}.
+
+\begin{lemma}\label{mn:lem:trunc}
+Let $H\ge\max(3,\delta)$ and $y\ge H+\delta$.  Then $R(H)-R^{(y)}(H)\ll H\rsLo^{12}/y$.
+\end{lemma}
+
+\begin{proof}
+Let $s=s_y$, $M_x=M_{x,y}$ be the truncated products of \eqref{rs:R}.  Since $s(x)=M_x(x)$ for $x\in\Delta$
+and $\rho(x)=-\sum_{x'\ne x}(M_{x'}(x)-1)$, $R^{(y)}(H)$ is \eqref{mn:Rdef} with $s$, $M_x$ in place of
+$s_\infty$, $M_{x,\infty}$.  If $|h|<H$ and $h\ne x\in\Delta$ then $0<|h-x|<H+\delta\le y$, so no prime $p>y$
+divides $h-x$; hence $s_\infty(h)=T\,s(h)$ and $M_{x,\infty}(h)=T_xM_x(h)$ with $T=\prod_{p>y}G_p$,
+$T_x=\prod_{p>y}\rsgb_p(x)$, and $|T-1|+|T_x-1|\ll1/y$ since $G_p=1-4/(p-2)^2$ and
+$\rsgb_p(x)=G_p(1+O(p^{-2}))$ for $p>y\ge\delta$ (Lemma~\ref{rs:lem:m}).  As $s,M_x\ge0$ by
+\eqref{rs:gvalues}, $|R(H)-R^{(y)}(H)|\ll y^{-1}\bigl(\sum_{h\notin\Delta}s(h)+\sum_{x}\sum_{h\ne x}M_x(h)\bigr)$,
+the sums over $|h|<H$.  By Proposition~\ref{rs:prop:exp} and Lemma~\ref{ez:lem:weights},
+$s(h)\le|C|\sum|a(e_1)b(e_2)b(e_3)|\ll G_1(h)G_2(h-\delta)G_2(h+\delta)$ with the functions of \eqref{ez:G},
+and H\"older's inequality with exponents $(2,4,4)$ and Lemma~\ref{ez:lem:major} (applied to $G_1^2$, $G_2^4$,
+with $k=9$, $16$) give $\sum_{h}s(h)\ll H\rsLo^{4+15/2}\le H\rsLo^{12}$.  The same argument applies to each $M_x$,
+whose expansion \eqref{rs:Mexp} has one divisor variable $e\mid h-x$ and coefficients $|m_\bullet(e)|\ll\prod_{p\mid e}c/p$
+(Lemma~\ref{rs:lem:m}).
+\end{proof}
+
+We fix $y=H^2$, so that $R(H)=R^{(y)}(H)+O(\rsLo^{12}/H)$, and put
+\begin{equation}\label{mn:params}
+  \rsLm=\rsLo^{5},\qquad\rsLp=\rsLo^{13},\qquad J=\lfloor\rsLo^{20}\rfloor,\qquad\rsZz=\rsLo^{A},\quad A=60 .
+\end{equation}
+Two further parameters are used only in the region $\ezW$ (Section~\ref{mw:sec}):
+\begin{equation}\label{mw:params}
+  \mwlam=\rsLo^{40},\qquad M_0=\mwlam .
+\end{equation}
+For $H\ge H_0(\delta)$ the hypothesis $\delta\rsZz^2\rsLm\le H$ of Proposition~\ref{ez:prop:final} holds and the error
+term \eqref{ez:Errbound} is $\ll\rsLo^{-2}+\rsLo^{-3/2}+\delta\rsLo^{73}/H+c_\delta\rsLo^{2-A}(\ln\rsLo)^{5}\ll\rsLo^{-3/2}$
+\textup{(}with an absolute implied constant as soon as $\delta\le H^{1/2}$ and $H\ge c$, since $c_\delta\ll\ln\ln3H$\textup{)}, so
+\begin{equation}\label{mn:four}
+  R^{(y)}(H)=C\bigl[\Sigma_0+\Sigma_++\Sigma_-+\Sigma_W\bigr]+O\bigl(\rsLo^{-3/2}\bigr),
+\end{equation}
+where $\Sigma_\bullet=\sum_{t\in\ezI_\bullet}\alpha(t)(E(c;Q)-A_\bullet)$ for $\bullet\in\{0,+,-\}$ and
+$\Sigma_W=\sum_{t\in\ezW}\alpha(t)E(c;Q)$.  Recall that $\ezI_0$, $\ezI_+$, $\ezI_-$ consist of the $t\in\rsT$
+with $H/\rsLm<Q\le H\rsLp$ and $r_0\le\rsZz$, $r_+\le\rsZz$, $r_-\le\rsZz$ respectively, and $\ezW$ of those
+with $r_0,r_+,r_->\rsZz$.  Theorem~\ref{mn:thm} follows from \eqref{mn:four}, Proposition~\ref{m3:prop} below
+($\Sigma_0,\Sigma_\pm\ll\rsLo^{-2}$) and the bound for $\Sigma_W$ of Section~\ref{mw:sec}; for $3\le H<H_0(\delta)$
+it is trivial.
+
+\subsection{Quadruples and the phase}
+
+For $p\rsndiv\delta$ we have $a_p=2b_p$.  Hence for $e_1\in\rsE$, with $d_1=\rsed$ and $\rses=e_1/d_1$,
+$a(e_1)=a(d_1)2^{\omega(\rses)}b(\rses)=a(d_1)\sum_{uv=\rses}b(u)b(v)$, the sum over the $2^{\omega(\rses)}$ ordered
+factorisations.  Let
+\[
+  \mnQ=\bigl\{\xi=(u,v,e_2,e_3)\in(\rsEp)^4:\ u,v,e_2,e_3\text{ pairwise coprime}\bigr\},\qquad
+  \beta(\xi)=b(u)b(v)b(e_2)b(e_3),
+\]
+and for $d_1\mid\delta$ odd squarefree and $\xi\in\mnQ$ let $t(d_1,\xi)=(d_1uv,e_2,e_3)\in\rsT$.  Every
+$t\in\rsT$ arises from exactly $2^{\omega(\rses)}$ pairs $(d_1,\xi)$, so for every finitely supported $\Phi$ on $\rsT$
+\begin{equation}\label{mn:quad}
+  \sum_{t\in\rsT}\alpha(t)\Phi(t)=\sum_{d_1\mid\delta}a(d_1)\sum_{\xi\in\mnQ}\beta(\xi)\,\Phi\bigl(t(d_1,\xi)\bigr).
+\end{equation}
+In the variables $(d_1,\xi)$: $Q=d_1uve_2e_3$, $r_0=e_2e_3$, $r_+=uve_3$, $r_-=uve_2$; all four of
+$u,v,e_2,e_3$ carry the same weight $b$, with $|b(e)|\le W_1(e)/e$ (Lemma~\ref{ez:lem:weights}).
+For $t=t(d_1,\xi)$ we write $c=c(t)$, $Q=Q(t)$.
+
+\begin{lemma}\label{mn:lem:phase}
+Let $d_1\mid\delta$, $\xi=(u,v,e_2,e_3)\in\mnQ$ and let $j$ be an integer.
+
+\textup{(i)} Let $q=uve_3$ and let $a_2$ be the integer modulo $q$ with
+$a_2\equiv-\delta/d_1\pmod{uv}$, $a_2\equiv-2\delta\,\overline{d_1}\pmod{e_3}$.  Then $(a_2,q)=1$ and
+$\rsexp(jc/Q)=\rsexp(j\delta/Q)\,\rsexp(ja_2\overline{e_2}/q)$, where $\overline{e_2}$ is the inverse of $e_2$ modulo $q$.
+
+\textup{(ii)} Let $q'=uve_2$ and let $a_3$ be the integer modulo $q'$ with
+$a_3\equiv\delta/d_1\pmod{uv}$, $a_3\equiv2\delta\,\overline{d_1}\pmod{e_2}$.  Then $(a_3,q')=1$ and
+$\rsexp(jc/Q)=\rsexp(-j\delta/Q)\,\rsexp(ja_3\overline{e_3}/q')$.
+
+\textup{(iii)} Let $r=e_2e_3$ and let $a_1$ be the integer modulo $r$ with
+$a_1\equiv\delta\,\overline{d_1v}\pmod{e_2}$, $a_1\equiv-\delta\,\overline{d_1v}\pmod{e_3}$.  Then $(a_1,r)=1$
+and $\rsexp(jc/Q)=\rsexp(ja_1\overline u/r)$, with $\overline u$ the inverse of $u$ modulo $r$.  The same holds
+with the roles of $u$ and $v$ exchanged.
+
+In each case the right side depends on $e_2$ (respectively $e_3$, $u$) only through its residue modulo $q$
+(respectively $q'$, $r$), and makes sense for any integer prime to that modulus in its place.
+\end{lemma}
+
+\begin{proof}
+By the Chinese remainder theorem, for pairwise coprime $e_1,e_2,e_3$ and any integer $x$,
+$\frac xQ\equiv\frac{x\,\overline{e_2e_3}}{e_1}+\frac{x\,\overline{e_1e_3}}{e_2}+\frac{x\,\overline{e_1e_2}}{e_3}\pmod1$,
+each inverse taken to the modulus underneath.  With $x=c$ and $e_1=d_1uv$,
+\begin{equation}\label{mn:crt}
+  \frac cQ\equiv\frac{\delta\,\overline{e_1e_3}}{e_2}-\frac{\delta\,\overline{e_1e_2}}{e_3}\pmod1 .
+\end{equation}
+Two facts for coprime $m,n$: $\frac Am+\frac Bn\equiv\frac x{mn}\pmod1$ with $x\equiv An\pmod m$,
+$x\equiv Bm\pmod n$; and $\frac{\overline m}{n}+\frac{\overline n}{m}\equiv\frac1{mn}\pmod1$.
+(iii) Apply the first fact to \eqref{mn:crt} with $m=e_2$, $n=e_3$ and
+$\overline{e_1e_3}=\overline u\,\overline{d_1ve_3}$: this gives the stated $a_1$, prime to $r$ because $(\delta,e_2e_3)=1$.
+(i) By the second fact with $n=e_2$, $m=e_1e_3$ and the Chinese remainder theorem again,
+$\frac{\overline{e_1e_3}}{e_2}\equiv\frac1Q-\frac{\overline{e_2}}{e_1e_3}\equiv\frac1Q-\frac{\overline{e_2e_3}}{e_1}-\frac{\overline{e_1e_2}}{e_3}$,
+so \eqref{mn:crt} becomes
+$\frac cQ\equiv\frac\delta Q-\frac{\delta\,\overline{e_2e_3}}{e_1}-\frac{2\delta\,\overline{e_1e_2}}{e_3}\pmod1$.
+Since $d_1\mid\delta$ and $(d_1,uv)=1$, $\frac{\delta\,\overline{e_2e_3}}{e_1}\equiv\frac{(\delta/d_1)\overline{e_2e_3}}{uv}$
+(inverse modulo $uv$), and the first fact with $m=uv$, $n=e_3$ gives
+$a_2\equiv-(\delta/d_1)\overline{e_3}\,e_3\equiv-\delta/d_1\pmod{uv}$,
+$a_2\equiv-2\delta\,\overline{d_1uv}\,uv\equiv-2\delta\,\overline{d_1}\pmod{e_3}$; $(a_2,q)=1$ because $(2\delta,uve_3)=1$.
+(ii) is (i) with $\delta$ replaced by $-\delta$ and $e_2,e_3$ exchanged, which leaves \eqref{mn:crt} unchanged.
+The last assertion is clear from the formulas.
+\end{proof}
+
+\subsection{Freeing one variable}
+
+Let $\mnbinf$ be the multiplicative function supported on odd squarefree integers prime to $\delta$ with
+$\mnbinf(p)=b_p$ for all odd $p\rsndiv\delta$; thus $b(e)=\mnbinf(e)$ for every integer $e<y$.  Define the
+multiplicative function $\mnk$ by
+\[
+  \sum_{m\ge1}\frac{\mnk(m)}{m^{s}}=\prod_{q\text{ prime}}\Bigl(1+\frac{\mnbinf(q)}{q^{s}}\Bigr)\Bigl(1-\frac{1}{q^{1+s}}\Bigr),
+\]
+that is, $\mnk(q)=\mnbinf(q)-1/q$, $\mnk(q^2)=-\mnbinf(q)/q$ and $\mnk(q^j)=0$ for $j\ge3$.  Then
+$\mnbinf(e)=\sum_{nm=e}\mnk(m)/n$ for all $e\ge1$: the weight $b$ is $1/n$ convolved with a rapidly decaying
+$\mnk$, and the smooth variable $n$ can be summed by parts.
+
+\begin{lemma}\label{mn:lem:k}\label{mn:rem:ext}
+\textup{(i)} $\sum_{m\ge1}|\mnk(m)|\,m^{1/3}\ll1$; hence $\sum_{m>M}|\mnk(m)|\ll M^{-1/3}$ for $M\ge1$.
+
+\textup{(ii)} Let $o\ge1$ be an integer, $I\subset[1,y)$ an interval, and $\Psi$ a complex function on the
+integers $z$ with $(z,o)=1$.  Then
+\[
+  \sum_{\substack{z\in I,\ z\in\rsEp\\ (z,o)=1}}b(z)\Psi(z)
+  =\sum_{\substack{m\ge1\\(m,o)=1}}\mnk(m)\sum_{\substack{nm\in I\\ (n,o)=1}}\frac1n\,\Psi(nm),
+\]
+all sums being finite.  In particular this applies, with $o=q$, $q'$, $rv$ respectively, to the right sides
+of Lemma~\ref{mn:lem:phase}\textup{(i)--(iii)} regarded as functions of $e_2$, $e_3$, $u$.
+\end{lemma}
+
+\begin{proof}
+(i) For $q\rsndiv2\delta$: $\mnk(q)=\frac1{q-4}-\frac1q=\frac{4}{q(q-4)}$ and $\mnk(q^2)=-\frac1{q(q-4)}$, so
+$|\mnk(q)|q^{1/3}+|\mnk(q^2)|q^{2/3}\ll q^{-4/3}$; for $q\mid2\delta$, $\mnk(q)=-1/q$, $\mnk(q^2)=0$.  Hence
+$\sum_m|\mnk(m)|m^{1/3}=\prod_q(1+|\mnk(q)|q^{1/3}+|\mnk(q^2)|q^{2/3})\ll1$.
+(ii) For $z<y$, $b(z)\rsind{z\in\rsEp}=\mnbinf(z)=\sum_{nm=z}\mnk(m)/n$, and $(z,o)=1$ if and only if
+$(n,o)=(m,o)=1$.
+\end{proof}
+
+\subsection{Fourier weights and inner sums}
+
+Let $S(a;q;I)=\sum_{n\in I,(n,q)=1}\rsexp(a\overline n/q)$ be the incomplete Kloosterman sum of
+Section~\ref{lk:sec} and $\mnEK(a;q)=2^{\omega(q)}(q/(a,q))^{1/2}(1+\ln q)$ the error term of
+Lemma~\ref{lem:K0}.  For odd squarefree $q$, any integer $a$ and any interval $I$ of length $N\ge0$, that lemma and its case $a=0$ give
+\begin{gather}
+  |S(a;q;I)|\le\frac{N(a,q)}{q}+2\cdot2^{\omega(q)}(a,q)^{1/2}q^{1/2}(1+\ln q),\label{mi:weil}\\
+  \#\{n\in I:(n,q)=1\}=\frac{N\varphi(q)}{q}+\theta\,2^{\omega(q)}(1+\ln q),\qquad|\theta|\le2,\label{mi:count}\\
+  \Bigl|S(a;q;I)-\frac{c_q(a)}{\varphi(q)}\#\{n\in I:(n,q)=1\}\Bigr|\le2^{\omega(q)+2}q^{1/2}(1+\ln q),\label{mi:centred}
+\end{gather}
+where \eqref{mi:centred} follows by subtracting, as the main terms $\frac Nqc_q(a)$ cancel,
+$|c_q(a)|\le q$, $\mnEK(a;q)\le2^{\omega(q)}q^{1/2}(1+\ln q)$ and $q/\varphi(q)\le q^{1/2}$.
+
+For an integer $j\ne0$ and real $Q>0$ put
+$g_j(Q)=\frac HQ\,\rssinc^2(\pi Hj/Q)=\frac{Q}{\pi^2Hj^2}\sin^2(\pi Hj/Q)$.
+By Lemma~\ref{rs:lem:E}, $E(x;n)=\sum_{j\ne0}g_j(n)\rsexp(jx/n)$ for integers $x$ and $n\ge1$, and for $J\ge1$
+\begin{equation}\label{mi:tail}
+  \Bigl|E(x;n)-\sum_{0<|j|\le J}g_j(n)\rsexp\Bigl(\frac{jx}n\Bigr)\Bigr|\le\frac{2n}{\pi^2HJ}.
+\end{equation}
+The following bounds are used with their constants.
+
+\begin{lemma}\label{mi:lem:g}
+Let $j\ne0$ be an integer, $Q_1>0$, and $\mu_j=\mu_j(Q_1)=\min\bigl(H/Q_1,\ 2Q_1/(\pi^2Hj^2)\bigr)$.
+
+\textup{(i)} $0\le g_j(Q)\le\mu_j$ for $Q_1\le Q\le2Q_1$, and
+$\operatorname{Var}_{[Q_1,2Q_1]}(g_j)\le\frac{Q_1}{\pi^2Hj^2}+\frac1{2|j|}$.
+\ \textup{(ii)} $\sum_{j\ne0}\mu_j\le2$.
+\ \textup{(iii)} Let $\tilde q>0$ and $N_1\ge1$ be real, $Q_1=\tilde qN_1$, let
+$\sigma\in\{-1,0,1\}$, and for real $n\in[N_1,2N_1]$ put
+$\varpi(n)=\frac1n\,g_j(\tilde qn)\,\rsexp\bigl(\sigma j\delta/(\tilde qn)\bigr)$.  Then
+\[
+  \sup_{[N_1,2N_1]}|\varpi|+\operatorname{Var}_{[N_1,2N_1]}(\varpi)\le\frac{\mnG_j}{N_1},\qquad
+  \mnG_j=\mnG_j(Q_1):=3\mu_j+\frac{Q_1}{\pi^2Hj^2}+\frac1{|j|}+\frac{2\delta}{\pi H|j|}.
+\]
+\textup{(iv)} For $J\ge1$: $\ \sum_{0<|j|\le J}\mnG_j(Q_1)\le8+Q_1/H+2\ln J+\frac{4\delta}{\pi H}(1+\ln J)$.
+\end{lemma}
+
+\begin{proof}
+(i) The bounds for $g_j$ follow from the two expressions.  With $\theta=\pi Hj/Q$,
+$g_j'(Q)=\frac{\sin^2\theta}{\pi^2Hj^2}-\frac{2\sin\theta\cos\theta}{\pi jQ}$, so
+$|g_j'(Q)|\le\frac1{\pi^2Hj^2}+\frac{2}{\pi|j|Q}$, and integrating over $[Q_1,2Q_1]$ gives
+$\frac{Q_1}{\pi^2Hj^2}+\frac{2\ln2}{\pi|j|}\le\frac{Q_1}{\pi^2Hj^2}+\frac1{2|j|}$.
+(ii) With $a=H/Q_1$, $b=2Q_1/(\pi^2H)$ the function $f(x)=\min(a,b/x^2)$ is non-increasing on $(0,\infty)$,
+so $\sum_{j\ge1}f(j)\le\int_0^\infty f(x)\,dx=2\sqrt{ab}=2\sqrt2/\pi<1$, and $\sum_{j\ne0}\mu_j<2$.
+(iii) For functions $f_1,f_2,f_3$ on an interval,
+$\operatorname{Var}(f_1f_2f_3)\le\operatorname{Var}(f_1)\sup|f_2|\sup|f_3|+\sup|f_1|\operatorname{Var}(f_2)\sup|f_3|+\sup|f_1|\sup|f_2|\operatorname{Var}(f_3)$.
+Take $f_1=1/n$ ($\sup\le1/N_1$, $\operatorname{Var}\le1/N_1$), $f_2=g_j(\tilde qn)$ ($\sup\le\mu_j$, variation as in (i)),
+$f_3=\rsexp(\sigma j\delta/(\tilde qn))$ ($\sup=1$, $\operatorname{Var}\le2\pi|j|\delta\cdot\frac1{2\tilde qN_1}=\frac{\pi|j|\delta}{Q_1}$, and
+$\mu_j\frac{\pi|j|\delta}{Q_1}\le\frac{2\delta}{\pi H|j|}$ since $\mu_j\le\frac{2Q_1}{\pi^2Hj^2}$):
+$\sup|\varpi|+\operatorname{Var}(\varpi)\le\frac1{N_1}\bigl[2\mu_j+\frac{Q_1}{\pi^2Hj^2}+\frac1{2|j|}+\frac{2\delta}{\pi H|j|}\bigr]$.
+(iv) By (ii), $\sum3\mu_j\le6$; $\sum_{j\ne0}\frac{Q_1}{\pi^2Hj^2}=\frac{Q_1}{3H}$; $\sum_{0<|j|\le J}\frac1{|j|}\le2+2\ln J$, which also gives the last term.
+\end{proof}
+
+\begin{lemma}\label{mi:lem:abel}
+For a bounded interval $I$, $\varpi$ of bounded variation on $I$ and $f$ a complex function on the integers of $I$,
+$\bigl|\sum_{n\in I}\varpi(n)f(n)\bigr|\le\bigl(\sup_I|\varpi|+\operatorname{Var}_I(\varpi)\bigr)\max_{x}\bigl|\sum_{n\in I,\,n\le x}f(n)\bigr|$.
+\end{lemma}
+
+\begin{proof}
+This is the summation by parts of Corollary~\ref{cor:bv}, whose proof uses nothing about the summand.
+\end{proof}
+
+The next two propositions bound the inner sum over one freed variable $n$ ($e_2=nm$, respectively $u=nm$)
+on a dyadic range; they are the interface with Section~\ref{mw:sec}.
+
+\begin{proposition}\label{mi:prop:e2}
+Let $d_1\mid\delta$, let $u,v,e_3\in\rsEp$ be pairwise coprime, $q=uve_3$, and let $a_2$ be as in
+Lemma~\ref{mn:lem:phase}\textup{(i)}.  Let $m\ge1$ be an integer prime to $q$, $j\ne0$ an integer, $N_1\ge1$
+real, $\mathcal N\subset[N_1,2N_1]$ an interval, $\tilde q=d_1qm$, and $Q_1=\tilde qN_1$.
+Define
+\begin{align*}
+  \Theta&=\sum_{\substack{n\in\mathcal N\\(n,q)=1}}\frac1n\,g_j(\tilde qn)\,\rsexp\Bigl(\frac{j\delta}{\tilde qn}\Bigr)
+     \rsexp\Bigl(\frac{ja_2\,\overline{nm}}{q}\Bigr),\\
+  \Theta^{\circ}&=\sum_{\substack{n\in\mathcal N\\(n,q)=1}}\frac1n\,g_j(\tilde qn)\,\rsexp\Bigl(\frac{j\delta}{\tilde qn}\Bigr)
+     \Bigl[\rsexp\Bigl(\frac{ja_2\,\overline{nm}}{q}\Bigr)-\frac{c_q(j)}{\varphi(q)}\Bigr].
+\end{align*}
+Then, with $\mnG_j=\mnG_j(Q_1)$ and $a=ja_2\overline m$ \textup{(}so that $(a,q)=(j,q)$\textup{)}:
+\textup{(i)} $|\Theta|\le\dfrac{\mnG_j}{N_1}\max_{I'}|S(a;q;I')|$, the maximum over intervals $I'\subset\mathcal N$;
+\ \textup{(ii)} $|\Theta|\le\mnG_j\Bigl[\dfrac{(j,q)}{q}+\dfrac{2^{\omega(q)+1}(j,q)^{1/2}q^{1/2}(1+\ln q)}{N_1}\Bigr]$;
+\ \textup{(iii)} $|\Theta^{\circ}|\le\mnG_j\,\dfrac{2^{\omega(q)+2}q^{1/2}(1+\ln q)}{N_1}$;
+\ \textup{(iv)} if $q=q_0q_1\cdots q_l$ with $l\ge1$ and $K_i=\lfloor N_1/q_i\rfloor\ge1$ for $1\le i\le l$, then
+\[
+  |\Theta|\le2\mnG_j\Bigl\{\sum_{i=1}^{l}K_{l-i+1}^{-2^{-i}}
+   +\Bigl[c_l^{\omega(q_0)}(j,q_0)^{1/2}(1+\ln q_0)\Bigl(\frac{q_0^{1/2}}{N_1}+\frac1{q_0^{1/2}}\Bigr)\Bigr]^{2^{-l}}\Bigr\},
+\]
+with $c_l=2^{3l/2+1}$.
+The same statements hold with $e_2$ and $e_3$ exchanged: $q=uve_2$, $a_3$ in place of $a_2$, and
+$\rsexp(-j\delta/(\tilde qn))$ in place of $\rsexp(j\delta/(\tilde qn))$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{mi:lem:abel} with $\varpi$ as in Lemma~\ref{mi:lem:g}\textup{(iii)} ($\sigma=\pm1$) and
+$f(n)=\rsind{(n,q)=1}\rsexp(a\overline n/q)$, respectively
+$f(n)=\rsind{(n,q)=1}[\rsexp(a\overline n/q)-c_q(j)/\varphi(q)]$; here
+$\rsexp(ja_2\overline{nm}/q)=\rsexp(a\overline n/q)$ and $c_q(a)=c_q(j)$ since $a_2\overline m$ is a unit
+modulo $q$.  This gives (i); (ii) and (iii) follow from \eqref{mi:weil} and \eqref{mi:centred}, the intervals
+$I'$ having length at most $N_1$; (iv) follows from Lemma~\ref{lem:K} with $N=N_1$, where $(a,q_0)=(j,q_0)$.
+\end{proof}
+
+\begin{proposition}\label{mi:prop:u}
+Let $d_1\mid\delta$, let $v,e_2,e_3\in\rsEp$ be pairwise coprime, $r=e_2e_3$, and let $a_1$ be as in
+Lemma~\ref{mn:lem:phase}\textup{(iii)}.  Let $m\ge1$ be prime to $rv$, $j\ne0$, $N_1\ge1$,
+$\mathcal N\subset[N_1,2N_1]$ an interval, $\tilde q=d_1vrm$ and $Q_1=\tilde qN_1$.  Define
+\[
+  \Theta_u=\sum_{\substack{n\in\mathcal N\\(n,rv)=1}}\frac1n\,g_j(\tilde qn)\,\rsexp\Bigl(\frac{ja_1\,\overline{nm}}{r}\Bigr),\qquad
+  \Theta_u^{\circ}=\sum_{\substack{n\in\mathcal N\\(n,rv)=1}}\frac1n\,g_j(\tilde qn)\Bigl[\rsexp\Bigl(\frac{ja_1\,\overline{nm}}{r}\Bigr)-\frac{c_r(j)}{\varphi(r)}\Bigr],
+\]
+the inverses being modulo $r$.  Then
+\textup{(i)} $|\Theta_u|\le\mnG_j\Bigl[\dfrac{(j,r)}{r}+\dfrac{2^{\omega(rv)+1}r^{1/2}(1+\ln rv)}{N_1}\Bigr]$;
+\ \textup{(ii)} $|\Theta_u^{\circ}|\le\mnG_j\,\dfrac{2^{\omega(rv)+2}r^{1/2}(1+\ln rv)}{N_1}$.
+The same holds with $u$ and $v$ exchanged.
+\end{proposition}
+
+\begin{proof}
+Let $a''\equiv ja_1\overline m\pmod r$ and $a=va''$.  For $(n,rv)=1$, with $\overline n$ the inverse modulo
+$q:=rv$, $\rsexp(a\overline n/q)=\rsexp(a''\overline n/r)=\rsexp(ja_1\overline{nm}/r)$, so the summand of
+$\Theta_u$ is $\frac1ng_j(\tilde qn)$ times $\rsind{(n,q)=1}\rsexp(a\overline n/q)$, $q$ odd and squarefree.
+Here $(a,q)=v(j,r)$, $c_q(a)=\varphi(v)c_r(j)$ and $\mnEK(a;q)=2^{\omega(rv)}(r/(j,r))^{1/2}(1+\ln rv)$, so
+Lemma~\ref{lem:K0} gives, for an interval $I'$ of length $N'\le N_1$,
+$S(a;q;I')=\frac{N'\varphi(v)}{rv}c_r(j)+2\theta\,\mnEK(a;q)$ with $|\theta|\le1$, and (i) follows by Lemmas \ref{mi:lem:abel} and
+\ref{mi:lem:g}\textup{(iii)} with $\sigma=0$ (so no condition on $Q_1$ is needed), as $\varphi(v)/v\le1$ and
+$|c_r(j)|\le(j,r)$.  For (ii), by \eqref{mi:count},
+$\frac{c_r(j)}{\varphi(r)}\#\{n\in I':(n,rv)=1\}=\frac{N'\varphi(v)}{rv}c_r(j)+\theta'\frac{c_r(j)}{\varphi(r)}2^{\omega(rv)}(1+\ln rv)$,
+so the centred sum is at most $2\cdot2^{\omega(rv)}(1+\ln rv)\bigl[r^{1/2}+r/\varphi(r)\bigr]\le2^{\omega(rv)+2}r^{1/2}(1+\ln rv)$.
+\end{proof}
+
+\subsection{The regions $\ezI_0$, $\ezI_+$, $\ezI_-$}
+
+Here one complementary modulus $r_\bullet$ is at most $\rsZz$, the centring $A_\bullet$ removes the main term of
+the Kloosterman sum, and Weil's bound wins by a power of $H$.
+
+\begin{lemma}\label{m3:lem:mean}
+Let $d_1\mid\delta$, $\xi=(u,v,e_2,e_3)\in\mnQ$, $t=t(d_1,\xi)$, and let $j\ne0$ be an integer.
+The mean of $\rsexp(jc'/Q)$ over the $\varphi(r_\bullet)$ classes $c'$ of
+Lemma~\ref{rs:lem:avg}\textup{(ii)} equals
+\[
+  \frac{c_{r_0}(j)}{\varphi(r_0)}\quad(\bullet=0),\qquad
+  \rsexp\Bigl(\frac{j\delta}{Q}\Bigr)\frac{c_{r_+}(j)}{\varphi(r_+)}\quad(\bullet=+),\qquad
+  \rsexp\Bigl(-\frac{j\delta}{Q}\Bigr)\frac{c_{r_-}(j)}{\varphi(r_-)}\quad(\bullet=-).
+\]
+Consequently, for $J\ge1$, with $a_1,a_2,a_3$ as in Lemma~\ref{mn:lem:phase}, $r=e_2e_3$, $q=uve_3$,
+$q'=uve_2$,
+\begin{align*}
+  E(c;Q)-A_0&=\sum_{0<|j|\le J}g_j(Q)\Bigl[\rsexp\Bigl(\frac{ja_1\overline u}{r}\Bigr)-\frac{c_r(j)}{\varphi(r)}\Bigr]+\theta_0\frac{4Q}{\pi^2HJ},\\
+  E(c;Q)-A_+&=\sum_{0<|j|\le J}g_j(Q)\,\rsexp\Bigl(\frac{j\delta}{Q}\Bigr)\Bigl[\rsexp\Bigl(\frac{ja_2\overline{e_2}}{q}\Bigr)-\frac{c_q(j)}{\varphi(q)}\Bigr]+\theta_+\frac{4Q}{\pi^2HJ},\\
+  E(c;Q)-A_-&=\sum_{0<|j|\le J}g_j(Q)\,\rsexp\Bigl(-\frac{j\delta}{Q}\Bigr)\Bigl[\rsexp\Bigl(\frac{ja_3\overline{e_3}}{q'}\Bigr)-\frac{c_{q'}(j)}{\varphi(q')}\Bigr]+\theta_-\frac{4Q}{\pi^2HJ},
+\end{align*}
+with $|\theta_\bullet|\le1$.
+\end{lemma}
+
+\begin{proof}
+Case $\bullet=+$: $n_+=d_1e_2$, $r_+=q$, and the classes are $c'\equiv\delta\pmod{n_+}$,
+$c'\equiv\delta+\eta\pmod q$, $\eta$ running over the units modulo $q$.  By the Chinese remainder theorem
+and the reciprocity $\frac{\overline q}{n_+}+\frac{\overline{n_+}}{q}\equiv\frac1Q$,
+$\frac{c'}Q\equiv\frac{\delta\,\overline q}{n_+}+\frac{(\delta+\eta)\overline{n_+}}{q}\equiv\frac\delta Q+\frac{\eta\,\overline{n_+}}{q}\pmod1$,
+and as $\overline{n_+}$ is a unit the mean of $\rsexp(j\eta\overline{n_+}/q)$ over $\eta$ is $c_q(j)/\varphi(q)$.
+The case $\bullet=-$ is the same with $-\delta$.  Case $\bullet=0$: $n_0=e_1$, $r_0=r$, the classes are
+$c'\equiv0\pmod{e_1}$, $c'\equiv\eta\pmod r$ with $\eta$ a unit, and $\frac{c'}{Q}\equiv\frac{\eta\,\overline{e_1}}{r}$.
+For the consequence, $A_\bullet$ is the mean of $E(c';Q)$ over these classes (Lemma~\ref{rs:lem:avg}), so
+\eqref{mi:tail} applied to $E(c;Q)$ and to each $E(c';Q)$, with Lemma~\ref{mn:lem:phase}, gives
+$E(c;Q)-A_\bullet=\sum_{0<|j|\le J}g_j(Q)\bigl[\rsexp(jc/Q)-\text{mean}\bigr]+2\theta\frac{2Q}{\pi^2HJ}$.
+\end{proof}
+
+\begin{proposition}\label{m3:prop}
+For $H\ge H_0(\delta)$, $\ |\Sigma_0|+|\Sigma_+|+|\Sigma_-|\ll\rsLo^{-2}$.
+\end{proposition}
+
+\begin{proof}
+We treat $\Sigma_+$ in full; $\Sigma_-$ is identical with $e_2,e_3$ exchanged, and $\Sigma_0$ is treated at the
+end.  By \eqref{mn:quad},
+\[
+  \Sigma_+=\sum_{d_1\mid\delta}a(d_1)\sum_{\substack{u,v,e_3\in\rsEp\text{ pairwise coprime}\\ q=uve_3\le\rsZz}}b(u)b(v)b(e_3)
+  \sum_{\substack{e_2\in\rsEp,\ (e_2,q)=1\\ Z_1<e_2\le Z_2}}b(e_2)\bigl(E(c;Q)-A_+\bigr),
+\]
+where $Z_1=H/(\rsLm d_1q)$, $Z_2=H\rsLp/(d_1q)<y$.
+
+\emph{The tail in $j$.}  By Lemma~\ref{m3:lem:mean} the terms $\theta_+4Q/(\pi^2HJ)$ contribute to $\Sigma_+$ at most
+\[
+  \frac{\rsLp}{J}\sum_{t\in\rsT,\,Q\le H\rsLp}|\alpha(t)|\ll\frac{\rsLp}{J}\sum_{Q\le H\rsLp}\frac{W_4(Q)}{Q}\ll\frac{\rsLp\rsLo^{4}}{J}\ll\rsLo^{-3}
+\]
+by Lemma~\ref{ez:lem:weights}\textup{(iii)} and Lemma~\ref{ez:lem:major}.
+
+\emph{The main part.}  Fix $d_1,u,v,e_3$ and $j$ with $0<|j|\le J$.  By Lemma~\ref{mn:lem:k}\textup{(ii)} with $o=q$
+and $I=(Z_1,Z_2]$, the sum over $e_2$ of
+$b(e_2)g_j(Q)\rsexp(j\delta/Q)\bigl[\rsexp(ja_2\overline{e_2}/q)-c_q(j)/\varphi(q)\bigr]$
+equals $\sum_{(m,q)=1}\mnk(m)\sum_n\frac1n(\cdots)_{e_2=nm}$, the inner sum over $Z_1/m<n\le Z_2/m$, $(n,q)=1$,
+with $Q=d_1qmn$.  Put $M_1=H^{1/2}$.  For $m\le M_1$ split $(Z_1/m,Z_2/m]$ into $\ll\log_2(\rsLm\rsLp)\ll\ln\rsLo$
+intervals $\mathcal N\subset[N_1,2N_1]$ with $N_1\ge Z_1/m\ge1$, and by Proposition~\ref{mi:prop:e2}\textup{(iii)} each such interval contributes at most
+$\mnG_j\,2^{\omega(q)+2}q^{1/2}(1+\ln q)/N_1\ll\mnG_j\rsZz\cdot m\rsLm d_1\rsZz/H$, because $2^{\omega(q)}q^{1/2}(1+\ln q)\ll q\le\rsZz$ and
+$1/N_1\le m\rsLm d_1q/H$.  Here $Q_1\le Q\le H\rsLp$ and $\delta\le H$, so $\sum_{0<|j|\le J}\mnG_j\le8+\rsLp+2\ln J+\frac4\pi(1+\ln J)\ll\rsLp$ by
+Lemma~\ref{mi:lem:g}\textup{(iv)}, and $\sum_{m\le M_1}|\mnk(m)|m\le M_1^{2/3}\sum_m|\mnk(m)|m^{1/3}\ll H^{1/3}$ by
+Lemma~\ref{mn:lem:k}\textup{(i)}.  So the terms with $m\le M_1$ contribute to the inner sum, after summation over
+$j$, $\ll\delta\rsZz^2\rsLm\rsLp(\ln\rsLo)H^{-2/3}$ \textup{(}as $d_1\le\delta$\textup{)}.
+For $m>M_1$ we use $|g_j(Q)[\cdots]|\le2\mu_j(Q)$ and Lemma~\ref{mi:lem:g}\textup{(ii)}: the contribution is
+$\le4\sum_{m>M_1}|\mnk(m)|\sum_{n\le Z_2/m}\frac1n\ll M_1^{-1/3}\rsLo=H^{-1/6}\rsLo$.
+Finally $\sum_{d_1\mid\delta}|a(d_1)|\ll1$ and
+$\sum_{u,v,e_3\le\rsZz}|b(u)b(v)b(e_3)|\le\bigl(\sum_{z\le\rsZz}W_1(z)/z\bigr)^3\ll(\ln\rsZz)^3$.  Altogether
+$|\Sigma_+|\ll\rsLo^{-3}+(\ln\rsZz)^{3}\rsLo\bigl(\delta\rsZz^2\rsLm\rsLp H^{-2/3}+H^{-1/6}\bigr)\ll\rsLo^{-2}$
+for $H\ge H_0(\delta)$.
+
+\emph{The sum $\Sigma_0$.}  Here $r=e_2e_3\le\rsZz$ and the long variables are $u$ and $v$.  A quadruple with
+$u=v$ has $u=v=1$ and $Q=d_1r\le\delta\rsZz<H/\rsLm$, so it does not occur; we split according to $u>v$ or
+$u<v$ and, the two cases being symmetric (Proposition~\ref{mi:prop:u} holds with $u$ and $v$ exchanged), treat
+$u>v$.  Fix $(d_1,v,e_2,e_3)$.  The conditions on $u$ are $u\in\rsEp$, $(u,rv)=1$ and
+$\max(Z_1,v)<u\le Z_2$, where now $Z_1=H/(\rsLm d_1rv)$ and $Z_2=H\rsLp/(d_1rv)<y$.  On this range
+$u^2>uv>H/(\rsLm d_1r)$, so
+$u>X:=(H/(\rsLm\delta\rsZz))^{1/2}\ge H^{1/4}$ and $v<(H\rsLp)^{1/2}$.
+The tail in $j$ is $\ll\rsLo^{-3}$ exactly as for $\Sigma_+$.  Fix $j$ with $0<|j|\le J$.  By
+Lemma~\ref{m3:lem:mean} (case $0$) and Lemma~\ref{mn:lem:k}\textup{(ii)} with $o=rv$ and $I=(\max(Z_1,v),Z_2]$,
+\[
+  \sum_{u}b(u)g_j(Q)\Bigl[\rsexp\Bigl(\frac{ja_1\overline u}{r}\Bigr)-\frac{c_r(j)}{\varphi(r)}\Bigr]
+  =\sum_{(m,rv)=1}\mnk(m)\sum_{\substack{n\in I/m\\(n,rv)=1}}\frac1n\,g_j(d_1vrmn)
+   \Bigl[\rsexp\Bigl(\frac{ja_1\overline{nm}}{r}\Bigr)-\frac{c_r(j)}{\varphi(r)}\Bigr].
+\]
+Put $M_2=H^{1/4}$.  For $m\le M_2$ the range $I/m$ of $n$ lies in $(X/m,Z_2/m]$ and
+$Z_2/\max(Z_1,v)\le\rsLm\rsLp$, so it splits into $\ll\ln\rsLo$ intervals $\mathcal N\subset[N_1,2N_1]$ with
+$N_1\ge X/m\ge1$.  By Proposition~\ref{mi:prop:u}\textup{(ii)} (which has no condition on $Q_1$) each interval
+contributes at most
+\[
+  \mnG_j(Q_1)\,\frac{2^{\omega(rv)+2}r^{1/2}(1+\ln rv)}{N_1}\ll\mnG_j(Q_1)\,2^{\omega(v)}\rsZz\rsLo\,\frac mX,
+\]
+because $2^{\omega(r)}r^{1/2}\le2r\le2\rsZz$ and $rv\le H^2$.  Here $Q_1\le Q\le H\rsLp$ and $\delta\le H$,
+so $\sum_{0<|j|\le J}\mnG_j(Q_1)\ll\rsLp$ by Lemma~\ref{mi:lem:g}\textup{(iv)}, and
+$\sum_{m\le M_2}|\mnk(m)|m\ll M_2^{2/3}=H^{1/6}$ by Lemma~\ref{mn:lem:k}\textup{(i)}.  Hence the terms
+$m\le M_2$ contribute, after summation over $j$, at most a constant times
+$2^{\omega(v)}\rsLp\rsLo(\ln\rsLo)\rsZz H^{1/6}/X$; as $X^{-1}=(\rsLm\delta\rsZz)^{1/2}H^{-1/2}$, this is
+$\ll\delta^{1/2}2^{\omega(v)}\rsLo^{18}\rsZz^{3/2}H^{-1/3}$.
+For $m>M_2$ we use $|g_j[\cdots]|\le2\mu_j$, Lemma~\ref{mi:lem:g}\textup{(ii)} and $\sum_{n\le y}1/n\ll\rsLo$: the
+contribution is $\ll\rsLo\sum_{m>M_2}|\mnk(m)|\ll\rsLo H^{-1/12}$.  Finally
+$\sum_{d_1\mid\delta}|a(d_1)|\ll1$, $\sum_{e_2e_3\le\rsZz}|b(e_2)b(e_3)|\ll(\ln\rsZz)^2$, and
+$\sum_{v<(H\rsLp)^{1/2}}|b(v)|2^{\omega(v)}\ll\rsLo^{2}$ since $|b(v)|2^{\omega(v)}\le W_2(v)/v$
+(Lemmas \ref{ez:lem:weights}, \ref{ez:lem:major}).  Altogether, for $H\ge H_0(\delta)$,
+\[
+  |\Sigma_0|\ll\rsLo^{-3}+\rsLo^{21}\rsZz^{3/2}\bigl(\delta^{1/2}H^{-1/3}+H^{-1/12}\bigr)\ll\rsLo^{-2}.
+\]
+\end{proof}

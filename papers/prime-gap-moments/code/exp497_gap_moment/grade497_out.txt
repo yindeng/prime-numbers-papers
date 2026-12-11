@@ -1,0 +1,14 @@
+k=16 c_V=-1.9459 se=0.0020 pred=-1.9487 diff=+0.0028 tol=0.0050
+k=17 c_V=-1.9418 se=0.0023 pred=-1.9449 diff=+0.0031 tol=0.0057
+k=18 c_V=-1.9404 se=0.0024 pred=-1.9415 diff=+0.0011 tol=0.0060
+M1 within tolerance of fit F -> pass
+M2 c_V(1e18) - c_V(1e15) = +0.0112, 1.5 x se = 0.0044 -> pass
+points=10
+F: a=-1.699 b=2.082 chi2=10.42 (dof 8)
+G: c=-1.783 a=-3.318 b=5.925 chi2=7.81 (dof 7)
+N: c=-1.9621 chi2=491.43 (dof 9)
+k=16 L=36.841 F=-1.9477 G=-1.9471 N=-1.9621
+k=17 L=39.144 F=-1.9438 G=-1.9426 N=-1.9621
+k=18 L=41.447 F=-1.9403 G=-1.9383 N=-1.9621
+M3 fit F chi2/dof = 1.30 <= 2 -> pass
+M4 -1.9656 below each fresh c_V by > 2 se -> pass

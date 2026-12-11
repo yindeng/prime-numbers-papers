@@ -1,0 +1,7 @@
+# primelab commit 3611d5c3dbd321a57c21efdaba1467f13487bb9e
+# primelab commit 3611d5c3dbd321a57c21efdaba1467f13487bb9e
+ 1e14 L=32.24  P1 max 1.21e-03 med 9.08e-05 | P2 max 1.10e-01 med 6.68e-03 | P4 worst 0.24 (h=1, a,b=1,2, N=64671, pred=64918)
+ 1e16 L=36.84  P1 max 1.75e-03 med 7.82e-05 | P2 max 8.19e-02 med 6.78e-03 | P4 worst 0.28 (h=1, a,b=3,1, N=213270, pred=212665)
+1e14: Q2 max (|d|-4sigma)L^2 = 0.33 (limit 20); rms |P-pred|/sqrt(B) = 1.80
+1e16: Q2 max (|d|-4sigma)L^2 = -0.54 (limit 20); rms |P-pred|/sqrt(B) = 1.55
+verdicts: {'Q1': np.False_, 'Q3': np.True_, 'Q2': np.True_, 'Q4': np.True_}

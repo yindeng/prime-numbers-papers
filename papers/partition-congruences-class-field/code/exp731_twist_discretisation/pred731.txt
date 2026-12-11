@@ -1,0 +1,17 @@
+Exp 731 pre-registration. Written after the exploration (explore731.txt: disc731.py on exps 728 and 729
+outputs) and before any fresh twist was computed.
+
+Objects: x(N) from lib twistfam on fresh ranges 37a N in (200,000, 300,000] and 66a N in (400,000, 500,000].
+Effective Tamagawa factor T: 37a 2^K, 66a 2^(K-1). Model (disc731.py): log2 L ~ N(mu, s^2), x = T * round(sqrt(L/T))^2,
+(mu, s) fitted at T = 4 to the vanishing share and mean log2 x; evaluated at T = 1 and T = 16.
+Run: ./run731.sh WORKDIR.
+
+Exploration (4 data sets): at T = 16, model - observed zero share = +0.042, +0.017, +0.001, +0.019; model - observed
+mean log2 x = +0.08, +0.24, +0.23, +0.19. At T = 1 (37a, 66a) observed zero share 0, model 0.028-0.037.
+
+P1. At T = 16, |model - observed| zero share <= 0.05 for both curves.
+P2. At T = 16, |model - observed| mean log2 x <= 0.35 for both curves.
+P3. At T = 16, the model's mean log2 x exceeds the observed for both curves (sign).
+P4. At T = 1, the observed zero share is 0 for both curves while the model's is >= 0.02 (the model misses the
+    2-descent constraint).
+Pass/fail per P as stated.

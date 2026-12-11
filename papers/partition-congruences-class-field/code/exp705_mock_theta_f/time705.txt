@@ -1,0 +1,1 @@
+mt705 20000000 (7 primes, 4 cores): 541 s; om705 fresh range: 12 s

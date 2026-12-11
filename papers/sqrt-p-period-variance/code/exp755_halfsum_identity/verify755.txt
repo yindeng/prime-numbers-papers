@@ -1,0 +1,8 @@
+primes 3<p<60000: even-l 3038, odd-l 3018
+P1 reflection identities .......... exceptions: 0
+P2 even: SL-SR = -log Q_(l/2) ...... exceptions: 0  (max abs err 5.9e-14)
+P3 even: central norm Q_(l/2) = 2 .. exceptions: 0   => SL-SR = -ln2 = -0.693147181
+P4 odd:  SL-SR = -log(P_mid+sqrt p)  exceptions: 0  (max abs err 4.1e-14)
+         odd -(SL-SR)=log(P_mid+vp): mean 5.4193 sd 0.5980 (non-constant: this breaks rho=1)
+P5 even<=>p=3mod4, odd<=>p=1mod4 ... exceptions: 0
+ALL PASS

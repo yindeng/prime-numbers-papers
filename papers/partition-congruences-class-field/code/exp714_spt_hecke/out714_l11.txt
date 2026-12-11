@@ -1,0 +1,14 @@
+# primelab commit bcd42c8ac4b74a0404633581cd83f29172a38179
+# hecke714: n' in (0, 22000000]; relation a(Q^2N) + chi12(Q)(-N/Q)a(N) + Q a(N/Q^2) = lam a(N) mod l
+l=11 e=-1 Q=5 best 4 fits 400000/400000 (1.0000)
+l=11 e=+1 Q=5 best 7 fits 36703/400000 (0.0918)
+l=11 e=-1 Q=7 best 2 fits 204083/204083 (1.0000)
+l=11 e=+1 Q=7 best 3 fits 18723/204080 (0.0917)
+l=11 e=-1 Q=13 best 4 fits 59173/59173 (1.0000)
+l=11 e=+1 Q=13 best 0 fits 5509/59170 (0.0931)
+l=11 e=-1 Q=17 best 2 fits 34603/34603 (1.0000)
+l=11 e=+1 Q=17 best 2 fits 3241/34601 (0.0937)
+l=11 e=-1 Q=19 best 0 fits 27701/27701 (1.0000)
+l=11 e=+1 Q=19 best 7 fits 2624/27700 (0.0947)
+l=11 e=-1 Q=23 best 5 fits 18904/18904 (1.0000)
+l=11 e=+1 Q=23 best 6 fits 1765/18902 (0.0934)

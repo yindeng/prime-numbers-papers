@@ -1,0 +1,6 @@
+# curve 37a file out731_37a.txt
+# fit at T = 4: mu 5.259 s 3.870
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 3074 0.0000 5.402 0.0306 5.558
+4 6261 0.0872 6.001 0.0872 6.001
+16 527 0.1575 6.682 0.1998 6.759

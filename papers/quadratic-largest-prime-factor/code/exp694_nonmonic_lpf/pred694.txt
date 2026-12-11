@@ -1,0 +1,44 @@
+Exp 694 pre-registration. Written before lpf694 is run on any test range below.
+
+Question. Does exp 690's Bateman-Horn (BH) cofactor model for the share of n with P+(f(n)) > n, and its
+series ln(ln f/ln n) + K/l - c/l^2 + 2 a2/l^3 (l = ln f), hold for a non-monic quadratic and for a class-number-2
+case?
+
+Calibration (looked at; n in [1e7, 2e7], calib694_*_ana.txt):
+ - n^2 + 5 (D = -20, h = 2): G vs BH z -0.49, vs S2 +0.14; a-bin chi^2 4.3. Fits as the monic h = 1 cases did.
+ - 2n^2 + 1 (D = -8) and 2n^2 + 2n + 3 (D = -20, the non-principal form) MISS BH by z = -12.1 and -9.7, and a-bin
+   chi^2 is 367 and 199. Cause, found from the calibration: for leading coefficient a > 1, f/n > sqrt(f). A
+   cofactor m in (sqrt f, f/n) can be a prime larger than P = f/m, so BH counts f = q P (two primes in (n, a n))
+   twice. Removing those m (for a <= 3 only primes m can do this, checked for the four f below) subtracts, by the
+   prime ideal theorem,
+      Delta(alpha) = (A/l) ln( ln(f/n^alpha) / (alpha ln n) )  when f/n^alpha > sqrt f, else 0,
+   which is about 2 A ln(a)/l^2 at alpha = 1, an extra 2 A ln a in "c". With it (BHc = BH - Delta, S2c = S2 - Delta),
+   the calibration gives z +0.84 and -0.26 vs BHc, +1.03 and +0.15 vs S2c, and a-bin chi^2 10.0 and 2.2.
+ - Fresh, not calibrated: 3n^2 + 1 (D = -12, a = 3), sieve checked against sympy for n <= 3000 only.
+
+Constants (k694.py, primes < 1e8; consts694.txt):
+   f              D     A          K           c            a2        2 A ln a
+   2n^2 + 1      -8   1.42613   1.55021260  -0.58307306  0.396116   1.9770
+   n^2 + 5      -20   0.52825   0.82626212  -1.20411738  1.342702   0
+   2n^2 + 2n + 3 -20  1.05649   1.17283571  -0.91775675  0.911511   1.4646
+   3n^2 + 1     -12   1.68110   1.50495186  -0.57112219  0.541765   3.6937
+(n^2 + 1 reproduces exp 690's constants exactly.)
+
+Test ranges (N = 1e8 + 1 each; T1 = [1e8, 2e8], T2 = [1e9, 1.1e9]; ana694.py, grid 20000; model694_*.txt):
+   f              T    BHc        S2c        BH (uncorrected)   S1 (K only)
+   2n^2 + 1       T1   0.7509484  0.7509313  0.7522962          0.7518817
+   2n^2 + 1       T2   0.7456291  0.7456162  0.7467374          0.7463977
+   n^2 + 5        T1   0.7160280  0.7159679  0.7160280          0.7151165
+   n^2 + 5        T2   0.7137790  0.7137341  0.7137790          0.7130364
+   2n^2 + 2n + 3  T1   0.7416948  0.7416564  0.7426933          0.7420293
+   2n^2 + 2n + 3  T2   0.7371851  0.7371562  0.7380062          0.7374628
+   3n^2 + 1       T1   0.7587534  0.7587336  0.7612195          0.7608185
+   3n^2 + 1       T2   0.7528383  0.7528236  0.7548702          0.7545414
+Commands: ./lpf694 a b c lo hi > out694_<a_b_c>_<T>.txt; python3 ana694.py out694_<a_b_c>_<T>.txt a b c lo hi 20000.
+One SE in share is about 4.4e-5.
+
+P1. G = #(P+ > n) vs BHc: |z| < 3 in all eight cells.
+P2. The double-count term: in the six non-monic cells, z vs uncorrected BH < -10 (predicted about -25 to -57).
+P3. T1, all four f: 10 a-bins chi^2 vs BHc < 25.2; cofactors m <= 2000 total |z| < 3 with chi^2/(admissible m) < 1.3.
+P4. The c term for the class-number-2 case: n^2 + 5, z vs S2c within 3 in T1 and T2, and z vs S1 > +8 in both
+    (predicted about +20 and +17).

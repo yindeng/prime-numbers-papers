@@ -1,0 +1,6 @@
+37a: N 11; T=16 n 589 obs vanish 0.1613 (se 0.0152) RMT 0.1620 (+0.0007) LN 0.1896 (+0.0283); mean log2 x obs 6.716 RMT 6.799 (+0.083) LN 7.001
+66a: N 3; T=16 n 257 obs vanish 0.2062 (se 0.0252) RMT 0.1462 (-0.0600) LN 0.1856 (-0.0206); mean log2 x obs 6.658 RMT 6.391 (-0.267) LN 6.662
+P1 37a pass 66a fail -> FAIL
+P2 37a pass 66a fail -> FAIL
+P3 37a pass 66a fail -> FAIL
+P4 37a pass 66a fail -> FAIL

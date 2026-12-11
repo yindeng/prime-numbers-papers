@@ -1,0 +1,1 @@
+# ap727 agrees with lib ecap (66a) at all 225,162 primes up to about 3.1e6 (ecap's first 2 h before it was stopped)

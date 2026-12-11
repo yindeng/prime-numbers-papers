@@ -1,0 +1,14 @@
+Exp 272 per-stretch differences (exact-residue weight minus the class-mean theory E(r)), in units of sqrt(m);
+windows: q=3 = |t -+ 2m/3| < 4 sqrt m; q=2 ends = |t| > m - 4 sqrt m; mean weighted by sqrt m; se from stretch-to-stretch sd
+diag272m_30000.txt     q=3 windows  -0.0985 +- 0.0081
+diag272m_30000.txt     q=2 ends     +0.0330 +- 0.0022
+diag272m_30000.txt     rest         -0.0041 +- 0.0159
+diag272m_30000.txt     TOTAL        -0.0696 +- 0.0185
+diag272m_100000.txt    q=3 windows  -0.0996 +- 0.0113
+diag272m_100000.txt    q=2 ends     +0.0348 +- 0.0028
+diag272m_100000.txt    rest         -0.0157 +- 0.0225
+diag272m_100000.txt    TOTAL        -0.0805 +- 0.0261
+diag272m_300000.txt    q=3 windows  -0.0978 +- 0.0177
+diag272m_300000.txt    q=2 ends     +0.0328 +- 0.0039
+diag272m_300000.txt    rest         +0.0198 +- 0.0361
+diag272m_300000.txt    TOTAL        -0.0452 +- 0.0414

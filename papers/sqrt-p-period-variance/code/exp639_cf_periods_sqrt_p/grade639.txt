@@ -1,0 +1,18 @@
+quarter decades 28..31: primes 5096876, mean period 5710.5
+  Levy: sum log eps / sum l = 1.186759  (lambda 1.186569; diff +0.000190); mean D = +1.0849
+  CLT (l >= 50, 5071224 primes): mean Z +0.0858, Var Z 0.8577  = 0.995 sigma^2  (doubling would give 2.000)
+  partial quotients: 29100404392
+    a =  1: share 0.415107  Gauss–Kuzmin 0.415037  rel +0.00017  z +18.5
+    a =  2: share 0.169940  Gauss–Kuzmin 0.169925  rel +0.00009  z +6.3
+    a =  3: share 0.093118  Gauss–Kuzmin 0.093109  rel +0.00009  z +4.7
+    a =  4: share 0.058901  Gauss–Kuzmin 0.058894  rel +0.00012  z +4.9
+    a =  5: share 0.040644  Gauss–Kuzmin 0.040642  rel +0.00006  z +2.0
+    a = 10: share 0.011973  Gauss–Kuzmin 0.011973  rel +0.00000  z +0.1
+    a = 20: share 0.003276  Gauss–Kuzmin 0.003275  rel +0.00025  z +2.4
+    a = 50: share 0.000555  Gauss–Kuzmin 0.000555  rel +0.00126  z +5.1
+    a > 50: share 0.027897  GK 0.028014  rel -0.00420
+
+P1 Levy excess sum log eps / sum l - lambda in [0, +0.0006]: +0.000190 -> PASS
+P2 Var Z / sigma^2 in [0.95, 1.05] (no palindromic doubling): 0.995 -> PASS
+P3 mean Z in [+0.05, +0.15]: +0.0858 -> PASS
+P4 Gauss–Kuzmin: a = 1..5, 10 within 0.1% relative; a > 50 deficit in [-2%, -0.5%]: FAIL

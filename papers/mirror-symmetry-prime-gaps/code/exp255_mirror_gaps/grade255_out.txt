@@ -1,0 +1,140 @@
+x=1e+10 q= 3  P1 max|d|=0.00085 max|z|=0.69  classdiff=0.802  P2 len max|z|=0.65 chi2=0.4/1  swap=0.000  count/SE max=0.05
+x=1e+10 q= 4  P1 max|d|=0.00153 max|z|=1.24  classdiff=0.002  P2 len max|z|=1.27 chi2=1.6/1  swap=0.000  count/SE max=0.03
+x=1e+10 q= 5  P1 max|d|=0.00183 max|z|=0.87  classdiff=1.645  P2 len max|z|=0.90 chi2=2.7/6  swap=0.351  count/SE max=0.32
+x=1e+10 q= 7  P1 max|d|=0.00358 max|z|=1.27  classdiff=1.609  P2 len max|z|=1.65 chi2=12.4/15  swap=0.478  count/SE max=0.15
+x=1e+10 q= 8  P1 max|d|=0.00277 max|z|=1.28  classdiff=0.003  P2 len max|z|=1.68 chi2=5.7/6  swap=0.005  count/SE max=0.14
+x=1e+10 q= 9  P1 max|d|=0.00353 max|z|=1.30  classdiff=0.806  P2 len max|z|=1.57 chi2=4.9/15  swap=0.621  count/SE max=0.58
+x=1e+10 q=11  P1 max|d|=0.00551 max|z|=1.49  classdiff=2.060  P2 len max|z|=1.76 chi2=30.2/45  swap=0.933  count/SE max=0.46
+x=1e+10 q=12  P1 max|d|=0.00376 max|z|=1.79  classdiff=0.804  P2 len max|z|=1.49 chi2=5.5/6  swap=0.213  count/SE max=0.07
+x=1e+10 q=15  P1 max|d|=0.00337 max|z|=1.07  classdiff=3.143  P2 len max|z|=2.04 chi2=24.1/28  swap=0.989  count/SE max=0.43
+x=1e+10 q=24  P1 max|d|=0.00462 max|z|=1.41  classdiff=0.805  P2 len max|z|=2.02 chi2=21.6/28  swap=0.742  count/SE max=0.37
+x=3e+10 q= 3  P1 max|d|=0.00010 max|z|=0.13  classdiff=0.797  P2 len max|z|=0.16 chi2=0.0/1  swap=0.000  count/SE max=0.04
+x=3e+10 q= 4  P1 max|d|=0.00165 max|z|=2.14  classdiff=0.001  P2 len max|z|=2.18 chi2=4.7/1  swap=0.000  count/SE max=0.03
+x=3e+10 q= 5  P1 max|d|=0.00268 max|z|=1.99  classdiff=1.642  P2 len max|z|=1.64 chi2=6.0/6  swap=0.333  count/SE max=0.25
+x=3e+10 q= 7  P1 max|d|=0.00107 max|z|=0.62  classdiff=1.612  P2 len max|z|=1.87 chi2=10.4/15  swap=0.457  count/SE max=0.20
+x=3e+10 q= 8  P1 max|d|=0.00198 max|z|=1.45  classdiff=0.002  P2 len max|z|=2.38 chi2=11.0/6  swap=0.005  count/SE max=0.12
+x=3e+10 q= 9  P1 max|d|=0.00266 max|z|=1.49  classdiff=0.798  P2 len max|z|=1.20 chi2=7.1/15  swap=0.593  count/SE max=0.48
+x=3e+10 q=11  P1 max|d|=0.00325 max|z|=1.39  classdiff=2.064  P2 len max|z|=2.25 chi2=42.6/45  swap=0.894  count/SE max=0.36
+x=3e+10 q=12  P1 max|d|=0.00231 max|z|=1.75  classdiff=0.798  P2 len max|z|=1.95 chi2=8.0/6  swap=0.202  count/SE max=0.12
+x=3e+10 q=15  P1 max|d|=0.00281 max|z|=1.50  classdiff=3.120  P2 len max|z|=2.23 chi2=27.3/28  swap=0.944  count/SE max=0.48
+x=3e+10 q=24  P1 max|d|=0.00457 max|z|=2.35  classdiff=0.799  P2 len max|z|=1.80 chi2=24.9/28  swap=0.707  count/SE max=0.42
+x=1e+11 q= 3  P1 max|d|=0.00047 max|z|=1.03  classdiff=0.790  P2 len max|z|=1.06 chi2=1.1/1  swap=0.000  count/SE max=0.04
+x=1e+11 q= 4  P1 max|d|=0.00060 max|z|=1.31  classdiff=0.000  P2 len max|z|=1.33 chi2=1.8/1  swap=0.000  count/SE max=0.02
+x=1e+11 q= 5  P1 max|d|=0.00111 max|z|=1.42  classdiff=1.644  P2 len max|z|=1.08 chi2=4.3/6  swap=0.316  count/SE max=0.10
+x=1e+11 q= 7  P1 max|d|=0.00080 max|z|=0.76  classdiff=1.616  P2 len max|z|=1.12 chi2=5.4/15  swap=0.436  count/SE max=0.34
+x=1e+11 q= 8  P1 max|d|=0.00124 max|z|=1.52  classdiff=0.000  P2 len max|z|=1.59 chi2=3.9/6  swap=0.006  count/SE max=0.03
+x=1e+11 q= 9  P1 max|d|=0.00231 max|z|=2.24  classdiff=0.792  P2 len max|z|=2.10 chi2=15.1/15  swap=0.565  count/SE max=0.26
+x=1e+11 q=11  P1 max|d|=0.00197 max|z|=1.46  classdiff=2.061  P2 len max|z|=3.21 chi2=37.8/45  swap=0.854  count/SE max=0.42
+x=1e+11 q=12  P1 max|d|=0.00125 max|z|=1.59  classdiff=0.791  P2 len max|z|=1.10 chi2=3.6/6  swap=0.191  count/SE max=0.05
+x=1e+11 q=15  P1 max|d|=0.00163 max|z|=1.39  classdiff=3.094  P2 len max|z|=2.31 chi2=21.5/28  swap=0.899  count/SE max=0.79
+x=1e+11 q=24  P1 max|d|=0.00199 max|z|=1.71  classdiff=0.791  P2 len max|z|=2.09 chi2=21.2/28  swap=0.671  count/SE max=0.19
+x=3e+11 q= 3  P1 max|d|=0.00021 max|z|=0.75  classdiff=0.784  P2 len max|z|=0.76 chi2=0.6/1  swap=0.000  count/SE max=0.02
+x=3e+11 q= 4  P1 max|d|=0.00045 max|z|=1.58  classdiff=0.001  P2 len max|z|=1.60 chi2=2.6/1  swap=0.000  count/SE max=0.02
+x=3e+11 q= 5  P1 max|d|=0.00070 max|z|=1.39  classdiff=1.644  P2 len max|z|=1.00 chi2=3.1/6  swap=0.302  count/SE max=0.03
+x=3e+11 q= 7  P1 max|d|=0.00127 max|z|=1.99  classdiff=1.617  P2 len max|z|=1.64 chi2=12.3/15  swap=0.418  count/SE max=0.10
+x=3e+11 q= 8  P1 max|d|=0.00046 max|z|=0.92  classdiff=0.001  P2 len max|z|=1.58 chi2=4.6/6  swap=0.006  count/SE max=0.10
+x=3e+11 q= 9  P1 max|d|=0.00058 max|z|=0.90  classdiff=0.785  P2 len max|z|=1.16 chi2=4.4/15  swap=0.541  count/SE max=0.34
+x=3e+11 q=11  P1 max|d|=0.00148 max|z|=1.77  classdiff=2.061  P2 len max|z|=1.93 chi2=32.4/45  swap=0.820  count/SE max=0.37
+x=3e+11 q=12  P1 max|d|=0.00076 max|z|=1.50  classdiff=0.785  P2 len max|z|=1.51 chi2=4.8/6  swap=0.182  count/SE max=0.04
+x=3e+11 q=15  P1 max|d|=0.00111 max|z|=1.53  classdiff=3.070  P2 len max|z|=2.89 chi2=31.2/28  swap=0.860  count/SE max=0.23
+x=3e+11 q=24  P1 max|d|=0.00125 max|z|=1.72  classdiff=0.785  P2 len max|z|=1.92 chi2=19.0/28  swap=0.642  count/SE max=0.40
+x=1e+12 q= 3  P1 max|d|=0.00030 max|z|=1.81  classdiff=0.778  P2 len max|z|=1.83 chi2=3.3/1  swap=0.000  count/SE max=0.03
+x=1e+12 q= 4  P1 max|d|=0.00048 max|z|=2.87  classdiff=0.001  P2 len max|z|=2.90 chi2=8.4/1  swap=0.000  count/SE max=0.03
+x=1e+12 q= 5  P1 max|d|=0.00052 max|z|=1.81  classdiff=1.644  P2 len max|z|=1.56 chi2=5.6/6  swap=0.288  count/SE max=0.10
+x=1e+12 q= 7  P1 max|d|=0.00031 max|z|=0.82  classdiff=1.619  P2 len max|z|=1.30 chi2=7.9/15  swap=0.400  count/SE max=0.10
+x=1e+12 q= 8  P1 max|d|=0.00062 max|z|=2.11  classdiff=0.001  P2 len max|z|=2.69 chi2=12.2/6  swap=0.006  count/SE max=0.11
+x=1e+12 q= 9  P1 max|d|=0.00052 max|z|=1.37  classdiff=0.779  P2 len max|z|=1.35 chi2=8.3/15  swap=0.518  count/SE max=0.25
+x=1e+12 q=11  P1 max|d|=0.00086 max|z|=1.67  classdiff=2.059  P2 len max|z|=1.95 chi2=32.3/45  swap=0.785  count/SE max=0.44
+x=1e+12 q=12  P1 max|d|=0.00091 max|z|=3.05  classdiff=0.779  P2 len max|z|=3.00 chi2=13.2/6  swap=0.173  count/SE max=0.08
+x=1e+12 q=15  P1 max|d|=0.00098 max|z|=2.27  classdiff=3.045  P2 len max|z|=3.09 chi2=36.2/28  swap=0.822  count/SE max=0.38
+x=1e+12 q=24  P1 max|d|=0.00096 max|z|=2.12  classdiff=0.779  P2 len max|z|=2.12 chi2=21.9/28  swap=0.612  count/SE max=0.40
+
+FAILURES:
+  P3a: x=1e+10 q=4 a=1 -5960.0 vs -5959.0
+  P3a: x=1e+10 q=4 a=3 5960.0 vs 5959.0
+  P3a: x=1e+10 q=5 a=1 191.0 vs 192.0
+  P3a: x=1e+10 q=5 a=3 1586.0 vs 1585.0
+  P3a: x=1e+10 q=7 a=4 -1515.0 vs -1516.0
+  P3a: x=1e+10 q=7 a=5 745.0 vs 746.0
+  P3a: x=1e+10 q=8 a=5 1488.0 vs 1489.0
+  P3a: x=1e+10 q=8 a=7 7449.0 vs 7448.0
+  P3a: x=1e+10 q=9 a=1 -1167.0 vs -1168.0
+  P3a: x=1e+10 q=9 a=7 -3338.0 vs -3337.0
+  P3a: x=1e+10 q=11 a=2 2519.0 vs 2520.0
+  P3a: x=1e+10 q=11 a=5 1050.0 vs 1049.0
+  P3a: x=1e+10 q=12 a=1 -6112.0 vs -6111.0
+  P3a: x=1e+10 q=12 a=7 -151.0 vs -152.0
+  P3a: x=1e+10 q=15 a=1 -2856.0 vs -2855.0
+  P3a: x=1e+10 q=15 a=13 613.0 vs 612.0
+  P3a: x=1e+10 q=24 a=7 -87.0 vs -88.0
+  P3a: x=1e+10 q=24 a=13 1424.0 vs 1425.0
+  P3a: x=3e+10 q=3 a=1 -9575.0 vs -9576.0
+  P3a: x=3e+10 q=3 a=2 9575.0 vs 9576.0
+  P2a-chi2: x=3e+10 q=4 chi2=4.7/1
+  P3a: x=3e+10 q=5 a=3 1948.0 vs 1947.0
+  P3a: x=3e+10 q=5 a=4 -1438.0 vs -1437.0
+  P3a: x=3e+10 q=7 a=1 -3391.0 vs -3390.0
+  P3a: x=3e+10 q=7 a=4 -4223.0 vs -4224.0
+  P3a: x=3e+10 q=9 a=1 -4052.0 vs -4053.0
+  P3a: x=3e+10 q=9 a=5 4442.0 vs 4443.0
+  P3a: x=3e+10 q=11 a=5 -2035.0 vs -2036.0
+  P3a: x=3e+10 q=11 a=7 3070.0 vs 3071.0
+  P3a: x=3e+10 q=12 a=7 821.0 vs 820.0
+  P3a: x=3e+10 q=12 a=11 10395.0 vs 10396.0
+  P3a: x=3e+10 q=15 a=13 -1316.0 vs -1317.0
+  P3a: x=3e+10 q=15 a=14 1778.0 vs 1779.0
+  P3a: x=3e+10 q=24 a=7 -1354.0 vs -1355.0
+  P3a: x=3e+10 q=24 a=23 9085.0 vs 9086.0
+  P3a: x=1e+11 q=3 a=1 -17474.0 vs -17475.0
+  P3a: x=1e+11 q=3 a=2 17474.0 vs 17475.0
+  P3a: x=1e+11 q=4 a=1 -14252.0 vs -14251.0
+  P3a: x=1e+11 q=4 a=3 14252.0 vs 14251.0
+  P3a: x=1e+11 q=5 a=2 8889.0 vs 8890.0
+  P3a: x=1e+11 q=5 a=3 -8889.0 vs -8890.0
+  P3a: x=1e+11 q=7 a=4 2600.0 vs 2599.0
+  P3a: x=1e+11 q=7 a=6 9562.0 vs 9563.0
+  P3a: x=1e+11 q=8 a=5 5893.0 vs 5894.0
+  P3a: x=1e+11 q=8 a=7 20146.0 vs 20145.0
+  P3a: x=1e+11 q=9 a=1 353.0 vs 352.0
+  P3a: x=1e+11 q=9 a=5 13226.0 vs 13227.0
+  P3a: x=1e+11 q=11 a=5 -8445.0 vs -8446.0
+  P3a: x=1e+11 q=11 a=9 4206.0 vs 4207.0
+  P3a: x=1e+11 q=12 a=5 1611.0 vs 1612.0
+  P3a: x=1e+11 q=12 a=7 -1611.0 vs -1612.0
+  P3a: x=1e+11 q=15 a=2 1222.0 vs 1223.0
+  P3a: x=1e+11 q=15 a=13 -1222.0 vs -1223.0
+  P3a: x=1e+11 q=24 a=5 3763.0 vs 3764.0
+  P3a: x=1e+11 q=24 a=7 2153.0 vs 2152.0
+  P2a-chi2: x=3e+11 q=4 chi2=2.6/1
+  P3a: x=3e+11 q=7 a=4 -12371.0 vs -12372.0
+  P3a: x=3e+11 q=7 a=6 3688.0 vs 3689.0
+  P3a: x=3e+11 q=8 a=3 -695.0 vs -694.0
+  P3a: x=3e+11 q=8 a=7 23868.0 vs 23867.0
+  P3a: x=3e+11 q=11 a=3 -5922.0 vs -5921.0
+  P3a: x=3e+11 q=11 a=5 -2950.0 vs -2951.0
+  P3a: x=3e+11 q=24 a=7 -1003.0 vs -1004.0
+  P3a: x=3e+11 q=24 a=19 6719.0 vs 6720.0
+  P2a-chi2: x=1e+12 q=3 chi2=3.3/1
+  P3a: x=1e+12 q=3 a=1 -44975.0 vs -44976.0
+  P3a: x=1e+12 q=3 a=2 44975.0 vs 44976.0
+  P2a-chi2: x=1e+12 q=4 chi2=8.4/1
+  P3a: x=1e+12 q=4 a=1 -63337.0 vs -63336.0
+  P3a: x=1e+12 q=4 a=3 63337.0 vs 63336.0
+  P3a: x=1e+12 q=5 a=1 -13154.0 vs -13153.0
+  P3a: x=1e+12 q=5 a=3 -17096.0 vs -17097.0
+  P3a: x=1e+12 q=7 a=2 -12755.0 vs -12754.0
+  P3a: x=1e+12 q=7 a=4 -9991.0 vs -9992.0
+  P2a-chi2: x=1e+12 q=8 chi2=12.2/6
+  P3a: x=1e+12 q=8 a=1 -41353.0 vs -41352.0
+  P3a: x=1e+12 q=8 a=7 41353.0 vs 41352.0
+  P3a: x=1e+12 q=9 a=1 -11880.0 vs -11881.0
+  P3a: x=1e+12 q=9 a=5 24079.0 vs 24080.0
+  P3a: x=1e+12 q=11 a=4 -11112.0 vs -11111.0
+  P3a: x=1e+12 q=11 a=5 1851.0 vs 1850.0
+  P2a-chi2: x=1e+12 q=12 chi2=13.2/6
+  P3a: x=1e+12 q=12 a=5 -9181.0 vs -9180.0
+  P3a: x=1e+12 q=12 a=7 9181.0 vs 9180.0
+  P3a: x=1e+12 q=15 a=11 15068.0 vs 15069.0
+  P3a: x=1e+12 q=15 a=13 -9390.0 vs -9391.0
+  P3a: x=1e+12 q=24 a=7 18113.0 vs 18112.0
+  P3a: x=1e+12 q=24 a=17 -18113.0 vs -18112.0

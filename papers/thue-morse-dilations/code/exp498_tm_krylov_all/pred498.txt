@@ -1,0 +1,19 @@
+Exp 498 pre-registration (an open item, an open item; the experiment record). Written before any code for this experiment.
+
+Object: exp 370's carry automaton M_a (a x a, odd a), start vector e_0. d(a) = dimension of the Krylov
+space of e_0 under x -> x M_a (= degree of the minimal polynomial of e_0). eff*(a) = log2 of the largest
+|root| of that polynomial; the decay exponent of C_a(2^L) is gamma = eff* - 1.
+Seen beforehand: exp 370's eff for all odd a <= 1001 (power iteration, L = 400) and its gamma list
+(slow: 13 -0.227, 85 -0.281, 11 -0.354, 5 -0.395); exp 496: d = k+1 / k+2 for a = 2^k -+ 1; the exp 494
+probe (floating rank): d(13) = 8 with the Krylov top eigenvalue equal to the full spectral radius.
+
+Computation: for every odd a in [3, 1001], the minimal polynomial of e_0 modulo two primes ~2^61 by
+Berlekamp-Massey on two random projections of e_0 M^L, L < 2a + 20 (accept on agreement of all four);
+integer coefficients when they lift (else degree only); roots by numpy on the lifted polynomial.
+
+Predictions.
+ D1: d(a)/a has median <= 0.5 over the 500 odd a in [3, 1001] (start subspaces are typically small).
+ D2: |eff*(a) - eff_370(a)| < 0.01 for at least 95% of a (exp 370's power iteration was reliable).
+ D3: the 50 slowest-decaying a (largest exp 370 gamma) have median d(a)/a above the median over all a.
+ D4: d(2^k - 1) = k + 1 and d(2^k + 1) = k + 2 for k = 2..9 (sanity, exp 496).
+Exploratory: d(a) against the binary length and weight of a; common factors of the minimal polynomials.

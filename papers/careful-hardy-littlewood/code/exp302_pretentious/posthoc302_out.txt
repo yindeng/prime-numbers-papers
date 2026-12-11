@@ -1,0 +1,5 @@
+POST HOC: exp 302's echo formula on exp 301's ranges (S_a from exp 301; V_a = N_a + 2 P_a)
+  floor(n sqrt2)  range from 2e+00: inflation a=1..6 1.00 1.51 2.45 3.65 4.98 5.93 | T_naive 36.7, T_pred 16.6 (6 dof)
+  floor(n sqrt2)  range from 1e+09: inflation a=1..6 1.00 1.28 1.91 2.49 2.97 3.43 | T_naive 16.9, T_pred 7.8 (6 dof)
+  floor(n pi)     range from 2e+00: inflation a=1..6 1.00 1.44 2.18 3.31 4.60 5.71 | T_naive 15.1, T_pred 8.4 (6 dof)
+  floor(n pi)     range from 1e+09: inflation a=1..6 1.00 1.19 1.53 2.07 2.80 3.53 | T_naive 6.9, T_pred 3.1 (6 dof)

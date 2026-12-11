@@ -1,0 +1,20 @@
+range n in (2000000, 40000000]
+l=5: P1 law on non-squarefree N: 758627/758627 agree (0 fail); unknown-q N excluded: 3175
+   P3 zero share*l in class -1: observed 1.0550, predicted 1.0194, z = +69.73; forced share 0.00484; Euler-product limit 1.0194
+   P3 (registered form) zero share*l with a(t) zero at the squarefree rate 1.0366: predicted 1.0558, observed 1.0550, z = -1.51
+   P2 fresh primes (q > table, >=3 cases per sign): 95 (range 421..1583), mixed cells 0; E^2 = q^(l-5): 95/95; sign keys (q mod 24, q mod l) mixed: 0 of 32; k=1 zero primes 28, all = -2 mod l: True, every -2 mod l prime zero: True (28)
+   squarefree N: zero share*l 1.0366 (n=14438198, sd 0.0005)
+   P4 control class +1: modal-ratio share over 24 cells (q<=50, >=50 cases): mean 0.205, max 0.212
+l=7: P1 law on non-squarefree N: 1122366/1122366 agree (0 fail); unknown-q N excluded: 3200
+   P3 zero share*l in class -1: observed 1.1261, predicted 1.1096, z = +27.39; forced share 0.01827; Euler-product limit 1.1097
+   P3 (registered form) zero share*l with a(t) zero at the squarefree rate 1.0173: predicted 1.1267, observed 1.1261, z = -0.92
+   P2 fresh primes (q > table, >=3 cases per sign): 76 (range 401..1511), mixed cells 0; E^2 = q^(l-5): 76/76; sign keys (q mod 24, q mod l) mixed: 0 of 48; k=1 zero primes 9, all = -2 mod l: True, every -2 mod l prime zero: True (9)
+   squarefree N: zero share*l 1.0173 (n=15160149, sd 0.0006)
+   P4 control class +1: modal-ratio share over 24 cells (q<=50, >=50 cases): mean 0.147, max 0.154
+l=13: P1 law on non-squarefree N: 1446988/1446988 agree (0 fail); unknown-q N excluded: 3165
+   P3 zero share*l in class -1: observed 1.0562, predicted 1.0530, z = +3.87; forced share 0.00442; Euler-product limit 1.0530
+   P3 (registered form) zero share*l with a(t) zero at the squarefree rate 1.0043: predicted 1.0573, observed 1.0562, z = -1.26
+   P2 fresh primes (q > table, >=3 cases per sign): 142 (range 563..1979), mixed cells 0; E^2 = q^(l-5): 142/142; sign keys (q mod 24, q mod l) mixed: 0 of 96; k=1 zero primes 10, all = -2 mod l: True, every -2 mod l prime zero: True (10)
+   squarefree N: zero share*l 1.0043 (n=16088308, sd 0.0009)
+   P4 control class +1: modal-ratio share over 24 cells (q<=50, >=50 cases): mean 0.081, max 0.088
+P4 control l=11 class -1: modal-ratio share over 24 cells: mean 0.111, max 0.125

@@ -1,0 +1,19 @@
+# primelab commit cb3c57608cea4ade9b8e22248a5d9d54fca9549e
+# rel713: n in (16000000, 22000000], e = -1, l | h; relation A: 6 spt + (24n-1) p = 0, B: 12 spt + (24n-1) p = 0 (mod l)
+l=17 forced count     363  A     363 (1.0000)  B      17 (0.0468)  p=0 17  chance 0.0588
+l=17 free   count  159580  A    9347 (0.0586)  B   10784 (0.0676)  p=0 9269  chance 0.0588
+l=17 fail   count 0
+l=19 forced count     266  A     266 (1.0000)  B      11 (0.0414)  p=0 11  chance 0.0526
+l=19 free   count  143000  A    7559 (0.0529)  B    8364 (0.0585)  p=0 7467  chance 0.0526
+l=19 fail   count 0
+l=23 forced count     132  A     132 (1.0000)  B       5 (0.0379)  p=0 5  chance 0.0435
+l=23 free   count  118542  A    5076 (0.0428)  B    5108 (0.0431)  p=0 5043  chance 0.0435
+l=23 fail   count 0
+l=29 forced count      56  A       1 (0.0179)  B       0 (0.0000)  p=0 0  chance 0.0345
+  first A failures: [16069640, 16103470, 16105271, 16232104, 16320177, 16387535, 16639268, 16649830, 16840610, 16842885]
+l=29 free   count   94052  A    3252 (0.0346)  B    3855 (0.0410)  p=0 3228  chance 0.0345
+l=29 fail   count 0
+l=31 forced count      40  A       1 (0.0250)  B       3 (0.0750)  p=0 3  chance 0.0323
+  first A failures: [16039790, 16089132, 16197289, 16416403, 16453051, 16823646, 17169866, 17175006, 17228950, 17308481]
+l=31 free   count   87831  A    2926 (0.0333)  B    3369 (0.0384)  p=0 2813  chance 0.0323
+l=31 fail   count 0

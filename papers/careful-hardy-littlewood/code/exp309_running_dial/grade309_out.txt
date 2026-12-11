@@ -1,0 +1,28 @@
+R1 Selberg-Delange (E, D): mean vs pred
+  E x=1e+09: mean 1.3309e-03+3.5525e-03j  pred 1.4152e-03+3.5672e-03j  |diff|/|pred| 0.0223
+  E x=1e+10: mean 1.2941e-03+2.7594e-03j  pred 1.3367e-03+2.7590e-03j  |diff|/|pred| 0.0139
+  E x=1e+11: mean 1.2133e-03+2.1887e-03j  pred 1.2360e-03+2.1842e-03j  |diff|/|pred| 0.0092
+  D x=1e+09: mean -1.8525e-03+1.8145e-03j  pred -1.9098e-03+1.7222e-03j  |diff|/|pred| 0.0423
+  D x=1e+10: mean -1.3294e-03+1.5697e-03j  pred -1.3896e-03+1.5912e-03j  |diff|/|pred| 0.0303
+  D x=1e+11: mean -9.7752e-04+1.4123e-03j  pred -1.0278e-03+1.4387e-03j  |diff|/|pred| 0.0321
+R1 failures 0 of 6 (<= 1) -> PASS
+R2 running dial (A, B): q = mean/pred
+  A x=1e+09: mean 2.1788e-04+2.9252e-04j  pred 1.2064e-04+1.6451e-04j  |q| 1.788  arg q -0.007  FAIL
+  A x=1e+10: mean 1.5621e-04+1.9112e-04j  pred 8.7945e-05+1.1993e-04j  |q| 1.660  arg q -0.052  FAIL
+  A x=1e+11: mean 1.1385e-04+1.3307e-04j  pred 6.6075e-05+9.0102e-05j  |q| 1.567  arg q -0.075  FAIL
+  B x=1e+09: mean 7.5485e-04+9.1289e-04j  pred 5.9692e-04+4.0210e-04j  |q| 1.646  arg q +0.287  FAIL
+  B x=1e+10: mean 5.8659e-04+6.3426e-04j  pred 4.5972e-04+3.0719e-04j  |q| 1.563  arg q +0.235  FAIL
+  B x=1e+11: mean 4.6069e-04+4.6093e-04j  pred 3.6295e-04+2.4084e-04j  |q| 1.496  arg q +0.200
+R2 failures 5 of 6 (<= 1) -> FAIL
+R3 envelope decay Q = [M(1e11)/1e11] / [M(1e9)/1e9]  (sqrt x ~ 0.1; log-power main term >= ~0.5)
+  L: Q = 0.129 (<= 0.3) ok;  |S(1e11)|/sqrt(1e11) = 1.08
+  C: Q = 0.109 (<= 0.3) ok;  |S(1e11)|/sqrt(1e11) = 17.93
+  A: Q = 0.480 (>= 0.4) ok;  |S(1e11)|/sqrt(1e11) = 55.38
+  B: Q = 0.550 (>= 0.4) ok;  |S(1e11)|/sqrt(1e11) = 206.08
+  D: Q = 0.662 (>= 0.4) ok;  |S(1e11)|/sqrt(1e11) = 543.15
+  E: Q = 0.660 (>= 0.4) ok;  |S(1e11)|/sqrt(1e11) = 791.35
+R3 -> PASS
+R4 |mean_C| <= 0.05 |pred_D|
+  x=1e+10: |mean_C| 1.739e-04  0.05|pred_D| 1.056e-04
+  x=1e+11: |mean_C| 5.670e-05  0.05|pred_D| 8.841e-05
+R4 -> FAIL

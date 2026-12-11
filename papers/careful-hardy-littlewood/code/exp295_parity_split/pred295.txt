@@ -1,0 +1,17 @@
+Exp 295 pre-registration.  Written after a development run to 1e9 (dev295.c -> dev295_1e9.txt; the
+square-class counts sqclass295_dev_1e9.txt; the coin-walk null null295.py), and BEFORE any computation beyond 1e9.
+
+Definitions: S_a(x) = sum_{2<=n<=x, Omega(n)=a} lambda(n+1); N_a(x) = #{2<=n<=x: Omega(n)=a} (N_1 = pi(x));
+L(x) = sum_a S_a(x) = Liouville summatory function at x+1.  T(x) = sum over squarefree s <= 100 of
+lambda(s) #{p <= x: p+1 = s m^2}.  Graded on the checkpoints in [1e9, 1e11] (40 per decade, count295 1e11 40;
+sqclass295 1e11 40 100).  d_a = mean over those checkpoints of S_a(x)/sqrt(x).  Coin null: independent walks with the
+same step counts (null295.py, 4000 simulations).
+
+P1 (Polya's drift in the total)  mean of L/sqrt(x) in [-0.95, -0.45]  (theory 1/zeta(1/2) = -0.685; dev -0.68).
+P2 (rigidity of the total)  sd of L/sqrt(x) over the checkpoints is below the coin-null 5th percentile (dev 0.27 vs 0.45).
+P3 (the drift sits on small counts)  d_1 + d_2 <= -0.4 and d_6 + d_7 + d_8 + d_9 >= 0  (dev: -0.80 and +0.25).
+P4 (primes)  S_1 < 0 at >= 80% of the checkpoints, and the mean of S_1/sqrt(N_1) <= -0.8  (dev mean -1.31).
+P5 (square classes explain part of the prime bias, not all)  the median over checkpoints of T/S_1 lies in [0.15, 0.85]
+   (dev ratios about 0.25-0.7).
+P6 (the parts are coin-like; rigidity is a property of the total)  for at least 6 of a = 1..9, the sd of S_a/sqrt(N_a)
+   over the checkpoints lies inside the coin-null [5%, 95%] band.

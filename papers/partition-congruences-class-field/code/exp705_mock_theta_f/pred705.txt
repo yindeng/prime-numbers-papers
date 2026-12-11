@@ -1,0 +1,26 @@
+Exp 705 pre-registration: zeros of alpha(n) mod l, alpha(n) = coefficients of Ramanujan's mock theta function
+f(q) = sum q^{n^2}/((1+q)^2...(1+q^n)^2). Written Dec 5, 2026, before the registered run.
+
+Notation: N = 24n - 1, e = ((1 - 24n)/l), Z = l * share of n with alpha(n) = 0 mod l, omega = number of distinct
+prime factors of N, "sqf" = N squarefree. Bruinier-Schwagenscheidt (arXiv:1607.02701): alpha(n) =
+-(1/sqrt(24n-1)) Im(sum over Gamma_0(6)-classes Q of discriminant 1 - 24n of F(z_Q)/w_Q), no character twist.
+
+Seen before this file (all n <= 2e6):
+- explore705_classfield.txt (exploration, lib split_rank, exp 699's h dump, n in (2e5, 2e6]): exps 701/703/704's
+  class-field rule does NOT apply to alpha: forced cells are near uniform (l = 5: Z 1.06 / 0.97 for e = -1 / +1).
+- calib705.txt (om705.py on n in (2e5, 2e6]): in the class e = -1, Z rises with omega for every l = 5..23
+  (l = 11, sqf: 0.954, 1.052, 1.186, 1.359, 1.567 for omega = 1..5; l = 7: 1.009, 1.002, 1.047, 1.282, 1.893);
+  non-squarefree N have larger Z still (l = 11: 1.7-2.4). In the class e = +1, Z is flat near 1 at every omega.
+Not seen: alpha(n) for n > 2e6.
+
+Registered run: ./mt705 20000000 B 5,7,11,13,17,19,23; python3 om705.py B 2000000 20000000 5,7,11,13,17,19,23 >
+out705.txt. Cells below are squarefree N unless stated.
+
+P1 (square class flat): e = +1, l = 5..23 (7 primes), omega = 1..4 (28 cells): sum of ((Z - 1)/se)^2 < 51
+   (chi^2_28 at 99.5%).
+P2 (growth with omega): e = -1, for each l in 5, 7, 11, 19: Z(omega=4) - Z(omega=1) > 3 * sqrt(se1^2 + se4^2).
+P3 (monotone for l = 11): e = -1, l = 11: Z strictly increases over omega = 1, 2, 3, 4.
+P4 (size): e = -1, omega = 4: Z in [1.15, 1.45] for l = 7 and [1.20, 1.55] for l = 11.
+P5 (prime N deficit): e = -1, l = 11, omega = 1: Z < 0.99.
+P6 (weaker l): e = -1, pooled over l = 13, 17, 23: the mean of Z(omega=4) - Z(omega=1) is > 0 by more than 2 of its
+   standard errors.

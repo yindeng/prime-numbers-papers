@@ -1,0 +1,22 @@
+# serial test on 999999980 overlapping windows (blocks of length 20, lower k by marginalisation)
+k= 1 nabla_psi2=          0.64 dof=      1 (d-dof)/sqrt(2dof)=-0.26 p=0.4253
+k= 2 nabla_psi2=          2.81 dof=      2 (d-dof)/sqrt(2dof)=+0.41 p=0.2448
+k= 3 nabla_psi2=          8.16 dof=      4 (d-dof)/sqrt(2dof)=+1.47 p=0.0858
+k= 4 nabla_psi2=          9.68 dof=      8 (d-dof)/sqrt(2dof)=+0.42 p=0.2880
+k= 5 nabla_psi2=         20.14 dof=     16 (d-dof)/sqrt(2dof)=+0.73 p=0.2138
+k= 6 nabla_psi2=         25.28 dof=     32 (d-dof)/sqrt(2dof)=-0.84 p=0.7944
+k= 7 nabla_psi2=         64.75 dof=     64 (d-dof)/sqrt(2dof)=+0.07 p=0.4502
+k= 8 nabla_psi2=        115.18 dof=    128 (d-dof)/sqrt(2dof)=-0.80 p=0.7845
+k= 9 nabla_psi2=        254.78 dof=    256 (d-dof)/sqrt(2dof)=-0.05 p=0.5097
+k=10 nabla_psi2=        466.05 dof=    512 (d-dof)/sqrt(2dof)=-1.44 p=0.9279
+k=11 nabla_psi2=        970.79 dof=   1024 (d-dof)/sqrt(2dof)=-1.18 p=0.8814
+k=12 nabla_psi2=       1947.45 dof=   2048 (d-dof)/sqrt(2dof)=-1.57 p=0.9438
+k=13 nabla_psi2=       4060.84 dof=   4096 (d-dof)/sqrt(2dof)=-0.39 p=0.6489
+k=14 nabla_psi2=       8093.08 dof=   8192 (d-dof)/sqrt(2dof)=-0.77 p=0.7796
+k=15 nabla_psi2=      16182.67 dof=  16384 (d-dof)/sqrt(2dof)=-1.11 p=0.8672
+k=16 nabla_psi2=      32478.76 dof=  32768 (d-dof)/sqrt(2dof)=-1.13 p=0.8709
+k=17 nabla_psi2=      64583.65 dof=  65536 (d-dof)/sqrt(2dof)=-2.63 p=0.9959
+k=18 nabla_psi2=     130247.97 dof= 131072 (d-dof)/sqrt(2dof)=-1.61 p=0.9465
+k=19 nabla_psi2=     261534.76 dof= 262144 (d-dof)/sqrt(2dof)=-0.84 p=0.7999
+k=20 nabla_psi2=     522396.91 dof= 524288 (d-dof)/sqrt(2dof)=-1.85 p=0.9677
+Fisher combination over k=1..20: X=21.97; UNCALIBRATED chi^2 p=0.9908 (invalid: the k-statistics are correlated; see calibrate293.py); min p = 0.08585

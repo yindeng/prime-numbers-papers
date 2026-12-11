@@ -1,0 +1,2 @@
+max ratios LHS/RHS for the four bounds of (md:est): ['1.000', '1.000', '1.000', '1.000']  and for |Phi_p-1|<=125p^-1.5: 0.381
+theta_x = 1 * eta_x and D_x(1)=1 verified exactly for truncated products

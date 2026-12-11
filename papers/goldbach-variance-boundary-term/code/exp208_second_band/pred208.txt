@@ -1,0 +1,30 @@
+Exp 208 — pre-registration (before any run on this band).
+
+QUESTION. Exp 207 (N = 1-2e6, every even N, every gap, z = 13) found, in the centred parallelogram count, that HL's
+4-point law at each term pair's actual crossed link over-corrects Goldbach's shortfall against exp 173's bookkeeping:
+D4(UP) = -0.0030 ± 0.0012 (-2.5 se), D4(TOTAL) = -0.0090 ± 0.0037, with D173(UP) = +0.0060 ± 0.0012 and
+B(UP) = +0.0089. Is the over-correction real, or scatter of one band (exp 198)?
+
+INSTRUMENT. Exactly exp 207's (primelab.paracount = exp 207's para207.c/common207.py, moved unchanged; one tail-block fix
+that cannot touch a band with N2 - N1 divisible by NBLK, as here). Definitions of Q, M173, M4N, D173, D4, B, regions
+(UP p >= 0.3N, TOTAL, ...) and errors (jackknife over 20 contiguous N blocks) as in exp 207's pred207.txt.
+
+REGISTERED RUN (fresh band, never computed):
+  python3 run208.py reg 2000000 4000000 13 0 1 0.02 2081 4 20
+  python3 grade208.py reg      -> grade208_reg_out.txt (also reads exp 207's run207_reg13.npz for the combination)
+No exploration on this band. Expected se of D4(UP): ~0.0010-0.0012 (exp 207's at half the height; the diagonal grows
+with N, the number of N doubles).
+
+PREDICTIONS.
+P1: D173(UP) > 0 at > 3 se (the shortfall in this form persists at 2-4e6).
+P2 (DECISION, exp 208 alone, on D4(UP)):
+   "overshoot" if D4(UP) < -3 se;  "fits" if |D4(UP)| <= 2 se;  "undecided" otherwise.
+   Expected: "undecided" or "fits" (if exp 207's -2.5 se is half signal, half scatter, a fresh band most likely lands
+   between -1 and -2.5 se). A positive D4 beyond +3 se (shapes rarer than HL) would be new and is not expected.
+P3 (combined with exp 207 R1 by inverse variance, D4(UP)): same rule. Expected: "undecided" or "overshoot".
+P4 (descriptive): the same for TOTAL.
+P5: B(UP) > 0 and D173(UP) > 0, with B/D173 reported (exp 207: 1.48). Expected pass; no prediction for the ratio's change
+   with height beyond "between 0.8 and 2".
+Interpretation fixed in advance: "fits" (or "undecided" with the combined value within 2 se) supports exp 207's reading
+that the counts follow HL's 4-point law and the deficit is exp 173's bookkeeping; "overshoot" in P2 and P3 means the
+primes' centred four-point correlations in this region are measurably weaker than HL's local factors predict.

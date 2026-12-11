@@ -1,0 +1,28 @@
+Exp 721 pre-registration. Written before any computation of f(q) mod l for l >= 79.
+
+Object. alpha(n) = coefficients of Ramanujan's mock theta f(q) (lib mockf), mod l, n <= 2*10^7.
+N = 24n - 1. w = alpha restricted to the class e = ((1-24n)/l) = -1 (zero elsewhere, and at n = 0).
+Weight-1/2 Hecke operator, for primes Q not dividing 6l:
+  (T_Q v)(n) = v(n') + chi12(Q) (N/Q) Q^{-1} v(n) + Q^{-1} v(n''),  24n'-1 = Q^2 N,  24n''-1 = N/Q^2 (if Q^2 | N).
+Module V_l = span mod l of all T_{Q1}...T_{Qk} w (words over primes 5, 7, 11, 13 with product <= 400,
+added greedily in order of product; rank is declared stable when no word after the last rank increase adds rank).
+
+Prediction source (scratch exploration, l = 13-73, recorded in the note): the eigenvalues of T_Q on V_l are
+chi_{-3}(Q) a_Q(g) / Q mod l, where chi_{-3}(Q) = +1 if Q = 1 mod 3 and -1 otherwise, and g runs over
+  S(l) = weight-2 trivial-character newforms of level 3l with Atkin-Lehner signs (w3, wl) = (-, +)
+        and of level 6l with (w2, w3, wl) = (+, -, +)
+(LMFDB mf_newforms records; level-6l files from exp716/lmfdb, level-3l files fetched for this experiment).
+D(l) = total dimension of S(l).
+
+Fresh primes: l = 79, 83, 89, 97, 101, 103, 107, 109, 113 (nine).
+
+P1 (rank). rank V_l = D(l) for all nine l. Pass iff all nine equal.
+P2 (traces). For every l and every prime Q in {5, 7, 11, 13, 17, 19} for which T_Q's matrix on V_l is
+   determined (at least rank + 10 coefficient columns, and the overdetermined system is consistent):
+   trace(T_Q | V_l) = chi_{-3}(Q) Q^{-1} sum_{g in S(l)} trace a_Q(g)  mod l.
+   Pass iff every tested pair agrees. Also pre-registered: every tested system is consistent (V_l is T_Q-stable).
+P3 (characteristic polynomials). For the same pairs, where every orbit in S(l) has a char poly from its
+   stored traces (lib level6k.cp_weight; otherwise n/a): charpoly(T_Q | V_l) = prod_g scale_roots(cp(g), chi_{-3}(Q)/Q).
+   Pass iff every computable pair agrees (n/a pairs do not count either way).
+
+Exploratory, not graded: l = 11 and 13 (levels 33/66 and 39/78 fetched during setup); the class e = +1.

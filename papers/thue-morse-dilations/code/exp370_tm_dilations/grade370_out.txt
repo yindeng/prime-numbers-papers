@@ -1,0 +1,8 @@
+T1 automaton = direct count at 2^L, L in {10,16,20,24}, odd a <= 101: mismatches 0 -> PASS
+T2 rho_11 = 1.565010 (> sqrt2 = 1.414214: True); rho_3 = 1.414214 (< sqrt2: False) -> FAIL
+T3 a=11 at N=1e9: direct 665498, digit DP 665498, z 21.0
+ -> PASS
+T4 odd a <= 1001 (500 values): slower than coin (eff > 0.51) 450, coin-rate (|eff-0.5| <= 0.01) 28, faster 22
+    slowest decay (largest eff): 13(1101, exp -0.227), 241(11110001, exp -0.274), 85(1010101, exp -0.281), 205(11001101, exp -0.284), 49(110001, exp -0.289), 167(10100111, exp -0.313), 745(1011101001, exp -0.314), 479(111011111, exp -0.316), 119(1110111, exp -0.319), 349(101011101, exp -0.320), 829(1100111101, exp -0.321), 961(1111000001, exp -0.325), 21(10101, exp -0.326), 229(11100101, exp -0.326), 503(111110111, exp -0.327)
+    mean eff by a mod 8: {1: 0.563, 3: 0.573, 5: 0.575, 7: 0.557}
+    mean eff, a divisible by 3 vs not: {True: 0.527, False: 0.587}

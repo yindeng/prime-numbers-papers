@@ -1,0 +1,122 @@
+# primelab commit bcd42c8ac4b74a0404633581cd83f29172a38179
+# hecke714: n' in (16000000, 22000000]; relation a(Q^2N) + chi12(Q)(-N/Q)a(N) + Q a(N/Q^2) = lam a(N) mod l
+l=17 e=-1 Q=5 best 2 fits 112941/112941 (1.0000) frozen 2 failures 0
+l=17 e=+1 Q=5 best 12 fits 6755/112941 (0.0598)
+l=17 e=-1 Q=7 best 0 fits 57624/57624 (1.0000) frozen 0 failures 0
+l=17 e=+1 Q=7 best 6 fits 3467/57622 (0.0602)
+l=17 e=-1 Q=11 best 13 fits 23335/23335 (1.0000) frozen 13 failures 0
+l=17 e=+1 Q=11 best 13 fits 1407/23336 (0.0603)
+l=17 e=-1 Q=13 best 15 fits 16708/16708 (1.0000) frozen 15 failures 0
+l=17 e=+1 Q=13 best 12 fits 1016/16706 (0.0608)
+l=17 e=-1 Q=19 best 13 fits 7822/7822 (1.0000) frozen 13 failures 0
+l=17 e=+1 Q=19 best 10 fits 502/7820 (0.0642)
+l=17 e=-1 Q=23 best 0 fits 5338/5338 (1.0000) frozen 0 failures 0
+l=17 e=+1 Q=23 best 16 fits 339/5336 (0.0635)
+l=19 e=-1 Q=5 best 0 fits 113686/113686 (1.0000) frozen 0 failures 0
+l=19 e=+1 Q=5 best 7 fits 6097/113683 (0.0536)
+l=19 e=-1 Q=7 best 4 fits 58001/58001 (1.0000) frozen 4 failures 0
+l=19 e=+1 Q=7 best 4 fits 3142/58003 (0.0542)
+l=19 e=-1 Q=11 best 0 fits 23487/23487 (1.0000) frozen 0 failures 0
+l=19 e=+1 Q=11 best 11 fits 1283/23490 (0.0546)
+l=19 e=-1 Q=13 best 15 fits 16816/16816 (1.0000) frozen 15 failures 0
+l=19 e=+1 Q=13 best 3 fits 943/16818 (0.0561)
+l=19 e=-1 Q=17 best 13 fits 9834/9834 (1.0000) frozen 13 failures 0
+l=19 e=+1 Q=17 best 0 fits 569/9834 (0.0579)
+l=19 e=-1 Q=23 best 13 fits 5373/5373 (1.0000) frozen 13 failures 0
+l=19 e=+1 Q=23 best 1 fits 304/5372 (0.0566)
+l=29 e=-1 Q=5 best 1 fits 115862/115862 (1.0000) frozen 1 failures 0
+l=29 e=+1 Q=5 best 15 fits 4093/115862 (0.0353)
+l=29 e=-1 Q=7 best 28 fits 59112/59112 (1.0000) frozen 28 failures 0
+l=29 e=+1 Q=7 best 7 fits 2159/59114 (0.0365)
+l=29 e=-1 Q=11 best 27 fits 23939/23939 (1.0000) frozen 27 failures 0
+l=29 e=+1 Q=11 best 24 fits 886/23938 (0.0370)
+l=29 e=-1 Q=13 best 0 fits 17139/17139 (1.0000) frozen 0 failures 0
+l=29 e=+1 Q=13 best 16 fits 644/17139 (0.0376)
+l=29 e=-1 Q=17 best 3 fits 10023/10023 (1.0000) frozen 3 failures 0
+l=29 e=+1 Q=17 best 7 fits 373/10022 (0.0372)
+l=29 e=-1 Q=19 best 1 fits 8024/8024 (1.0000) frozen 1 failures 0
+l=29 e=+1 Q=19 best 14 fits 318/8023 (0.0396)
+l=29 e=-1 Q=23 best 25 fits 5474/5474 (1.0000) frozen 25 failures 0
+l=29 e=+1 Q=23 best 24 fits 207/5477 (0.0378)
+l=31 e=-1 Q=5 best 30 fits 116129/116129 (1.0000) frozen 30 failures 0
+l=31 e=+1 Q=5 best 0 fits 3914/116129 (0.0337)
+l=31 e=-1 Q=7 best 2 fits 59250/59250 (1.0000) frozen 2 failures 0
+l=31 e=+1 Q=7 best 12 fits 2000/59249 (0.0338)
+l=31 e=-1 Q=11 best 28 fits 23993/23993 (1.0000) frozen 28 failures 0
+l=31 e=+1 Q=11 best 10 fits 834/23994 (0.0348)
+l=31 e=-1 Q=13 best 30 fits 17180/17180 (1.0000) frozen 30 failures 0
+l=31 e=+1 Q=13 best 13 fits 606/17178 (0.0353)
+l=31 e=-1 Q=17 best 28 fits 10046/10046 (1.0000) frozen 28 failures 0
+l=31 e=+1 Q=17 best 15 fits 369/10046 (0.0367)
+l=31 e=-1 Q=19 best 5 fits 8041/8041 (1.0000) frozen 5 failures 0
+l=31 e=+1 Q=19 best 12 fits 296/8043 (0.0368)
+l=31 e=-1 Q=23 best 4 fits 5487/5487 (1.0000) frozen 4 failures 0
+l=31 e=+1 Q=23 best 13 fits 198/5489 (0.0361)
+l=37 e=-1 Q=5 best 0 fits 116759/116759 (1.0000) frozen 0 failures 0
+l=37 e=+1 Q=5 best 9 fits 3248/116754 (0.0278)
+l=37 e=-1 Q=7 best 1 fits 59572/59572 (1.0000) frozen 1 failures 0
+l=37 e=+1 Q=7 best 15 fits 1675/59567 (0.0281)
+l=37 e=-1 Q=11 best 3 fits 24121/24121 (1.0000) frozen 3 failures 0
+l=37 e=+1 Q=11 best 8 fits 721/24126 (0.0299)
+l=37 e=-1 Q=13 best 36 fits 17270/17270 (1.0000) frozen 36 failures 0
+l=37 e=+1 Q=13 best 27 fits 517/17274 (0.0299)
+l=37 e=-1 Q=17 best 3 fits 10100/10100 (1.0000) frozen 3 failures 0
+l=37 e=+1 Q=17 best 17 fits 319/10100 (0.0316)
+l=37 e=-1 Q=19 best 7 fits 8084/8084 (1.0000) frozen 7 failures 0
+l=37 e=+1 Q=19 best 10 fits 253/8087 (0.0313)
+l=37 e=-1 Q=23 best 3 fits 5517/5517 (1.0000) frozen 3 failures 0
+l=37 e=+1 Q=23 best 29 fits 174/5518 (0.0315)
+l=23 e=-1 Q=5 best 14 fits 6398/114784 (0.0557)
+l=23 e=+1 Q=5 best 15 fits 5138/114782 (0.0448)
+l=23 e=-1 Q=7 best 20 fits 3505/58564 (0.0598)
+l=23 e=+1 Q=7 best 15 fits 2670/58561 (0.0456)
+l=23 e=-1 Q=11 best 10 fits 1554/23715 (0.0655)
+l=23 e=+1 Q=11 best 13 fits 1083/23716 (0.0457)
+l=23 e=-1 Q=13 best 20 fits 1188/16980 (0.0700)
+l=23 e=+1 Q=13 best 18 fits 800/16980 (0.0471)
+l=23 e=-1 Q=17 best 4 fits 9931/9931 (1.0000) frozen 4 failures 0
+l=23 e=+1 Q=17 best 5 fits 470/9928 (0.0473)
+l=23 e=-1 Q=19 best 17 fits 631/7951 (0.0794)
+l=23 e=+1 Q=19 best 3 fits 391/7946 (0.0492)
+l=41 e=-1 Q=5 best 2 fits 9663/117075 (0.0825)
+l=41 e=+1 Q=5 best 4 fits 2946/117071 (0.0252)
+l=41 e=-1 Q=7 best 37 fits 5307/59732 (0.0888)
+l=41 e=+1 Q=7 best 11 fits 1509/59730 (0.0253)
+l=41 e=-1 Q=11 best 37 fits 2333/24191 (0.0964)
+l=41 e=+1 Q=11 best 39 fits 627/24186 (0.0259)
+l=41 e=-1 Q=13 best 2 fits 1816/17318 (0.1049)
+l=41 e=+1 Q=13 best 12 fits 485/17319 (0.0280)
+l=41 e=-1 Q=17 best 39 fits 1144/10127 (0.1130)
+l=41 e=+1 Q=17 best 10 fits 285/10128 (0.0281)
+l=41 e=-1 Q=19 best 4 fits 967/8109 (0.1193)
+l=41 e=+1 Q=19 best 35 fits 227/8105 (0.0280)
+l=41 e=-1 Q=23 best 0 fits 616/5533 (0.1113)
+l=41 e=+1 Q=23 best 26 fits 156/5532 (0.0282)
+l=43 e=-1 Q=5 best 41 fits 9190/117208 (0.0784)
+l=43 e=+1 Q=5 best 41 fits 2853/117211 (0.0243)
+l=43 e=-1 Q=7 best 2 fits 5033/59799 (0.0842)
+l=43 e=+1 Q=7 best 1 fits 1440/59802 (0.0241)
+l=43 e=-1 Q=11 best 39 fits 2173/24216 (0.0897)
+l=43 e=+1 Q=11 best 14 fits 652/24217 (0.0269)
+l=43 e=-1 Q=13 best 2 fits 1586/17337 (0.0915)
+l=43 e=+1 Q=13 best 7 fits 455/17340 (0.0262)
+l=43 e=-1 Q=17 best 2 fits 1013/10138 (0.0999)
+l=43 e=+1 Q=17 best 21 fits 260/10140 (0.0256)
+l=43 e=-1 Q=19 best 4 fits 811/8116 (0.0999)
+l=43 e=+1 Q=19 best 3 fits 216/8117 (0.0266)
+l=43 e=-1 Q=23 best 2 fits 602/5540 (0.1087)
+l=43 e=+1 Q=23 best 35 fits 151/5539 (0.0273)
+l=47 e=-1 Q=5 best 18 fits 3419/117450 (0.0291)
+l=47 e=+1 Q=5 best 1 fits 2595/117443 (0.0221)
+l=47 e=-1 Q=7 best 14 fits 1660/59921 (0.0277)
+l=47 e=+1 Q=7 best 3 fits 1366/59923 (0.0228)
+l=47 e=-1 Q=11 best 23 fits 866/24265 (0.0357)
+l=47 e=+1 Q=11 best 45 fits 550/24267 (0.0227)
+l=47 e=-1 Q=13 best 25 fits 654/17374 (0.0376)
+l=47 e=+1 Q=13 best 1 fits 415/17374 (0.0239)
+l=47 e=-1 Q=17 best 11 fits 353/10161 (0.0347)
+l=47 e=+1 Q=17 best 42 fits 258/10158 (0.0254)
+l=47 e=-1 Q=19 best 33 fits 326/8136 (0.0401)
+l=47 e=+1 Q=19 best 0 fits 193/8130 (0.0237)
+l=47 e=-1 Q=23 best 7 fits 180/5551 (0.0324)
+l=47 e=+1 Q=23 best 7 fits 145/5550 (0.0261)

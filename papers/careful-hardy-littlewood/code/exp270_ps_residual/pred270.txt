@@ -1,0 +1,26 @@
+Exp 270 predictions, written after the divisibility-only design
+(models270.c, PRIME=0; design270_*.txt) and BEFORE any primality test on
+the fresh range.
+
+Seen (exploratory, NOT graded): exp 269's counts for c = 3/2, n <= 1e9,
+against the new models. Residual against W1 (m only) is -0.110%; against
+W2a (m + exact primes <= 30) +0.019%, W2b (m + <= 100) +0.008%, W3 (+ primes
+of round(q sqrt n), q = 2..6) -0.009%. This motivates H1, chosen post hoc.
+Exponents 5/4, 5/3, 7/5 at n <= 3e7: every model is within 1 se of W0, so
+they have no power and are not graded.
+
+GRADED, fresh: c = 3/2, n in (1e9, 4e9], 30 blocks of 1e8.
+Design totals: sum W0 = 92,743,571 (se 0.0104%).
+  W1/W0 - 1 = -0.3767%, W2a/W0 - 1 = -0.4521%, W2b/W0 - 1 = -0.4460%,
+  W3/W0 - 1 = -0.4364%, WL/W0 - 1 = -0.3250%.
+z uses the centred dispersion (mean deficit removed), as in exp 269's
+review fix.
+
+P1 (plain heuristic fails again): N/W0 - 1 in [-0.52%, -0.38%] and
+   z_W0 < -20.
+P2 (H1: small primes through the hidden polynomial): |z| < 3 against W2b
+   AND against W2a.
+P3 (m alone is not enough): N/W1 - 1 in [-0.11%, -0.03%] with z_W1 < -3.
+P4 (small primes alone are not enough): z_WL < -5.
+P5 (H2, other approximations p/q): W3 and W2b differ by 0.010%, about 1 se,
+   so this is not testable here. Descriptive only.

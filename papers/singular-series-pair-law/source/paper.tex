@@ -1,0 +1,189 @@
+\input{preamble}
+\title{Correlations of singular series for a fixed prime pair:\\ the remainder after the cusp models tends to zero\\[4pt]
+\large Condensed version. Draft, not peer reviewed.}
+\author{Yindeng Jiang}
+\date{October 16, 2026; revised October 29 and October 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a pair pattern $D=\{0,d\}$ let $F_D(H)$ be the Fej\'er-weighted sum of
+$\mathfrak S(D\cup(D+h))/\mathfrak S(D)^2-1$ over $|h|<H$, $h\notin\{0,\pm d\}$, with the term $-(1-|x|/H)$
+at each $x\in\{0,\pm d\}$ \textup{(}see \eqref{md:F}\textup{)}.  We prove, unconditionally and for each fixed $d$,
+\[
+  -\mathfrak S(D)\,F_D(H)=\tfrac12\ln^2H+c_D\ln H+K_D+O_d\Bigl(\frac{(\ln\ln H)^5}{\ln H}\Bigr)
+\]
+with explicit constants $c_D$, $K_D$; for twin primes $c_D=2\gamma+\ln4\pi-1$ and $K_D=2.937674\ldots$.
+The theorem is about singular series only; no primes enter.  Under a sufficiently uniform form of the
+Hardy--Littlewood conjecture, $F_D(H)$ would govern the variance of the number of prime pairs $n,n+d$ in
+intervals of length $H$; that consequence is only sketched heuristically here \textup{(}Remark~\ref{pp:rem:var}\textup{)}
+and is not claimed.  The argument uses Weil's bound, the $q$-analogue of van der Corput's method with
+explicit losses, and the rarity of integers without a divisor in a wide range.
+\emph{Status:} this is the condensed form of a 52-page draft \textup{(}available from the author\textup{)}.  Both versions were read by AI-model referees and
+their exact identities and constants were tested numerically \textup{(}Appendix~\ref{nc:sec}\textup{)}; such checks
+can find errors but do not replace peer review.
+The revisions of October 29 and 31, 2026 are listed at the end of the introduction; the theorem and the rate
+for fixed $d$ are unchanged.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/singular-series-pair-law/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+\tableofcontents
+
+\section{Introduction}
+Let $d\ge2$ be even and $D=\{0,d\}$.  Appendix~\ref{md:sec} defines the ratio $s_D(h)$ of singular series,
+the sum $F_D(H)$ of \eqref{md:F}, three \emph{cusp models} $M^D_x$ ($x\in\{0,\pm d\}$), which copy the
+behaviour of $s_D(h)$ at the primes dividing $h-x$, and the remainder $R_D(H)$ of \eqref{md:R}, which is what
+is left of $F_D$ when the three models are subtracted.  The models are elementary: Corollary~\ref{md:cor:F}
+gives $F_D(H)=Q_D(\ln H)+R_D(H)+O_d(H^{-1/8})$ with an explicit quadratic polynomial $Q_D$
+(Proposition~\ref{md:prop:poly}).  The content of the paper is Theorem~\ref{mn:thm} and
+Corollary~\ref{mn:cor}: $R_D(H)\ll_d(\ln\ln H)^5/\ln H$.
+
+\emph{What is and is not proved.}  Theorem~\ref{mn:thm} and Corollary~\ref{mn:cor} are unconditional
+statements about Euler products, for each fixed $d$, with implied constants depending on $d$.  They say
+nothing unconditional about primes.  The motivation is that, under a form of the Hardy--Littlewood conjecture
+for the four-point patterns $D\cup(D+h)$ that is uniform in $|h|<H$ and has an error small enough to be summed
+over $H$ shifts, the variance of the number of prime pairs $n,n+d$ in intervals of length $H$ is governed by
+$F_D(H)$.  Remark~\ref{pp:rem:var} sketches this heuristically; we do not formulate the required hypothesis
+precisely and do not state a theorem about primes.  Remark~\ref{pp:rem:unif}, on uniformity in $d$, is
+likewise a sketch and not a result of this paper.
+
+\emph{Why three cusps, and why a quadratic.}  The local factor of $s_D(h)$ at an odd prime $p\nmid d$ is
+$1-4/(p-2)^2$ unless $p$ divides $h$, $h-d$ or $h+d$, when the four points $0,d,h,h+d$ occupy only two or three
+classes modulo $p$ and the factor is $1+2/p+O(p^{-2})$ \textup{(}$p\mid h$\textup{)} or $1+1/p+O(p^{-2})$
+\textup{(}$p\mid h\mp d$\textup{)}; see Lemma~\ref{md:lem:local}.  So $s_D$ has three ``cusps'', at $h=0$ and
+$h=\pm d$, near which it behaves like a multiplicative function of $h-x$.  The cusp model $M^D_x$ keeps exactly
+this behaviour and has mean $1$ at every prime.  The Dirichlet series of the Fej\'er sum of $M^D_x$ has, at
+$s=0$, the factor $\zeta(s)\zeta(1+s)^{\kappa_x}/(s(s+1))$ with $\kappa_0=2$ and $\kappa_{\pm d}=1$
+\textup{(}Lemma~\ref{md:lem:Z}\textup{)}, so its residue is a polynomial in $\ln H$ of degree at most $\kappa_x$:
+the cusp at $0$ gives the term $\frac12\ln^2H$, and the cusps at $\pm d$ contribute to the linear and constant
+terms \textup{(}Proposition~\ref{md:prop:poly}\textup{)}.  What remains, $R_D$, has no cusp left, and the paper shows
+that it tends to $0$.
+
+\emph{Roadmap of the proof.}  The prime $2$ is removed first \textup{(}$R_D(H)=2R(H/2)+O(1/H)$,
+Corollary~\ref{mn:cor}\textup{)}.  After truncating the Euler products at $y=H^2$, the exact identity $(**)$ of
+Proposition~\ref{rs:prop:star} writes the reduced remainder as a sum over triples of squarefree moduli
+$(e_1,e_2,e_3)$, $Q=e_1e_2e_3$, of $\alpha(t)\bigl[E(c;Q)-A_0-A_+-A_-\bigr]$, where $E(c;Q)$ is the error in
+counting the Fej\'er weight in a residue class and $A_0,A_\pm$ are class averages of $E$, one for each cusp
+model.  Section~\ref{ez:sec} discards $Q\le H/L_-$ and $Q>HL_+$ and shows that in between each triple
+keeps at most one average: it lies in $\mathcal I_0$, $\mathcal I_+$ or $\mathcal I_-$, where one complementary modulus is at most
+$Z_0$ and the corresponding average must be kept, or in $\mathcal W$, where none is needed.  In $\mathcal I_\bullet$ the
+average cancels the main term of an incomplete Kloosterman sum and Weil's bound saves a power of $H$
+\textup{(}Proposition~\ref{m3:prop}\textup{)}.  In $\mathcal W$ the saving comes from Section~\ref{mw:sec}, summarised in
+Table~\ref{mw:tab:audit}.  Appendix~\ref{md:sec} computes the Fej\'er sums of the models.
+
+The remainder is a sum of incomplete Kloosterman-type sums over four multiplicative variables with product
+about $H$.  Where one variable is long, Weil's bound suffices; where the variables are of comparable size
+it does not, and the moduli are then factored as integers so that the $q$-analogue of van der Corput's
+method applies.  This fails only when two of the modulus variables have no divisor in a wide range.  Such
+configurations carry a proportion $O((\ln\ln H/\ln H)^2)$ of the weight of a box, and there are
+$O(\ln H(\ln\ln H)^3)$ boxes in which they occur.  That is the source of the rate $(\ln\ln H)^5/\ln H$,
+which is surely not the truth: for twin primes the computed $R_D(H)$ is a sign-changing function whose root mean
+square falls from about $0.12$ for $2^{14}\le H\le2^{18}$ to about $0.002$ for $2^{26}\le H\le2^{30}$
+\textup{(}Appendix~\ref{nc:sec}\textup{)}.  The theorem is purely
+asymptotic; its proof needs $\ln H$ of order $10^5$ at least \textup{(}Section~\ref{mw:sec:H0}\textup{)}.
+
+\emph{Relation to earlier work.}  Averages of singular series over all $k$-tuples of shifts go back to
+P.~X.~Gallagher \textup{(}Mathematika \textbf{23} (1976), 4--9\textup{)}, who showed that their mean is $1$.  H.~L.~Montgomery and K.~Soundararajan
+\textup{(}\emph{Primes in short intervals}, Comm.\ Math.\ Phys.\ \textbf{252} (2004),
+arXiv:math/0409258\textup{)} evaluate sums of the centred singular series over all $k$-tuples
+$1\le h_1,\dots,h_k\le H$, with Gaussian-moment main terms and a power-saving error, and deduce, under a uniform
+Hardy--Littlewood hypothesis with square-root error, the moments of the number of primes in short intervals.
+For one point the Fej\'er-weighted sum $\sum_{h\le H}(H-h)\mathfrak S(\{0,h\})=\frac12H^2-\frac12H\ln H+AH+O(H^{1/2+\varepsilon})$
+is in their earlier paper \emph{Beyond pair correlation} \textup{(}arXiv:math/0003234\textup{)}; it is the analogue of our
+theorem for the pattern $\{0\}$, with a power saving.  E.~Kowalski \textup{(}\emph{Averages of Euler products,
+distribution of singular series and the ubiquity of Poisson distribution}, arXiv:0805.4682\textup{)} studies averages of Euler products over all shifts and the distribution of the values of
+singular series.  V.~Kuperberg \textup{(}\emph{Odd moments in the distribution of primes}, arXiv:2109.03767, and
+\emph{Sums of singular series along arithmetic progressions and with smooth weights}, Int.\ J.\ Number Theory
+\textup{(}2025\textup{)}, doi:10.1142/S1793042125500046\textup{)} refines such sums: lower-order terms of the odd moments, and
+sums with shifts in prescribed classes modulo a fixed $r$ and with smooth weights.  For a fixed pattern $D$ and
+one free shift, J.~Wu and Y.~Feng \textup{(}arXiv:1108.3680, Lemma~7\textup{)} prove
+$\sum_{d_0\le H,\,d_0\notin D}\mathfrak S(D\cup\{d_0\})=\mathfrak S(D)H+O(H^{1/2+\varepsilon})$, in which a term of order $\ln H$
+lies inside the error; D.~A.~Goldston and A.~H.~Ledoan \textup{(}arXiv:1102.4879\textup{)} prove a first-order version
+and ask whether the method of Montgomery and Soundararajan extends to sums of this kind.  R.~de la Bret\`eche
+\textup{(}arXiv:2410.02480\textup{)} treats three-point sums with all three points free.
+
+The present sum differs from all of these in what is held fixed: the pattern $D$ is fixed and only the
+translate $D+h$ moves, so each summand is a four-point singular series with three of its differences fixed.  It is
+not a sub-sum to which the all-tuples averages apply, and fixing $D$ is what creates the cusps $h\in\{0,\pm d\}$
+and the terms $\frac12\ln^2H+c_D\ln H$.  The comparison, as far as we can see, is: \textup{(a)} fixed $D$ rather than
+tuples varying over a box; \textup{(b)} the quadratic, linear and constant terms rather than the leading term only;
+\textup{(c)} the Fej\'er weight, which is the weight that occurs in a variance, rather than a sharp cut-off;
+\textup{(d)} a remainder that is only $o(1)$, with a logarithmic rate, whereas the sums above with fewer fixed
+differences have power savings.  We have not found the statement of Theorem~\ref{mn:thm}, or its quadratic and linear
+terms for a fixed pair, in the literature.  The search was not exhaustive, so this is ``not found'', not a claim of
+priority, and a specialist may know a result that contains it or a shorter route to it.
+
+\emph{Conventions.}  $\ll$ and $O(\cdot)$ carry implied constants depending on $\delta=d/2$ only, except
+in Section~\ref{lk:sec}, whose constants are explicit and absolute.  $c$ denotes an absolute constant.
+$H_0(\delta)$ denotes a threshold depending only on $\delta$; ``for $H\ge H_0(\delta)$'' means ``for $H$
+sufficiently large in terms of $\delta$'', and the conditions it stands for are listed in
+Section~\ref{mw:sec:H0}.  It is unrelated to the arithmetic constant $c_\delta=\prod_{p\mid\delta,\,p\text{ odd}}\frac{p-1}{p-2}$ of
+Section~\ref{ez:sec}.  The main normalisations are collected in Table~\ref{tab:norm}.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{p{0.24\textwidth}p{0.47\textwidth}p{0.19\textwidth}}
+Symbol & Meaning & Where\\\hline
+$D=\{0,d\}$, $\delta=d/2$ & the pattern; the reduced shift & \\
+$\Delta_D=\{0,\pm d\}$, $\Delta=\{0,\pm\delta\}$ & the cusps, before and after reduction & App.~\ref{md:sec}, \S\ref{rs:sec}\\
+$\mathfrak S(D)$ & singular series of $D$; $\mathfrak S(D)=2C_2\prod_{2<p\mid d}\frac{p-1}{p-2}$, the $2$ being the factor at $p=2$ & Prop.~\ref{md:prop:poly}\\
+$s_D(h)$ & $\mathfrak S(D\cup(D+h))/\mathfrak S(D)^2$, all primes & \eqref{md:sM}\\
+$s_\infty(h)$, $M_{x,\infty}$ & the same over odd primes only, shift $\delta$; $s_D(2h')=2s_\infty(h')$, $s_D=0$ at odd arguments & \S\ref{mn:sec}, Cor.~\ref{md:cor:red}\\
+$C=\prod_{p\le y}G_p$ & reduced, truncated Euler product of the constant local factors; it is \emph{not} $\mathfrak S(D)$, and $|C|\le3$ & \S\ref{rs:sec}, Lemma~\ref{ez:lem:weights}\\
+$F_D$, $R_D$, $Q_D$ & full sum, remainder, polynomial (all primes) & \eqref{md:F}, \eqref{md:R}, Cor.~\ref{md:cor:F}\\
+$R$, $R^{(y)}$ & reduced remainder, and its truncation at $y=H^2$; $R_D(H)=2R(H/2)+O(1/H)$ & \eqref{mn:Rdef}, \eqref{rs:R}, Cor.~\ref{mn:cor}\\
+$c_\delta$ & $\prod_{p\mid\delta,\ p\text{ odd}}\frac{p-1}{p-2}\ll\ln\ln3\delta$ & \S\ref{ez:sec}\\
+$H_0(\delta)$ & a large-$H$ threshold & \S\ref{mw:sec:H0}\\
+$L_0,L_-,L_+,J,Z_0,\lambda,M_0$ & $\ln H$, $L_0^5$, $L_0^{13}$, $\lfloor L_0^{20}\rfloor$, $L_0^{60}$, $L_0^{40}$, $\lambda$ & \eqref{mn:params}, \eqref{mw:params}
+\end{tabular}
+\caption{Normalisations.}\label{tab:norm}
+\end{table}
+
+\emph{Plan.}  Section~\ref{rs:sec} sets up the reduced problem (odd primes only) and proves an exact
+identity for the truncated remainder.  Section~\ref{ez:sec} disposes of small and large moduli and of the
+class averages that are not needed.  Section~\ref{lk:sec} proves the bounds for incomplete Kloosterman sums.
+Section~\ref{mn:sec} reduces the theorem to four sums and treats the three with a small complementary
+modulus; Section~\ref{mw:sec} treats the fourth and completes the proof.  Section~\ref{pp:sec} returns to
+prime pairs, Appendix~\ref{md:sec} treats the cusp models, and Appendix~\ref{nc:sec} documents the numerical checks.
+
+\emph{Changes in the revision of October 29, 2026.}  An audit of the dependence on $d$ (unpublished notes of the author, made on the
+52-page version) found three places where $d$ entered only through a lossy step, and a later check found a fourth in this version.
+(1)~Lemma~\ref{ez:lem:bars}\textup{(iii)} had the factor $2+\delta$, now $3$ under the hypothesis $H\ge\delta$, which its only use
+\textup{(}Proposition~\ref{ez:prop:C2}\textup{)} already assumes; this removes $\delta$ from \eqref{ez:C2}, and in \eqref{ez:Errbound}
+$\delta$ now multiplies only the term $L_-Z_0L_0^8/H$, while one other term carries the product $c_\delta$, for which the bound
+$c_\delta\le\delta$ is replaced by $c_\delta\ll\ln\ln3\delta$.  (2)~Lemma~\ref{mi:lem:g}\textup{(iii)} assumed $Q_1\ge2\pi|j|\delta$;
+without it $\Gamma_j$ gains a term $2\delta/(\pi H|j|)$, which is absorbed wherever Lemma~\ref{mi:lem:g}\textup{(iv)} is used.
+(3)~The boxes of Section~\ref{mw:sec} are now counted for each divisor $d_1\mid\delta$, so for each $d_1$ their number no longer
+grows with $\ln\delta$.  (4)~Inequality \eqref{mw:qbig} hid a factor $\delta^{-2/3}$; it is now displayed, with the condition on $\delta$
+that its use needs.  The factors $\delta$ and $\delta^{1/2}$ in the bounds for $\Sigma_+$ and $\Sigma_0$ \textup{(}proof of
+Proposition~\ref{m3:prop}\textup{)} are also displayed now.  None of these changes any exponent or the final rate for fixed $d$.
+Remark~\ref{pp:rem:unif} records what they suggest for the uniformity in $d$.  Changes (1)--(3) are made in the 52-page version too;
+(4) concerns a step that exists only here.
+
+\emph{Changes in the revision of October 31, 2026}, in response to a referee report.
+(1)~The hypothesis of Lemma~\ref{lem:weil} is restated in the equivalent form ``not $h^p-h+c$'' with $h\in\overline{\mathbf F}_p(X)$,
+$c\in\overline{\mathbf F}_p$, with a note that it excludes constant $f$; the referee had read it with $h\in\mathbf F_p(X)$, under which
+constant $f$ would be a counterexample.  The lemma was correct as stated, and its only use is unaffected.
+(2)~The title and abstract now describe the unconditional theorem on singular series; the variance
+interpretation is a heuristic remark \textup{(}Remark~\ref{pp:rem:var}\textup{)}.
+(3)~Remark~\ref{pp:rem:unif} on uniformity in $d$ is now labelled as an expected extension, not a result.
+(4)~Section~\ref{mw:sec} has a parameter table for the three cases of Proposition~\ref{mw:prop:box}, a stand-alone
+statement of the covered/exceptional dichotomy \textup{(}Lemma~\ref{mw:lem:cover}\textup{)}, an explicit statement of the box
+count for fixed $d_1$, and a list of the conditions behind $H\ge H_0(\delta)$, which replaces the notation $H\ge c_\delta$.
+(5)~The substitution behind the last inequality of \eqref{mw:qbig} is displayed.
+(6)~A paragraph on earlier work, the roadmap above, Table~\ref{tab:norm}, and Appendix~\ref{nc:sec} on the numerical
+checks were added.  (7)~The constants of Remark~\ref{md:rem:num} are now certified by a ball-arithmetic evaluation
+\textup{(}Appendix~\ref{nc:sec}\textup{)}.  No exponent, constant or rate changed.
+
+\input{s2_setup}
+\input{s3_easy}
+\section{Incomplete Kloosterman sums}\label{lk:sec}
+\input{s4_klooster}
+\input{s5_main}
+\input{s6_W}
+\input{s7_pairs}
+\appendix
+\input{appendix_models}
+\input{appendix_numerics}
+\end{document}

@@ -1,0 +1,4 @@
+P1 |z| vs BHc < 3, eight cells: -0.05 -0.97 -0.09 -0.05 -0.17 -0.07 +0.01 -0.12 PASS
+P2 z vs BH < -10, six non-monic cells: -31.27 -26.45 -23.02 -18.75 -57.83 -47.36 PASS
+P3 T1 a-bins and cofactors: 2_0_1: chi2 0.6, cofactor z +0.05, chi2/m 0.63; 1_0_5: chi2 7.2, cofactor z +0.10, chi2/m 0.51; 2_2_3: chi2 5.1, cofactor z -1.08, chi2/m 0.54; 3_0_1: chi2 3.3, cofactor z -0.15, chi2/m 0.48 PASS
+P4 n^2+5: z vs S2c +1.24 +0.94 ; z vs S1 +20.10 +16.37 PASS

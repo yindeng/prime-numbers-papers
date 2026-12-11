@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{remark}[theorem]{Remark}
+\title{A boundary term in the Hardy--Littlewood model of Goldbach's variance\\ \large Proof sketch (draft 1; not refereed)}
+\author{Yindeng Jiang}
+\date{November 4, 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+Exp.~207 found that the centred variance of Goldbach counts falls short of a no-fit Hardy--Littlewood (HL) formula
+(exp.~173). The shortfall is accounted for, at $N\approx10^6$, by a term $B$: the difference between HL's 4-point density at
+the actual crossed link and the 2-point average that exp.~173 uses. Within the HL model $B$ is an explicit finite sum of
+singular-series products, involving no primes. We show that $B$ is a boundary term of the kind found by Montgomery and
+Soundararajan, and derive
+\[
+\frac{B\,\mathrm{diag}}{2N^2}=\bigl(\tfrac38\ln2+\alpha_\Phi(z)\bigr)\ln N+\beta(z)+O_z(N^{-1/4+\varepsilon})
+\]
+for bands $N'\in[N,2N)$, with every constant explicit. The step from two dimensions to one (Proposition~\ref{prop:red}) is
+argued, not proved; everything after it is standard analytic number theory. Numerical checks: the reduction agrees with
+exact sums to $0.1$--$0.4\%$, and the formula agrees with the reduction to $2\cdot10^{-4}$ at $N=10^8$.
+\end{abstract}
+
+\noindent\textit{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/goldbach-variance-boundary-term/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them.
+
+\section{The model}
+Let $s_l(\nu,k)=(1-\nu/l)(1-1/l)^{-k}$. A \emph{shape} is $(d,e)$ with $0<d<e$ even. It stands for the four odd numbers
+$x,\,x+d,\,x+e,\,x+d+e$: the near pair $p=x$, $q=x+d$ and the far pair $N'-q$, $N'-p$, where $N'=2x+d+e$.
+\begin{definition}[centred 4-point summand, depth $z$]
+For a prime $l$ let $\nu_4(l)$ be the number of distinct residues of $\{0,d,e,d+e\}$ mod $l$, and define $\nu_3^{a},\nu_3^{b},\nu_2$
+likewise for $\{0,d,e\}$, $\{0,d,d+e\}$, $\{0,d\}$. Then
+$m_4(d,e)=16\prod_{3\le l\le z}s_l(\nu_4,4)\,[P_4-P_{3a}-P_{3b}+P_2]$, with $P_4=\prod_{l>z}s_l(\nu_4,4)$, $P_{3a}=\prod_{l>z}s_l(\nu_3^a,3)$ and so on, and
+$S_2(d)m_{173}(d)=16\,S_{2,\le z}(d)^2\,k_2(d)(k_2(d)-1)$ with $S_{2,\le z}=\prod_{3\le l\le z}s_l(\nu_2,2)$ and $k_2=\prod_{l>z}s_l(\nu_2,2)$. All products run over \emph{odd} primes ($z\ge3$): the prime 2 is the factor $16=2^4$ (all four slots odd, weight 2 each), already written out. Set
+$F(d,e)=S_2(d)m_{173}(d)-m_4(d,e)$, and let $w(s)$ be the number of odd $x\ge1$ with $2x+s\in[N,2N)$. Then
+\[\mathrm{num}=\sum_{0<d<e}F(d,e)\,w(d+e),\qquad B=2\,\mathrm{num}/\mathrm{diag}.\]
+\end{definition}
+\noindent For each $d$, $F$ has mean zero over $e$ (CRT, per prime). $B$ is the exp.~207 quantity with a random near pair;
+exp.~207 found it equal, to four digits, to the version with actual near primes. Exp.~212 gives the analogous summand for
+exp.~197's per-$N$ centring.
+
+\section{Reduction to one dimension}
+Define the $e$-profile $\Psi(e)=\mathbb E_dF(d,e)$ and the diagonal profile $\Phi(t)=\mathbb E_dF(d,d+2t)$; the means are over
+residues, per prime, by CRT. Each profile is a signed sum of products $\prod_l A_l$ with $A_l\in\{A^{\rm no}_l,A^{\rm yes}_l\}$
+according to $l\nmid v$ or $l\mid v$. For the four-slot $e$-profile,
+\[A^{\rm no}_l=s_l(2,2)^2,\qquad A^{\rm yes}_l=\tfrac{1}{l}\bigl(s_l(1,4)+(l-1)s_l(2,4)\bigr)=(1-1/l)^{-2}\quad\text{exactly.}\]
+(The full table is in \url{lib/primelab/bprofile.py}; for exp.~197's centring see \texttt{closed212\_forms.py}.)
+Let $\Lambda(v)=\sum_{0<u<v}w(2u+2v)$ and $\Omega(t)=\sum_{u\ge1}w(4u+2t)$.
+\begin{proposition}[reduction; argued, not proved]\label{prop:red}
+$\mathrm{num}=\sum_{v\ge1}\Psi(v)\Lambda(v)+\sum_{t\ge1}\Phi(t)\Omega(t)+R$, with $R=O(N^{3/2+\varepsilon})$.
+\end{proposition}
+\noindent\emph{Argument.} Expand $F$ in additive characters $e((ad+be)/q)$ over squarefree $q$. Over the triangle $0<d<e$, a
+mode contributes at order $N^2$ only if its phase is constant along an edge of order-$N$ length:
+\begin{itemize}
+\item the edge $d=0$ needs $b\equiv0$; these modes vanish, because $F$ has mean zero in $e$;
+\item the edge $e=d$ needs $a+b\equiv0$; these modes form the diagonal profile;
+\item the modes with $a\equiv0$ meet the edge $d=0$ with a weight that vanishes linearly ($\Lambda(v)\propto v$); they form
+the $e$-profile, which carries the $\ln^2$ singularity at $e=0$.
+\end{itemize}
+The remaining (mixed) modes give corner terms. Their coefficients decay like $q^{-2+\varepsilon}$ per character, and each
+corner term is bounded by $N\,q^{2}/(\|a/q\|\,\|b/q\|)$. Summed up to $q\le N$, this gives $R\ll N^{3/2+\varepsilon}$ if the
+character sums cancel as for a single modulus. \textbf{This step is not proved.} Numerically, the ratio of the reduction to the
+exact sum minus 1 is $+0.29\%,+0.22\%$ at $N=10^6,2\cdot10^6$ ($z=13$), $+0.13\%$ at $z=61$, and $+0.75\%,+0.23\%$ at
+$N=10^4,4\cdot10^4$ in exp.~197's centring, decaying like $N^{-0.4}$ to $N^{-0.85}$.
+
+\section{Asymptotics of the one-dimensional sums}
+With $\omega(y)=\tfrac14$ on $[0,1]$ and $\tfrac{2-y}{4}$ on $[1,2]$ (the band shape; for $p\ge0.3N$ replace it by
+$\omega_{\rm UP}$) we have $\Lambda(v)=N^2\lambda(v/N)+O(N)$, $\lambda(x)=\tfrac12\int_{2x}^{4x}\omega$, and
+$\Omega(t)=N^2o(t/N)+O(N)$, $o(x)=\tfrac14\int_{2x}^\infty\omega$. Write a product term as
+$C\,(g(v)-\bar g)$ with $g(v)=\sum_{q\mid v}h(q)$ and $h$ multiplicative, $h(l)=\rho_l-1$, $\rho_l=A^{\rm yes}_l/A^{\rm no}_l$. Then
+\[\sum_{v\ge1}(g(v)-\bar g)K(v)=\sum_q h(q)\Bigl[\sum_{m\ge1}K(qm)-\tfrac1q\sum_{v\ge1}K(v)\Bigr].\]
+\begin{lemma}\label{lem:G}
+$H(s)=\sum_q h(q)q^{-s}=\zeta(s+1)^{c}G(s)$, where $c=\lim l(\rho_l-1)\in\{0,1,2\}$ and $G$ is an absolutely convergent Euler
+product, holomorphic and bounded in $\Re s\ge-\tfrac12+\varepsilon$.
+\end{lemma}
+\begin{proof}The local factor of $G$ is $(1+(\rho_l-1)l^{-s})(1-l^{-1-s})^{c}=1+O(l^{-2-\Re s}+l^{-2-2\Re s})$.\end{proof}
+\begin{proposition}\label{prop:mellin}
+For the $e$-profile, $\sum_q h(q)\kappa(q/N)=\frac1{2\pi i}\int\zeta(s)\tilde\lambda(s)H(s)N^s\,ds$ with $\kappa(x)=\sum_{m\ge1}\lambda(mx)-x^{-1}\int\lambda$.
+Moving the line to $\Re s=-\delta$, $0<\delta<\tfrac14$, is justified by $|\zeta(-\delta+it)|\ll|t|^{1/2+\delta}$,
+$|\zeta(1-\delta+it)|\ll|t|^{\delta/2+\varepsilon}$ and $\tilde\lambda(s)\ll|s|^{-2}$ ($\lambda$ is continuous and piecewise smooth).
+The residue at $s=0$ gives the $N^2$ terms and the remainder is $O(N^{2-\delta})$. The diagonal profile is the same with
+$\tilde o(s)=o(0)/s+o_R+\dots$, which raises the pole order by one. In addition there is a \emph{boundary term}: the sum over
+$t$ starts at $1$ and $\Omega(0)=N^2o(0)\ne0$, so each term contributes $+\tfrac12 o(0)\,C\bar g$, as derived in exp.~213. For the
+$e$-profile the corresponding term vanishes, because $\lambda(0)=0$.
+\end{proposition}
+
+\section{The constants}
+Let $\zeta(0)=-\frac12$, $\zeta'(0)=-\frac12\ln2\pi$, $W_0=\int\omega$, $W_1=\int\omega\ln y$, $\tilde\lambda(0)=\tfrac12W_0\ln2$
+and $\tilde\lambda'(0)=\tfrac14\ln2\,(2W_1-3W_0\ln2)$, and let $C_2=\prod_{l\ge3}s_l(2,2)$.
+\begin{theorem}[given Proposition~\ref{prop:red}]
+$\mathrm{num}/N^2=(\alpha+\alpha_\Phi(z))\ln N+\beta(z)+O(N^{-1/4+\varepsilon})$, where:
+\begin{itemize}
+\item $\alpha=W_0\ln2$, independent of $z$. It comes from the four-slot $e$-profile ($c=2$), using
+$\prod_lA^{\rm yes}_l(1-1/l)^2=1$; the factor $\tfrac12$ for $p=2$ enters squared.
+\item $\alpha_\Phi(z)=-W_0\bigl(\prod_{3\le l\le z}s_l(2,2)-C_2\bigr)$, from the diagonal profile.
+\item $\beta(z)=b_{4}+b_{3}(z)+b_\Phi(z)$, with:
+\begin{itemize}
+\item $b_4=-4\bigl(\zeta'(0)\tilde\lambda(0)+\zeta(0)\tilde\lambda'(0)+\zeta(0)\tilde\lambda(0)\,G_4'/G_4(0)+2\gamma\,\zeta(0)\tilde\lambda(0)\bigr)$
+(TOTAL $0.85696$, UP $0.24752$);
+\item $b_3(z)=-4W_0\ln2\prod_{3\le l\le z}\tfrac{l}{l-1}$;
+\item $b_\Phi(z)$, the diagonal profile's residue constants plus its boundary term $-2W_0\,\Sigma_{2s}(z)(\Sigma_{2L}(z)-1)$,
+where $\Sigma_{2s}=\prod_{3\le l\le z}\sigma_l$, $\Sigma_{2L}=\prod_{l>z}\sigma_l$ and
+$\sigma_l=\tfrac1l\bigl(s_l(1,2)^2+(l-1)s_l(2,2)^2\bigr)$.
+\end{itemize}
+\end{itemize}
+In exp.~197's per-$N$ centring (exp.~212) the diagonal profile vanishes identically and
+$\beta=b_4-4W_0\ln2\prod_{l\ge3}\bigl(1+(l-1)^{-3}\bigr)$, which is $-0.33922$ for TOTAL.
+\end{theorem}
+\noindent With $\mathrm{diag}\sim\tfrac34N^2\ln^2N$, this gives $B\approx(\ln2+\frac83\alpha_\Phi)/\ln N+\frac83\beta/\ln^2N$.
+
+\section{Checks and gaps}
+\begin{itemize}
+\item Reduction against the formula at $N=10^8$, num$/N^2$, after the boundary term: $z=7$: $-0.0002$; $z=13$: $-0.0001$;
+UP: $-0.00004$, $-0.00001$; $z=31$: $+0.0008$, still decaying like $N^{-1/2}$. Registered checks at $z=11,19$: exp.~213.
+\item The independent codes \texttt{theory212.py} and \texttt{theory213.py} reproduce exp.~211's constants.
+\item \textbf{Gap 1:} Proposition~\ref{prop:red}, the bound on the mixed modes.
+\item \textbf{Gap 2:} the model only. The statement concerns the HL model; the measured shortfall equals $B$ only if HL's
+4-point law holds for the actual primes. Exps.~207 and 208 find this to about 30\% in $p\ge0.3N$; below $0.3N$ it over-corrects.
+\item \textbf{Gap 3:} the $\mathrm{diag}$ asymptotic $\int_N^{2N}x(\tfrac12\ln^2x-\ln x+1-\pi^2/12)\,dx$ uses only the PNT.
+It agrees with the exact value to $6\cdot10^{-4}$ at $10^6$.
+\end{itemize}
+\end{document}

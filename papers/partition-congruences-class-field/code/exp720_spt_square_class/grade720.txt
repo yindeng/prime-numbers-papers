@@ -1,0 +1,43 @@
+P1: rank = 1 + g on fresh l
+  l=79 rank 4 predicted 4 ok
+  l=83 rank 4 predicted 4 ok
+  l=89 rank 4 predicted 4 ok
+  l=97 rank 5 predicted 5 ok
+  l=101 rank 5 predicted 5 ok
+  l=103 rank 5 predicted 5 ok
+  l=107 rank 5 predicted 5 ok
+  l=109 rank 5 predicted 5 ok
+  l=113 rank 5 predicted 5 ok
+P1 PASS (9/9)
+P2: T5, T7 charpolys and 0 failing rows, l = 53..113
+  l=53 Q=5 failures 0 ok
+  l=53 Q=7 failures 0 ok
+  l=59 Q=5 failures 0 ok
+  l=59 Q=7 failures 0 ok
+  l=61 Q=5 failures 0 ok
+  l=61 Q=7 failures 0 ok
+  l=67 Q=5 failures 0 ok
+  l=67 Q=7 failures 0 ok
+  l=71 Q=5 failures 0 ok
+  l=71 Q=7 failures 0 ok
+  l=73 Q=5 failures 0 ok
+  l=73 Q=7 failures 0 ok
+  l=79 Q=5 failures 0 ok
+  l=79 Q=7 failures 0 ok
+  l=83 Q=5 failures 0 ok
+  l=83 Q=7 failures 0 ok
+  l=89 Q=5 failures 0 ok
+  l=89 Q=7 failures 0 ok
+  l=97 Q=5 failures 0 ok
+  l=97 Q=7 failures 0, polynomial n/a
+  l=101 Q=5 failures 0 ok
+  l=101 Q=7 failures 0, polynomial n/a
+  l=103 Q=5 failures 0 ok
+  l=103 Q=7 failures 0, polynomial n/a
+  l=107 Q=5 failures 0 ok
+  l=107 Q=7 failures 0, polynomial n/a
+  l=109 Q=5 failures 0 ok
+  l=109 Q=7 failures 0, polynomial n/a
+  l=113 Q=5 failures 0 ok
+  l=113 Q=7 failures 0, polynomial n/a
+P2 PASS (24/24 gradable agree; 0 failing or missing) 

@@ -1,0 +1,9 @@
+twists 13930; not T*m^2 or dev>=0.01: 0; T=1 zeros: 0
+T=1 n=4759 vanish 0.0000 mean log2 x 5.316  LN 0.0297  RMT 0.0442
+T=4 n=8509 vanish 0.0864 mean log2 x 5.926  LN 0.0864  RMT 0.0862
+T=16 n=662 vanish 0.1420 mean log2 x 6.568  LN 0.2006  RMT 0.1693
+T=16 |LN-obs| 0.0586 |RMT-obs| 0.0273; ratio 1.644; mean diff 16-4 0.642
+P1 PASS
+P2 PASS
+P3 PASS
+P4 PASS

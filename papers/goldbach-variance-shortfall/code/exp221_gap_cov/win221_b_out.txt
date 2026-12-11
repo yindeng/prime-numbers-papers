@@ -1,0 +1,8 @@
+# primelab commit 145c12c42bed69811ed7b9b82432618eeb872e9e
+b: 100 windows of X = 400000 from 4e+07; bins (gap): (0,1000] (1000,2000] (2000,5000] (5000,10000] (10000,20000] (20000,50000] (50000,100000]
+  empirical var / mean gap-group var : 0.670  0.671  0.458  0.393  0.305  0.376  0.218
+  Gaussian-HL var / Gaussian iid var : 0.209  0.236  0.181  0.162  0.135  0.098  0.087
+  empirical var / Gaussian-HL var    : 1.188  1.004  0.895  0.843  0.759  1.266  0.735
+  empirical var / emp-spectrum var   : 1.112  0.986  0.838  0.746  0.661  1.017  0.598
+  mean gap-group var / Gaussian iid  : 0.370  0.353  0.354  0.347  0.337  0.328  0.294
+  (relative se of an empirical variance with 100 windows: 0.14)

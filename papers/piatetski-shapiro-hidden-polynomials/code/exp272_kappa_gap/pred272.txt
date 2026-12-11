@@ -1,0 +1,11 @@
+Exp 272, diagnostic, deterministic (no primality). Written before the run.
+
+Theory (exp 271, kappa271.py at R = 4e6), per stretch, in units of sqrt(m):
+  even t (all m)          : sqrt(8/3) * S_even     = sqrt(8/3) * (-0.77524) = -1.26593
+  odd t, m even (weight 1/2): sqrt(8/3) * S_oe / 2  = sqrt(8/3) * (-0.86136)/2 = -0.70330
+  odd t, m odd  (weight 1/2): sqrt(8/3) * S_oo / 2  = sqrt(8/3) * (+0.12043)/2 = +0.09833
+  total kappa = -1.8710
+The exact-residue model needs about -1.95 (4.5% more).
+Expected: the measured per-stretch class sums disagree with the theory in one
+class or one range of r; that is where the derivation is wrong. No graded
+prediction.

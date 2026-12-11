@@ -1,0 +1,10 @@
+# primelab commit 4d0159cafb448070631bdb27cccff1b0559292e9
+  1e8 L=18.83  P1 max 2.37e-03 med 2.40e-04 | P2 max 6.92e-02 med 1.17e-02 | P4 worst 1.29 (h=30, a,b=4,1, N=556537, pred=549426)
+ 1e10 L=23.03  P1 max 1.63e-03 med 1.71e-04 | P2 max 5.04e-02 med 8.45e-03 | P4 worst 0.55 (h=30, a,b=1,4, N=600072, pred=596802)
+ 1e12 L=27.63  P1 max 1.40e-03 med 1.13e-04 | P2 max 7.69e-02 med 7.82e-03 | P4 worst 0.42 (h=30, a,b=4,1, N=603008, pred=600499)
+
+real	4m20.634s
+user	4m18.691s
+sys	0m0.060s
+
+[exited with code 0]

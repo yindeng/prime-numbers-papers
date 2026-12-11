@@ -1,0 +1,42 @@
+Exp 221 predictions, registered before the runs.
+
+Explorations done before registering (outputs not committed as results):
+- t1_221.py on exp 220's 1e5 exploration: per-group predictions from the far window alone correlate with the measured
+  group sums at 0.998-1.000 in all nine bins; slopes 0.985-1.006.
+- win221.py, 100 windows of X = 1e5 from 1e7, bins (0,250] ... (12500,25000]:
+  empirical var / Gaussian-HL var = 0.75-0.99; empirical var / mean gap-group var = 0.27-0.66.
+
+Amended before any registered run (after a first exploration with the HL spectrum alone): the HL spectrum goes
+negative at the lowest frequencies (Montgomery-Soundararajan's log(n/H) - gamma - log 2 pi < 0 for H > n/11), where
+exp 219's widest bins sit. The variance formula used for the application is therefore the same Gaussian formula with
+the far window's own smoothed periodogram (hl221.smooth_periodogram); the HL version is reported alongside. A third
+T2 run at lower n/Delta H (T2c) is added. Exploration of the empirical-spectrum version: empirical / formula variance
+0.63-0.93 at 1e7 (100 windows), 0.32-1.9 at 5e5-1.5e6 (20 windows).
+
+Registered runs:
+  T1: python3 t1_221.py 500000; ... 1000000; ... 2000000         (exp 220's registered data)
+  T2a: python3 win221.py 2e7 2e5 100 0,500,1000,2500,5000,10000,25000,50000 a      (exp 219's bins at N1 = 5e5, absolute)
+  T2b: python3 win221.py 4e7 4e5 100 0,1000,2000,5000,10000,20000,50000,100000 b    (exp 219's bins at N1 = 1e6, absolute)
+  T2c: python3 win221.py 1e6 2e5 20 0,500,1000,2500,5000,10000,25000,50000 c       (same bins, n/Delta H ~ 60-200)
+  then python3 apply221.py (written before the runs; it uses only T2's ratio and the formula).
+
+P1 (mechanism): corr(measured, predicted) over the 40 gap groups >= 0.98 in all nine bins at all three heights.
+   Expected: pass.
+P2 (decision: the Gaussian variance formula with the empirical spectrum): empirical variance across windows /
+   formula variance in [0.5, 2] in all seven bins of T2a and T2b (100 windows each), and its mean over T2c's seven bins
+   in [0.5, 2] (20 windows).
+   Expected: pass, typically 0.7-0.9.
+P3 (decision: calibrated errors for exp 219's bins): kappa = the mean of T2's empirical / formula ratios over its 21 bins.
+   Per-bin error^2 = kappa x empirical-spectrum variance of the gap-level D4 term (t1_221) + N-block se^2 (exp 220).
+   chi2/dof of the 27 TOTAL D4 bin values (3 heights x 9 bins) against 0:
+   in [0.5, 2] -> "errors calibrated, the fine-d profile is consistent with noise";
+   > 2 -> "d-structure beyond the noise, or the formula fails at these scales";
+   < 0.5 -> "overstated".
+   Expected: in [0.5, 2]. The bin values are known (exps 219-220); what is registered is the formula, kappa's source
+   and the rule.
+P4 (exp 218's lobe, d/N1 in (0.01, 0.1]): |TOTAL D4| < 2 calibrated se at each height (formula variance of the union of
+   bins 4-6, with covariances).
+   Expected: pass.
+P5 (cross-height consistency, weak): the sample variance of each bin over the three heights / mean calibrated
+   error^2, pooled over the nine bins (18 dof), in [0.4, 2.5].
+   Expected: pass.

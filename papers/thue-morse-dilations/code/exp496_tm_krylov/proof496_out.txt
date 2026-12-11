@@ -1,0 +1,20 @@
+# # primelab commit 860cc86656bbefde74263534d954a17cd4fb118d
+PROOFCHECK k=2 a=5 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=3 a=9 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=4 a=17 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=5 a=33 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=6 a=65 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=7 a=129 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=8 a=257 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=9 a=513 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=10 a=1025 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=11 a=2049 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=12 a=4097 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=13 a=8193 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=14 a=16385 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=15 a=32769 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=16 a=65537 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=17 a=131073 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=18 a=262145 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=19 a=524289 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True
+PROOFCHECK k=20 a=1048577 u,w vectors match: True  recurrence x_{2k+1} = 2x_{k+1} - 2x_k - x_1 + 2x_0: True

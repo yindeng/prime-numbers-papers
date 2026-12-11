@@ -1,0 +1,29 @@
+chunk 0 done at 1724 s
+chunk 1 done at 3434 s
+chunk 2 done at 5161 s
+chunk 3 done at 6876 s
+chunk 4 done at 8580 s
+chunk 5 done at 10301 s
+chunk 6 done at 12078 s
+chunk 7 done at 13717 s
+chunk 8 done at 15316 s
+--- relaunch after container restart ---
+chunk 9 done at 1638 s
+chunk 10 done at 3289 s
+chunk 11 done at 4874 s
+chunk 12 done at 6514 s
+chunk 13 done at 8165 s
+chunk 14 done at 9735 s
+chunk 15 done at 11317 s
+# primelab commit 15d24dfa0a10ff891578153fd2df90658cf43b80 N1=6000000 done in 11322 s (this session)
+# primelab commit 15d24dfa0a10ff891578153fd2df90658cf43b80
+run # primelab commit 15d24dfa0a10ff891578153fd2df90658cf43b80; N in [6000000, 6600000)
+  TOTAL: measured D173 +0.0270 (jackknife se 0.0157); forecast +0.0135 +- 0.0222; B measured +0.02566 vs forecast 0.02563 (+0.13%); D173 - B +0.0013
+  UP   : measured D173 +0.0103 (jackknife se 0.0027); forecast +0.0068 +- 0.0096; B measured +0.00910 vs forecast 0.00908 (+0.26%); D173 - B +0.0011
+P1 (decision): UP |D173 - forecast| = 0.0035 <= 0.0096 -> pass
+P2: TOTAL |D173 - forecast| = 0.0135 <= 0.0222 -> pass
+P3: B within 1% of forecast in TOTAL and UP -> pass
+P4 (weak): TOTAL D173 - B < 0 (a cancellation present): +0.0013 -> FAIL
+  descriptive TOTAL: distance to forecast +0.0135; to "B alone" +0.0013
+  descriptive UP: distance to forecast +0.0035; to "B alone" +0.0011
+FINISHED

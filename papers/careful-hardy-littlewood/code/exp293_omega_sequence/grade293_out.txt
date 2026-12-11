@@ -1,0 +1,8 @@
+P1 signs agree for all h<=200: True; Pearson r = 0.99984 (>= 0.995) -> PASS
+P2 gap shrinks for 199/200 lags; h=1: Cov=-1.2513 (pred -1.2515 +- 0.002), gap*lnN=2.565 -> FAIL
+P3 fitted law: rms residual 0.0185 (<= 0.020), max |res| 0.0532 (<= 0.055) -> PASS
+P4 parity autocorrelations: max|z| 2.36, rms 0.873, mean -0.014 -> PASS
+P5 serial test: per-k min p = 0.08585 (each per-k p is valid on its own); combined Fisher statistic, calibrated against 400 random-bit sequences: p = 0.8379 -> PASS
+P6 longest run 33 in [26, 34] -> PASS
+worst lags of the fitted law: [(105, np.float64(-0.0532)), (165, np.float64(-0.0485)), (195, np.float64(-0.0468)), (135, np.float64(-0.0431)), (189, np.float64(-0.0402)), (45, np.float64(-0.0397))]
+gap*lnN at h=1 by N: [2.639, 2.604, 2.581, 2.565]

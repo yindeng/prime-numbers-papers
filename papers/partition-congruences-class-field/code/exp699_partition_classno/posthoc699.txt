@@ -1,0 +1,30 @@
+l = 5, e = -1: Z = l * zero share, split by omega(N) (number of prime factors)
+  omega 1  l|h : count   37714 Z 1.1379 se 0.0108
+  omega 1  l!|h: count  122050 Z 0.9951 se 0.0057
+  omega 2  l|h : count   71142 Z 1.1345 se 0.0079
+  omega 2  l!|h: count  231435 Z 1.0002 se 0.0042
+  omega 3  l|h : count   41918 Z 1.1283 se 0.0102
+  omega 3  l!|h: count  138389 Z 0.9985 se 0.0054
+  omega 4+ l|h : count    9555 Z 1.0931 se 0.0211
+  omega 4+ l!|h: count   31724 Z 0.9925 se 0.0112
+  share of N with l | h: 0.2344
+l = 7, e = -1: Z = l * zero share, split by omega(N) (number of prime factors)
+  omega 1  l|h : count   25976 Z 1.0957 se 0.0158
+  omega 1  l!|h: count  133491 Z 1.0027 se 0.0067
+  omega 2  l|h : count   50742 Z 1.0918 se 0.0113
+  omega 2  l!|h: count  262021 Z 0.9970 se 0.0048
+  omega 3  l|h : count   31638 Z 1.0691 se 0.0142
+  omega 3  l!|h: count  164211 Z 0.9975 se 0.0060
+  omega 4+ l|h : count    8003 Z 1.0566 se 0.0280
+  omega 4+ l!|h: count   42026 Z 0.9995 se 0.0119
+  share of N with l | h: 0.1620
+l = 13, e = -1: Z = l * zero share, split by omega(N) (number of prime factors)
+  omega 1  l|h : count   13134 Z 1.0611 se 0.0311
+  omega 1  l!|h: count  146435 Z 0.9904 se 0.0090
+  omega 2  l|h : count   26970 Z 1.0522 se 0.0216
+  omega 2  l!|h: count  296884 Z 1.0055 se 0.0064
+  omega 3  l|h : count   17869 Z 1.0207 se 0.0262
+  omega 3  l!|h: count  198304 Z 0.9942 se 0.0078
+  omega 4+ l|h : count    5156 Z 0.9984 se 0.0482
+  omega 4+ l!|h: count   57341 Z 1.0209 se 0.0146
+  share of N with l | h: 0.0828

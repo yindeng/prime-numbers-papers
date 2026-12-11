@@ -1,0 +1,17 @@
+n^3+2: values 20000000, Murphy alpha 1.22484
+  a 0.5: model 7.308388e-06 | observed 144 (7.200000e-06) z -0.18 | Murphy 1.27705e-05 plain rho 1.96497e-05
+  a 0.6: model 1.784290e-04 | observed 3590 (1.795000e-04) z +0.36 | Murphy 2.54878e-04 plain rho 3.54725e-04
+  a 0.7: model 1.442108e-03 | observed 28644 (1.432200e-03) z -1.17 | Murphy 1.83880e-03 plain rho 2.39123e-03
+  a 0.8: model 6.102168e-03 | observed 121735 (6.086750e-03) z -0.89 | Murphy 7.28512e-03 plain rho 9.02923e-03
+  a 0.9: model 1.734884e-02 | observed 346251 (1.731255e-02) z -1.24 | Murphy 1.98063e-02 plain rho 2.36519e-02
+  a 1.0: model 3.761733e-02 | observed 752574 (3.762870e-02) z +0.27 | Murphy 4.18086e-02 plain rho 4.86084e-02
+n^3-3n+1: values 20000000, Murphy alpha 1.73810
+  a 0.5: model 5.551240e-06 | observed 115 (5.750000e-06) z +0.38 | Murphy 1.06469e-05 plain rho 1.96497e-05
+  a 0.6: model 1.508829e-04 | observed 2953 (1.476500e-04) z -1.18 | Murphy 2.21655e-04 plain rho 3.54725e-04
+  a 0.7: model 1.268673e-03 | observed 25617 (1.280850e-03) z +1.53 | Murphy 1.64553e-03 plain rho 2.39123e-03
+  a 0.8: model 5.524117e-03 | observed 110801 (5.540050e-03) z +0.96 | Murphy 6.65330e-03 plain rho 9.02923e-03
+  a 0.9: model 1.600376e-02 | observed 321220 (1.606100e-02) z +2.04 | Murphy 1.83728e-02 plain rho 2.36519e-02
+  a 1.0: model 3.516202e-02 | observed 703157 (3.515785e-02) z -0.10 | Murphy 3.92308e-02 plain rho 4.86084e-02
+P1: n^3+2, max |z| 1.24 -> PASS
+P2: n^3-3n+1, max |z| 2.04 -> PASS
+P3: model closer than Murphy alpha in 12/12 cells -> PASS

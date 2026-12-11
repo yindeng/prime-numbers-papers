@@ -1,0 +1,58 @@
+# primelab commit b5ffbeecfe6746e55132295279aad90a14dfd1b1
+# cls712: range l e cell stat count zeros Z=l*share se
+R (0,200000] l=5 e=-1 l!|h          p   count     58227 zeros    11772 Z 1.0109 se 0.0083
+R (0,200000] l=5 e=-1 l!|h          spt count     58227 zeros    11772 Z 1.0109 se 0.0083
+R (0,200000] l=5 e=-1 l||h forced   p   count       270 zeros      270 Z 5.0000 se 0.0000
+R (0,200000] l=5 e=-1 l||h forced   spt count       270 zeros      270 Z 5.0000 se 0.0000
+R (0,200000] l=5 e=-1 l||h free     p   count     13649 zeros     2807 Z 1.0283 se 0.0173
+R (0,200000] l=5 e=-1 l||h free     spt count     13649 zeros     2807 Z 1.0283 se 0.0173
+R (0,200000] l=5 e=-1 l^2|h forced  p   count        89 zeros       89 Z 5.0000 se 0.0000
+R (0,200000] l=5 e=-1 l^2|h forced  spt count        89 zeros       89 Z 5.0000 se 0.0000
+R (0,200000] l=5 e=-1 l^2|h free    p   count      3732 zeros      766 Z 1.0263 se 0.0331
+R (0,200000] l=5 e=-1 l^2|h free    spt count      3732 zeros      766 Z 1.0263 se 0.0331
+R (0,200000] l=5 e=+1 l!|h          p   count     58274 zeros    11739 Z 1.0072 se 0.0083
+R (0,200000] l=5 e=+1 l!|h          spt count     58274 zeros    11586 Z 0.9941 se 0.0083
+R (0,200000] l=5 e=+1 l||h forced   p   count       403 zeros       84 Z 1.0422 se 0.1012
+R (0,200000] l=5 e=+1 l||h forced   spt count       403 zeros      403 Z 5.0000 se 0.0000
+R (0,200000] l=5 e=+1 l||h free     p   count     13648 zeros     2715 Z 0.9947 se 0.0171
+R (0,200000] l=5 e=+1 l||h free     spt count     13648 zeros     2713 Z 0.9939 se 0.0171
+R (0,200000] l=5 e=+1 l^2|h forced  p   count       110 zeros       25 Z 1.1364 se 0.1998
+R (0,200000] l=5 e=+1 l^2|h forced  spt count       110 zeros      110 Z 5.0000 se 0.0000
+R (0,200000] l=5 e=+1 l^2|h free    p   count      3594 zeros      687 Z 0.9558 se 0.0328
+R (0,200000] l=5 e=+1 l^2|h free    spt count      3594 zeros      726 Z 1.0100 se 0.0335
+R (0,200000] l=7 e=-1 l!|h          p   count     67107 zeros     9568 Z 0.9980 se 0.0094
+R (0,200000] l=7 e=-1 l!|h          spt count     67107 zeros     9568 Z 0.9980 se 0.0094
+R (0,200000] l=7 e=-1 l||h forced   p   count        79 zeros       79 Z 7.0000 se 0.0000
+R (0,200000] l=7 e=-1 l||h forced   spt count        79 zeros       79 Z 7.0000 se 0.0000
+R (0,200000] l=7 e=-1 l||h free     p   count     10790 zeros     1471 Z 0.9543 se 0.0231
+R (0,200000] l=7 e=-1 l||h free     spt count     10790 zeros     1471 Z 0.9543 se 0.0231
+R (0,200000] l=7 e=-1 l^2|h forced  p   count        15 zeros       15 Z 7.0000 se 0.0000
+R (0,200000] l=7 e=-1 l^2|h forced  spt count        15 zeros       15 Z 7.0000 se 0.0000
+R (0,200000] l=7 e=-1 l^2|h free    p   count      1790 zeros      251 Z 0.9816 se 0.0574
+R (0,200000] l=7 e=-1 l^2|h free    spt count      1790 zeros      251 Z 0.9816 se 0.0574
+R (0,200000] l=7 e=+1 l!|h          p   count     66909 zeros     9575 Z 1.0017 se 0.0095
+R (0,200000] l=7 e=+1 l!|h          spt count     66909 zeros     9574 Z 1.0016 se 0.0095
+R (0,200000] l=7 e=+1 l||h forced   p   count        96 zeros       16 Z 1.1667 se 0.2663
+R (0,200000] l=7 e=+1 l||h forced   spt count        96 zeros       96 Z 7.0000 se 0.0000
+R (0,200000] l=7 e=+1 l||h free     p   count     11021 zeros     1552 Z 0.9858 se 0.0232
+R (0,200000] l=7 e=+1 l||h free     spt count     11021 zeros     1572 Z 0.9985 se 0.0233
+R (0,200000] l=7 e=+1 l^2|h forced  p   count        21 zeros        3 Z 1.0000 se 0.5345
+R (0,200000] l=7 e=+1 l^2|h forced  spt count        21 zeros       21 Z 7.0000 se 0.0000
+R (0,200000] l=7 e=+1 l^2|h free    p   count      1774 zeros      262 Z 1.0338 se 0.0590
+R (0,200000] l=7 e=+1 l^2|h free    spt count      1774 zeros      257 Z 1.0141 se 0.0585
+R (0,200000] l=13 e=-1 l!|h          p   count     77639 zeros     5930 Z 0.9929 se 0.0124
+R (0,200000] l=13 e=-1 l!|h          spt count     77639 zeros     5930 Z 0.9929 se 0.0124
+R (0,200000] l=13 e=-1 l||h forced   p   count         2 zeros        2 Z 13.0000 se 0.0000
+R (0,200000] l=13 e=-1 l||h forced   spt count         2 zeros        2 Z 13.0000 se 0.0000
+R (0,200000] l=13 e=-1 l||h free     p   count      6531 zeros      501 Z 0.9972 se 0.0428
+R (0,200000] l=13 e=-1 l||h free     spt count      6531 zeros      501 Z 0.9972 se 0.0428
+R (0,200000] l=13 e=-1 l^2|h free    p   count       503 zeros       37 Z 0.9563 se 0.1513
+R (0,200000] l=13 e=-1 l^2|h free    spt count       503 zeros       37 Z 0.9563 se 0.1513
+R (0,200000] l=13 e=+1 l!|h          p   count     77596 zeros     6018 Z 1.0082 se 0.0125
+R (0,200000] l=13 e=+1 l!|h          spt count     77596 zeros     5879 Z 0.9849 se 0.0123
+R (0,200000] l=13 e=+1 l||h forced   p   count         4 zeros        0 Z 0.0000 se 0.0000
+R (0,200000] l=13 e=+1 l||h forced   spt count         4 zeros        4 Z 13.0000 se 0.0000
+R (0,200000] l=13 e=+1 l||h free     p   count      6606 zeros      540 Z 1.0627 se 0.0438
+R (0,200000] l=13 e=+1 l||h free     spt count      6606 zeros      515 Z 1.0135 se 0.0429
+R (0,200000] l=13 e=+1 l^2|h free    p   count       494 zeros       46 Z 1.2105 se 0.1700
+R (0,200000] l=13 e=+1 l^2|h free    spt count       494 zeros       39 Z 1.0263 se 0.1577

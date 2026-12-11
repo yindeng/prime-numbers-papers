@@ -1,0 +1,8 @@
+Exp 684 grading (pred684.txt, commit ed3a6824; registered run out684.txt, n in (2*10^6, 4*10^7]).
+P1 PASS: law holds for 758627/758627 (l=5), 1122366/1122366 (l=7), 1446988/1446988 (l=13) non-squarefree N; 0 failures.
+P2 PASS: fresh primes 95/76/142 (q up to 1583/1511/1979): 0 mixed cells; E_q^2 = q^(l-5) for all; 0 mixed sign keys
+         (32/48/96 keys); k=1 zero multipliers on exactly the primes q = -2 mod l (28/9/10 of them).
+P3 PASS: z = -1.51, -0.92, -1.26 (|z| <= 3) as registered. That statistic is miscalibrated (review): the calibrated post hoc
+         version (p3fix684.txt, non-squarefree N only, kernel-clustered variance) gives z = -2.56, -1.44, -1.71, still |z| <= 3.
+P4 PASS: squarefree zero share*l 1.0366 in [1.015,1.045]; 1.0173 in [1.000,1.025]; 1.0043 in [0.990,1.015].
+P5 PASS: modal-ratio share max 0.212 (l=5 class +1), 0.154 (l=7), 0.088 (l=13), 0.125 (l=11 class -1) < 0.5.

@@ -1,0 +1,16 @@
+Exp 700 pre-registration: fresh test of exp 699's class-number effect on p(n) mod l zeros.
+Written Dec 5, 2026, before the registered run.
+
+Seen before: exp 699 (n <= 2e6): in the class e = ((1 - 24n)/l) = -1, squarefree N = 24n - 1, Z = l * zero share of
+p(n) mod l is 1.131 / 1.084 / 1.041 (l = 5 / 7 / 13) when l | h(-N) and 0.998 / 0.999 / 1.000 otherwise; the l = 7, 13
+effects were found in that run, not predicted. Square class flat. Not seen: anything for n > 2e6.
+pc700.c = exp 699's pc699.c with the form count restricted to D in (24 N0, 24 N1]; it gives identical T lines to
+pc699 on n in (1e5, 2e5].
+
+Registered run: ./pc700 2000000 6000000 > out700.txt (fresh n in (2e6, 6e6]).
+
+P1: l = 7, e = -1: Z(7 | h) - Z(7 !| h) >= 3 combined SE, and Z(7 | h) >= 1.06.
+P2: l = 13, e = -1: Z(13 | h) - Z(13 !| h) >= 2 combined SE.
+P3: l = 5, e = -1: Z(5 | h) >= 1.10 and Z(5 !| h) in [0.98, 1.02].
+P4: square class e = +1, l = 5, 7, 13: |Z(l | h) - Z(l !| h)| <= 3 combined SE in all three.
+P5 (no fading): Z(7 | h) >= 1.064 (exp 699's 1.084 - 0.02) and Z(5 | h) >= 1.111 (1.131 - 0.02).

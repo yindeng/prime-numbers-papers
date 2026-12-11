@@ -1,0 +1,20 @@
+Exp 720 pre-registration. Written before running spt720.py on any prime >= 53.
+
+Object: w(n) = spt(n) mod l restricted to the square class e = ((1 - 24n)/l) = +1 (w = 0 elsewhere, w(0) = 0), with exp 714's
+weight-3/2 operators T_Q (lib spthecke.T), words (), (5), (7), ..., (43) as in exp 717, sptmod bins to n = 2.2e7.
+G_l = the level-6 newforms of weight l + 3 with Atkin-Lehner signs w_2 = -(2/l), w_3 = -(3/l) (exp 717's piece), g_l = sum of dims,
+from the LMFDB JSON copied from exp 717 (weights <= 128).
+
+Exploration already seen (explore720_*.txt; n <= 3e6): rank 1 with eigenvalues chi12(Q)(1 + Q) for l = 11, 17, 19, 23; rank 2 for
+29..47 and T_5/T_7 roots matching chi12(Q)(1+Q) and chi12(Q) a_Q / Q of one form in G_l; ranks 3 (53..71) and 4 (73).
+Charpolys for l >= 53 not looked at; nothing at all looked at for l >= 79.
+
+P1 (fresh, l = 79, 83, 89, 97, 101, 103, 107, 109, 113): measured rank r_l = 1 + g_l. PASS if all 9 agree.
+P2 (l = 53 ... 113, 16 primes): for Q = 5 and 7, the characteristic polynomial of T_Q on the module equals
+    (x - chi12(Q)(1 + Q)) * prod_{f in G_l} prod over the orbit of (x - chi12(Q) a_Q(f) / Q)   mod l,
+    and T_Q B = B M_Q holds on every row (0 failures). Cases where the trace bound (Q^dim > 1000) makes a factor unavailable
+    are 'n/a' and not counted. PASS if every gradable case agrees and at least 16 of the 32 cases are gradable.
+P3 (consequence, l = 53 ... 113): no factor of exp 716's weight-2 newspace (w2 = w3 = wl = -1, level 6l) appears; this is
+    implied by P1 + P2 and is not graded separately.
+Not graded: l = 127 .. 139 (weight l + 3 > 128, no LMFDB data): ranks reported only. The square-class Hecke module of
+a = 12 spt + (24n - 1) p and of (24n - 1) p is full (explore720_classes.txt) and is not part of the claim.

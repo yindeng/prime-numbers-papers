@@ -1,0 +1,18 @@
+Exp 277 predictions, written before any code that tests p_k + k for primality.
+
+Data: all primes p_k <= X = 1e11 (k <= pi(1e11) = 4 118 054 813), excluding k = 1.
+HL prediction: E[#{k : p_k + k prime}] = sum over even k of S(k)/ln(p_k + k), with
+  S(k) = 2 C2 prod_{odd l | k} (l-1)/(l-2) (the pair singular series; 0 for odd k).
+Statistic: blocks of 1e8 consecutive k; z with the centred block dispersion.
+
+My expectation: no hidden structure here (the shift k = pi(p) is not tied to p's
+residues by any algebra I know), so HL should fit.
+
+P1 (total): |z(obs vs HL)| < 3.
+P2 (by class of k mod 30, 15 even classes): every |z| < 3.5, and the chi^2 over the
+   classes is below 2 x dof.
+P3 (independence, no primality needed): the joint table of (p_k mod l, k mod l) for
+   l = 3, 5, 7 is consistent with independence of its two margins
+   (chi^2 p-value > 0.001 for each l).
+P4 (descriptive): obs/HL - 1 by block shows no trend in k (slope within 3 se).
+If P1 or P2 fails, the residual pattern by class is the finding.

@@ -1,0 +1,6 @@
+14a twists 6201 max dev 5.64e-11
+P1: class chi(2)=+1: 3103 twists, exceptions 0; vanishing 293, of which 3 | h 293 -> PASS
+P2: class chi(2)=-1: 3098 twists, 9 not | x 0; vanishing 387, with 3 not | h 200 (0.517) -> PASS
+26b twists 5493 max dev 1.96e-09
+P3: class chi(2)=-1: 2746 twists, 7|x vs 7|h mismatches 0; x/h^2 mod 7 values {2: 2341}; vanishing 141 -> PASS
+P4: class chi(2)=+1: 2747 twists, 7 not | x 0; vanishing 183, with 7 not | h 153 -> PASS

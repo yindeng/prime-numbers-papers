@@ -1,0 +1,29 @@
+Exp 714 pre-registration (Dec 5, 2026).
+
+Object: a(n) = 12 spt(n) + (24n - 1) p(n) mod l, N = 24n - 1, e = ((1 - 24n)/l).
+For a prime Q not in {2, 3, l} and n' with 24n' - 1 = Q^2 N, the weight-3/2 Hecke relation (character chi12) is
+    R(Q, N):  a(Q^2 N) + (12/Q) (-N/Q) a(N) + Q a(N/Q^2) = lambda_Q a(N)   (mod l),
+with a(N/Q^2) = 0 unless Q^2 | N. "Holds" means R holds for every N in the stated set.
+Q ranges over 5, 7, 11, 13, 17, 19, 23 (Q != l). Data: lib sptmod to n = 2.2e7.
+
+Exploration (n' <= 1.6e7, scratch, before this file): R holds in the class e = -1 for every N with these lambda_Q:
+  l=17: Q5 2, Q7 0, Q11 13, Q13 15, Q19 13, Q23 0
+  l=19: Q5 0, Q7 4, Q11 0, Q13 15, Q17 13, Q23 13
+  l=29: Q5 1, Q7 28, Q11 27, Q13 0, Q17 3, Q19 1, Q23 25
+  l=31: Q5 30, Q7 2, Q11 28, Q13 30, Q17 28, Q19 5, Q23 4
+  l=37: Q5 0, Q7 1, Q11 3, Q13 36, Q17 3, Q19 7, Q23 3
+  l=23: only Q17 (lambda 4); l = 41, 43, 47: no Q; e = +1: no l, no Q.
+l = 11 has not been looked at.
+
+Fresh range: n' in (1.6e7, 2.2e7] (the class e of n' equals that of n, since Q^2 is a square).
+
+P1  l = 17, 19, 29, 31, 37, e = -1, fresh range: R holds with the frozen lambda_Q above, for every Q, zero failures.
+P2  l = 23, e = -1, fresh range: R holds for Q = 17 with lambda 4 (zero failures); for Q = 5, 7, 11, 13, 19 the
+    best lambda (the mode of the implied lambda over N with a(N) != 0) fits less than half of the N.
+P3  l = 41, 43, 47, e = -1, fresh range: for every Q the best lambda fits less than half of the N.
+P4  e = +1, l = 17, 19, 23, 29, 31, 37, 41, 43, 47, fresh range: for every (l, Q) the best lambda fits less than 15% of the N.
+P5  l = 11, e = -1, all n' <= 2.2e7: for every Q, R holds with one lambda_Q (zero failures).
+    (Guess: 11 sits with 17 and 19, where S_{l+1} has dimension 1.)
+
+Reported, not graded: lambda_Q for l = 11; whether the lambda_Q match Hecke eigenvalues of some integral-weight
+form; how zeros of a(n) spread along Q^2-chains (12.394(b)).

@@ -1,0 +1,18 @@
+Exp 683 pre-registration. Calibration: every 400th prime in [1e7, 1e8) (calib683_1e7_1e8_step400.txt;
+exp 639's range, but the split by coverage is new). Graded run: every 10th prime in [1e8, 1.05e8) (fresh).
+
+Definitions: l = period length of sqrt p, D = log eps - lambda l (exp 639), Z = D/sqrt(l), l >= 50,
+sigma^2 = 0.8618 (exp 639). T = number of reduced states (P, Q) of discriminant 4p (0 < P <= a0,
+a0 - P < Q <= a0 + P, Q | p - P^2); the principal cycle visits l of them; coverage f = l/T.
+
+Calibration: all Var Z/sigma^2 0.999; by f: (0,.2] 2.258, (.2,.4] 1.659, (.4,.6] 0.596, (.6,.9] 0.448,
+(.9,1] 0.553; within f > 0.9, short l 0.620 vs long l 0.485 (split at the median l).
+Reading: the sigma^2 of exp 639 is a mixture. Cycles that cover most reduced states (class number 1-like)
+fluctuate about half as much as an unmirrored walk; cycles covering a small fraction fluctuate like a
+mirrored random palindrome (2 sigma^2) or more.
+
+Predictions (fresh primes):
+P1 all: Var Z/sigma^2 in [0.95, 1.10].
+P2 f > 0.9: Var Z/sigma^2 in [0.40, 0.75].
+P3 f <= 0.2: Var Z/sigma^2 > 1.8.
+P4 f > 0.9: Var for l >= median(l) is below Var for l < median(l).

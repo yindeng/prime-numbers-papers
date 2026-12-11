@@ -1,0 +1,21 @@
+Exp 126 — supplementary pre-registration, 28 Oct 2026.  Written after pred126.txt and BEFORE opening any z-measure
+output (the enumeration is running; its files have not been read) and before computing any HL curve.
+
+WHY: working out the HL side (chat, Oct 28), the plain singular series of pred126.txt (Q1-Q3) omits the size dependence of
+the local amplitudes. For a window Y = x^theta, primes p ~ x^u with u up to theta enter, and conditioning on p | n changes the
+cofactor's size by a factor x^{-u}; exp 125 kept this only to first order (c/L), which is enough at finite x for short
+windows but contributes at LEADING order in the limit x -> oo.  Q1-Q3 stay as registered and will be graded as written.
+
+SIZE-COMPLETE HL CURVE (circle-method / one-swap form, heuristic):
+  Var_W / (Y E f^2) -> V*(theta) = 1 - R(theta)/R(oo),  R(theta) = sum_{q <= x^theta} phi(q) |A_q(x)|^2,
+  A_q(x) / mean(x) = (1/q) sum_{d | q} z^{omega(d)} mu(q/d) (1 - log d / log x)_+^{z-1}   (q squarefree; small-prime local
+  factors only change constants).  In the limit x -> oo the prime sizes u = log p / log x of q form a Poisson process of
+  intensity du/u, and with four weights per prime (in d and d', in d only, in d' only, in neither: z^2, -z, -z, 1;
+  total (z-1)^2 = kappa) R(theta) is a convolution of one-dimensional power-law measures, computable by quadrature.
+  Example: d_2 (z = 2) gives V*(theta) = (1 - 2 theta)^3 on [0, 1/2] and 0 beyond (Voronoi amplitude log(x/q^2)).
+
+REVISED EXPECTATIONS (registered now, graded separately from Q1-Q3):
+Q2' I now expect Q2 (plain series agrees with F_z for theta <= 1/2) to FAIL, because the plain series misses the size terms.
+Q4  |V*(theta) - F_z(1 - theta)| <= 0.02 for all theta in (0, 1), at z in {0.75, 1.25, 2}.  (z = 0.5 is excluded: there the
+    amplitude exponent z - 1 = -1/2 and the q-sum normalisation R(oo) may diverge; it is reported, not graded.)
+Q5  For d_2: F_2(1 - theta) = (1 - 2 theta)^3 for theta in [0, 1/2] (within 0.01 after n-extrapolation).

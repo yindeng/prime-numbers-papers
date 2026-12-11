@@ -1,0 +1,11 @@
+LP check, S = log_lambda H = 2000.0
+  (i)  min (b+e) over non-Weil boxes = 830.583  vs S/4 = 500.000 ; formula (S-1-2)/3 = 665.667
+  (i)  min E_max                       = 498.750  vs S/5 = 400.000 ; formula (S-1-4)/4 = 498.750
+  (ii) W4 case A: a>=E-3      min(e-E) = -10.000 (claim >-10)  min(b-E) = -3.000 (claim >-6)  max(b-E) = 2.000 (claim <2)
+  (ii) W4 case B: b+e>=2E-6   min(e-E) = -5.333 (claim >-10)  min(b-E) = -6.000 (claim >-6)  max(b-E) = 2.000 (claim <2)
+  W3: min (b+e) = 830.583 (q0 >= H^{1/4} needs >= 500.0)
+  enum h=log2H=120 ell=log2(lambda)=2 window=5: boxes 1513715  W1/W1' 783030  W2/W2' 691964  W3 23744  W4 14977  violations of Lemma geom: 0 ;  W4/(h*ell^2*window) = 6.24
+  enum h=log2H=180 ell=log2(lambda)=2 window=5: boxes 5024565  W1/W1' 2662520  W2/W2' 2265939  W3 73379  W4 22727  violations of Lemma geom: 0 ;  W4/(h*ell^2*window) = 6.31
+  enum h=log2H=240 ell=log2(lambda)=2 window=5: boxes 11811415  W1/W1' 6334010  W2/W2' 5285164  W3 161764  W4 30477  violations of Lemma geom: 0 ;  W4/(h*ell^2*window) = 6.35
+  enum h=log2H=180 ell=log2(lambda)=3 window=5: boxes 5024565  W1/W1' 2585544  W2/W2' 2304950  W3 81692  W4 52379  violations of Lemma geom: 0 ;  W4/(h*ell^2*window) = 6.47
+  enum h=log2H=240 ell=log2(lambda)=3 window=7: boxes 16537675  W1/W1' 8693290  W2/W2' 7495335  W3 250749  W4 98301  violations of Lemma geom: 0 ;  W4/(h*ell^2*window) = 6.50

@@ -1,0 +1,17 @@
+Exp 233 — pre-registration (committed before any pair count above 1e5). Values: pred233.json, pred233_table.txt.
+
+QUANTITY. R(h) = P(h) / (N mhat^2), P(h) = #{n in [x0, x0+N) : Omega(n) = Omega(n+h) = 2}, mhat = measured density of
+Omega = 2 in the range; h = 1..30; ranges as exp 229 set A: [1e9, 1e9 + 2e8), [1e11, +1e9), [1e13, +1e9), [1e15, +1e9).
+Errors: 20-block jackknife (cnt233.c, checked against sympy to 1e5).
+
+PREDICTION (no fit). R_pred(h) = [z^2 w^2](m_z m_w S_{z,w}(h)(1 + c/L)) / m_2^2 with exp 124's law (primelab.zomega.corrected),
+Selberg–Delange m_z (4 terms, primelab.zkext dial file, 24 points on |z| = 1), L = log(x0 + N/2). Column "finite" of
+pred233_table.txt (1e9, 1e15; all four heights in pred233.json).
+Large x (exp 231's extraction): R -> S_{0,0}(h) (Hardy–Littlewood: 0 for odd h, 2 C_2 prod_{p | h, p > 2} (p-1)/(p-2) for even h),
+with corrections in 1/(log log x + B_1); column R_asym (leading 1/L terms omitted).
+
+P1: |R_meas / R_pred - 1| <= 0.015 in >= 108 of the 120 cells (h = 1..30, four heights).
+P2 (direction with height): for every odd h <= 29, R_meas(1e15) < R_meas(1e9); for h = 6, 12, 18, 24, 30, R_meas(1e15) > R_meas(1e9).
+P3 (coincidences the law predicts exactly): R(4) = R(8) = R(16), R(3) = R(9) = R(27), R(5) = R(25), R(12) = R(24) at every height,
+   within 3 sigma (jackknife error of each difference) — 4 heights x 5 independent differences = 20 checks, >= 18 pass.
+P4 (descriptive): R_meas against R_asym (expected gap O(log log x / log x), several per cent at these heights).

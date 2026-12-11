@@ -1,0 +1,16 @@
+f = n^2 + 0 n + 1; n in [1000000000, 1100000000] (100000001 values; grid 20000); A 1.3728134628, K 1.62687154, c -0.46669731, a2 0.334476
+G = #(P+ > n): observed 0 (0.000000)
+  predicted U              0.6931472
+  predicted S1 (K)         0.7323081
+  predicted S2 (K, c)      0.7325785
+  predicted S3 (K, c, a2)  0.7325878
+  predicted BH             0.7325879
+  mean l 41.5434; K 1.62687; K - c/l 1.63811; BH-implied 1.63850; SE of K_hat for this N about 0.00184
+f = n^2 + 0 n + 1; n in [2000000000, 2100000000] (100000001 values; grid 20000); A 1.3728134628, K 1.62687154, c -0.46669731, a2 0.334476
+G = #(P+ > n): observed 0 (0.000000)
+  predicted U              0.6931472
+  predicted S1 (K)         0.7310855
+  predicted S2 (K, c)      0.7313393
+  predicted S3 (K, c, a2)  0.7313478
+  predicted BH             0.7313478
+  mean l 42.8820; K 1.62687; K - c/l 1.63775; BH-implied 1.63812; SE of K_hat for this N about 0.00190

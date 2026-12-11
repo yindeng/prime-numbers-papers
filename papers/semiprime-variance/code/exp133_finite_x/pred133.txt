@@ -1,0 +1,22 @@
+Exp 133 — finite-x one-swap prediction.  Pre-registration, 28 Oct 2026, the experiment record.
+Committed before computing any prediction and before measuring any new data.
+
+RULE (no fitted constant)
+  f(n) = z^Omega(n), z in {0.5, i, 0.5+0.5i}.  For every q <= Q_max = 20 Y (all q, not only squarefree):
+    a_q = A_q(x)/m(x) = sum over choices (k_p)_{p|q} of prod_{p^e || q} [ (1-1/p) p^-k z^k eps_p(k) / E_p ] * m(x / prod p^k)/m(x),
+    eps_p(e-1) = -1/(p-1),  eps_p(k) = 1 for k >= e,  eps_p(k) = 0 for k < e-1;   E_p = (1-1/p)/(1-z/p).
+    m(y): Selberg–Delange density with 4 terms (lambda_0..lambda_3 from ((s-1)zeta(s))^z H(s)/s at s = 1).
+  W_Y(q) = phi(q) - (1/Y) sum_{|h|<Y} (Y-|h|) c_q(h)   (sum over primitive a of 1 - |K_Y(a/q)|^2/Y).
+  V_pred = 1 - (|m(x)|^2 / D) * sum_{q <= Q_max} |a_q|^2 W_Y(q),  with m(x) = mean z^Omega and D = mean |z|^(2 Omega)
+  measured on the same region (as exps 125, 130); a tail estimate for q > Q_max is added and reported.
+
+DATA
+  Non-blind (already measured, exp 130): theta = 0.2, 0.3 at x0 = 1e9, 1e11, 1e13, 1e15, 1e17.
+  Blind (to be measured after this file): theta = 0.25 at x0 = 1e10, 1e12, 1e14, 1e16, same dials, win130.c,
+  N = min(2000 Y, 2e9) (rounded up to 1e6).
+
+PREDICTIONS (sigma = block error of V_meas)
+P0 (theory check): at x = 1e60 the rule gives V_pred within 0.005 of V*(theta) (primelab.zmeasure) for theta = 0.2, 0.25, 0.3.
+P1 (blind): all 12 new cells satisfy |V_meas - V_pred| <= 3 sigma + 0.005.
+P2 (non-blind): at least 27 of the 30 exp-130 cells (theta = 0.2, 0.3) satisfy |V_meas - V_pred| <= 3 sigma + 0.005.
+P3: over all 42 cells, mean |V_meas - V_pred| < mean |V_meas - V*|  (the finite-x rule explains the finite-height offset).

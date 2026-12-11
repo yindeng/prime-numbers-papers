@@ -1,0 +1,13 @@
+quarter decades 24..27: primes 586081, mean period 1809.2
+  Levy: sum log eps / sum l = 1.186858  (lambda 1.186569; diff +0.000289); mean D = +0.5234
+  CLT (l >= 50, 576920 primes): mean Z +0.0938, Var Z 0.8313  = 0.965 sigma^2  (doubling would give 2.000)
+  partial quotients: 1059763288
+    a =  1: share 0.415242  Gauss–Kuzmin 0.415037  rel +0.00049  z +10.3
+    a =  2: share 0.169992  Gauss–Kuzmin 0.169925  rel +0.00040  z +5.3
+    a =  3: share 0.093144  Gauss–Kuzmin 0.093109  rel +0.00037  z +3.7
+    a =  4: share 0.058907  Gauss–Kuzmin 0.058894  rel +0.00022  z +1.7
+    a =  5: share 0.040659  Gauss–Kuzmin 0.040642  rel +0.00042  z +2.8
+    a = 10: share 0.011973  Gauss–Kuzmin 0.011973  rel +0.00005  z +0.2
+    a = 20: share 0.003278  Gauss–Kuzmin 0.003275  rel +0.00085  z +1.6
+    a = 50: share 0.000555  Gauss–Kuzmin 0.000555  rel +0.00021  z +0.2
+    a > 50: share 0.027571  GK 0.028014  rel -0.01582

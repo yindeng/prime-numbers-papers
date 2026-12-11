@@ -1,0 +1,40 @@
+Exp 753 — pre-registration
+Is the √p period-variance level set by the fundamental unit's norm (period parity)?
+
+Follow-up to exp 752 (an open item). Exp 752 found Var(Z)/σ² (Z = (log ε − λℓ)/√ℓ,
+σ² = 0.8618) is two-level in the genuine cycle count h⁺(4p) = # orbits of the reduction map on
+the reduced forms of discriminant 4p (h⁺ ≤ 2 ≈ 0.5σ², h⁺ ≥ 3 ≈ 2σ²), and post-hoc showed an
+odd/even alternation in h⁺. This experiment tests whether that alternation is the norm of the
+fundamental unit N(ε) = (−1)^ℓ (ℓ = period length), and nails the exact relation.
+
+Data: cfperiod ... cyc, columns p ℓ T D hc (hc = h⁺). ℓ ≥ 50 throughout. N(ε) = +1 iff ℓ even.
+CALIBRATION (seen): exp 752 cyc752_1e6/1e7/1e8.txt (ranges [1e6,1.4e6], [1e7,1.05e7], [1e8,1.05e8]).
+BLIND TEST (not yet generated or looked at): two FRESH ranges
+  D1 = [2e7, 2.05e7] step 1,   D2 = [2e8, 2.05e8] step 10.
+All graded quantities below are evaluated on D1 and D2 only. Bands set from the calibration
+decades with margin.
+
+Pre-registered predictions:
+
+P1  (exact parity identity). For every prime with ℓ ≥ 50 in D1 and D2, h⁺ is odd  ⟺  ℓ is even
+    (equivalently h⁺ ≡ ℓ + 1 mod 2, i.e. the cycle count is odd exactly when N(ε) = +1). Pass =
+    ZERO violations in both D1 and D2. (Calibration: 0 violations in ~87k primes across 1e6/1e7/1e8.)
+
+P2  (unit norm modulates the jumpy regime). Among h⁺ ≥ 3, the N(ε) = +1 group (odd h⁺) has a
+    higher pooled Var(Z)/σ² than the N(ε) = −1 group (even h⁺). Pass, on each of D1 and D2:
+      Var(h⁺≥3, N+) ≥ 1.9  AND  Var(h⁺≥3, N−) ≤ 1.9  AND  Var(N+) − Var(N−) ≥ 0.40.
+    (Calibration 1e7/1e8: N+ 2.45/2.44, N− 1.63/1.73; gaps 0.82/0.71.)
+
+P3  (small cycle counts steady, independent of unit norm). Among h⁺ ≤ 2, both the N(ε) = +1 and
+    the N(ε) = −1 pooled Var(Z)/σ² lie in [0.40, 0.80] and differ by ≤ 0.12. Pass on each of D1, D2.
+    (Calibration 1e7/1e8: N+ 0.548/0.551, N− 0.529/0.519; differences 0.019/0.032.) This shows the
+    h⁺ ≤ 2 steadiness is the small-cycle-count effect, not the unit norm.
+
+P4  (stability across the two blind decades). The pooled Var(Z)/σ² for (h⁺ ≥ 3, N+) agree between
+    D1 and D2 within ±0.35, and likewise for (h⁺ ≥ 3, N−). Pass = both hold.
+    (Calibration 1e7 vs 1e8: N+ 2.448 vs 2.438; N− 1.631 vs 1.731.)
+
+Interpretation if all pass: the exp-752 odd/even-in-h⁺ alternation is exactly the fundamental
+unit's norm; the period parity (palindrome symmetry, N(ε)) splits the jumpy h⁺ ≥ 3 regime into a
+higher (N = +1) and a lower (N = −1) level, while the h⁺ ≤ 2 steadiness is unit-norm-independent.
+Descriptive; the levels themselves remain the open closed-geodesic/Duke problem.

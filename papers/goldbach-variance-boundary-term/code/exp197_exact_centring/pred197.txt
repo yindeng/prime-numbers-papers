@@ -1,0 +1,21 @@
+Exp 197 pre-registration. Written after exploration, before the registered run.
+
+Question. Exps 195-196: Goldbach's wobble deficit is specific to the Goldbach reading (grouping by N, centring on K S(N)).
+Exp 191: over F_q[T] the sum/difference gap disappears when each count is centred on its exact per-N mean; over Z its centred
+numbers were not trustworthy. Does the deficit survive exact per-N centring over Z?
+Method (cent197.py): centre each count on M = sum_p w_p mu_p, mu_p = S(n)(l0-1)/(l0-2) (0 if p's prime divides n), the HL mean
+given which primes divide n (actual fixed primes); model <e^2> per n exactly: diagonal + sum_{p != q} w w mu mu (ratio - 1), ratio
+= product over all primes of the conditional pair factor (own-prime, l = 3 and same-prime pairs handled exactly). Same algebra for
+Goldbach (m = n - p, p < n/2) and pairs (m = n + p, p <= n/2). Uncentred values on the same n: (H - K S)^2 against model_c +
+(M - K S)^2, whose n-average is exp 173's model (check197_out.txt: identity to 0.0004-0.0007 of the diagonal at 1e5, 4e5).
+Exploration (500 random even n in [1e6, 2e6), seed 1970; grade197_ex_out.txt): Goldbach D_c +0.020 +- 0.012, D_u +0.022 +- 0.012;
+pairs D_c -0.011 +- 0.011, D_u -0.011 +- 0.011; gap centred +0.031 +- 0.019, uncentred +0.034 +- 0.019; centring moves Goldbach
+by -0.002 (tight; paired).
+Registered run: three processes, random even n in [1e6, 2e6), 3400 each, seeds 1971, 1972, 1973:
+  python3 run197.py reg1 1000000 2000000 3400 1971   (likewise reg2 ... 1972, reg3 ... 1973); python3 grade197.py reg
+Predictions:
+P1: Goldbach uncentred D_u within 2 se (combined) of exp 196's +0.0292 +- 0.0047 at 1e6.
+P2 (decision): with gap_c = D_c(G) - D_c(P), gap_u = D_u(G) - D_u(P): "survives" if gap_c >= gap_u/2 and gap_c > 3 se;
+   "removed" if gap_c + 2 se < gap_u/3; otherwise "partial". Expected: "survives".
+P3: pairs centred D_c within 2 se of 0.
+P4 (descriptive): the paired centring effects D_c - D_u for each family, reported.

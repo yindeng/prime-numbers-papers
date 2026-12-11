@@ -1,0 +1,17 @@
+Exp 308 pre-registration.  Written after theory308.txt (H_A(1) from primes <= 1e9; no lambda) and before the graded runs.
+Disclosed: the program was validated against brute force at X = 30000 (exact on all 13 sets) and smoke-tested at X = 8e6, 1.2e7;
+those sums (n <= 1.2e7, far below the graded heights) were seen.  At 1.2e7 they agreed with the leading curve for theta = 0.1, 0.9,
+and the self-referential half had S/x = 1.1e-3 (larger than the other halves).  Tolerances below were set from the design, not tuned.
+Data: half308 X selfref -> checkpoint sums S_A(x) every 4e6; graded runs X = 1e11 (selfref = 0) and X = 1e10 (selfref = 1).
+mean_A(x) = S_A(x)/x.  Sets: lambda (all primes); mod4_3; sqrt2_theta = {p : frac(p sqrt2) < theta}, theta = 0.1..0.9; sqrt3_0.5; selfref = {p : lambda(p+1) = +1}.
+
+D1 (the curve)  For theta in {0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9} (sqrt2 family) at x in {1e9, 1e10, 1e11}: measured mean / predicted mean
+    (PRED lines) in [0.7, 1.3].  24 cells; at most 3 may fail.  All theta < 1/2 positive, all theta > 1/2 negative (no exception).
+D2 (a second zero at theta = 1/2: halves cancel)  For each half (mod4_3, sqrt2_0.5, sqrt3_0.5 at x in {1e9, 1e10, 1e11}; selfref at
+    x in {1e9, 1e10}): |mean| <= 0.02 * min(|pred(theta=0.4)|, |pred(theta=0.6)|) of the sqrt2 family at that x
+    (i.e. at least 50x below the neighbouring main terms).  11 cells; at most 1 may fail.
+D3 (how well: square-root cancellation like lambda)  Envelope M_A(X) = max_{checkpoints x <= X} |S_A(x)| at X = 1e8, 1e9, 1e10, 1e11
+    (selfref to 1e10).  Least-squares slope of log M vs log X:
+      lambda in [0.35, 0.65];  sqrt2_0.5, sqrt3_0.5, selfref in [0.35, 0.65] (parity-like);  mod4_3 <= 0.15 (bounded: a character).
+D4 (control: lambda)  the selfref = 1 run reproduces the selfref = 0 run's lambda column exactly at all common checkpoints, and
+    |L(x)|/sqrt(x) <= 1.5 at x = 1e9, 1e10, 1e11.

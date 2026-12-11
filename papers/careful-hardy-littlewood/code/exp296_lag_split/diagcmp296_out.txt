@@ -1,0 +1,2 @@
+diag296_lambda_1e9.txt | a=3: actual 0.532 reps median 0.616 coin-null median 0.622 ; a=4: actual 0.736 reps median 0.698 coin-null median 0.627 ; a=5: actual 0.579 reps median 0.568 coin-null median 0.629 | crosscov actual -0.260 reps median -0.365
+diag296_coin_1e9.txt | a=3: actual 0.588 reps median 0.575 coin-null median 0.622 ; a=4: actual 0.472 reps median 0.615 coin-null median 0.627 ; a=5: actual 0.645 reps median 0.680 coin-null median 0.629 | crosscov actual -0.080 reps median -0.084

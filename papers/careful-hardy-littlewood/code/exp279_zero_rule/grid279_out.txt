@@ -1,0 +1,46 @@
+# primelab commit eb4b300a9a39c5791bfa6a684746b8afeddb1701
+b= 1 k= 2 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=6.123e-17 min=6.123e-17 e=1 (brute)  OK
+b= 2 k= 3 p= 3 gcd(k,p-1)=1  predicted zero  max|mu_p|=1.334e-16 min=1.334e-16 e=1 (brute)  OK
+b= 3 k= 4 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=3.062e-17 min=2.861e-18 e=5 (brute)  OK
+b= 4 k= 5 p= 5 gcd(k,p-1)=1  predicted zero  max|mu_p|=4.965e-17 min=4.965e-17 e=1 (brute)  OK
+b= 5 k= 6 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=6.123e-17 min=6.123e-17 e=1 (brute)  OK
+b= 5 k= 6 p= 3 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=5.774e-01 min=5.774e-01 e=1 (brute)  OK
+b= 6 k= 7 p= 7 gcd(k,p-1)=1  predicted zero  max|mu_p|=4.486e-17 min=4.486e-17 e=1 (brute)  OK
+b= 7 k= 8 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=4.904e-17 min=2.793e-17 e=17 (brute)  OK
+b= 8 k= 9 p= 3 gcd(k,p-1)=1  predicted zero  max|mu_p|=1.021e-16 min=1.009e-16 e=10 (brute)  OK
+b= 9 k=10 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=6.123e-17 min=6.123e-17 e=1 (brute)  OK
+b= 9 k=10 p= 5 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=4.472e-01 min=4.472e-01 e=1 (brute)  OK
+b=10 k=11 p=11 gcd(k,p-1)=1  predicted zero  max|mu_p|=7.348e-17 min=7.348e-17 e=1 (brute)  OK
+b=11 k=12 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=3.933e-17 min=3.259e-17 e=13 (brute)  OK
+b=11 k=12 p= 3 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=5.774e-01 min=5.774e-01 e=1 (brute)  OK
+b=12 k=13 p=13 gcd(k,p-1)=1  predicted zero  max|mu_p|=2.701e-17 min=2.701e-17 e=1 (brute)  OK
+b=13 k=14 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=6.123e-17 min=6.123e-17 e=1 (brute)  OK
+b=13 k=14 p= 7 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=3.780e-01 min=3.780e-01 e=1 (brute)  OK
+b=14 k=15 p= 3 gcd(k,p-1)=1  predicted zero  max|mu_p|=1.334e-16 min=1.334e-16 e=1 (brute)  OK
+b=14 k=15 p= 5 gcd(k,p-1)=1  predicted zero  max|mu_p|=4.965e-17 min=4.965e-17 e=1 (brute)  OK
+b=15 k=16 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=7.654e-18 min=7.654e-18 e=49 (reduced)  OK
+b=16 k=17 p=17 gcd(k,p-1)=1  predicted zero  max|mu_p|=1.033e-16 min=1.033e-16 e=1 (brute)  OK
+b=17 k=18 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=6.123e-17 min=6.123e-17 e=1 (brute)  OK
+b=17 k=18 p= 3 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=1.925e-01 min=1.925e-01 e=19 (reduced)  OK
+b=18 k=19 p=19 gcd(k,p-1)=1  predicted zero  max|mu_p|=1.439e-16 min=1.439e-16 e=1 (brute)  OK
+b=19 k=20 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=1.941e-17 min=1.868e-17 e=21 (brute)  OK
+b=19 k=20 p= 5 gcd(k,p-1)=4  predicted nonzero  max|mu_p|=8.825e-01 min=6.489e-01 e=1 (brute)  OK
+b=20 k=21 p= 3 gcd(k,p-1)=1  predicted zero  max|mu_p|=1.334e-16 min=1.334e-16 e=1 (brute)  OK
+b=20 k=21 p= 7 gcd(k,p-1)=3  predicted nonzero  max|mu_p|=6.773e-01 min=4.788e-02 e=1 (brute)  OK
+b=21 k=22 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=6.123e-17 min=6.123e-17 e=1 (brute)  OK
+b=21 k=22 p=11 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=3.015e-01 min=3.015e-01 e=1 (brute)  OK
+b=22 k=23 p=23 gcd(k,p-1)=1  predicted zero  max|mu_p|=9.618e-17 min=9.618e-17 e=1 (brute)  OK
+b=23 k=24 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=1.531e-17 min=1.531e-17 e=49 (reduced)  OK
+b=23 k=24 p= 3 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=5.774e-01 min=5.774e-01 e=1 (brute)  OK
+b=24 k=25 p= 5 gcd(k,p-1)=1  predicted zero  max|mu_p|=9.930e-18 min=9.930e-18 e=26 (reduced)  OK
+b=25 k=26 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=6.123e-17 min=6.123e-17 e=1 (brute)  OK
+b=25 k=26 p=13 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=2.774e-01 min=2.774e-01 e=1 (brute)  OK
+b=26 k=27 p= 3 gcd(k,p-1)=1  predicted zero  max|mu_p|=1.483e-17 min=1.483e-17 e=55 (reduced)  OK
+b=27 k=28 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=3.062e-17 min=3.062e-17 e=29 (reduced)  OK
+b=27 k=28 p= 7 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=3.780e-01 min=3.780e-01 e=1 (brute)  OK
+b=28 k=29 p=29 gcd(k,p-1)=1  predicted zero  max|mu_p|=5.743e-17 min=5.743e-17 e=1 (brute)  OK
+b=29 k=30 p= 2 gcd(k,p-1)=1  predicted zero  max|mu_p|=6.123e-17 min=6.123e-17 e=1 (brute)  OK
+b=29 k=30 p= 3 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=5.774e-01 min=5.774e-01 e=1 (brute)  OK
+b=29 k=30 p= 5 gcd(k,p-1)=2  predicted nonzero  max|mu_p|=4.472e-01 min=4.472e-01 e=1 (brute)  OK
+b=30 k=31 p=31 gcd(k,p-1)=1  predicted zero  max|mu_p|=6.691e-17 min=6.691e-17 e=1 (brute)  OK
+mismatches: 0

@@ -1,0 +1,24 @@
+Exp 703 pre-registration: spt(n) mod l and exp 701's class-field condition.
+Written Dec 5, 2026, before the registered run.
+
+Condition (exp 701): N = 24n - 1 squarefree, K = Q(sqrt(-N)), l || h(K), and the classes above 2 and 3 are both
+l-th powers in Cl(K) ("2,3 split": 2 and 3 split completely in the unramified cyclic degree-l extension of K).
+e = ((1 - 24n)/l).
+
+Seen before this file: exploration (scratch) on n in (2e5, 2e6] for l = 5, 7, 13: spt(n) = 0 mod l in every split case,
+in both classes (e = -1: 3903 / 1292 / 139; e = +1: 4321 / 1534 / 140); in e = -1, 12 spt(n) = -(24n - 1) p(n) mod l.
+calib703.txt (n <= 2e5, all four l): no exception; l = 11, e = +1: 9 of 9 split cases zero, e = -1: 0 of 9.
+Exp 701's data for n in (6e6, 8e6] (h(-N) and p(n); no spt). Not seen: spt(n) for n > 2e6.
+
+Code: spt703.c (spt and p mod 5, 7, 11, 13), cls703.py (uses lib/primelab/binforms.py, moved from exp 701);
+check703.txt.
+
+Registered run (after lib/ is committed): ./spt703 8000000 B; python3 cls703.py D B 6000000 8000000 > out703.txt,
+with D = exp 701's `./pc701 6000000 8000000 dump` (regenerated, 23 min).
+
+P1: e = +1, l = 5, 7, 13, split: spt(n) = 0 mod l in every case.
+P2: e = +1, l = 11, split: spt(n) = 0 mod 11 in every case.
+P3: e = -1, l = 5, 7, 13: (a) split cases all zero; (b) 12 spt(n) + (24n - 1) p(n) = 0 mod l for every n in the range
+    with e = -1 (all n, not only squarefree N).
+P4: e = -1, l = 11, split: zero share < 0.5.
+P5: e = +1, l || h, not split: Z in [0.97, 1.03] (l = 5), [0.96, 1.04] (7), [0.94, 1.06] (11 and 13).

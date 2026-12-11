@@ -1,0 +1,359 @@
+% appendix_models.tex -- condensed from models.tex.  Included after \appendix.
+% All labels are prefixed md:, all macros \md... and defined with \providecommand.
+\providecommand{\mdS}{\mathfrak{S}}
+\providecommand{\mdDel}{\Delta_{D}}
+\providecommand{\mdg}{\gamma}
+\providecommand{\mdgb}{\overline{\gamma}}
+\providecommand{\mdM}{M^{D}}
+\providecommand{\mdV}{\mathcal{V}}
+\providecommand{\mdZ}{\mathcal{Z}}
+\providecommand{\mdD}{\mathcal{D}}
+\providecommand{\mdG}{\mathcal{G}}
+\providecommand{\mdL}{\mathcal{L}}
+\providecommand{\mdth}{\vartheta}
+\providecommand{\mdeta}{\eta}
+\providecommand{\mdk}{\kappa}
+\providecommand{\mdeu}{\gamma}
+\providecommand{\mdst}{\gamma_{*}}
+\providecommand{\mdRe}{\operatorname{Re}}
+\providecommand{\mdRes}{\operatorname*{Res}}
+\providecommand{\mdEv}{\mathrm{Ev}}
+\providecommand{\mdOd}{\mathrm{Od}}
+
+\section{The cusp models}\label{md:sec}
+
+This appendix defines the objects attached to the pair pattern $D=\{0,d\}$ in Corollary~\ref{mn:cor},
+reduces them to the reduced setting of Section~\ref{rs:sec} (Corollary~\ref{md:cor:red}), proves the
+asymptotic formula for the Fej\'er sum of each cusp model (Theorem~\ref{md:thm:model}) and gives closed
+forms for the coefficients of $Q_D$ (Proposition~\ref{md:prop:poly}).  From the body of the paper it uses
+only \eqref{rs:gp}--\eqref{rs:gvalues}, \eqref{rs:R}, Lemma~\ref{rs:lem:E}\,(E0) and the definitions of
+$s_\infty$, $M_{x,\infty}$ in Section~\ref{mn:sec}.  Here, and only here, $p$ denotes an \emph{arbitrary}
+prime, $2$ included.  Throughout, $d\ge2$ is a fixed even integer, $D=\{0,d\}$, $\delta=d/2$,
+$\mdDel=D-D=\{0,\pm d\}$, and $w_H(h)=\max(0,1-|h|/H)$ for $h\in\rsR$, $H>0$, so that $w_H$ is the weight
+$w$ of Section~\ref{rs:sec} and $w_H(2h)=w_{H/2}(h)$.  Implied constants in $O_d$, $\ll_d$ depend only on
+$d$; for complex $s$, $t=\operatorname{Im}s$ and $\tau=|t|+4$.  Facts about $\zeta$ are quoted from
+E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-function}, 2nd ed., Oxford 1986, cited as [T].
+
+\subsection*{Local factors and the models}
+
+For a finite $S\subset\rsZ$ let $\nu_p(S)$ be the number of residue classes modulo $p$ meeting $S$, and
+$\mdS(S)=\prod_p(1-\nu_p(S)/p)(1-1/p)^{-|S|}$ its singular series (absolutely convergent, as
+$\nu_p(S)=|S|$ for large $p$).  For every prime $p$, $h\in\rsZ$ and $x\in\mdDel$ put
+\begin{equation}\label{md:gamma}
+  \mdg_p(h)=\frac{1-\nu_p\bigl(D\cup(D+h)\bigr)/p}{\bigl(1-\nu_p(D)/p\bigr)^{2}},\qquad
+  \mdgb_p(x)=\frac{p-\mdg_p(x)}{p-1}
+\end{equation}
+(the denominator is non-zero since $\nu_2(D)=1$ and $\nu_p(D)\le2<p$ for $p\ge3$); $\mdg_p(h)$ depends
+only on $h$ modulo $p$.
+
+\begin{lemma}[Local factors]\label{md:lem:local}
+Let $p$ be a prime and $h\in\rsZ$.
+\begin{enumerate}
+\item[\textup{(i)}] $\mdg_p(h)$ is given by the following table, in which the three cases for $p\rsndiv d$
+  are mutually exclusive and the third does not occur for $p=3$:
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{l|ccc}
+ $p=2$ & $\mdg_2(h)=2\cdot\rsind{2\mid h}$ & & \\[-1mm]
+ $p$ odd, $p\mid d$ & $\dfrac{p}{p-1}$ if $p\mid h$ & $\dfrac{p(p-2)}{(p-1)^2}$ if $p\rsndiv h$ & \\
+ $p\rsndiv d$ \textup{(}so $p$ odd\textup{)} & $\dfrac{p}{p-2}$ if $h\equiv0$ & $\dfrac{p(p-3)}{(p-2)^2}$ if $h\equiv\pm d$
+   & $\dfrac{p(p-4)}{(p-2)^2}$ otherwise \textup{(}mod $p$\textup{)}
+\end{tabular}
+\end{center}
+\item[\textup{(ii)}] If $p$ is odd, then $\mdg_p(2h)=g_p(h)$, the local factor \eqref{rs:gp} of the reduced
+  setting with $\delta=d/2$.
+\item[\textup{(iii)}] $0\le\mdg_p(h)\le p$; consequently $\mdgb_p(x)\ge0$ for $x\in\mdDel$.
+\end{enumerate}
+In particular, for $x\in\mdDel$,
+\begin{equation}\label{md:gcusp}
+  \mdg_2(x)=2,\ \ \mdgb_2(x)=0;\quad
+  \mdg_p(x)=\tfrac{p}{p-1}\ \ (2<p\mid d);\quad
+  \mdg_p(0)=\tfrac{p}{p-2},\ \ \mdg_p(\pm d)=\tfrac{p(p-3)}{(p-2)^2}\ \ (p\rsndiv d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $E_h=D\cup(D+h)=\{0,d,h,h+d\}$, so $\mdg_p(h)=(1-\nu_p(E_h)/p)(1-\nu_p(D)/p)^{-2}$.
+(i) For $p=2$: $\nu_2(D)=1$, and $\nu_2(E_h)=1$ or $2$ according as $h$ is even or odd.  For odd $p\mid d$:
+$E_h\equiv\{0,h\}$ and $\nu_p(D)=1$, so $\nu_p(E_h)=1$ if $p\mid h$ and $2$ otherwise.  For $p\rsndiv d$:
+$\nu_p(D)=2$, and $0,d,-d$ are distinct modulo $p$ (for $p=3$ they exhaust the classes); since
+$0\not\equiv d$ and $h\not\equiv h+d$, $\nu_p(E_h)<4$ exactly when $h\equiv0$ or $h\equiv\pm d$, and then
+$E_h\equiv\{0,d\}$, $\{0,d,2d\}$, $\{0,d,-d\}$ respectively, with $\nu_p(E_h)=2,3,3$; finally
+$\mdg_p(h)=p(p-\nu_p(E_h))/(p-2)^2$.
+(ii) For odd $p$, $p\mid d\iff p\mid\delta$, and $2h\equiv0$ (resp.\ $\pm d=\pm2\delta$) iff $h\equiv0$
+(resp.\ $\pm\delta$) modulo $p$; so for $p\rsndiv\delta$ the third row at $2h$ gives the three values of
+$g_p(h)$ in \eqref{rs:gvalues}, and for $p\mid\delta$ the second row at $2h$ gives $p/(p-1)$ and
+$G_p=p(p-2)/(p-1)^2$, the values of $g_p$ stated after \eqref{rs:gvalues}.
+(iii) $\mdg_p(h)\ge0$ as $\nu_p(E_h)\le p$, and each entry of the table is $\le p$ (e.g.\
+$p(p-3)\le p(p-2)^2$).  Formula \eqref{md:gcusp} is the table at $h=x$: $x$ is even, $p\mid x$ when
+$p\mid d$, and $x=\pm d$ falls under the second case of the third row.
+\end{proof}
+
+For $h\in\rsZ\setminus\mdDel$, and for $x\in\mdDel$, $h\ne x$, respectively, put
+\begin{equation}\label{md:sM}
+  s_D(h)=\prod_p\mdg_p(h),\qquad
+  \mdM_{x,p}(h)=\begin{cases}\mdg_p(x), & p\mid h-x,\\ \mdgb_p(x), & p\rsndiv h-x,\end{cases}\qquad
+  \mdM_x(h)=\prod_p\mdM_{x,p}(h).
+\end{equation}
+Both products converge absolutely, since $\mdg_p(h)=1-4/(p-2)^2$ for $p\rsndiv d\,h(h-d)(h+d)$ by Lemma~\ref{md:lem:local}\,(i) and
+$\mdgb_p(x)=1-(\mdg_p(x)-1)/(p-1)=1+O(p^{-2})$ by \eqref{md:gcusp}; and
+$s_D(h)=\mdS(D\cup(D+h))/\mdS(D)^2$ for $h\notin\mdDel$, as then $|D\cup(D+h)|=4$.  The \emph{cusp model} $\mdM_x$ has the local factor of the cusp when $p\mid h-x$, and otherwise the value
+$\mdgb_p(x)$ that makes the mean of $\mdM_{x,p}$ over the classes modulo $p$ equal to $1$.  For real $H>0$ let $\mdV_x(H)=\sum_{|h|<H,\,h\ne x}w_H(h)(\mdM_x(h)-1)$ for $x\in\mdDel$, and
+\begin{align}
+  F_D(H)&=\sum_{\substack{|h|<H\\ h\notin\mdDel}}w_H(h)\bigl(s_D(h)-1\bigr)-\sum_{x\in\mdDel}w_H(x),\label{md:F}\\
+  R_D(H)&=\sum_{\substack{|h|<H\\ h\notin\mdDel}}w_H(h)\bigl(s_D(h)-1\bigr)-\sum_{x\in\mdDel}\mdV_x(H)
+  =F_D(H)-\sum_{x\in\mdDel}\bigl(\mdV_x(H)-w_H(x)\bigr).\label{md:R}
+\end{align}
+Thus $R_D$ is \eqref{mn:Rdef} with all primes, the shift $d$ and the cusps $\mdDel$ in place of the odd
+primes, $\delta$ and $\Delta$.
+
+\begin{corollary}[Reduction to the reduced setting]\label{md:cor:red}
+Let $s_\infty$, $M_{x',\infty}$ $(x'\in\Delta=\{0,\pm\delta\})$ be the functions of Section~\ref{mn:sec} for
+$\delta=d/2$.  If $h$ is odd, then $s_D(h)=0$ and $\mdM_x(h)=0$ for every $x\in\mdDel$.  If
+$h'\in\rsZ\setminus\Delta$, then $s_D(2h')=2\,s_\infty(h')$; if $x\in\mdDel$ and $h'\ne x/2$, then
+$\mdM_x(2h')=2\,M_{x/2,\infty}(h')$.
+\end{corollary}
+
+\begin{proof}
+Every $x\in\mdDel$ is even, so by \eqref{md:gcusp} the factor at $2$ of
+$s_D(h)$ and of $\mdM_x(h)$ is $2$ for even $h$ and $0$ for odd $h$.  For odd $p$,
+Lemma~\ref{md:lem:local}\,(ii) gives $\mdg_p(2h')=g_p(h')$, hence $\mdg_p(x)=g_p(x/2)$,
+$\mdgb_p(x)=\rsgb_p(x/2)$, and as $p\mid2h'-x$ iff $p\mid h'-x/2$, $\mdM_{x,p}(2h')=M_{x/2,p}(h')$, the local
+factor of \eqref{rs:R}.  Multiply over the odd primes; note $2h'\notin\mdDel$ iff $h'\notin\Delta$.
+\end{proof}
+
+\subsection*{The Dirichlet series of a model}
+
+Fix $x\in\mdDel$ and put $\mdk_x=|D\cap(D+x)|$, i.e.\ $\mdk_0=2$, $\mdk_{\pm d}=1$, and $\mdth_x(n)=\mdM_x(x+n)$
+for $n\ge1$.  By \eqref{md:gcusp}, $\mdg_p(0)-1-\frac2p=\frac{4}{p(p-2)}$ and
+$\mdg_p(\pm d)-1-\frac1p=-\frac{4}{p(p-2)^2}$ for $p\rsndiv d$, so, with absolute implied constants,
+\begin{equation}\label{md:est}
+  \mdg_p(x)-1=\frac{\mdk_x}{p}+O(p^{-2}),\qquad
+  \mdgb_p(x)-1=O(p^{-2}),\qquad
+  \mdg_p(x)-\mdgb_p(x)=\frac{\mdk_x}{p}+O(p^{-2})\qquad(p\rsndiv d).
+\end{equation}
+
+\begin{lemma}\label{md:lem:Z}
+Let $x\in\mdDel$.
+\begin{enumerate}
+\item[\textup{(i)}] For $n\ge1$, $\mdM_x(x\pm n)=\mdth_x(n)=\prod_{p\mid n}\mdg_p(x)\prod_{p\rsndiv n}\mdgb_p(x)$,
+  $0\le\mdth_x(n)\ll_d(1+\ln n)^2$, and $\mdth_x=1*\mdeta_x$ with
+  $\mdeta_x(e)=\prod_{p\mid e}(\mdg_p(x)-\mdgb_p(x))\prod_{p\rsndiv e}\mdgb_p(x)$ for squarefree $e$,
+  $\mdeta_x(e)=0$ otherwise.
+\item[\textup{(ii)}] For $\mdRe s>0$, $\mdD_x(s)=\sum_e\mdeta_x(e)e^{-s}$ converges absolutely,
+  \begin{equation}\label{md:Lp}
+    \mdD_x(s)=\prod_p\mdL_{x,p}(s),\qquad
+    \mdL_{x,p}(s)=\mdgb_p(x)+\bigl(\mdg_p(x)-\mdgb_p(x)\bigr)p^{-s}=1+\bigl(\mdg_p(x)-1\bigr)\frac{p^{1-s}-1}{p-1},
+  \end{equation}
+  and $\mdD_x(1)=1$.  The product
+  $\mdG_x(s)=\prod_p\mdL_{x,p}(s)\bigl(1-p^{-1-s}\bigr)^{\mdk_x}$
+  converges absolutely and uniformly on $\mdRe s>-\frac14$, where it is analytic and bounded, with
+  $\mdG_x(0)=\prod_p\mdg_p(x)(1-\frac1p)^{\mdk_x}$; and $\mdD_x(s)=\zeta(s+1)^{\mdk_x}\mdG_x(s)$ for $\mdRe s>0$.
+\item[\textup{(iii)}] $\mdZ_x(s)=\sum_{n\ge1}\mdth_x(n)n^{-s}$ converges absolutely for $\mdRe s>1$, and
+  \begin{equation}\label{md:Zfact}
+    \mdZ_x(s)=\zeta(s)\,\mdD_x(s)=\zeta(s)\,\zeta(s+1)^{\mdk_x}\,\mdG_x(s)
+  \end{equation}
+  continues $\mdZ_x$ meromorphically to $\mdRe s>-\frac14$, with a simple pole at $s=1$ of residue $1$, a pole
+  of order at most $\mdk_x$ at $s=0$, no other poles, and $\mdZ_x(\overline s)=\overline{\mdZ_x(s)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $\mdg_p,\mdgb_p,\mdk$ for $\mdg_p(x),\mdgb_p(x),\mdk_x$.
+(i) A prime divides $(x\pm n)-x$ iff it divides $n$.  All factors are $\ge0$ by
+Lemma~\ref{md:lem:local}\,(iii), $\prod_{p\rsndiv n}\mdgb_p\le\prod_p\max(1,\mdgb_p)\ll1$ by \eqref{md:est},
+and $\mdg_p\le p$ for $p\mid d$, $\mdg_p\le\frac p{p-2}=\bigl(\frac p{p-1}\bigr)^2\bigl(1+\frac1{p(p-2)}\bigr)$ for $p\rsndiv d$, where
+$\prod_{p\ge3}(1+\frac1{p(p-2)})=C_2^{-1}$ converges, so
+$\mdth_x(n)\ll_d(n/\varphi(n))^2\ll(1+\ln n)^2$, as $n/\varphi(n)\le\omega(n)+1\le1+\ln n/\ln2$.
+Expanding $\prod_{p\mid n}(\mdgb_p+(\mdg_p-\mdgb_p))$, the term choosing $\mdg_p-\mdgb_p$ exactly for $p\mid e$
+is $\mdeta_x(e)$, so $\mdth_x(n)=\sum_{e\mid n}\mdeta_x(e)$.
+(ii) For $u=\mdRe s>0$, \eqref{md:est} gives $\sum_p(|\mdgb_p-1|+|\mdg_p-\mdgb_p|p^{-u})<\infty$, whence
+absolute convergence, and expanding $\sum_{e\mid P(y)}\mdeta_x(e)e^{-s}=\prod_{p\le y}\mdL_{x,p}(s)\prod_{p>y}\mdgb_p$
+($P(y)=\prod_{p\le y}p$) and letting $y\to\infty$ gives \eqref{md:Lp}; $\mdL_{x,p}(1)=((p-1)\mdgb_p+\mdg_p)/p=1$
+by definition of $\mdgb_p$.  For $\mdRe s>-\frac14$, $p\rsndiv d$ and $z=p^{-1-s}$ ($|z|\le p^{-3/4}$),
+\eqref{md:Lp} and \eqref{md:est} give $\mdL_{x,p}(s)=1+\mdk z+O(p^{-7/4})$ and $(1-z)^{\mdk}=1-\mdk z+O(p^{-3/2})$,
+so $\mdL_{x,p}(s)(1-z)^{\mdk}=1+O(p^{-3/2})$ uniformly; the finitely many factors with $p\mid d$ are entire
+and bounded there.  Hence $\mdG_x$ converges absolutely and uniformly, is analytic and bounded, and
+$\mdL_{x,p}(0)=\mdg_p$ gives $\mdG_x(0)$.  For $\mdRe s>0$ multiply by the absolutely convergent
+$\prod_p(1-p^{-1-s})^{-\mdk}=\zeta(1+s)^{\mdk}$.
+(iii) For $u=\mdRe s>1$, $\sum_n\mdth_x(n)n^{-u}\le\zeta(u)\sum_e|\mdeta_x(e)|e^{-u}<\infty$ and
+$\mdZ_x=\zeta\mdD_x$ by (i); then use (ii).  The residue at $1$ is $\zeta(2)^{\mdk}\mdG_x(1)=\mdD_x(1)=1$, and
+the symmetry holds for $\mdRe s>1$ because the $\mdth_x(n)$ are real.
+\end{proof}
+
+\subsection*{The model theorem}
+
+\begin{theorem}[Fej\'er sums of the cusp models]\label{md:thm:model}
+Let $x\in\mdDel$.  Then
+\begin{equation}\label{md:Qdef}
+  Q_x(L)=2\mdRes_{s=0}\frac{\mdZ_x(s)\,e^{Ls}}{s(s+1)}
+\end{equation}
+is a real polynomial in $L$ of degree at most $\mdk_x$, and for all real $H\ge2$
+\begin{equation}\label{md:model}
+  \mdV_x(H)=\sum_{\substack{|h|<H\\ h\ne x}}w_H(h)\bigl(\mdM_x(h)-1\bigr)=w_H(x)+Q_x(\ln H)+O_d\bigl(H^{-1/8}\bigr).
+\end{equation}
+Since $0\le1-w_H(x)\le d/H$, the term $w_H(x)$ may be replaced by $1$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{md:lem:Z}\,(iii), $\mdZ_x(s)/(s(s+1))$ has at $0$ a pole of order $\le\mdk_x+1$ with real
+Laurent coefficients $z_k$, and $e^{Ls}=\sum_jL^js^j/j!$ gives $Q_x(L)=2\sum_{j\le\mdk_x}z_{-1-j}L^j/j!$.
+
+\emph{Perron's formula and the contour shift.}  For real $y>0$,
+$\frac{1}{2\pi i}\int_{(2)}y^{s}\,ds/(s(s+1))=\max(0,1-1/y)$ (shift the contour to the left if $y\ge1$,
+picking up the residues at $s=0,-1$, and to the right if $y\le1$).  Take $y=H/n$, multiply by $\mdth_x(n)$
+and sum; the interchange is justified by $\sum_n\mdth_x(n)n^{-2}<\infty$ and
+$\int|(2+it)(3+it)|^{-1}dt<\infty$.  Thus, for real $H\ge1$,
+\begin{equation}\label{md:perron}
+  \sum_{n\ge1}\Bigl(1-\frac nH\Bigr)_{\!+}\mdth_x(n)=\frac1{2\pi i}\int_{(2)}\mdZ_x(s)\,\frac{H^s}{s(s+1)}\,ds .
+\end{equation}
+For $\sigma\ge\frac12$, $|t|\ge1$, [T, Theorem~4.11] with $x=\tau$ gives
+$\zeta(\sigma+it)\ll\tau^{\max(0,1-\sigma)}\ln\tau$; for $-\frac18\le\sigma\le\frac12$ the functional
+equation $\zeta(s)=\chi(s)\zeta(1-s)$ [T, (2.1.1)] with $|\chi(\sigma+it)|\asymp|t|^{1/2-\sigma}$
+[T, (4.12.3)] gives $\zeta(\sigma+it)\ll\tau^{1/2-\sigma+\max(0,\sigma)}\ln\tau$.  Hence for
+$-\frac18\le\mdRe s\le2$, $|t|\ge1$, by \eqref{md:Zfact}, $\mdk_x\le2$ and the boundedness of $\mdG_x$,
+\begin{equation}\label{md:Zbound}
+  \zeta(s)\ll\tau^{5/8}\ln\tau,\qquad \zeta(s+1)\ll\tau^{1/8}\ln\tau,\qquad
+  \mdZ_x(s)\ll_d\tau^{7/8}\ln^3\tau .
+\end{equation}
+Move the line in \eqref{md:perron} to $\mdRe s=-\frac18$: the horizontal segments at $|t|=T$ contribute
+$\ll_dT^{7/8}\ln^3T\cdot H^2T^{-2}\to0$, and the poles passed are $s=1$, with residue $H/2$ ($\mdZ_x$ has
+residue $1$ there), and $s=0$, with residue $\frac12Q_x(\ln H)$ by \eqref{md:Qdef}.  On $\mdRe s=-\frac18$,
+$|H^s|=H^{-1/8}$, $\mdZ_x$ is bounded on $|t|\le1$ by continuity, and for $|t|\ge1$ the integrand is
+$\ll_dH^{-1/8}|t|^{-9/8}\ln^3|t|$, which is integrable.  Therefore, for all real $H\ge1$,
+\begin{equation}\label{md:step1}
+  \sum_{n\ge1}\Bigl(1-\frac nH\Bigr)_{\!+}\mdth_x(n)=\frac H2+\frac12\,Q_x(\ln H)+O_d\bigl(H^{-1/8}\bigr).
+\end{equation}
+
+\emph{Centring.}  By Lemma~\ref{rs:lem:E}\,(E0) with $m=1$, $\sum_{n\ne0}w_H(n)=H-1+O(1/H)$ for every real
+$H\ge1$, integral or not.  As $w_H(n)=(1-|n|/H)_+$ is even, \eqref{md:step1} gives
+$\sum_{n\ne0}w_H(n)(\mdth_x(|n|)-1)=2(\frac H2+\frac12Q_x(\ln H))-(H-1)+O_d(H^{-1/8})=1+Q_x(\ln H)+O_d(H^{-1/8})$.
+Substituting $h=x+n$ in $\mdV_x(H)$ and using Lemma~\ref{md:lem:Z}\,(i),
+$\mdV_x(H)=\sum_{n\ne0}w_H(x+n)(\mdth_x(|n|)-1)$, which for $x=0$ is the sum just evaluated.  For $x=\pm d$,
+pairing $n$ with $-n$, the difference between $\mdV_x(H)$ and that sum is
+$\sum_{n\ge1}(\mdth_x(n)-1)[w_H(n+d)+w_H(n-d)-2w_H(n)]$.  As $w_H$ is affine on $[0,H]$ and on
+$[H,\infty)$ and $1/H$-Lipschitz, the second difference vanishes unless $n<d$ or $H-d<n<H+d$, and is always
+$\le2d/H$ in absolute value; the at most $3d$ exceptional $n$ contribute $\ll_d\ln^2(H+2)/H\ll_dH^{-1/8}$ by
+Lemma~\ref{md:lem:Z}\,(i).  Hence $\mdV_x(H)=1+Q_x(\ln H)+O_d(H^{-1/8})$ for $H\ge2$, and
+$1-w_H(x)=\min(1,|x|/H)\le d/H$ gives \eqref{md:model}.
+\end{proof}
+
+\begin{corollary}\label{md:cor:F}
+Let $Q_D=\sum_{x\in\mdDel}Q_x=Q_0+2Q_d$.  For all real $H\ge2$,
+$F_D(H)=Q_D(\ln H)+R_D(H)+O_d\bigl(H^{-1/8}\bigr)$.
+\end{corollary}
+
+\begin{proof}
+Insert \eqref{md:model} into \eqref{md:R}; $Q_{-d}=Q_d$ because $\mdg_p(-d)=\mdg_p(d)$ by
+\eqref{md:gcusp}, so $\mdZ_{-d}=\mdZ_d$.
+\end{proof}
+
+\subsection*{The polynomial $Q_D$}
+
+We use the expansions at $s=0$
+\begin{equation}\label{md:zexp}
+  \zeta(s)=-\tfrac12\bigl(1+s\ln2\pi\bigr)+\tfrac12\zeta''(0)s^2+O(s^3),\qquad
+  s\,\zeta(1+s)=1+\mdeu s-\mdst s^{2}+O(s^3),
+\end{equation}
+where $\mdeu=0.5772\ldots$ is Euler's constant (not to be confused with the local factors $\mdg_p(h)$,
+which always carry a prime and an argument), $\mdst=-0.0728158\ldots$ is the first Stieltjes constant,
+$\zeta(0)=-\frac12$, $\zeta'(0)=-\frac12\ln2\pi$ [T, \S2.4] and $\zeta''(0)=\mdst+\frac12\mdeu^2-\frac{\pi^2}{24}-\frac12\ln^22\pi=-2.0063564\ldots$ \textup{(}from the Laurent
+expansion of $\zeta$ at $1$ and the functional equation\textup{)}.  Define
+\begin{gather*}
+  C_2=\prod_{p\ge3}\Bigl(1-\frac1{(p-1)^2}\Bigr),\qquad
+  e_d=\sum_{p\mid d}\frac{\ln p}{p-1},\qquad
+  f_d=\sum_{p\mid d}\frac{(p+2)\ln^2p}{2(p-1)^2}+3\sum_{p\rsndiv d}\frac{\ln^2p}{(p-1)^2},\\
+  \Pi_d=\prod_{\substack{p\rsndiv d\\ p\ge5}}\Bigl(1-\frac1{(p-2)^2}\Bigr),\qquad
+  \lambda_d=\sum_{\substack{p\rsndiv d\\ p\ge5}}\frac{\ln p}{(p-1)(p-3)}
+\end{gather*}
+(the sums over $p\mid d$ include $p=2$), and for real $a_1,\dots,a_4$ let
+$\sigma_2(a_1,\dots,a_4)=\sum_{i<j}a_ia_j$.
+
+\begin{proposition}[The coefficients]\label{md:prop:poly}
+\begin{enumerate}
+\item[\textup{(i)}] $\mdS(D)=2C_2\prod_{2<p\mid d}\frac{p-1}{p-2}$ and $\mdG_0(0)=1/\mdS(D)$.  The polynomial
+  $Q_0$ has degree exactly $2$, and
+  \begin{gather*}
+    -\mdS(D)\,Q_0(L)=\frac{L^2}{2}+\bigl(2\mdeu+\ln2\pi-1+e_d\bigr)L+K_0,\\
+    K_0=1-\zeta''(0)+\mdeu^2-2\mdst+\tfrac12e_d^2-f_d+\sigma_2\bigl(\ln2\pi,\,2\mdeu,\,-1,\,e_d\bigr).
+  \end{gather*}
+\item[\textup{(ii)}] If $3\rsndiv d$, then $\mdG_{\pm d}(0)=0$ and $Q_{\pm d}$ is the constant $-\Pi_d\ln3$.  If
+  $3\mid d$, then $\mdG_{\pm d}(0)=\Pi_d$ and
+  $Q_{\pm d}(L)=-\Pi_d\bigl(L+\mdeu+\ln2\pi-1+\lambda_d\bigr)$.
+\item[\textup{(iii)}] The polynomial $Q_D=Q_0+2Q_d$ has degree exactly $2$ and leading coefficient
+  $-1/(2\mdS(D))$:
+  \begin{align*}
+    -\mdS(D)\,Q_D(L)&=\frac{L^2}{2}+c_DL+K_D,\\
+    c_D&=2\mdeu+\ln2\pi-1+e_d+\begin{cases}0,&3\rsndiv d,\\ 2\mdS(D)\Pi_d,&3\mid d,\end{cases}\\
+    K_D&=K_0+2\mdS(D)\Pi_d\cdot\begin{cases}\ln3,&3\rsndiv d,\\ \mdeu+\ln2\pi-1+\lambda_d,&3\mid d.\end{cases}
+  \end{align*}
+  In particular $c_D=2\mdeu+\ln4\pi-1$ for $d=2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By \eqref{md:Qdef} and \eqref{md:Zfact}, $Q_x$ is the residue at $0$ of
+$2\zeta(s)\zeta(1+s)^{\mdk_x}\mdG_x(s)e^{Ls}/(s(s+1))$, which we compute from \eqref{md:zexp} and the Taylor
+coefficients of $\mdG_x$ at $0$.  The latter may be computed termwise: the factors
+$\Phi_p(s)=\mdL_{x,p}(s)(1-p^{-1-s})^{\mdk_x}$ of $\mdG_x$ are $1+O(p^{-3/2})$ uniformly on $\mdRe s>-\frac14$
+(proof of Lemma~\ref{md:lem:Z}\,(ii)), so $\sum_{p>p_0}\ln\Phi_p$ converges uniformly there and the
+derivatives of $\ln\mdG_x$ at a point where $\mdG_x\ne0$ are the sums over $p$ of those of $\ln\Phi_p$.
+
+(i) With $\nu_p=\nu_p(D)$, equal to $1$ for $p\mid d$ and $2$ for $p\rsndiv d$, the factor of $\mdS(D)$ is
+$2$ at $p=2$, $p/(p-1)$ at $2<p\mid d$ and $1-(p-1)^{-2}$ at $p\rsndiv d$.  By \eqref{md:gamma},
+$\mdg_p(0)=(1-\nu_p/p)^{-1}$, so Lemma~\ref{md:lem:Z}\,(ii) gives
+$\mdG_0(0)=\prod_p(1-\frac1p)^2(1-\frac{\nu_p}p)^{-1}=1/\mdS(D)$.  Put $t_p(s)=(1-p^{-s})/(p-1)$; then by
+\eqref{md:Lp}, $\mdS(D)\,\mdG_0(s)=\prod_p(1+t_p(s))^{2}(1-\nu_pt_p(s))$, each factor being $1$ at $s=0$.
+Since $2\ln(1+t)+\ln(1-\nu t)=(2-\nu)t-(1+\frac12\nu^2)t^2+O(t^3)$ and
+$t_p(s)=(s\ln p-\frac12s^2\ln^2p)/(p-1)+O(s^3)$, summing over $p$ gives
+\[
+  \mdS(D)\,\mdG_0(s)=\exp\bigl(e_ds-f_ds^2+O(s^3)\bigr)=1+e_ds+\bigl(\tfrac12e_d^2-f_d\bigr)s^2+O(s^3).
+\]
+With $\mdk_0=2$,
+\[
+  \frac{\mdZ_0(s)e^{Ls}}{s(s+1)}=\frac{e^{Ls}}{s^{3}}\,\zeta(s)\,\bigl(s\zeta(1+s)\bigr)^{2}\,\frac{1}{1+s}\,\mdG_0(s)
+  =-\frac{e^{Ls}}{2\mdS(D)\,s^{3}}\prod_{i=1}^{4}\bigl(1+\alpha_is+\beta_is^2+O(s^3)\bigr),
+\]
+where the factors $-2\zeta(s)$, $(s\zeta(1+s))^2$, $(1+s)^{-1}$, $\mdS(D)\mdG_0(s)$ have $(\alpha_i,\beta_i)$
+equal to $(\ln2\pi,-\zeta''(0))$, $(2\mdeu,\mdeu^2-2\mdst)$, $(-1,1)$, $(e_d,\frac12e_d^2-f_d)$.  The residue
+at $0$ is $-(\frac12L^2+a_1L+a_2)/(2\mdS(D))$ with $a_1=\sum_i\alpha_i$ and
+$a_2=\sum_i\beta_i+\sum_{i<j}\alpha_i\alpha_j=K_0$.
+
+(ii) By \eqref{md:gcusp}, $\mdg_p(d)(1-\frac1p)=1$ for $p\mid d$ and $=1-(p-2)^{-2}$ for $p\rsndiv d$, which
+vanishes for $p=3$; so $\mdG_d(0)=\prod_p\mdg_p(d)(1-\frac1p)$ is $0$ if $3\rsndiv d$ and $\Pi_d$ if $3\mid d$.
+If $3\rsndiv d$, then $\mdL_{d,3}(s)=\frac32(1-3^{-s})$, so $\Phi_3(s)=\frac32(1-3^{-s})(1-3^{-1-s})$ vanishes
+at $0$ with derivative $\ln3$, while the product of the other factors equals $\Pi_d$ at $0$; thus
+$\mdG_d'(0)=\Pi_d\ln3$, the function $\zeta(s)\cdot s\zeta(1+s)\cdot(\mdG_d(s)/s)\cdot e^{Ls}/(s(1+s))$ has at
+most a simple pole at $0$ with residue $\zeta(0)\mdG_d'(0)=-\frac12\Pi_d\ln3$, and $Q_d=-\Pi_d\ln3$.  If
+$3\mid d$, then by $\mdL_{d,p}(0)=\mdg_p(d)$ and $\mdL_{d,p}'(0)=-(\mdg_p(d)-1)p\ln p/(p-1)$ the logarithmic
+derivative of $\Phi_p$ at $0$ is
+\[
+  \frac{\ln p}{p-1}\cdot\frac{p-(p-1)\mdg_p(d)}{\mdg_p(d)}
+  =\begin{cases}0,&p\mid d,\\ \dfrac{\ln p}{(p-1)(p-3)},&p\rsndiv d,\end{cases}
+  \qquad\text{so}\qquad \frac{\mdG_d'(0)}{\mdG_d(0)}=\lambda_d ,
+\]
+and the residue at $0$ of $s^{-2}e^{Ls}\zeta(s)\cdot s\zeta(1+s)\cdot(1+s)^{-1}\mdG_d(s)$ is the coefficient of
+$s$ in $-\frac12\Pi_d(1+Ls)(1+s\ln2\pi)(1+\mdeu s)(1-s)(1+\lambda_ds)$, namely
+$-\frac12\Pi_d(L+\ln2\pi+\mdeu-1+\lambda_d)$.  The case $x=-d$ is identical.
+
+(iii) Add (i) and twice (ii), multiplied by $-\mdS(D)$; for $d=2$, $e_d=\ln2$.
+\end{proof}
+
+\begin{remark}[Numerical values]\label{md:rem:num}
+The coefficients depend on $d$ only through the primes dividing $d$; if $3\mid d$ then
+$\mdS(D)\Pi_d=\mdS(\{0,d,2d\})/\mdS(D)$.  The following values were computed from
+Proposition~\ref{md:prop:poly} (Euler products and prime sums to $10^8$, tails estimated by integrals) and
+agree to all digits shown with an independent numerical evaluation of the contour integral for the
+residue \eqref{md:Qdef}.  Every digit shown is certified: a ball-arithmetic evaluation with rigorous tail bounds
+\textup{(}Appendix~\ref{nc:sec}\textup{)} gives each constant to within $10^{-18}$, and each entry is the correct rounding.
+For $d=2$, $K_D=K_0+4C_2\Pi_2\ln3$ with $K_0=0.55938849\ldots$.
+\begin{center}
+\begin{tabular}{rccc}
+$d$ & $\mdS(D)$ & $c_D$ & $K_D$\\\hline
+$2,\ 4$ & $1.32032363$ & $2.68545558$ & $2.93767436$\\
+$6$ & $2.64064726$ & $7.56437990$ & $10.19999140$\\
+$10$ & $1.76043151$ & $3.08781505$ & $5.20733580$\\
+$30$ & $3.52086302$ & $10.13154846$ & $14.12684547$
+\end{tabular}
+\end{center}
+\end{remark}

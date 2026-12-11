@@ -1,0 +1,22 @@
+# range [1e+06, 1e+09], 121 checkpoints: grid mean of S_a/sqrt(N_a), and its rank in the coin null
+  a= 1: mean -1.31  null sd of the mean 0.66  two-sided p = 0.048
+  a= 2: mean -1.12  null sd of the mean 0.66  two-sided p = 0.090
+  a= 3: mean -0.19  null sd of the mean 0.64  two-sided p = 0.767
+  a= 4: mean -0.33  null sd of the mean 0.63  two-sided p = 0.595
+  a= 5: mean +0.06  null sd of the mean 0.63  two-sided p = 0.928
+  a= 6: mean +0.46  null sd of the mean 0.64  two-sided p = 0.478
+  a= 7: mean +0.26  null sd of the mean 0.63  two-sided p = 0.689
+  a= 8: mean +0.15  null sd of the mean 0.63  two-sided p = 0.812
+  a= 9: mean +0.42  null sd of the mean 0.62  two-sided p = 0.500
+  a=10: mean -0.36  null sd of the mean 0.63  two-sided p = 0.556
+# range [1e+09, 1e+11], 81 checkpoints: grid mean of S_a/sqrt(N_a), and its rank in the coin null
+  a= 1: mean -1.39  null sd of the mean 0.74  two-sided p = 0.059
+  a= 2: mean -1.26  null sd of the mean 0.74  two-sided p = 0.093
+  a= 3: mean -0.02  null sd of the mean 0.73  two-sided p = 0.980
+  a= 4: mean +0.17  null sd of the mean 0.71  two-sided p = 0.818
+  a= 5: mean +0.65  null sd of the mean 0.72  two-sided p = 0.366
+  a= 6: mean -1.32  null sd of the mean 0.73  two-sided p = 0.065
+  a= 7: mean -0.37  null sd of the mean 0.71  two-sided p = 0.610
+  a= 8: mean +0.04  null sd of the mean 0.72  two-sided p = 0.959
+  a= 9: mean +0.43  null sd of the mean 0.71  two-sided p = 0.529
+  a=10: mean +1.03  null sd of the mean 0.71  two-sided p = 0.149

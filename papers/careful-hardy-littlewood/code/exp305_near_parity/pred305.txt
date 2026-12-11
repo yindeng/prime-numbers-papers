@@ -1,0 +1,22 @@
+Exp 305 pre-registration.  Written after theory305.txt (no data; lib commit e67de84) and before any count below.
+Disclosed: the memory noise level (sigma ~ 2-3.5e-5 per 1e9 window, 10 sub-windows) was estimated from exp 294's committed
+W1 = [1e11, 1e11+1e9) joint histograms for the dials below; W1 is not graded here.  Dials z = -exp(i eps).
+
+(A) Prefix sums to x, from hist305 (cumulative Omega histograms, n <= x, x = 1e8, 1e9, 1e10, 1e11).  All theory from theory305.txt.
+A1 (size information hidden in parity; Selberg-Delange, a THEOREM, 4 terms)  sum_{n<=x} lambda(n) Omega(n) matches the
+    prediction (LOM lines: 7.033e5, 5.290e6, 4.125e7, 3.308e8) within 3 sqrt(x) loglog(x) + 0.005 |pred| at all four x.
+    Contrast: the leading term alone, zeta(2) x/log^2 x, is ~25% low and fails this tolerance at x = 1e10 and 1e11.
+A2 (the mean vanishes linearly at -1)  For the 9 dials eps in {1e-4, 3e-4, 1e-3, 3e-3, 0.01, 0.03, 0.1, 0.3, 1.0} at x = 1e10
+    and 1e11: |S(eps, x) - SD(eps, x)| <= 2 sqrt(x), where S = sum_{n<=x} z^Omega(n).  18 cells; at most 2 may fail.
+A3 (crossover at eps* = 0.7 sqrt(x) / |dSD/deps|: 1.0e-2, 4.2e-3, 1.7e-3, 6.7e-4 for x = 1e8..1e11)  Over all grid cells
+    at the four x: (a) every cell with eps >= 10 eps* has |S - SD| <= 0.25 |SD| (bias-dominated);
+    (b) every cell with eps <= eps*/3 has |S(eps) - L(x)| <= 0.35 sqrt(x), L(x) = sum lambda (parity-dominated).
+
+(B) Memory M_h(z) = E[z^O(n) zbar^O(n+h)] - E[z^O(n)] E[zbar^O(n+h)] on fresh windows W3 = [1e12, 1e12+1e9) and
+    W4 = [1e14, 1e14+1e9) (omegajoint, 10 sub-windows; sigma = sub-window scatter / sqrt 10), lags h in {1, 2, 3, 6},
+    eps in {0.1, 0.25, 0.5, 0.75, 1.0, 1.25, pi/2}; prediction M_pred from exp 124's two-dial law (MEM lines; a CONJECTURE).
+B1 (the law near -1)  |Re M_meas - M_pred| <= 3 sigma + 0.05 |M_pred| in each of the 56 cells; at most 4 may fail.
+B2 (memory fades into the noise near parity)  For eps <= 0.5 (24 cells) the predicted |M| is < 1 sigma; the measured
+    |Re M|/sigma <= 3.5 in every such cell, and the rms of Re M/sigma over them is in [0.5, 1.6].
+B3 (memory scales like |mean|^2)  Over cells with |M_pred| >= 2.4e-4: the inverse-variance weighted mean of
+    Re M_meas / M_pred is in [0.9, 1.1], and its value over the eps = pi/2 cells and over the eps in {1.0, 1.25} cells agree within 0.15.

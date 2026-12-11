@@ -1,0 +1,6 @@
+# curve 37a file out736.txt
+# fit at T = 4: N 6 log2 a 6.769
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 4759 0.0000 5.316 0.0442 5.602
+4 8509 0.0864 5.926 0.0862 5.926
+16 662 0.1420 6.568 0.1693 6.459

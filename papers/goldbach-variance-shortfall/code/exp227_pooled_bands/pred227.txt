@@ -1,0 +1,34 @@
+Exp 227 predictions, registered before any run in this experiment.
+
+Setting. Exp 207's z-centred (z = 13) Goldbach shortfall D173 over a 10% band [N1, 1.1 N1), all gaps d, splits exactly
+(exp 223) as D173 = B + far + near + R: B = HL's own 4-point crossed-link term, far/near = the far/near window's 2-point
+pair errors (FFT, primelab.pairterms), R = the connected 4-point part minus its HL mean. Exp 225 gives the steady part
+of far in closed form (primelab.windowvar.steady, e(N) from 3000 zeros); lag := far - steady is the lag-level
+fluctuation. Exp 226 (six bands) left open whether the long-range cancellation (steady, about -0.014 in TOTAL) is
+present in the Goldbach counts: the data showed D173 - B = -0.0071 +- 0.0047 (TOTAL), between "B alone" and "B + steady".
+
+Runs. Twelve new disjoint bands, N1 = 550000, 605000, 665500, 732050, 805256, 885780, 1100000, 1210000, 1331000, 1464100,
+1610510, 1771562 (each band ends where the next starts; none overlaps the six counted bands 5e5, 1e6, 2e6, 3e6, 4e6,
+6e6): full count (run227.py, 3 workers) and 2-point terms (terms227.py, S = 10 per block). The 2-point terms at 6e6
+(S = 5) so that the six earlier bands all have far/near. Exp 225's registered P1 at [1e7, 1.1e7) (far227_1e7.py, S = 5).
+Pooling: plain means; per-band 20-block jackknife se's combined as sqrt(sum se^2)/n (se_jk), and the scatter sd/sqrt(n)
+(se_sc); "se" below = max(se_jk, se_sc) of D173 - B. Caveat stated now: the bands' near windows (0, N/2) overlap, so R's
+per-N noise may be correlated between bands; se_sc is the check on that.
+
+If time permits, extra bands (2200000, 2420000, 2662000, 3300000, 3630000, 4400000, 4840000, 5324000) are reported
+separately and in an "all available" row; they do not enter the decisions below.
+
+P1 (decision; TOTAL): over the 12 new bands, |mean R| <= 2 se_jk(R). The account says the genuinely 4-point part follows
+    HL's law (R has mean zero). Expected: pass. (Exp 223: R = +0.0051 +- 0.0074 over five bands.)
+P2 (the cancellation; TOTAL): over all 18 bands (12 new + 6 old), mean (D173 - B) <= -2 se. The account predicts a mean
+    of about steady + near = -0.014 + 0.004 = -0.010 against se about 0.004 at n = 18, so this has roughly 70-80% power
+    if the account holds; a fail at |mean| < 2 se is "not detected", a positive mean would contradict the account.
+    Expected: pass.
+P3 (TOTAL): over the 12 new bands, |mean (far - steady)| <= 0.004 (2 x exp 223's lag-level sd 0.0066 / sqrt(12)):
+    the closed form captures the far term's mean. Expected: pass.
+P4 (TOTAL): over all 18 bands, |mean (D173 - B) - mean (steady + near)| <= 2 se: the full account closes without
+    counting the far term. Expected: pass.
+P5: exp 225's registered P1: the exact far term (TOTAL, all d) at [1e7, 1.1e7) lies in [-0.0254, +0.0010]. Expected: pass.
+Descriptive (no grade): the UP analogues of P1-P4 (UP has about 4x smaller noise but a steady term of only -0.003);
+    LOW; B per band against exp 211's law; whether D173 - B drifts upward with height (exp 226 §3: below 3e6 -0.015,
+    above +0.001).

@@ -1,0 +1,14 @@
+make: Entering directory 'lib'
+python3 -m pytest -q tests
+........................................................................ [ 56%]
+.......................................................                  [100%]
+=============================== warnings summary ===============================
+tests/test_twistvar.py::test_shift_sums_direct_loop
+tests/test_twistvar.py::test_shift_sums_direct_loop
+  /usr/local/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=493) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+127 passed, 1 skipped, 2 warnings in 237.60s (0:03:57)
+make: Leaving directory 'lib'
+EXIT 0

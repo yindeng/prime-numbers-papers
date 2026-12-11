@@ -1,0 +1,8 @@
+k=1.0: [1e+06,1e+09] n 600: mean misfit -0.0038, rms 0.0255; sign agreement (|pred|>0.05) 575/576; grid share positive obs 0.043 pred 0.043
+k=0.5: [1e+06,1e+09] n 600: mean misfit -0.0046, rms 0.0256; sign agreement (|pred|>0.05) 600/600; grid share positive obs 0.002 pred 0.002
+k=4.0: [1e+06,1e+09] n 600: mean misfit -0.0031, rms 0.0254; sign agreement (|pred|>0.05) 502/502; grid share positive obs 0.268 pred 0.278
+k=5.0: [1e+06,1e+09] n 600: mean misfit -0.0031, rms 0.0254; sign agreement (|pred|>0.05) 496/498; grid share positive obs 0.305 pred 0.307
+k=1.0: positive log-measure share over [1e6,1e11]: 0.0221  (per decade 0.092 0.098 0.065 0.000 0.000)
+k=0.5: positive log-measure share over [1e6,1e11]: 0.0016  (per decade 0.000 0.007 0.010 0.000 0.000)
+k=4.0: positive log-measure share over [1e6,1e11]: 0.1761  (per decade 0.669 0.651 0.706 0.001 0.000)
+k=5.0: positive log-measure share over [1e6,1e11]: 0.1979  (per decade 0.748 0.732 0.797 0.001 0.000)

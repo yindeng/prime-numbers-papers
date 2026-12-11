@@ -1,0 +1,25 @@
+run275_shift_1.txt: blocks 10 primes 34,061,427
+   W0 plain  obs/model-1 = +0.4777%  z = +9.38 (phi 8.80)
+   Wm        obs/model-1 = +0.0191%  z = +1.11 (phi 1.01)
+   Wloc      obs/model-1 = +0.0137%  z = +0.79 (phi 1.02)
+   model Wloc/W0-1 = +0.4639%
+run275_shift_-1.txt: blocks 10 primes 34,002,410
+   W0 plain  obs/model-1 = +0.3036%  z = +8.77 (phi 4.07)
+   Wm        obs/model-1 = +0.0246%  z = +1.61 (phi 0.80)
+   Wloc      obs/model-1 = +0.0130%  z = +0.86 (phi 0.78)
+   model Wloc/W0-1 = +0.2905%
+run275_shift_2.txt: blocks 10 primes 33,860,410
+   W0 plain  obs/model-1 = -0.1153%  z = -8.09 (phi 0.69)
+   Wm        obs/model-1 = -0.0016%  z = -0.13 (phi 0.54)
+   Wloc      obs/model-1 = -0.0007%  z = -0.06 (phi 0.54)
+   model Wloc/W0-1 = -0.1146%
+run275_sqrtk_7.txt: blocks 10 primes 33,649,268
+   W0 plain  obs/model-1 = -0.7381%  z = -9.50 (phi 20.47)
+   Wm        obs/model-1 = +0.0082%  z = +0.52 (phi 0.84)
+   Wloc      obs/model-1 = -0.0086%  z = -0.57 (phi 0.77)
+   model Wloc/W0-1 = -0.7295%
+run275_sqrt2sq_0.txt: blocks 10 primes 25,200,537
+   W0 plain  obs/model-1 = -0.0051%  z = -0.28 (phi 0.83)
+   Wm        obs/model-1 = -0.0155%  z = -1.05 (phi 0.55)
+   Wloc      obs/model-1 = -0.0157%  z = -1.06 (phi 0.55)
+   model Wloc/W0-1 = +0.0106%

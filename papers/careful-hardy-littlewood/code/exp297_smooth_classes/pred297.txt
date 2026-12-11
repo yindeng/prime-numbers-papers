@@ -1,0 +1,18 @@
+Exp 297 pre-registration.  Written before any class sum is computed.  The data compared against are
+exp 295's count295_1e11.txt (S_a) and exp 296's lag296_1e11.txt (B_h), both committed and known; the theory is
+computed without using them (no fitting).
+
+Identity: lambda = 1_squares * mu, so for any set A of integers, sum_{m<=x, m in A} lambda(m) = sum_s mu(s) #{k: s k^2 <= x,
+s k^2 in A}.  Prediction = the same sum with Riesz weight w(s) = (1 - log s / log Y)^r for s <= Y (0 beyond).
+PRIMARY: Y = 1e5, r = 2.  Also reported: Y = 1e3, 1e4; r = 1; sharp cutoff s <= 100 (exp 295/296's method).
+Grid: the checkpoints in [1e9, 1e11] of exp 295 (81) and exp 296 (81).  Statistics are grid means.
+Noise yardstick: sigma_a = (sd of the grid mean of a coin walk on that grid, lib coinnull) * sqrt(N_a/x) for the
+Omega split; sigma_h = the same with N = pi(x), in units of sqrt(pi(x)) for the lags.
+
+P0 (validation)  the primary prediction for the total sum_{n<=x} lambda(n+1) has grid mean / sqrt(x) within 0.08 of
+   1/zeta(1/2) = -0.685, and its error is smaller at Y = 1e5 than at Y = 1e3.
+P1 (drift shares by Omega(n), a = 1..10)  chi2 = sum_a ((d_a - p_a)/sigma_a)^2 <= 20 for the primary prediction p_a,
+   AND smaller than chi2 of the random-split prediction p_a = (N_a/x) * (grid mean of L/sqrt x).
+P2 (lags, 14 values of h)  chi2 over the lags <= 28 for the primary prediction, and the Pearson correlation of the
+   measured b_h with the predicted values >= 0.5.
+P3 (the cutoff hypothesis)  the primary prediction has a smaller chi2 than the sharp s <= 100 cutoff, in both P1 and P2.

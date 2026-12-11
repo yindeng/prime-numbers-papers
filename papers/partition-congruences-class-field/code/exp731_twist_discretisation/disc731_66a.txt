@@ -1,0 +1,6 @@
+# curve 66a file out731_66a.txt
+# fit at T = 4: mu 5.107 s 3.846
+# T count obs_zero obs_meanlog2x model_zero model_meanlog2x
+1 481 0.0000 5.010 0.0327 5.422
+4 1009 0.0922 5.880 0.0922 5.880
+16 245 0.1673 6.547 0.2097 6.661

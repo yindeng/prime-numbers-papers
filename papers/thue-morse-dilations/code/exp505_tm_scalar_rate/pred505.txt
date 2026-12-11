@@ -1,0 +1,17 @@
+Exp 505 pre-registration (an open item; the experiment record). Written before any code.
+
+S_a(L) = sum_{n < 2^L} t(n) t(a n) = x_L . w, x_L = e_0 M_a^L, w[c] = (-1)^{s_2(c)} (exp 370).
+Argument sketched beforehand (not yet checked):
+ 2^k + 1: x_L = u_L (L <= k, exp 496), so S(L) = sum_{i < 2^L} t(i 2^{k-L}) = sum_{i<2^L} t(i) = 0 for 1 <= L <= k,
+   S(0) = 1. If the scalar minimal polynomial were coprime to F_k it would divide z^k - 1, forcing S(k) = S(0).
+   It does not, so F_k (irreducible, exp 500) divides it and S decays at exactly the rate of r_k.
+ 2^k - 1: S(0) = 1, S(1) = 1 + t(2^{k-1} - 1) = 1 + (-1)^{k-1} != 1, so S is not constant, and G_k divides
+   its minimal polynomial (exp 501 + exp 500).
+
+Predictions (exact integer computation):
+ S1: S_{2^k+1}(L) = 0 for 1 <= L <= k, every k = 2..20.
+ S2: S_{2^k-1}(1) = 1 + (-1)^{k-1}, every k = 2..20.
+ S3: the scalar minimal polynomial of S_a (Berlekamp-Massey over Q via exact integers, 4k + 20 terms)
+     equals the vector minimal polynomial ((z-1)F_k, resp. (z-1)G_k) for k = 2..16, both families,
+     or differs from it only by factors of z - 1 / cyclotomic factors.
+ S4: |S_a(L)|^{1/L} at L = 40k approaches r_k within 1% for k = 3..8 (exact big-integer sums via the automaton).

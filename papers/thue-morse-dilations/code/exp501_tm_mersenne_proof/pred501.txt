@@ -1,0 +1,15 @@
+Exp 501 pre-registration. Written before the checking code (check501.py).
+
+Disclosure: the derivation below was sketched, and checked ad hoc for k = 2..14 with exp 496's step function
+(a throwaway command, output not kept), before this file was written. The predictions extend that check.
+
+Claims (a = 2^k - 1, x_L = e_0 M^L, exp 370's carry automaton, x -> x M):
+ (A) for 1 <= L <= k: x_L = e_0 + sum_{n=1}^{2^L - 1} (-1)^{L+1+v_2(n)} e_{n 2^{k-L} - 1};
+ (B) x_{k+1} = 2 x_k - x_0 + eps (x_1 - x_0) + 2 sum_{j=1}^{k-1} (-1)^{k+j} (x_j - x_0), eps = (-1)^{k+1};
+ (C) the characteristic polynomial of (B) equals (z - 1) G_k, (z + 1) G_k = z^{k+1} + (-1)^k (z + 2);
+ (D) x_0..x_k are linearly independent, so (z - 1) G_k is the minimal polynomial of e_0.
+
+Predictions.
+ M1: (A) holds exactly (integers) for every k = 2..22 and every L = 1..k.
+ M2: (B) holds exactly for every k = 2..22.
+ M3: (C) holds as a polynomial identity for every k = 2..200 (sympy).

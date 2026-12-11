@@ -1,0 +1,16 @@
+# Exploration (scratch scripts ex37.py and an exp 727 post hoc; not committed code):
+# 37a: N = 3 mod 4 squarefree, (-N|37) = 1, N <= 52,000: 5,093 twists, 4,617 nonzero; x integer in all; x/T square in all.
+# share of l | m_odd by K (count): K=0 (1857), K=2 (2674), K=4 (86)
+3  0.3349 0.2210 0.0581
+5  0.1723 0.0980 0.0349
+7  0.0985 0.0370 0.0349
+11 0.0463 0.0123 0.0000
+13 0.0253 0.0071 0.0000
+# mean log2 m: 1.848 1.391 0.725
+# 66a (exp 727 out727.txt, all b != 0, m_odd): K=1 (974), K=3 (1647), K=5 (252)
+3  0.4097 0.3018 0.1746
+5  0.1715 0.1050 0.0119
+7  0.1273 0.0455 0.0000
+11 0.0667 0.0073 0.0000
+13 0.0380 0.0018 0.0000
+# mean log2 m_odd: 2.104 0.916 0.304

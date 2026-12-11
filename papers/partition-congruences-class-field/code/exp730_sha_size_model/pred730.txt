@@ -1,0 +1,17 @@
+Exp 730 pre-registration. Written after the exploration (explore730.txt = model730.py on exp 728's
+outputs) and before model730.py, or any Sha-divisibility count, was run on exp 729's outputs.
+
+Data (fresh for this question): exp 729's committed out729_37a.txt (37a, N in (120,000, 200,000]) and out729_66a.txt
+(66a, N in (300,000, 400,000]). m = odd part of sqrt(Sha) as in exp 728 (x != 0 only). Classes: Tamagawa exponent K
+with >= 150 nonzero twists (expected 37a K = 0, 2, 4; 66a K = 1, 3, 5) -> 6 classes x 5 primes = 30 cells.
+Model (model730.py): P(m) ~ (1/m) exp(-(log m - mu)^2 / 2s^2) on odd m, (mu, s) matched to the mean and sd of log m in
+the class; predicted P(l | m), z = (observed - predicted)/binomial se. Delaunay constant: 1/l + 1/l^3.
+Run: python3 model730.py 37a ../exp729_twist_tamagawa_class/out729_37a.txt; same for 66a.
+
+Exploration (exp 728's outputs, 30 cells): max |z_model| = 2.11; sum z_model^2 = 22.3; sum z_delaunay^2 = 1,608.
+
+P1. |z_model| <= 2.5 in at least 27 of the 30 cells.
+P2. sum of z_model^2 over the 30 cells <= 60.
+P3. sum of z_model^2 <= sum of z_delaunay^2 / 5.
+P4. The fitted mu decreases with K within each curve (37a K = 0, 2, 4; 66a K = 1, 3, 5).
+Pass/fail per P as stated. If a class falls below 150, the P's use the cells that remain (P1 scaled to 90%).

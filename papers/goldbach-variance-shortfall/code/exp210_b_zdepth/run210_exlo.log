@@ -1,0 +1,26 @@
+# primelab commit 77d24fea540f765c10b92de9326589874797763c
+z = 7: tables and diag 4 s; 9895 gaps of 500000; diag 1.309335e+14
+  z = 7: 100/310 chunks  B total +0.03108  UP +0.01102  18 s
+  z = 7: 200/310 chunks  B total +0.03181  UP +0.01146  31 s
+  z = 7: 300/310 chunks  B total +0.03174  UP +0.01134  45 s
+  z = 7: 310/310 chunks  B total +0.03168  UP +0.01129  46 s
+z = 11: tables and diag 4 s; 9895 gaps of 500000; diag 1.309335e+14
+  z = 11: 100/310 chunks  B total +0.02812  UP +0.00988  17 s
+  z = 11: 200/310 chunks  B total +0.02876  UP +0.01024  31 s
+  z = 11: 300/310 chunks  B total +0.02870  UP +0.01012  45 s
+  z = 11: 310/310 chunks  B total +0.02864  UP +0.01007  46 s
+z = 13: tables and diag 4 s; 9895 gaps of 500000; diag 1.309335e+14
+  z = 13: 100/310 chunks  B total +0.02531  UP +0.00873  19 s
+  z = 13: 200/310 chunks  B total +0.02583  UP +0.00904  32 s
+  z = 13: 300/310 chunks  B total +0.02577  UP +0.00892  46 s
+  z = 13: 310/310 chunks  B total +0.02572  UP +0.00888  47 s
+z = 19: tables and diag 3 s; 9895 gaps of 500000; diag 1.309337e+14
+  z = 19: 100/310 chunks  B total +0.02065  UP +0.00689  16 s
+  z = 19: 200/310 chunks  B total +0.02114  UP +0.00715  26 s
+  z = 19: 300/310 chunks  B total +0.02108  UP +0.00706  35 s
+  z = 19: 310/310 chunks  B total +0.02104  UP +0.00703  36 s
+z = 31: tables and diag 5 s; 9895 gaps of 500000; diag 1.309270e+14
+  z = 31: 100/310 chunks  B total +0.01578  UP +0.00502  15 s
+  z = 31: 200/310 chunks  B total +0.01615  UP +0.00521  25 s
+  z = 31: 300/310 chunks  B total +0.01611  UP +0.00515  35 s
+  z = 31: 310/310 chunks  B total +0.01608  UP +0.00513  36 s

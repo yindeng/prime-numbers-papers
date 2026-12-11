@@ -1,0 +1,20 @@
+
+=== D1 (2e7, blind)  (blind_2e7.txt, n=29422) ===
+  parity-identity (h+ odd <=> l even) violations: 0
+  h+<=2  N+ (l even): Var/sig2=0.557 (n=11373)   N- (l odd): 0.529 (n=9428)
+  h+>=3  N+ (odd h+): Var/sig2=2.536 (n=3416)   N- (even h+): 1.643 (n=5205)
+
+=== D2 (2e8, blind)  (blind_2e8.txt, n=26080) ===
+  parity-identity (h+ odd <=> l even) violations: 0
+  h+<=2  N+ (l even): Var/sig2=0.551 (n=9966)   N- (l odd): 0.516 (n=8389)
+  h+>=3  N+ (odd h+): Var/sig2=2.474 (n=3046)   N- (even h+): 1.720 (n=4679)
+
+# GRADES
+P1 (exact parity identity): violations [0, 0] -> PASS
+P2 D1 (2e7, blind): big N+ 2.536 (>=1.9), N- 1.643 (<=1.9), gap 0.893 (>=0.40) -> ok
+P2 D2 (2e8, blind): big N+ 2.474 (>=1.9), N- 1.720 (<=1.9), gap 0.755 (>=0.40) -> ok
+P2 overall: PASS
+P3 D1 (2e7, blind): small N+ 0.557, N- 0.529 both in [0.40,0.80], |diff| 0.027 (<=0.12) -> ok
+P3 D2 (2e8, blind): small N+ 0.551, N- 0.516 both in [0.40,0.80], |diff| 0.035 (<=0.12) -> ok
+P3 overall: PASS
+P4 (stability): big N+ 2.536/2.474 (d 0.062), N- 1.643/1.720 (d 0.077), both <=0.35 -> PASS

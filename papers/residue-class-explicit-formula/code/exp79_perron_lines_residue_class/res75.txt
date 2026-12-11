@@ -1,0 +1,97 @@
+window delta=0.014, x from 2.50e+07 to 9.00e+08 (48 values), T=420
+fluctuation R = Sw - H_0.2: rms 69.4 ; rms R/sqrt(x) = 0.0051
+    c rms H_c-H_0.2   rms L(c)    rms Z_c     L(c)/R  corr(L,R)
+ 0.80       2021.8    2028.60       1.01     29.237      0.168
+ 0.60         22.5      73.74       0.89      1.063      0.988
+ 0.45          0.6      37.01      32.60      0.533      0.998
+ 0.30          0.0       3.59      66.16      0.052      0.902
+ 0.26          0.0       2.09      67.86      0.030      0.736
+ 0.20          0.0       0.79      68.88      0.011      0.639
+
+per-x table (R, L(c)):
+         x        R   L(0.8)   L(0.6)  L(0.45)   L(0.3)  L(0.26)   L(0.2)
+ 2.500e+07      3.7    315.8      9.7      3.0      0.3     -0.3     -0.2
+ 3.391e+07    -17.1    375.3     -9.8    -10.5     -1.9     -1.1     -0.4
+ 4.601e+07     54.7    547.0     62.6     31.7      3.9      2.3      0.8
+ 6.242e+07     27.4    646.8     37.2     15.8      1.6      0.8     -0.1
+ 8.467e+07    -59.7    720.0    -47.1    -33.5     -3.1     -1.4     -0.4
+ 1.149e+08    -39.8    940.5    -25.2    -20.2     -1.8     -1.1     -0.4
+ 1.558e+08     59.0   1290.8     75.1     33.9      2.9      1.3      0.5
+ 2.114e+08     26.8   1577.1     46.4     16.8      4.1      2.7      1.2
+ 2.868e+08     66.7   2017.1     89.5     38.3      5.9      4.1      1.6
+ 3.890e+08    -21.2   2434.9      7.1    -13.7     -3.0     -1.7     -0.6
+ 5.278e+08     74.6   3165.2    106.9     37.1      1.4      0.5      0.4
+ 7.160e+08   -188.6   3706.5   -146.5    -93.8     -5.0     -1.0     -0.2
+
+strip content rms, normalised by sqrt(x):
+  (0.6,0.8): rms 0.1036  = 2048.7% of R/sqrt(x)
+  (0.45,0.6): rms 0.0025  = 50.2% of R/sqrt(x)
+  (0.3,0.45): rms 0.0025  = 49.6% of R/sqrt(x)
+  (0.26,0.3): rms 0.0002  = 3.0% of R/sqrt(x)
+  (0.2,0.26): rms 0.0001  = 2.3% of R/sqrt(x)
+
+periodogram of R (amplitude units of sqrt x): top peaks
+   f= 37.00 amp 0.0031   nearest zero 37.27 (d=-0.27)  nearest half-zero 37.07 (d=-0.07)
+   f= 37.25 amp 0.0032   nearest zero 37.27 (d=-0.02)  nearest half-zero 37.20 (d=0.05)
+   f= 37.50 amp 0.0032   nearest zero 37.59 (d=-0.09)  nearest half-zero 37.66 (d=-0.16)
+   f= 44.75 amp 0.0031   nearest zero 44.83 (d=-0.08)  nearest half-zero 44.83 (d=-0.08)
+   f= 45.00 amp 0.0032   nearest zero 45.09 (d=-0.09)  nearest half-zero 44.83 (d=0.17)
+   f= 45.25 amp 0.0032   nearest zero 45.09 (d=0.16)  nearest half-zero 45.19 (d=0.06)
+   f=119.50 amp 0.0031   nearest zero 119.56 (d=-0.06)  nearest half-zero 119.51 (d=-0.01)
+   f=119.75 amp 0.0032   nearest zero 119.56 (d=0.19)  nearest half-zero 119.78 (d=-0.03)
+
+periodogram of L(0.45) (amplitude units of sqrt x): top peaks
+   f= 37.00 amp 0.0017   nearest zero 37.27 (d=-0.27)  nearest half-zero 37.07 (d=-0.07)
+   f= 37.25 amp 0.0018   nearest zero 37.27 (d=-0.02)  nearest half-zero 37.20 (d=0.05)
+   f= 37.50 amp 0.0018   nearest zero 37.59 (d=-0.09)  nearest half-zero 37.66 (d=-0.16)
+   f= 44.75 amp 0.0018   nearest zero 44.83 (d=-0.08)  nearest half-zero 44.83 (d=-0.08)
+   f= 45.00 amp 0.0018   nearest zero 45.09 (d=-0.09)  nearest half-zero 44.83 (d=0.17)
+   f= 45.25 amp 0.0018   nearest zero 45.09 (d=0.16)  nearest half-zero 45.19 (d=0.06)
+   f=119.50 amp 0.0018   nearest zero 119.56 (d=-0.06)  nearest half-zero 119.51 (d=-0.01)
+   f=119.75 amp 0.0018   nearest zero 119.56 (d=0.19)  nearest half-zero 119.78 (d=-0.03)
+
+periodogram of L(0.3) (amplitude units of sqrt x): top peaks
+   f= 37.00 amp 0.0002   nearest zero 37.27 (d=-0.27)  nearest half-zero 37.07 (d=-0.07)
+   f= 37.25 amp 0.0002   nearest zero 37.27 (d=-0.02)  nearest half-zero 37.20 (d=0.05)
+   f= 37.50 amp 0.0002   nearest zero 37.59 (d=-0.09)  nearest half-zero 37.66 (d=-0.16)
+   f= 45.00 amp 0.0002   nearest zero 45.09 (d=-0.09)  nearest half-zero 44.83 (d=0.17)
+   f= 45.25 amp 0.0002   nearest zero 45.09 (d=0.16)  nearest half-zero 45.19 (d=0.06)
+   f= 45.50 amp 0.0002   nearest zero 45.43 (d=0.07)  nearest half-zero 45.40 (d=0.10)
+   f=119.50 amp 0.0002   nearest zero 119.56 (d=-0.06)  nearest half-zero 119.51 (d=-0.01)
+   f=119.75 amp 0.0002   nearest zero 119.56 (d=0.19)  nearest half-zero 119.78 (d=-0.03)
+
+periodogram of L(0.26)-L(0.2) (amplitude units of sqrt x): top peaks
+   f= 36.75 amp 0.0001   nearest zero 37.27 (d=-0.52)  nearest half-zero 36.68 (d=0.07)
+   f= 37.00 amp 0.0001   nearest zero 37.27 (d=-0.27)  nearest half-zero 37.07 (d=-0.07)
+   f= 37.25 amp 0.0001   nearest zero 37.27 (d=-0.02)  nearest half-zero 37.20 (d=0.05)
+   f= 45.25 amp 0.0001   nearest zero 45.09 (d=0.16)  nearest half-zero 45.19 (d=0.06)
+   f= 45.50 amp 0.0001   nearest zero 45.43 (d=0.07)  nearest half-zero 45.40 (d=0.10)
+   f=119.25 amp 0.0001   nearest zero 119.34 (d=-0.09)  nearest half-zero 119.38 (d=-0.13)
+   f=119.50 amp 0.0001   nearest zero 119.56 (d=-0.06)  nearest half-zero 119.51 (d=-0.01)
+   f=119.75 amp 0.0001   nearest zero 119.56 (d=0.19)  nearest half-zero 119.78 (d=-0.03)
+
+periodogram of L(0.2) (amplitude units of sqrt x): top peaks
+   f= 36.75 amp 0.0000   nearest zero 37.27 (d=-0.52)  nearest half-zero 36.68 (d=0.07)
+   f= 37.00 amp 0.0000   nearest zero 37.27 (d=-0.27)  nearest half-zero 37.07 (d=-0.07)
+   f= 37.25 amp 0.0000   nearest zero 37.27 (d=-0.02)  nearest half-zero 37.20 (d=0.05)
+   f= 45.25 amp 0.0000   nearest zero 45.09 (d=0.16)  nearest half-zero 45.19 (d=0.06)
+   f= 45.50 amp 0.0000   nearest zero 45.43 (d=0.07)  nearest half-zero 45.40 (d=0.10)
+   f= 45.75 amp 0.0000   nearest zero 45.43 (d=0.32)  nearest half-zero 45.95 (d=-0.20)
+   f=119.25 amp 0.0000   nearest zero 119.34 (d=-0.09)  nearest half-zero 119.38 (d=-0.13)
+   f=119.50 amp 0.0000   nearest zero 119.56 (d=-0.06)  nearest half-zero 119.51 (d=-0.01)
+
+regression of R on Z_c = Sw-H_c-L(c): slope, corr; by half of the x range
+  c=0.45      all slope R/Z = 2.122  corr 0.997  rms R 69.4 rms Z 32.6 rms L(c) 37.01
+  c=0.45  x<1.5e8 slope R/Z = 2.286  corr 0.998  rms R 47.3 rms Z 20.6 rms L(c) 26.64
+  c=0.45  x>1.5e8 slope R/Z = 2.081  corr 0.998  rms R 86.0 rms Z 41.2 rms L(c) 45.06
+  c=0.30      all slope R/Z = 1.048  corr 1.000  rms R 69.4 rms Z 66.2 rms L(c) 3.59
+  c=0.30  x<1.5e8 slope R/Z = 1.064  corr 1.000  rms R 47.3 rms Z 44.4 rms L(c) 3.01
+  c=0.30  x>1.5e8 slope R/Z = 1.044  corr 1.000  rms R 86.0 rms Z 82.4 rms L(c) 4.10
+  c=0.26      all slope R/Z = 1.022  corr 1.000  rms R 69.4 rms Z 67.9 rms L(c) 2.09
+  c=0.26  x<1.5e8 slope R/Z = 1.030  corr 1.000  rms R 47.3 rms Z 45.9 rms L(c) 1.62
+  c=0.26  x>1.5e8 slope R/Z = 1.020  corr 1.000  rms R 86.0 rms Z 84.3 rms L(c) 2.47
+  c=0.20      all slope R/Z = 1.007  corr 1.000  rms R 69.4 rms Z 68.9 rms L(c) 0.79
+  c=0.20  x<1.5e8 slope R/Z = 1.010  corr 1.000  rms R 47.3 rms Z 46.8 rms L(c) 0.62
+  c=0.20  x>1.5e8 slope R/Z = 1.006  corr 1.000  rms R 86.0 rms Z 85.5 rms L(c) 0.93
+main term H_0.2 at x=1e8: 74905.1 ; Sw=74887.0
+H_0.8-H_0.2 at x = 2.5e7, 1e8, 9e8: [-312.2, -883.0, -4628.2]  H_0.6-H_0.2: [-6.06, -13.12, -44.96]  H_0.45-H_0.2: [-0.236, -0.411, -1.001]

@@ -1,0 +1,28 @@
+Exp 212 pre-registration. Written after the derivation and exploration, before the registered runs.
+
+Question. Exp 207's 4-point correction B in exp 197's exact per-N centring (the centring in which exps 197, 203, 206
+measured Goldbach's shortfall): its value, its N-dependence, and how it compares with the measured shortfall.
+Derivation (local212.py, closed212.py, shape212.py, phi212.py, theory212.py):
+  B_197 = 2 num / diag, num = sum over shapes of F'(x,d,e) = 16 [Tb - T4 + T3a + T3b - 2 T2] (bookkeeping = exp 197's pair
+  model given N's divisor set and the near residues; k-resolved = HL 4-point density with exp 197's centring constants);
+  after averaging over the near slot x, all local factors are rational in l (closed212_forms.py, exact). The diagonal
+  profile vanishes identically; the e-profile gives (Mellin, as exp 211): num/N^2 = (3/8) ln2 ln N + 0.85696 - 1.03972 * 1.150481
+  = 0.25993 ln N - 0.33922 (TOTAL); UP 0.10397 ln N - 0.23096. No centring depth: the 3-point product converges.
+  Exploration: brute-force 2D shape sums vs reduction +0.75% (1-2e4), +0.23% (4-8e4); B_197 (reduction, diag of exp 210's
+  bands) 0.0497 / 0.0184 / 0.0313 (TOTAL / UP / LOW) at 1-2e6 and 0.0426 / 0.0160 / 0.0266 at 1-2e7, against exp 203/206's
+  measured shortfall in this centring (TOTAL +0.0219 +- 0.0025, UP +0.0135; at 1e7 +0.0221 +- 0.0071, UP +0.0127 +- 0.0037):
+  seen before this file, so that comparison is post hoc.
+Registered runs:
+  R1 python3 shape212.py 1.6e5 3.2e5 > shape212_reg_out.txt          (brute force at a new band; ~10-20 min)
+  R2 python3 phi212.py 1.6e5 3.2e5 > phi212_reg_out.txt
+  R3 python3 asym212.py reg 1e7,3e7,1e8                                 (reduction; ~1 h, ~8 GB)
+  then python3 grade212.py
+Predictions:
+P1 (reduction vs exact shape sum): at 1.6-3.2e5, reduction / brute force - 1 in [0, 0.0015] (trend +0.75%, +0.23%: about
+   N^-0.85, so ~+0.07% expected).
+P2 (decision, the formula): at N = 1e8, |reduction - formula| <= 0.003 (TOTAL) and 0.0015 (UP) in num/N^2; and the
+   deviation at 1e8 is no larger than at 1e7.
+P3 (height dependence, reduction): B_197(1e8) / B_197(1e7) < 1 for TOTAL and UP (formula: falls; the peak is below 1e4),
+   with B from D(N) at both heights. Formula values: TOTAL 0.876, UP 0.884 (theory212 + D(N)).
+Limits stated in advance: B only; the measured shortfall comparison is post hoc (numbers seen). The k-resolved model in this
+centring treats the near pair's residues as HL-random given N's divisor set (as exp 207 did for the z-centring).

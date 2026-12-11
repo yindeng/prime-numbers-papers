@@ -1,0 +1,21 @@
+Exp 633 pre-registration: partition numbers p(n) mod l, split by the quadratic class e = ((1 - 24n)/l).
+
+Code: pml633.c (pentagonal recurrence mod l, one l per thread; 10^7 for 8 moduli in ~100 s on 4 cores).
+check633.py: exact p(n) (big integers, p(100), p(200) asserted) for n <= 20000 against all 24 class histograms
+(l = 5, 7, 11, 13, 17, 19, 23, 29): 0 mismatches.
+Registered run: ./pml633 25000000 10000000 5 7 11 13 17 19 23 29 > out633.txt ; python3 grade633.py out633.txt
+(statistics on n in (10^7, 2.5*10^7]).  Calibration seen: calib633.txt (n in (10^6, 10^7], same l) and decade
+zero counts to 10^7.
+
+Calibration findings (before this commit): for l = 5, 7, 13 (exactly the primes with l - 1 | 12 among those
+tested), p(n) = 0 mod l is more frequent than 1/l on the class ((1 - 24n)/l) = -1 only: share * l = 1.052,
+1.125, 1.056 at 10^6-10^7, rising slowly with n (1.033 / 1.114 / 1.036 at 10^4-10^5); the +1 class is uniform.
+For l = 11, 17, 19, 23, 29 both classes are uniform.  On the progression 24n = 1 mod l (class 0), l >= 13,
+zeros are in excess (Serre: almost all p(l n + beta) = 0 mod l), share * l 1.14 (13), 1.04, 1.07, 1.14, 1.08,
+with l = 13 falling by decade (1.33, 1.25, 1.14).
+
+P1  NR-class zero share * l: l = 5 in [1.045, 1.065], l = 7 in [1.115, 1.135], l = 13 in [1.050, 1.070].
+P2  Zero share equals 1/l (|z| <= 3.5) in the QR class for all eight l, and in the NR class for l = 11, 17, 19,
+    23, 29 (13 tests).
+P3  Class 0, l = 13, 17, 19, 23, 29: zero excess with z > 3 each; for l = 13, share * l in [1.04, 1.14].
+P4  Inside the NR class of l = 5, 7, 13, the nonzero residues are uniform (chi^2 z within +-3).

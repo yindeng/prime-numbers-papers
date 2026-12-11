@@ -1,0 +1,7 @@
+# primelab commit 6237503a184372335cee942828e2f027a64529cf
+z=11 TOTAL: reduction +3.061949  corrected +3.062077 (dev -0.000128)  old +3.063176 (dev -0.001227)
+z=11 UP: reduction +1.131822  corrected +1.131843 (dev -0.000021)  old +1.132283 (dev -0.000461)
+z=19 TOTAL: reduction +2.574788  corrected +2.574769 (dev +0.000019)  old +2.575011 (dev -0.000223)
+z=19 UP: reduction +0.935661  corrected +0.935629 (dev +0.000031)  old +0.935726 (dev -0.000065)
+P1 (z = 11: corrected within 0.0004 / 0.00015; old off by >= 0.0007 in TOTAL): pass
+P2 (z = 19: corrected within 0.0006 / 0.0003): pass
