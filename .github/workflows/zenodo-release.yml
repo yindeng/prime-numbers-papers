@@ -1,0 +1,83 @@
+# Archive a release on Zenodo as a new version of the record, with each paper's
+# PDF as a separate file next to the source zip, and attach the PDFs to the
+# GitHub release.
+#
+# Needs repository secret ZENODO_TOKEN (scopes deposit:write, deposit:actions);
+# ZENODO_SANDBOX_TOKEN (from sandbox.zenodo.org) only for test runs.
+# Zenodo's own GitHub sync must stay OFF for this repository, or each release
+# would be archived twice.
+#
+# Test run: Actions -> "Release to Zenodo" -> Run workflow, with target "sandbox".
+# It creates a new record on sandbox.zenodo.org (left as a draft unless "publish"
+# is ticked) and does not touch the real record.
+name: Release to Zenodo
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to archive, e.g. v1.1.0"
+        required: true
+      target:
+        description: "sandbox (test) or zenodo (real record)"
+        type: choice
+        options: [sandbox, zenodo]
+        default: sandbox
+      publish:
+        description: "Publish on Zenodo (otherwise leave a draft to review there)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: zenodo-release
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    # Only the repository owner's releases or manual runs; no prereleases.
+    if: >-
+      github.actor == github.repository_owner &&
+      (github.event_name == 'workflow_dispatch' || !github.event.release.prerelease)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write   # to attach the PDFs to the release
+    env:
+      TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
+      TARGET: ${{ github.event_name == 'release' && 'zenodo' || inputs.target }}
+      PUBLISH: ${{ github.event_name == 'release' && 'true' || inputs.publish }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Fetch the release and collect the PDFs
+        run: |
+          git clone --quiet --depth 1 --branch "$TAG" "https://github.com/$GH_REPO" src
+          make -C src dist
+          ls -l src/dist
+          gh api "repos/$GH_REPO/zipball/$TAG" > "${GH_REPO#*/}-$TAG.zip"
+          ls -l "${GH_REPO#*/}-$TAG.zip"
+
+      - name: Attach the PDFs to the GitHub release
+        if: env.TARGET == 'zenodo'
+        run: gh release upload "$TAG" src/dist/*.pdf --clobber
+
+      - name: Create the Zenodo version
+        env:
+          PROD_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          SANDBOX_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          if [ "$TARGET" = zenodo ]; then
+            export ZENODO_TOKEN="$PROD_TOKEN" ZENODO_URL=https://zenodo.org
+            export ZENODO_CONCEPT_DOI=10.5281/zenodo.25105743
+          else
+            export ZENODO_TOKEN="$SANDBOX_TOKEN" ZENODO_URL=https://sandbox.zenodo.org
+            export ZENODO_CONCEPT_DOI=
+          fi
+          if [ -z "$ZENODO_TOKEN" ]; then echo "No token secret for target $TARGET"; exit 1; fi
+          VERSION="$TAG" python3 src/.github/scripts/zenodo_release.py src/.zenodo.json \
+            "${GH_REPO#*/}-$TAG.zip" src/dist/*.pdf
