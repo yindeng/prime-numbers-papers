@@ -57,7 +57,7 @@ Computations are cited in the paper as "experiment N" or "exp. N"; the code of c
 @unpublished{jiang2026smoothvalueslocaldic,
   author = {Jiang, Yindeng},
   title  = {Smooth values of polynomials and shifted primes at finite size: Dickman's law with exact local densities},
-  note   = {Paper draft, December 7, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/smooth-values-local-dickman},
+  note   = {Paper draft, December 7, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/smooth-values-local-dickman. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

@@ -46,7 +46,7 @@ Only the Perron-line computation for p ≡ 1 mod 5 is included (`exp79_perron_li
 @unpublished{jiang2026residueclassexplicit,
   author = {Jiang, Yindeng},
   title  = {An explicit formula with branch cuts for integers composed of primes in a residue class, and the variance of their counts in short intervals},
-  note   = {Paper draft, October 20, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/residue-class-explicit-formula},
+  note   = {Paper draft, October 20, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/residue-class-explicit-formula. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

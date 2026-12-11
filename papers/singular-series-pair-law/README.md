@@ -47,7 +47,7 @@ Appendix C of the paper lists which script tests which identity; paths there are
 @unpublished{jiang2026singularseriespairla,
   author = {Jiang, Yindeng},
   title  = {Correlations of singular series for a fixed prime pair: the remainder after the cusp models tends to zero},
-  note   = {Proof draft, October 16, 2026; revised October 29 and 31, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/singular-series-pair-law},
+  note   = {Proof draft, October 16, 2026; revised October 29 and 31, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/singular-series-pair-law. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

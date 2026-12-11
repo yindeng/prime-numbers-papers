@@ -1,5 +1,7 @@
 # Papers on the distribution of primes
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105743.svg)](https://doi.org/10.5281/zenodo.25105743)
+
 Research drafts by Yindeng Jiang on prime numbers and related questions, each with its PDF, its LaTeX source, and the code and recorded outputs of the computations it reports.
 
 Preprints, not yet peer reviewed. Each paper states its own status: some contain proof drafts, others are heuristic derivations tested numerically. Numerical tests were pre-registered where the papers say so, and the registration files are included. The work was done with substantial help from AI assistants (Anthropic's Claude), for computation, drafting and checking; where a paper says a proof or a literature search was checked only by AI models, it says so.

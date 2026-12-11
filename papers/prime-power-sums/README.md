@@ -46,7 +46,7 @@ Computations are cited in the paper as "experiment N" or "exp. N"; the code of c
 @unpublished{jiang2026primepowersums,
   author = {Jiang, Yindeng},
   title  = {The race between Σ_{p≤x} p^k and li(x^{k+1})},
-  note   = {Paper draft, December 10, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/prime-power-sums},
+  note   = {Paper draft, December 10, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/prime-power-sums. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

@@ -58,7 +58,7 @@ The paper quotes one earlier measurement (a cumulative constant below 10¹²) wh
 @unpublished{jiang2026primegapmoments,
   author = {Jiang, Yindeng},
   title  = {Secondary terms for the moments and correlations of prime gaps from the Hardy–Littlewood conjecture},
-  note   = {Paper draft, November 30, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/prime-gap-moments},
+  note   = {Paper draft, November 30, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/prime-gap-moments. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

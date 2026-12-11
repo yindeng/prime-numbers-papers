@@ -89,7 +89,7 @@ Some computations read newform data from the LMFDB (www.lmfdb.org); the URLs are
 @unpublished{jiang2026partitioncongruences,
   author = {Jiang, Yindeng},
   title  = {Partition congruences forced by the ℓ-class field of Q(√(1−24n))},
-  note   = {Numerical account, December 10, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/partition-congruences-class-field},
+  note   = {Numerical account, December 10, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/partition-congruences-class-field. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

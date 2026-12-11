@@ -57,7 +57,7 @@ Computations are cited in the paper as "experiment N" or "exp. N"; the code of c
 @unpublished{jiang2026thuemorsedilations,
   author = {Jiang, Yindeng},
   title  = {Thue–Morse along the dilations a = 2^k ± 1: exact decay rates},
-  note   = {Paper draft, November 30, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/thue-morse-dilations},
+  note   = {Paper draft, November 30, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/thue-morse-dilations. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

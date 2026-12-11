@@ -63,7 +63,7 @@ The paper also mentions an earlier exploratory computation of the semiprime wind
 @unpublished{jiang2026semiprimevariance,
   author = {Jiang, Yindeng},
   title  = {Semiprimes in short intervals: a no-fit variance law, its large-x limit, and an entropy law for the prime–semiprime covariance},
-  note   = {Paper draft, November 9, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/semiprime-variance},
+  note   = {Paper draft, November 9, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/semiprime-variance. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

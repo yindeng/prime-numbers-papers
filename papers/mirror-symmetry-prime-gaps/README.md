@@ -53,7 +53,7 @@ Computations are cited in the paper as "experiment N" or "exp. N"; the code of c
 @unpublished{jiang2026mirrorsymmetryprimeg,
   author = {Jiang, Yindeng},
   title  = {Reflection and translation symmetries of consecutive primes in residue classes: gap distributions and triples up to 10¹³},
-  note   = {Paper draft, November 12, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/mirror-symmetry-prime-gaps},
+  note   = {Paper draft, November 12, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/mirror-symmetry-prime-gaps. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

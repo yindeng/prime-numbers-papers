@@ -57,7 +57,7 @@ Computations are cited in the paper as "experiment N" or "exp. N"; the code of c
 @unpublished{jiang2026goldbachvarianceboun,
   author = {Jiang, Yindeng},
   title  = {A boundary term in the Hardy–Littlewood model of Goldbach's variance},
-  note   = {Proof sketch, November 4, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/goldbach-variance-boundary-term},
+  note   = {Proof sketch, November 4, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/goldbach-variance-boundary-term. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

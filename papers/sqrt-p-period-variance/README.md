@@ -55,7 +55,7 @@ Computations are cited in the paper as "experiment N" or "exp. N"; the code of c
 @unpublished{jiang2026sqrtpperiodvariance,
   author = {Jiang, Yindeng},
   title  = {The fluctuations of the continued-fraction period of √p},
-  note   = {Numerical account, December 10, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/sqrt-p-period-variance},
+  note   = {Numerical account, December 10, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/sqrt-p-period-variance. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

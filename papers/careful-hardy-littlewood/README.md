@@ -87,7 +87,7 @@ Computations are cited in the paper as "experiment N" or "exp. N"; the code of c
 @unpublished{jiang2026carefulhardylittlewo,
   author = {Jiang, Yindeng},
   title  = {Careful Hardy–Littlewood: a random-model formulation, three conditions, and a set of numerical test cases},
-  note   = {Note, November 15, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/careful-hardy-littlewood},
+  note   = {Note, November 15, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/careful-hardy-littlewood. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

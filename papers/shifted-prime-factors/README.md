@@ -54,7 +54,7 @@ Computations are cited in the paper as "experiment N" or "exp. N"; the code of c
 @unpublished{jiang2026shiftedprimefactors,
   author = {Jiang, Yindeng},
   title  = {Prime factors of shifted primes at finite height: an extra-factor law and a second-order term in Pomerance's density},
-  note   = {Paper draft, November 9, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/shifted-prime-factors},
+  note   = {Paper draft, November 9, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/shifted-prime-factors. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

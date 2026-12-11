@@ -54,7 +54,7 @@ Computations are cited in the paper as "experiment N" or "exp. N"; the code of c
 @unpublished{jiang2026piatetskishapirohidd,
   author = {Jiang, Yindeng},
   title  = {Hidden reducible polynomials in ⌊n^{3/2}⌋ and the prime-counting heuristic},
-  note   = {Paper draft, November 12, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/piatetski-shapiro-hidden-polynomials},
+  note   = {Paper draft, November 12, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/piatetski-shapiro-hidden-polynomials. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

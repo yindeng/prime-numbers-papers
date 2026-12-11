@@ -48,7 +48,7 @@ Only part of the code is included: the per-block pair-count sieve, the block ana
 @unpublished{jiang2026primepairerrorconsta,
   author = {Jiang, Yindeng},
   title  = {The constants in the prime pair error conjecture},
-  note   = {Paper draft, October 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/prime-pair-error-constants},
+  note   = {Paper draft, October 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/prime-pair-error-constants. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

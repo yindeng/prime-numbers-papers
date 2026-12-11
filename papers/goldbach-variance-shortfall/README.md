@@ -67,7 +67,7 @@ The paper mentions one earlier computation (a residual in the variance of prime-
 @unpublished{jiang2026goldbachvarianceshor,
   author = {Jiang, Yindeng},
   title  = {Why Goldbach counts vary less than the pair formula predicts: a four-point term and Hardy–Littlewood's negative variance on long windows},
-  note   = {Paper draft, November 7, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/goldbach-variance-shortfall},
+  note   = {Paper draft, November 7, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/goldbach-variance-shortfall. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```

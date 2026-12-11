@@ -48,7 +48,7 @@ Computations are cited in the paper as "experiment N" or "exp. N"; the code of c
 @unpublished{jiang2026quadraticlargestprim,
   author = {Jiang, Yindeng},
   title  = {How often does n² + 1 have a prime factor larger than n? The second-order constant, in closed form and tested},
-  note   = {Paper draft, December 10, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/quadratic-largest-prime-factor},
+  note   = {Paper draft, December 10, 2026. https://github.com/yindeng/prime-numbers-papers/tree/main/papers/quadratic-largest-prime-factor. Archived at Zenodo, doi:10.5281/zenodo.25105743},
   year   = {2026}
 }
 ```
