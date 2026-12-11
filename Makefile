@@ -6,4 +6,9 @@ pdfs:
 test:
 	for p in $(PAPERS); do if [ -d $$p/lib ]; then $(MAKE) -C $$p test || exit 1; fi; done
 
-.PHONY: pdfs test
+# Copy each paper's PDF to dist/<paper-folder>.pdf, for uploading to Zenodo as separate files.
+dist:
+	mkdir -p dist
+	for p in $(PAPERS); do cp $$p/paper.pdf dist/$$(basename $$p).pdf; done
+
+.PHONY: pdfs test dist

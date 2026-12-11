@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Jiang
     given-names: Yindeng
-version: "1.0.0"
+version: "1.1.0"
 doi: "10.5281/zenodo.25105743"
 identifiers:
   - type: doi
@@ -32,3 +32,8 @@ keywords:
   - Goldbach problem
   - almost primes
   - experimental mathematics
+  - number theory
+  - analytic number theory
+  - computational mathematics
+  - partition congruences
+  - reproducible research

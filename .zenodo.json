@@ -8,7 +8,7 @@
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "keywords": ["prime numbers", "Hardy–Littlewood conjecture", "singular series", "prime gaps", "Goldbach problem", "almost primes", "experimental mathematics"],
+  "keywords": ["prime numbers", "Hardy–Littlewood conjecture", "singular series", "prime gaps", "Goldbach problem", "almost primes", "experimental mathematics", "number theory", "analytic number theory", "computational mathematics", "partition congruences", "reproducible research"],
   "language": "eng",
   "notes": "The code in papers/*/code and papers/*/lib is released under the MIT License (see LICENSE)."
 }

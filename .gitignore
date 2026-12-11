@@ -32,3 +32,4 @@ papers/*/lib/primelab/zkext
 papers/*/lib/primelab/zmeas
 papers/*/lib/.pytest_cache/
 .pytest_cache/
+dist/

@@ -77,6 +77,7 @@ Computations carry the numbers they had in the author's research notebook, so th
 pip install -r requirements.txt
 make pdfs                         # build every PDF from source
 make -C papers/<name> test        # build and test one paper's library
+make dist                          # copy the PDFs to dist/<name>.pdf
 ```
 
 Then follow the paper's README. A few computations need large memory or long running times (noted in their READMEs); their outputs are committed, so the analysis and grading steps can be rerun quickly. Large raw data (bitsets, per-shift arrays) are not stored; each README gives the command that regenerates them.
