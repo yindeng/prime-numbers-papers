@@ -62,13 +62,26 @@ def open_draft(concept_doi):
         return call("POST", f"{BASE}/deposit/depositions", body={})
     dep_id = latest_deposition_id(concept_doi)
     dep = call("GET", f"{BASE}/deposit/depositions/{dep_id}")
+    concept_recid = str(dep.get("conceptrecid") or concept_doi.rsplit(".", 1)[-1])
+
+    def is_draft_url(url):
+        return bool(url) and url.rstrip("/").split("/")[-1] != str(dep_id)
+
+    draft_url = None
     try:
-        call("POST", dep["links"]["newversion"])
+        made = call("POST", dep["links"]["newversion"])
+        draft_url = made.get("links", {}).get("latest_draft")
     except RuntimeError as e:
         print(f"new version not created ({e}); looking for an existing draft")
-    dep = call("GET", f"{BASE}/deposit/depositions/{dep_id}")
-    draft_url = dep["links"].get("latest_draft")
-    if not draft_url or draft_url.rstrip("/").split("/")[-1] == str(dep_id):
+    if not is_draft_url(draft_url):
+        draft_url = call("GET", f"{BASE}/deposit/depositions/{dep_id}")["links"].get("latest_draft")
+    if not is_draft_url(draft_url):
+        # A draft left by an earlier, interrupted run: find it among the user's drafts.
+        for d in call("GET", f"{BASE}/deposit/depositions?status=draft&size=100"):
+            if str(d.get("conceptrecid")) == concept_recid:
+                draft_url = d["links"]["self"]
+                break
+    if not is_draft_url(draft_url):
         raise RuntimeError("could not open a draft for the new version")
     return call("GET", draft_url)
 

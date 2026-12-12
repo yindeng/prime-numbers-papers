@@ -54,7 +54,11 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       - name: Fetch the release and collect the PDFs
+        # src/ is the release being archived; tools/ is the commit this workflow runs
+        # from, so a fixed script on main can re-archive an older tag.
         run: |
+          git clone --quiet "https://github.com/$GH_REPO" tools
+          git -C tools checkout --quiet "$GITHUB_SHA"
           git clone --quiet --depth 1 --branch "$TAG" "https://github.com/$GH_REPO" src
           make -C src dist
           ls -l src/dist
@@ -79,5 +83,5 @@ jobs:
             export ZENODO_CONCEPT_DOI=
           fi
           if [ -z "$ZENODO_TOKEN" ]; then echo "No token secret for target $TARGET"; exit 1; fi
-          VERSION="$TAG" python3 src/.github/scripts/zenodo_release.py src/.zenodo.json \
+          VERSION="$TAG" python3 tools/.github/scripts/zenodo_release.py src/.zenodo.json \
             "${GH_REPO#*/}-$TAG.zip" src/dist/*.pdf
