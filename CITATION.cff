@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Jiang
     given-names: Yindeng
-version: "1.1.0"
+version: "1.2.0"
 doi: "10.5281/zenodo.25105743"
 identifiers:
   - type: doi
@@ -14,7 +14,7 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25105744"
     description: "Version 1.0.0"
-date-released: "2026-12-11"
+date-released: "2026-12-18"
 license: CC-BY-4.0
 repository-code: "https://github.com/yindeng/prime-numbers-papers"
 abstract: >-
