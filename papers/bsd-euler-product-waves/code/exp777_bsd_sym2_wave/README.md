@@ -15,3 +15,5 @@ python3 post777.py > post777.txt
 ```
 
 `pred777.txt` is the pre-registration, with an amendment made before any grading (graded set restricted to conductors N ≤ 40,000). Three curves below that bound (N = 27382, 32403, 37229) overflowed PARI's stack even at 6 GB, so 32 curves were graded; the grading script prints a line for each skipped curve. `zeta777.txt` holds the first zeros of ζ(s).
+
+`sym777.py` reuses any `symz/N.txt` already present without checking the height it was computed to, so delete `symz/` before a rerun at a different height. The recorded `sym777.txt` is consistent: every curve's largest zero lies between 79.36 and 80.
