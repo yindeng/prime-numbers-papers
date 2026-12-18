@@ -1,0 +1,30 @@
+Exp 777 pre-registration.  Written before sym777.py finished and before ana777.py was run on anything.
+Data: exp 776's committed out776.txt (48 curves, p <= 1e8), lvals776.txt, zeros776.txt (L(E,s) zeros <= 300).
+What was seen before: exp 776's residual D - F2 by decade (smoothed sigma 0.05: 0.189, 0.100, 0.059, 0.042 over
+1e4-1e5 ... 1e7-1e8).  Not seen: anything about its shape, the Sym^2/zeta comparison, or D - Fx.
+
+Bookkeeping (exact): log P(x) = -sum_{n = p^k, p <= x} Lambda_E(n)/(sqrt(n) log n).  The sum over n <= x is given by
+the explicit formula for psi_E; the main wave in exact form is Fx(t) = -2t Re sum_g E1(-i g t) (asymptotically F2).
+The prime squares p^2 > x with p <= x give T2(x) = (1/2) sum_{sqrt x < p <= x} (lambda_p^2 - 2)/p -> -(1/2) log 2
+(Goldfeld's sqrt 2), and sum_{p<=y} (lambda_p^2 - 2) log p = theta_Sym2(y) - theta(y) = -y + sqrt(y) W(log y), W the
+Sym^2 and zeta zero waves (prime-square sqrt(y) terms cancel).  Hence, with RH for L(Sym^2 E, s) and zeta,
+  R(t) := D(t) - Fx(t) ~ G(t) = -t Re[ sum_zeta (E1(a t/2) - E1(a t)) - sum_Sym2 (E1(a' t/2) - E1(a' t)) ],
+a = 1/2 - i gamma; size ~ 2 e^{-t/4}; cubes contribute ~ e^{-t/3} (not modelled).  The zeta part is the same for
+every curve.  Comparison: smoothed sigma = 0.1, zeros <= 80 (sym777.txt, zeta777.txt), window W = [ln 1e4, ln 1e8].
+
+P1 (the second wave): pooled fraction of the residual's sum of squares explained by G on W, 1 - sum(R - G)^2 / sum R^2,
+   is at least 0.6.
+P2 (per curve): median over the 48 curves of corr(R, G) on W is at least 0.7.
+P3 (zeta part is common to all curves): the across-curve mean residual Rbar(t) correlates with the zeta part of G
+   (identical for all curves) with corr >= 0.7 on W.
+P4 (zeta is needed): dropping the zeta part (G = Sym^2 part only) lowers the pooled fraction explained by >= 0.1.
+P5 (exact main wave): pooled smoothed rms of D - Fx is below that of D - F2 on [ln 1e4, ln 1e6].
+Graded by grade777.py.
+
+AMENDMENT (Dec 17, 16:40 UTC, before any grading; only the three smallest curves 17, 37, 53 had been compared, as a
+code check).  PARI could not compute Sym^2 zeros to height 80 for most curves with N > 40,000 within the container
+(3 GB PARI stack: "stack overflows" / "thread stack overflows"; ~15 min each where it worked).  The graded set is
+therefore all curves with N <= 40,000: 35 of the 48 (ranks 0, 1, 2, 3: 10, 10, 9, 6; 234446a1 and the other
+N > 40,000 curves are excluded, including 91630, whose zeros did finish, so that the rule does not depend on which
+runs succeeded).  P1-P5 are otherwise unchanged.  sym777.py was changed to one process per curve (3 in parallel)
+after the first version ran out of memory; the zero computation itself is unchanged.

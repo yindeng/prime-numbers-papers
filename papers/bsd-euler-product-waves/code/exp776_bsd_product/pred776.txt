@@ -1,0 +1,28 @@
+Exp 776 pre-registration.  Birch–Swinnerton-Dyer's original Euler-product law.
+
+Object.  P(x) = prod_{p<=x} L_p(E,1)^{-1}  (= N_p/p at good p, 1 - a_p/p at bad p), for 48 curves (curves776.txt:
+12 each of ranks 0, 1, 2, 11 of rank 3, plus 234446a1 of rank 4; conductors 17 to 234,446; chosen by the fixed rule in
+select776.py before any product was computed).  Goldfeld's constant C = sqrt(2) e^{r gamma} r! / L^{(r)}(E,1)
+(L^{(r)} from PARI ellanalyticrank).  t = ln x.  Scaled error D(t) = t [ln P(x) - r ln t - ln C].
+
+Model (derived for this experiment from the explicit formula for psi_E, RH for L(E,s) assumed; zeros 1/2 + i g):
+  F1(t) = 2 sum_{g>0} sin(g t)/g,    F2(t) = F1(t) - (2/t) sum_{g>0} cos(g t)/g^2,
+zeros 0 < g <= 300 from PARI lfunzeros (zeros776.txt).  So D has no drift and no constant: the error of the original
+BSD law is (1/ln x) x (almost-periodic wave of the zeros), not a power of x.
+
+Calibration seen before registering (calib776.txt): p <= 1e6, window t in [ln 1e4, ln 1e6]: smoothed (Gaussian in t,
+sigma 0.05) corr(D, F2) 0.977-0.9998, >= 0.99 for 46/48; pooled fraction of variance explained 0.990; pooled smoothed
+residual rms 0.154; raw rms(D - F2) <= 2 x truncation noise for 43/48; pooled mean(D - F1) -0.071, max |.| 0.40.
+
+Registered run: runall776.sh 100000000 out776.txt; graded by grade776.py on the fresh window W = [ln 1e6, ln 1e8].
+
+P1 (constant, with sqrt 2): pooled mean over curves of mean_W(D - F2) within +-0.10, and |mean_W(D - F2)| <= 0.35 for
+   every curve.  (Without sqrt 2 the mean would be about -0.35 t = -5 to -6.)
+P2 (the zero wave): smoothed (sigma = 0.05) corr(D, F2) >= 0.99 for at least 45 of 48 curves, and pooled fraction of
+   variance explained 1 - sum rms(Ds - F2s)^2 / sum rms(Ds)^2 >= 0.98.
+P3 (raw, unsmoothed): rms_W(D - F2) <= 2 x the truncation noise sqrt(2 sum_{g>300} 1/g^2) (estimated from the zero
+   density, column 'trunc') for at least 44 of 48 curves.
+P4 (what is left decays like a power of x): pooled smoothed residual rms on W is at most 0.67 x its value on
+   [ln 1e4, ln 1e6] from the same run.
+P5 (sqrt 2 is right, pointwise): at x = 1e8, |ln(P/(C (ln x)^r))| is smaller with Goldfeld's sqrt 2 than without
+   for all 48 curves.

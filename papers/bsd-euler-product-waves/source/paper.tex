@@ -1,0 +1,214 @@
+% Draft 1 (Dec 17, 2026): the original Birch--Swinnerton-Dyer Euler-product law, its constant and its error waves.
+% Sources: experiments 776, 777 (code/exp776_bsd_product, code/exp777_bsd_sym2_wave).
+% Status: the expansions of section 2 are derivations assuming RH for L(E,s), L(Sym^2 E,s) and zeta (heuristic, not
+% proofs); the numerical statements are pre-registered experiments (P1--P5 of exp 776 pass; exp 777 P1, P2, P5 pass,
+% P3, P4 fail). Not yet independently verified. Figures: make_figs.py in this folder.
+\documentclass[11pt]{article}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}
+\newtheorem{lemma}{Lemma}
+\newtheorem{heuristic}{Heuristic expansion}
+\newcommand{\Sym}{\operatorname{Sym}^2}
+\DeclareMathOperator{\Ei}{E_1}
+\title{How Birch and Swinnerton-Dyer's Euler products converge\\[2pt]
+\large Goldfeld's constant, a $1/\log x$ wave of the zeros of $L(E,s)$, and an $x^{-1/4}$ wave of $L(\mathrm{Sym}^2E,s)$ (draft 1)}
+\author{Yindeng Jiang}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Birch and Swinnerton-Dyer's first conjecture says that $P_E(x)=\prod_{p\le x}\#E(\mathbb F_p)/p$ grows like
+$C_E(\log x)^r$, $r$ the rank. Goldfeld showed that, if so, $C_E=\sqrt2\,e^{r\gamma}r!/L^{(r)}(E,1)$, and the
+partial products are notorious for converging slowly. We make the convergence explicit. A heuristic derivation, assuming the Riemann
+hypothesis for the relevant $L$-functions, shows that the scaled error $D_E(x)=\log x\cdot\log\bigl(P_E(x)/C_E(\log x)^r\bigr)$
+is, to leading order, the almost-periodic wave $2\sum_{\gamma>0}\sin(\gamma\log x)/\gamma$ over the zeros
+$\tfrac12+i\gamma$ of $L(E,s)$; it has mean zero and mean square $2\sum1/\gamma^2$, so the relative error is of
+exact order $1/\log x$ and is set by the lowest zeros. The prime squares $p^2>x$ with $p\le x$, which produce the
+$\sqrt2$, leave a second, smaller wave of size $x^{-1/4}$ carried by the zeros of $L(\Sym E,s)$ and of $\zeta(s)$.
+For 48 curves of ranks 0--4 and conductors $17$ to $234\,446$, with all primes $p\le10^8$, the first wave
+matches $D_E$ with smoothed correlation at least $0.997$ for every curve and no fitted parameter, and Goldfeld's
+constant is confirmed to a mean offset of $-0.017$ in $D_E$. On the 32 curves for which the symmetric-square zeros
+could be computed, the second wave explains $81\%$ of what is left ($88$--$90\%$ above $10^5$). All tests were
+pre-registered.
+\end{abstract}
+
+\section{Introduction}
+Let $E/\mathbb Q$ be an elliptic curve of conductor $N$, with $a_p=p+1-\#E(\mathbb F_p)$ for $p\nmid N$. Birch and
+Swinnerton-Dyer's original computations led them to conjecture
+\begin{equation}\label{eq:bsd}
+P_E(x):=\prod_{p\le x}L_p(E,1)^{-1}\sim C_E\,(\log x)^{r},\qquad
+L_p(E,1)^{-1}=\begin{cases}\#E(\mathbb F_p)/p=1-a_p/p+1/p,&p\nmid N,\\ 1-a_p/p,&p\mid N,\end{cases}
+\end{equation}
+with $r$ the rank. Goldfeld~\cite{Gol82} proved that \eqref{eq:bsd} implies the Riemann hypothesis for
+$L(E,s)$, that $r$ is then the order of vanishing at $s=1$, and that
+\begin{equation}\label{eq:C}
+C_E=\sqrt2\,e^{r\gamma}\,\frac{r!}{L^{(r)}(E,1)}\qquad(\gamma=\text{Euler's constant}).
+\end{equation}
+Conrad~\cite{Con05} explained the $\sqrt2$ as the contribution of prime squares and gave one numerical check
+($5077a$, $x\le10^{5.2}$); Kuo and Murty~\cite{KM05} gave the converse direction; Sheth~\cite{She25a} proved,
+under RH, that \eqref{eq:bsd} holds outside a set of finite logarithmic measure, and treated the related bias of
+$\sum a_p/p$~\cite{She25b}. Kaneko, Koyama and Kurokawa placed \eqref{eq:bsd} in their ``deep Riemann
+hypothesis''~\cite{KKK}, and Kimura--Koyama--Kurokawa~\cite{KiKK} fitted the error of partial Euler products of
+Dirichlet $L$-functions at $s=\tfrac12$ by a power $x^{-\alpha}$. Kim and Murty, with an appendix by
+Sutherland~\cite{KMS}, plotted the related sums $(\log x)^{-1}\sum_{p\le x}a_p\log p/p$ to $10^{12}$--$10^{15}$ for
+curves of rank up to 28.
+
+We did not find (i) an explicit description of the error in \eqref{eq:bsd}, or (ii) a test of \eqref{eq:C} across
+many curves. This note supplies both. Section~\ref{sec:exp} derives a three-layer expansion of $\log P_E(x)$;
+sections~\ref{sec:num1} and~\ref{sec:num2} test the two oscillating layers numerically.
+
+\section{The expansion}\label{sec:exp}
+Write $\lambda_p=a_p/\sqrt p$ and $\lambda_p=\alpha_p+\beta_p$, with $|\alpha_p|=1$, $\alpha_p\beta_p=1$ for $p\nmid N$ and
+$\alpha_p=\lambda_p$, $\beta_p=0$ for $p\mid N$;
+$\Lambda_E(p^k)=(\alpha_p^k+\beta_p^k)\log p$, $\psi_E(y)=\sum_{n\le y}\Lambda_E(n)$, and $t=\log x$.
+
+\begin{lemma}[bookkeeping; exact]\label{lem:book}
+$\displaystyle\log P_E(x)=-\sum_{\substack{n=p^k\\ p\le x}}\frac{\Lambda_E(n)}{\sqrt n\,\log n}
+=-J(x)-T_2(x)-T_{\ge3}(x)$, where $J(x)=\sum_{n\le x}\Lambda_E(n)/(\sqrt n\log n)$,
+$T_2(x)=\tfrac12\sum_{\sqrt x<p\le x}(\alpha_p^2+\beta_p^2)/p$ (that is, $(\lambda_p^2-2)/p$ for $p\nmid N$ and $\lambda_p^2/p$ for $p\mid N$) and $T_{\ge3}$ collects the $p^k>x$, $k\ge3$, $p\le x$.
+\end{lemma}
+\begin{proof}
+$1-\lambda_pu+u^2=(1-\alpha_pu)(1-\beta_pu)$ with $u=p^{-1/2}$, so $\log L_p(E,1)^{-1}=-\sum_k(\alpha_p^k+\beta_p^k)p^{-k/2}/k$
+(at $p\mid N$ the factor is $1-\lambda_pu$, the case $\beta_p=0$); and $\alpha_p^2+\beta_p^2=\lambda_p^2-2$ for $p\nmid N$.
+The finitely many bad primes do not affect the limits below.
+\end{proof}
+
+\paragraph{First layer: the zeros of $L(E,s)$.}
+With the analytic normalisation (centre $\tfrac12$), the explicit formula gives
+$\psi_E(y)=\sqrt y\,\bigl(-2r+Z(\log y)\bigr)+O(1)$ with $Z(s)=-2\,\mathrm{Re}\sum_{\gamma>0}e^{i\gamma s}/(\tfrac12+i\gamma)$.
+Partial summation in $J$ (with $y=e^s$) gives $J(x)=-r\log t+c_E+\int^t(Z/2+Z')\,ds/s$, and for each zero
+$\int_t^\infty e^{i\gamma s}\,ds/s=\Ei(-i\gamma t)$, so
+\begin{equation}\label{eq:Fx}
+t\,\bigl(-J(x)-r\log t+c_E\bigr)=F_E(t):=-2t\,\mathrm{Re}\sum_{\gamma>0}\Ei(-i\gamma t)
+=2\sum_{\gamma>0}\frac{\sin\gamma t}{\gamma}-\frac2t\sum_{\gamma>0}\frac{\cos\gamma t}{\gamma^2}+O\Bigl(\frac1{t^2}\Bigr).
+\end{equation}
+The constant is fixed by Goldfeld's theorem: $-c_E-\lim T_2=\log C_E$.
+
+\paragraph{Second layer: the prime squares.}
+Since $\lambda_p^2-1$ is the coefficient of $L(\Sym E,s)$ at $p$, $\sum_{p\le y}(\lambda_p^2-2)\log p=
+\theta_{\Sym}(y)-\theta(y)$. The prime-square corrections of the two $\theta$'s are both $-\sqrt y(1+o(1))$ (by
+Sato--Tate, $\mathbb E[\alpha^4+1+\beta^4]=1$) and cancel, so under RH for $L(\Sym E,s)$ and $\zeta$,
+\[
+\sum_{p\le y}(\lambda_p^2-2)\log p=-y+\sqrt y\,W(\log y),\quad
+W(s)=2\,\mathrm{Re}\Bigl[\sum_{\zeta,\gamma>0}\frac{e^{i\gamma s}}{\tfrac12+i\gamma}-\sum_{\Sym,\gamma'>0}\frac{e^{i\gamma's}}{\tfrac12+i\gamma'}\Bigr].
+\]
+The $-y$ term gives $\lim T_2=-\tfrac12\log2$, i.e.\ the $\sqrt2$ in \eqref{eq:C}. Partial summation of the
+oscillating part over $(\sqrt x,x]$ gives, with $a=\tfrac12-i\gamma$,
+\begin{equation}\label{eq:G}
+\begin{split}
+-t\bigl(T_2(x)+\tfrac12\log2\bigr)=G_E(t)&:=-t\,\mathrm{Re}\Bigl[\sum_{\zeta}\bigl(\Ei(at/2)-\Ei(at)\bigr)-\sum_{\Sym}\bigl(\Ei(a't/2)-\Ei(a't)\bigr)\Bigr]\\
+&\approx-2e^{-t/4}\,\mathrm{Re}\Bigl[\sum_\zeta\frac{e^{i\gamma t/2}}{\tfrac12-i\gamma}-\sum_{\Sym}\frac{e^{i\gamma' t/2}}{\tfrac12-i\gamma'}\Bigr].
+\end{split}
+\end{equation}
+
+\paragraph{Third layer: the prime cubes.} $\sum_{p\le y}(\alpha_p^3+\beta_p^3)\log p=\theta_{\mathrm{Sym}^3}(y)-\theta_E(y)$
+carries a drift $2(r-r_3)\sqrt y$, $r_3$ the central order of $L(\mathrm{Sym}^3E,s)$; this gives
+$-tT_{\ge3}\approx-(r-r_3)\,x^{-1/3}$ plus a wave of the same size. We do not test this layer.
+
+\begin{heuristic}
+Assume RH for $L(E,s)$, $L(\Sym E,s)$ and $\zeta(s)$. Then
+\[
+D_E(x):=\log x\cdot\log\frac{P_E(x)}{C_E(\log x)^r}=F_E(\log x)+G_E(\log x)+O\bigl(x^{-1/3}\bigr).
+\]
+In particular $D_E$ has no drift: $F_E$ has mean $0$ and mean square $2\sum_{\gamma>0}\gamma^{-2}$, so
+$P_E(x)/C_E(\log x)^r-1$ is of exact order $(\log x)^{-1}$, with coefficient set by the low zeros of $L(E,s)$.
+\end{heuristic}
+Each step is a standard explicit-formula manipulation; we have not written out the error terms (in particular
+the uniformity of the zero sums near $\gamma\to0$ and the $O(1)$ terms of the explicit formulas), so the
+statement is a derivation, not a theorem.
+
+\section{The first layer and Goldfeld's constant (exp.\ 776)}\label{sec:num1}
+\paragraph{Curves.} All models $[a_1,a_2,a_3,a_4,a_6]$ with $a_1,a_3\in\{0,1\}$, $a_2\in\{-1,0,1\}$,
+$|a_4|,|a_6|\le40$, minimal, $N\le2\cdot10^5$, one per isogeny class: $30\,394$ classes. For each rank $0$--$3$,
+12 bins equal in $\log N$, taking the class nearest each bin centre (one rank-3 bin was empty), plus $234446a1$
+(rank 4): 48 curves, fixed before any product was computed.
+\paragraph{Computation.} $a_p$ for all $p\le10^8$ by baby-step giant-step (no failures); $r$, $L^{(r)}(E,1)$ and the
+zeros $0<\gamma\le300$ by PARI/GP 2.19~\cite{PARI}. $D_E$ is sampled every $0.005$ in $\log x$ and compared with $F_E$
+raw and after Gaussian smoothing in $\log x$ (width $0.05$; the model is smoothed exactly, which also removes the
+zeros above $300$).
+
+\paragraph{Results} (registered window $x\in[10^6,10^8]$; calibration on $[10^4,10^6]$ was seen beforehand):
+\begin{itemize}
+\item smoothed correlation of $D_E$ with $F_E$: $\ge0.997$ for all 48 curves; share of variance explained $0.9989$;
+\item mean of $D_E-F_E$ over the window: $-0.017$ averaged over curves (spread $0.033$, largest $|{\cdot}|$ $0.117$).
+Without the $\sqrt2$ the mean would be $-\tfrac12\log2\cdot\log x\approx-5.6$; at $x=10^8$ the $\sqrt2$ version is
+closer for all 48 curves;
+\item raw (unsmoothed) residual $0.12$--$0.18$, at the level expected from the zeros above $300$;
+\item the smoothed residual falls from $0.19$ ($10^4$--$10^5$) to $0.04$ ($10^7$--$10^8$), roughly like $\log x\cdot x^{-1/4}$.
+\end{itemize}
+Figure~\ref{fig:1} shows three curves. The size of the wave, $\sqrt{2\sum\gamma^{-2}}$, is governed by the first
+zero $\gamma_1$ (Figure~\ref{fig:3}). For conductors $\ge5000$ its mean is $2.75,1.99,1.68,1.47$ for ranks
+$0,1,2,3$: the central zeros push $\gamma_1$ up (mean $0.67,1.09,1.35,1.73$), so at a given conductor higher rank
+converges \emph{faster} in relative terms. For $11435a$ (rank 0, $\gamma_1=0.484$) the typical relative error is still $18\%$ at
+$x=10^8$, and the $1/\log x$ law would need $x\approx10^{141}$ to reach $1\%$.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1_zero_wave.png}
+\caption{$D_E(x)$ (grey raw, blue smoothed) and the zero wave $F_E$ of $L(E,s)$ (orange dashed; no fitted
+parameter), for a rank-0 curve with a very low first zero and for ranks 2 and 3.}\label{fig:1}
+\end{figure}
+\begin{figure}[ht]\centering
+\includegraphics[width=0.92\textwidth]{figures/fig3_amplitude.png}
+\caption{Root-mean-square size of the wave, $\sqrt{2\sum\gamma^{-2}}$, against the first zero, by rank (48 curves).}\label{fig:3}
+\end{figure}
+
+\section{The second layer (exp.\ 777)}\label{sec:num2}
+Zeros of $L(\Sym E,s)$ with $0<\gamma'\le80$ (PARI \texttt{lfunsympow}) were computed for the curves with
+$N\le40\,000$; this cut was registered before grading, because above it the computation exceeded the available
+memory, and three curves below it ($27382$, $32403$, $37229$) also failed, leaving 32. With smoothing width $0.1$
+and the exact form \eqref{eq:Fx}, the leftover $R_E=D_E-F_E$ over $x\in[10^4,10^8]$ is compared with \eqref{eq:G}:
+
+\begin{center}
+\begin{tabular}{lcccc}\toprule
+$x$ & rms $R$ & rms $R-G$ & share explained & median corr.\\\midrule
+$10^4$--$10^5$ & 0.156 & 0.074 & 0.77 & 0.92\\
+$10^5$--$10^6$ & 0.096 & 0.033 & 0.88 & 0.96\\
+$10^6$--$10^7$ & 0.056 & 0.017 & 0.90 & 0.94\\
+$10^7$--$10^8$ & 0.039 & 0.013 & 0.88 & 0.75\\\midrule
+all & 0.099 & 0.043 & 0.81 & 0.95\\\bottomrule
+\end{tabular}
+\end{center}
+The exact form $F_E$ also beats its two-term expansion (rms leftover $0.129$ vs $0.141$ on $[10^4,10^6]$). The
+symmetric-square part dominates $G$: the first zeros of $L(\Sym E,s)$ lie at $0.22$--$3.05$ for these curves, while
+the $\zeta$ part, the same for every curve, has rms only $0.004$ (its first zero is at $14.13$). Two registered
+predictions that assumed a visible $\zeta$ part failed for that reason. What remains after $G$ is, averaged over
+curves, $-0.048,-0.018,-0.005,-0.004$ by decade, close to $0$ for rank $0$ and negative for ranks $1$--$3$, as the
+cube layer's drift $-(r-r_3)x^{-1/3}$ suggests (not tested). Figure~\ref{fig:2} shows three curves.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.92\textwidth]{figures/fig2_sym2_wave.png}
+\caption{The leftover $D_E-F_E$ (blue) and the predicted prime-square wave $G_E$ from the zeros of $L(\Sym E,s)$
+and $\zeta$ (orange dashed; no fitted parameter). The gap left at small $x$ is consistent with, but not tested against, the prime-cube term of size $x^{-1/3}$.}\label{fig:2}
+\end{figure}
+
+\section{Discussion and limits}
+The original BSD product thus converges in layers, each attached to an $L$-function: the power $(\log x)^r$ (central
+zeros of $L(E,s)$); the constant (its leading coefficient, and the $\sqrt2$ from the prime squares); a mean-zero
+$1/\log x$ wave of the other zeros of $L(E,s)$; an $x^{-1/4}$ wave of the zeros of $L(\Sym E,s)$ and $\zeta$, from the
+same prime squares; and an $x^{-1/3}$ term from the prime cubes. A practical consequence is that fitting the
+error by a power of $x$, as is natural at small $x$, misdescribes it: the dominant error is $1/\log x$ times a bounded
+almost-periodic function.
+
+Limits: the expansion is derived, not proved, and assumes RH for three $L$-functions. The curves come from
+small-coefficient models with $N\le2\cdot10^5$ (one larger); the second layer is tested on 32 curves with
+$N\le33\,360$ only. Literature: we searched for an explicit error term in \eqref{eq:bsd} and for multi-curve
+numerical tests of \eqref{eq:C} (about ten searches; the sources cited above read in full or in summary); none was
+found, but the first layer is a direct consequence of the explicit formula and may be known in kind. Goldfeld's
+paper~\cite{Gol82} and Kuo--Murty~\cite{KM05} were not read in full.
+
+\paragraph{Code and data.} Computations cited as ``experiment~$N$'' or ``exp.~$N$'' are numbered as in the author's research notebook. The code and recorded outputs of each (curve selection, product code, PARI scripts, pre-registration files) are in the folder \texttt{code/exp$N$\_*} of this paper's directory, \url{papers/bsd-euler-product-waves/}, in the repository \url{https://github.com/yindeng/prime-numbers-papers}, which also explains how to rerun them; the figures are made by \texttt{source/make\_figs.py}.
+
+\begin{thebibliography}{99}
+\bibitem{Con05} K.~Conrad, Partial Euler products on the critical line, \emph{Canad.\ J.\ Math.}\ 57 (2005), 267--297.
+\bibitem{Gol82} D.~Goldfeld, Sur les produits partiels eul\'eriens attach\'es aux courbes elliptiques, \emph{C.\ R.\ Acad.\ Sci.\ Paris} 294 (1982), 471--474.
+\bibitem{KKK} I.~Kaneko, S.~Koyama, N.~Kurokawa, Towards the deep Riemann hypothesis for $\mathrm{GL}_n$, arXiv:2206.02612.
+\bibitem{KiKK} T.~Kimura, S.~Koyama, N.~Kurokawa, Euler products beyond the boundary, \emph{Lett.\ Math.\ Phys.}\ 104 (2014); arXiv:1210.1216.
+\bibitem{KMS} S.~Kim, M.~R.~Murty, From the Birch and Swinnerton-Dyer conjecture to Nagao's conjecture (appendix by A.~V.~Sutherland), \emph{Math.\ Comp.}\ 92 (2023); arXiv:2105.10805.
+\bibitem{KM05} W.~Kuo, M.~R.~Murty, On a conjecture of Birch and Swinnerton-Dyer, \emph{Canad.\ J.\ Math.}\ 57 (2005), 328--337.
+\bibitem{PARI} The PARI Group, PARI/GP version 2.19.
+\bibitem{She25a} A.~Sheth, Euler product asymptotics for $L$-functions of elliptic curves, \emph{Int.\ Math.\ Res.\ Not.}\ 2025; arXiv:2312.05236.
+\bibitem{She25b} A.~Sheth, Euler products at the centre and applications to Chebyshev's bias, \emph{Math.\ Proc.\ Cambridge Philos.\ Soc.}\ 179 (2025); arXiv:2405.01512.
+\end{thebibliography}
+\end{document}

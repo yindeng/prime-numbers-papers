@@ -1,0 +1,17 @@
+fve 0.8133
+fve_sym_only 0.8096
+med_corr 0.9488
+min_corr 0.6625
+corr_mean_zeta 0.3163
+rms_R 0.0993
+rms_R2 0.1083
+rms_RG 0.0429
+P1 pooled FVE >= 0.6: 0.8133 PASS
+P2 median corr >= 0.7: 0.9488 PASS
+P3 corr(Rbar, zeta part) >= 0.7: 0.3163 FAIL
+P4 FVE drop without zeta >= 0.1: 0.0037 FAIL
+P5 rms(D-Fx) < rms(D-F2) on [1e4,1e6]: 0.1291 vs 0.1406 PASS
+decade 1e4-1e5: rms R 0.1556  rms R-G 0.0741  FVE 0.773  median corr 0.924
+decade 1e5-1e6: rms R 0.0956  rms R-G 0.0332  FVE 0.879  median corr 0.957
+decade 1e6-1e7: rms R 0.0561  rms R-G 0.0174  FVE 0.904  median corr 0.938
+decade 1e7-1e8: rms R 0.0385  rms R-G 0.0134  FVE 0.878  median corr 0.750
