@@ -46,6 +46,12 @@ Preprints, not yet peer reviewed. Each paper states its own status: some contain
 | [Reflection and translation symmetries of consecutive primes in residue classes: gap distributions and triples up to 10¹³](papers/mirror-symmetry-prime-gaps/) | Paper draft (3 pp.) | [PDF](papers/mirror-symmetry-prime-gaps/paper.pdf) | [LaTeX](papers/mirror-symmetry-prime-gaps/source/) | [code](papers/mirror-symmetry-prime-gaps/code/) |
 | [Secondary terms for the moments and correlations of prime gaps from the Hardy–Littlewood conjecture](papers/prime-gap-moments/) | Paper draft (3 pp.) | [PDF](papers/prime-gap-moments/paper.pdf) | [LaTeX](papers/prime-gap-moments/source/) | [code](papers/prime-gap-moments/code/) |
 
+### Elliptic curves
+
+| Paper | Kind | PDF | Source | Code |
+|---|---|---|---|---|
+| [How Birch and Swinnerton-Dyer's Euler products converge](papers/bsd-euler-product-waves/) | Paper draft (7 pp.) | [PDF](papers/bsd-euler-product-waves/paper.pdf) | [LaTeX](papers/bsd-euler-product-waves/source/) | [code](papers/bsd-euler-product-waves/code/) |
+
 ### Other topics
 
 | Paper | Kind | PDF | Source | Code |

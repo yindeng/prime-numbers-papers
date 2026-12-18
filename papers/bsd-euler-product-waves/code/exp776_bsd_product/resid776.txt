@@ -1,0 +1,5 @@
+# decade  pooled_smoothed_resid  pooled_raw_resid  t_mid*x_mid^(-1/4)
+1e4-1e5 0.1889 0.2172 0.7770
+1e5-1e6 0.1002 0.1529 0.5340
+1e6-1e7 0.0586 0.1378 0.3549
+1e7-1e8 0.0419 0.1387 0.2303
